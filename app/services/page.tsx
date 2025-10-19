@@ -23,6 +23,7 @@ import {
   TrendingUp,
   Target
 } from 'lucide-react';
+import SEODeepDive from '../components/SEODeepDive';
 
 const services = [
   {
@@ -533,6 +534,8 @@ export default function ServicesPage() {
             </motion.div>
           </div>
         </section>
+
+        <SEODeepDive />
       </main>
 
       <Footer />

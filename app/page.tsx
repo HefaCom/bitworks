@@ -4,6 +4,8 @@ import Services from './components/Services';
 import Stats from './components/Stats';
 import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
+import Features from './components/Features';
+import SEODeepDive from './components/SEODeepDive';
 
 export default function Home() {
   return (
@@ -11,9 +13,11 @@ export default function Home() {
       <Navigation />
       <main>
         <Hero />
+        <Features />
         <Services />
         <Stats />
         <Testimonials />
+        <SEODeepDive />
       </main>
       <Footer />
     </div>

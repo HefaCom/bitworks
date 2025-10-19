@@ -417,9 +417,9 @@ export default function BlogPage() {
                 className="grid grid-cols-1 lg:grid-cols-2 gap-8"
               >
                 {featuredPosts.map((post, index) => (
-                  <Link href={`/blog/${post.slug}`}>
+                  <Link key={post.id} href={`/blog/${post.slug}`}>
                     <motion.article
-                      key={post.id}
+                      
                       variants={fadeInUp}
                       className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group"
                     >

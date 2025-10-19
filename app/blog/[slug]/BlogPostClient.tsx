@@ -78,7 +78,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
     <main>
       {/* Hero Section */}
       <section className="pt-20 pb-16 bg-gradient-to-br from-[#0047AB] to-[#00C896] text-white mt-20" >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
@@ -138,7 +138,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
       {/* Article Content */}
       <article className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
             {/* Main Content */}
             <div className="lg:col-span-3">

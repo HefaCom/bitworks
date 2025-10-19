@@ -13,11 +13,18 @@ import {
   Globe,
   Smartphone,
   BarChart3,
-  Users
+  Users,
+  Search
 } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Footer() {
+  const pathname = usePathname();
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(href + '/');
+  };
   const fadeInUp = {
     initial: { opacity: 0, y: 40 },
     animate: { opacity: 1, y: 0 },
@@ -34,10 +41,11 @@ export default function Footer() {
   };
 
   const services = [
-    { name: 'Web Development', icon: <Globe className="w-4 h-4" /> },
-    { name: 'Mobile Apps', icon: <Smartphone className="w-4 h-4" /> },
-    { name: 'Data Analytics', icon: <BarChart3 className="w-4 h-4" /> },
-    { name: 'Influencer Systems', icon: <Users className="w-4 h-4" /> }
+    { name: 'Web Development', icon: <Globe className="w-4 h-4" />, href: '/services/web-mobile-development' },
+    { name: 'Mobile Apps', icon: <Smartphone className="w-4 h-4" />, href: '/services/web-mobile-development' },
+    { name: 'Data Analytics', icon: <BarChart3 className="w-4 h-4" />, href: '/services/data-analytics-ai' },
+    { name: 'Influencer Systems', icon: <Users className="w-4 h-4" />, href: '/services/influencer-campaign-systems' },
+    { name: 'SEO & Digital Marketing', icon: <Search className="w-4 h-4" />, href: '/services/seo-optimization' }
   ];
 
   const quickLinks = [
@@ -100,9 +108,11 @@ export default function Footer() {
             <h3 className="text-lg font-bold mb-6">Our Services</h3>
             <ul className="space-y-3">
               {services.map((service, index) => (
-                <li key={index} className="flex items-center space-x-2 text-gray-300 hover:text-[#00C896] transition-colors">
-                  {service.icon}
-                  <span>{service.name}</span>
+                <li key={index}>
+                  <Link href={service.href} className={`flex items-center space-x-2 transition-colors ${isActive(service.href) ? 'text-[#00C896]' : 'text-gray-300 hover:text-[#00C896]'}`} aria-current={isActive(service.href) ? 'page' : undefined}>
+                    {service.icon}
+                    <span>{service.name}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -116,7 +126,8 @@ export default function Footer() {
                 <li key={index}>
                   <Link 
                     href={link.href}
-                    className="text-gray-300 hover:text-[#00C896] transition-colors"
+                    className={`${isActive(link.href) ? 'text-[#00C896]' : 'text-gray-300 hover:text-[#00C896]'} transition-colors`}
+                    aria-current={isActive(link.href) ? 'page' : undefined}
                   >
                     {link.name}
                   </Link>
@@ -207,3 +218,4 @@ export default function Footer() {
     </footer>
   );
 }
+
