@@ -1,0 +1,209 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { 
+  Phone, 
+  Mail, 
+  MapPin, 
+  Linkedin, 
+  Instagram, 
+  Twitter, 
+  MessageCircle,
+  ArrowRight,
+  Globe,
+  Smartphone,
+  BarChart3,
+  Users
+} from 'lucide-react';
+import Link from 'next/link';
+
+export default function Footer() {
+  const fadeInUp = {
+    initial: { opacity: 0, y: 40 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6 }
+  };
+
+  const staggerContainer = {
+    initial: {},
+    animate: {
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const services = [
+    { name: 'Web Development', icon: <Globe className="w-4 h-4" /> },
+    { name: 'Mobile Apps', icon: <Smartphone className="w-4 h-4" /> },
+    { name: 'Data Analytics', icon: <BarChart3 className="w-4 h-4" /> },
+    { name: 'Influencer Systems', icon: <Users className="w-4 h-4" /> }
+  ];
+
+  const quickLinks = [
+    { name: 'About Us', href: '/about' },
+    { name: 'Services', href: '/services' },
+    { name: 'Portfolio', href: '/portfolio' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Contact', href: '/contact' }
+  ];
+
+  const socialLinks = [
+    { name: 'LinkedIn', icon: <Linkedin className="w-5 h-5" />, href: '#' },
+    { name: 'Instagram', icon: <Instagram className="w-5 h-5" />, href: '#' },
+    { name: 'Twitter', icon: <Twitter className="w-5 h-5" />, href: '#' },
+    { name: 'WhatsApp', icon: <MessageCircle className="w-5 h-5" />, href: 'https://wa.me/254707615535' }
+  ];
+
+  return (
+    <footer className="bg-[#1C1C1C] text-white">
+      {/* Main Footer Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <motion.div
+          variants={staggerContainer}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+        >
+          {/* Company Info */}
+          <motion.div variants={fadeInUp} className="lg:col-span-1">
+            <div className="flex items-center space-x-2 mb-6">
+              <div className="w-8 h-8 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-sm">B</span>
+              </div>
+              <span className="text-xl font-bold">BitWorks Kenya</span>
+            </div>
+            
+            <p className="text-gray-300 mb-6 leading-relaxed">
+              Turning ideas into digital reality. We help Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.
+            </p>
+
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3 text-gray-300">
+                <Phone className="w-4 h-4 text-[#00C896]" />
+                <span>+254 707 615 535</span>
+              </div>
+              <div className="flex items-center space-x-3 text-gray-300">
+                <Mail className="w-4 h-4 text-[#00C896]" />
+                <span>hello@bitworkske.com</span>
+              </div>
+              <div className="flex items-center space-x-3 text-gray-300">
+                <MapPin className="w-4 h-4 text-[#00C896]" />
+                <span>Nairobi, Kenya</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Services */}
+          <motion.div variants={fadeInUp}>
+            <h3 className="text-lg font-bold mb-6">Our Services</h3>
+            <ul className="space-y-3">
+              {services.map((service, index) => (
+                <li key={index} className="flex items-center space-x-2 text-gray-300 hover:text-[#00C896] transition-colors">
+                  {service.icon}
+                  <span>{service.name}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Quick Links */}
+          <motion.div variants={fadeInUp}>
+            <h3 className="text-lg font-bold mb-6">Quick Links</h3>
+            <ul className="space-y-3">
+              {quickLinks.map((link, index) => (
+                <li key={index}>
+                  <Link 
+                    href={link.href}
+                    className="text-gray-300 hover:text-[#00C896] transition-colors"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Newsletter & Social */}
+          <motion.div variants={fadeInUp}>
+            <h3 className="text-lg font-bold mb-6">Stay Connected</h3>
+            
+            {/* Newsletter Signup */}
+            <div className="mb-6">
+              <p className="text-gray-300 text-sm mb-4">
+                Get the latest insights on digital transformation in Kenya.
+              </p>
+              <div className="flex">
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  className="flex-1 px-4 py-2 bg-gray-800 text-white rounded-l-lg focus:outline-none focus:ring-2 focus:ring-[#00C896]"
+                />
+                <button className="bg-[#0047AB] px-4 py-2 rounded-r-lg hover:bg-[#003A8A] transition-colors">
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Social Links */}
+            <div>
+              <p className="text-gray-300 text-sm mb-4">Follow us</p>
+              <div className="flex space-x-4">
+                {socialLinks.map((social, index) => (
+                  <a
+                    key={index}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-[#0047AB] transition-colors"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <div className="text-gray-400 text-sm">
+              © 2024 BitWorks Kenya. All rights reserved.
+            </div>
+            
+            <div className="flex space-x-6 text-sm">
+              <Link href="/privacy" className="text-gray-400 hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="text-gray-400 hover:text-white transition-colors">
+                Terms of Service
+              </Link>
+              <Link href="/cookies" className="text-gray-400 hover:text-white transition-colors">
+                Cookie Policy
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Floating WhatsApp Button */}
+      <motion.a
+        href="https://wa.me/254707615535"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 z-50"
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ delay: 1 }}
+      >
+        <MessageCircle className="w-6 h-6 text-white" />
+      </motion.a>
+    </footer>
+  );
+}
