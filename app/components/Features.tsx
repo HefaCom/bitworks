@@ -150,7 +150,7 @@ export default function Features() {
   const indicatorX = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
 
   return (
-    <section ref={sectionRef} className="relative w-full">
+    <section ref={sectionRef} className="bg-gray-50 relative w-full">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
         {/* Header */}
         <div className="mb-10 lg:mb-14 text-center">
