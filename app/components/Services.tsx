@@ -10,9 +10,10 @@ import {
   Zap, 
   ArrowRight,
   X,
-  CheckCircle
+  CheckCircle,
+  
 } from 'lucide-react';
-
+import Link from 'next/link';
 interface Service {
   id: string;
   title: string;
@@ -253,13 +254,18 @@ export default function Services() {
                 </div>
 
                 {/* CTA */}
-                <div className="flex flex-col sm:flex-row gap-4">
+                <div className="flex flex-row sm:flex-row gap-4">
+                  <Link
+                  href={"/contact"}>
                   <button className="flex-1 bg-[#0047AB] text-white px-6 py-3 rounded-full font-medium hover:bg-[#003A8A] transition-colors">
                     Get a Quote
                   </button>
+                  </Link>
+                  <Link href={"/portfolio"}>
                   <button className="flex-1 border-2 border-[#0047AB] text-[#0047AB] px-6 py-3 rounded-full font-medium hover:bg-[#0047AB] hover:text-white transition-colors">
                     View Portfolio
                   </button>
+                  </Link>
                 </div>
               </div>
             </motion.div>

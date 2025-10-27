@@ -69,7 +69,7 @@ export default function Hero() {
             {/* Main Heading - Mobile Optimized */}
             <motion.h1
               variants={slideInLeft}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight px-4 sm:px-0"
+              className="mt-10 text-5xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight px-4 sm:px-0"
             >
               We help  businesses and startups{' '}
               <motion.span
@@ -78,7 +78,7 @@ export default function Hero() {
                 animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
               >
-                turn data and code into growth
+                turn ideas and code them into growth
                 <motion.div
                   className="absolute bottom-0 left-0 h-1 bg-[#FFD700]"
                   initial={{ width: 0 }}

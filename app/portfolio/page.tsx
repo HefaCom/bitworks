@@ -17,9 +17,10 @@ import {
   CheckCircle,
   Clock,
   DollarSign,
-  Star
+  Star,
+  
 } from 'lucide-react';
-
+import Link from 'next/link';
 interface Project {
   id: number;
   title: string;
@@ -670,9 +671,12 @@ export default function PortfolioPage() {
                       <span>View Code</span>
                     </a>
                   )}
+                  <Link
+                  href={"/contact"}>
                   <button className="flex-1 bg-[#FFD700] text-[#1C1C1C] px-6 py-3 rounded-full font-medium hover:bg-[#E6C200] transition-colors">
                     Start Similar Project
                   </button>
+                  </Link>
                 </div>
               </div>
             </motion.div>
