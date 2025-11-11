@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import Image from 'next/image';
 import { useHydration } from '../hooks/useHydration';
 import { 
   ExternalLink, 
@@ -47,11 +48,11 @@ interface Project {
 const projects: Project[] = [
   {
     id: 1,
-    title: 'MediConsult Kenya',
+    title: 'MediConsult',
     category: 'Healthcare',
     description: 'Online medical booking system with M-Pesa integration and SMS alerts',
     longDescription: 'A comprehensive healthcare platform that digitized appointment scheduling for a growing medical practice in Nairobi. The system includes patient management, automated reminders, and seamless payment processing.',
-    image: '/api/placeholder/600/400',
+    image: '/portfolio/mediconsult.png',
     technologies: ['React', 'Node.js', 'MongoDB', 'M-Pesa API', 'Twilio SMS', 'Firebase'],
     features: [
       'Online appointment booking',
@@ -72,7 +73,7 @@ const projects: Project[] = [
     client: 'HealthTech Startup, Nairobi',
     duration: '3 months',
     budget: '$15,000',
-    liveUrl: 'https://mediconsult.ke',
+    liveUrl: 'https://www.mediconsulteg.com/',
     icon: <Globe className="w-8 h-8" />,
     color: 'from-blue-500 to-blue-600'
   },
@@ -82,7 +83,7 @@ const projects: Project[] = [
     category: 'Agriculture',
     description: 'Real-time supply chain analytics and demand prediction system',
     longDescription: 'An advanced analytics platform that helps agricultural businesses optimize their supply chain operations through data-driven insights and predictive modeling.',
-    image: '/api/placeholder/600/400',
+    image: '/portfolio/agritech.png',
     technologies: ['Python', 'TensorFlow', 'React', 'PostgreSQL', 'Docker', 'AWS'],
     features: [
       'Real-time supply chain monitoring',
@@ -100,9 +101,10 @@ const projects: Project[] = [
       { metric: '90%', value: '90%', description: 'Prediction accuracy' },
       { metric: '25%', value: '25%', description: 'Cost savings' }
     ],
-    client: 'AgriTech Solutions',
+    client: 'AgriTech Analytics',
     duration: '4 months',
-    budget: '$25,000',
+    budget: '$5,000',
+    liveUrl: 'https://agritech.co.ke/',
     icon: <BarChart3 className="w-8 h-8" />,
     color: 'from-emerald-500 to-emerald-600'
   },
@@ -112,7 +114,7 @@ const projects: Project[] = [
     category: 'Marketing',
     description: 'End-to-end influencer campaign management and payment platform',
     longDescription: 'A comprehensive platform that streamlines influencer marketing campaigns from discovery to payment, helping brands manage relationships and track performance effectively.',
-    image: '/api/placeholder/600/400',
+    image: '/portfolio/fashionfwd.png',
     technologies: ['React', 'Node.js', 'Stripe', 'Social APIs', 'MongoDB', 'AWS'],
     features: [
       'Influencer discovery and matching',
@@ -130,10 +132,10 @@ const projects: Project[] = [
       { metric: '75%', value: '75%', description: 'Time savings' },
       { metric: '95%', value: '95%', description: 'Client satisfaction' }
     ],
-    client: 'Fashion Forward Kenya',
+    client: 'Fashion Forward ',
     duration: '5 months',
     budget: '$30,000',
-    liveUrl: 'https://influencer-platform.ke',
+    liveUrl: 'https://www.fashionfwd.org/',
     icon: <Users className="w-8 h-8" />,
     color: 'from-purple-500 to-purple-600'
   },
@@ -143,7 +145,7 @@ const projects: Project[] = [
     category: 'FinTech',
     description: 'Secure mobile banking application with biometric authentication',
     longDescription: 'A robust mobile banking solution that enables secure financial transactions with advanced security features and seamless user experience.',
-    image: '/api/placeholder/600/400',
+    image: '/portfolio/fintech.png',
     technologies: ['React Native', 'Node.js', 'PostgreSQL', 'Biometric Auth', 'Encryption', 'AWS'],
     features: [
       'Biometric authentication',
@@ -163,18 +165,299 @@ const projects: Project[] = [
     ],
     client: 'FinTech Startup',
     duration: '6 months',
-    budget: '$50,000',
+    budget: '$10,000',
     icon: <Smartphone className="w-8 h-8" />,
     color: 'from-orange-500 to-orange-600'
   }
+  ,
+  {
+    id: 5,
+    title: 'ChamaConnect SACCO Suite',
+    category: 'SACCO',
+    description: 'Savings, loans, and dividend management with M-Pesa and audit trails',
+    longDescription: 'End-to-end SACCO platform enabling member onboarding, savings accounts, loan workflows, dividends, and statements. Integrated with M-Pesa STK, reconciliations, and role-based approvals.',
+    image: '/portfolio/mediconsult.png',
+    technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'M-Pesa', 'Redis', 'AWS'],
+    features: [
+      'Member onboarding and KYC',
+      'Savings and loans management',
+      'Dividends and statements',
+      'M-Pesa integration and reconciliations',
+      'Approvals and audit logs',
+      'Role-based access control'
+    ],
+    results: [
+      { metric: '70%', value: '70%', description: 'Operational time saved' },
+      { metric: '0.5%', value: '0.5%', description: 'Reconciliation variance' },
+      { metric: '3x', value: '3x', description: 'Faster loan processing' },
+      { metric: '99.9%', value: '99.9%', description: 'Uptime' }
+    ],
+    client: 'Urban SACCO',
+    duration: '4 months',
+    budget: '$12,000',
+    icon: <Users className="w-8 h-8" />,
+    color: 'from-sky-500 to-sky-600'
+  },
+  {
+    id: 6,
+    title: 'QuickCart E-commerce',
+    category: 'E-commerce',
+    description: 'High-performance storefront with payments and fulfillment tracking',
+    longDescription: 'A modern e-commerce stack with fast product discovery, seamless checkout, and fulfillment visibility. Built for Core Web Vitals and SEO.',
+    image: '/portfolio/agritech.png',
+    technologies: ['Next.js', 'Stripe', 'Algolia', 'PostgreSQL', 'Vercel'],
+    features: [
+      'Faceted search and recommendations',
+      'One-click checkout',
+      'Order tracking and notifications',
+      'Inventory and catalog management',
+      'SEO and Core Web Vitals optimization'
+    ],
+    results: [
+      { metric: '22%', value: '22%', description: 'Conversion lift' },
+      { metric: '1.2s', value: '1.2s', description: 'Largest Contentful Paint' },
+      { metric: '18%', value: '18%', description: 'Bounce rate reduction' },
+      { metric: '40%', value: '40%', description: 'Organic traffic growth' }
+    ],
+    client: 'QuickCart Retail',
+    duration: '3 months',
+    budget: '$14,000',
+    icon: <Globe className="w-8 h-8" />,
+    color: 'from-rose-500 to-rose-600'
+  },
+  {
+    id: 7,
+    title: 'EduPath LMS',
+    category: 'Education',
+    description: 'Learning management with quizzes, cohorts, and certificates',
+    longDescription: 'Delivered a scalable LMS supporting course authoring, cohorts, progress tracking, quizzes, and certificate issuance with anti-cheat controls.',
+    image: '/portfolio/fashionfwd.png',
+    technologies: ['React', 'Node.js', 'MongoDB', 'Firebase Auth', 'Cloud Run'],
+    features: [
+      'Course authoring and SCORM-like structure',
+      'Cohorts and instructor dashboards',
+      'Quizzes, grading, and feedback',
+      'PDF certificates and sharing',
+      'Email/SMS notifications'
+    ],
+    results: [
+      { metric: '5x', value: '5x', description: 'Course completion increase' },
+      { metric: '30%', value: '30%', description: 'Support tickets reduced' },
+      { metric: '98%', value: '98%', description: 'Instructor satisfaction' },
+      { metric: '2x', value: '2x', description: 'Revenue growth' }
+    ],
+    client: 'EduPath Kenya',
+    duration: '6 months',
+    budget: '$20,000',
+    icon: <Users className="w-8 h-8" />,
+    color: 'from-indigo-500 to-indigo-600'
+  },
+  {
+    id: 8,
+    title: 'FleetFlow Logistics',
+    category: 'Logistics',
+    description: 'Fleet tracking, routing, and proof-of-delivery system',
+    longDescription: 'Built a logistics platform with live fleet tracking, route optimization, and mobile proof-of-delivery with driver and dispatcher apps.',
+    image: '/portfolio/fintech.png',
+    technologies: ['React Native', 'NestJS', 'PostgreSQL', 'Mapbox', 'Redis'],
+    features: [
+      'Live tracking and geofencing',
+      'Route optimization',
+      'Driver app with POD capture',
+      'Dispatcher console',
+      'Alerts and analytics'
+    ],
+    results: [
+      { metric: '25%', value: '25%', description: 'Fuel cost reduction' },
+      { metric: '40%', value: '40%', description: 'On-time deliveries increase' },
+      { metric: '35%', value: '35%', description: 'Idle time reduction' },
+      { metric: '2x', value: '2x', description: 'Dispatcher throughput' }
+    ],
+    client: 'FleetFlow Ltd.',
+    duration: '5 months',
+    budget: '$22,000',
+    icon: <Smartphone className="w-8 h-8" />,
+    color: 'from-lime-500 to-lime-600'
+  },
+  {
+    id: 9,
+    title: 'StayNow Hospitality',
+    category: 'Hospitality',
+    description: 'Booking engine with channel manager integrations',
+    longDescription: 'Custom booking engine integrated with major OTAs, dynamic pricing, housekeeping, and guest messaging.',
+    image: '/portfolio/agritech.png',
+    technologies: ['Next.js', 'Node.js', 'MySQL', 'Stripe', 'Twilio'],
+    features: [
+      'OTA channel manager',
+      'Dynamic pricing',
+      'Housekeeping workflows',
+      'Guest messaging and reviews',
+      'Revenue dashboard'
+    ],
+    results: [
+      { metric: '18%', value: '18%', description: 'ADR increase' },
+      { metric: '12%', value: '12%', description: 'Occupancy lift' },
+      { metric: '40%', value: '40%', description: 'Direct bookings increase' },
+      { metric: '30%', value: '30%', description: 'Housekeeping efficiency' }
+    ],
+    client: 'StayNow Group',
+    duration: '4 months',
+    budget: '$16,000',
+    icon: <Globe className="w-8 h-8" />,
+    color: 'from-yellow-500 to-yellow-600'
+  },
+  {
+    id: 10,
+    title: 'PropFlow Real Estate CRM',
+    category: 'Real Estate',
+    description: 'Lead routing, listings, and site builder for agents',
+    longDescription: 'A CRM and site builder for real estate teams—manage listings, capture leads, route to agents, and build branded mini-sites.',
+    image: '/portfolio/fashionfwd.png',
+    technologies: ['Next.js', 'Node.js', 'Elasticsearch', 'PostgreSQL', 'AWS'],
+    features: [
+      'Listings and site builder',
+      'Lead capture and routing',
+      'Integrations (CRMs, portals)',
+      'Agent performance dashboards',
+      'Email/SMS campaigns'
+    ],
+    results: [
+      { metric: '2.4x', value: '2.4x', description: 'Lead-to-close improvement' },
+      { metric: '55%', value: '55%', description: 'Organic traffic growth' },
+      { metric: '35%', value: '35%', description: 'Response time reduction' },
+      { metric: '20%', value: '20%', description: 'Marketing cost reduction' }
+    ],
+    client: 'PropFlow Agency',
+    duration: '5 months',
+    budget: '$18,000',
+    icon: <Users className="w-8 h-8" />,
+    color: 'from-cyan-500 to-cyan-600'
+  },
+  {
+    id: 11,
+    title: 'Pulse Media CMS',
+    category: 'Media',
+    description: 'Headless CMS with live publishing and A/B testing',
+    longDescription: 'Headless content platform with editorial workflows, live publishing, experiments, and analytics.',
+    image: '/portfolio/mediconsult.png',
+    technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'Redis', 'Kafka'],
+    features: [
+      'Editorial workflows',
+      'A/B testing and experiments',
+      'Live publishing and preview',
+      'Content permissions',
+      'Analytics and search'
+    ],
+    results: [
+      { metric: '28%', value: '28%', description: 'Engagement increase' },
+      { metric: '35%', value: '35%', description: 'Homepage CTR increase' },
+      { metric: '0.9s', value: '0.9s', description: 'LCP on top stories' },
+      { metric: '50%', value: '50%', description: 'Authoring time saved' }
+    ],
+    client: 'Pulse Media',
+    duration: '6 months',
+    budget: '$28,000',
+    icon: <Globe className="w-8 h-8" />,
+    color: 'from-fuchsia-500 to-fuchsia-600'
+  },
+  {
+    id: 12,
+    title: 'AidTrack Nonprofit Platform',
+    category: 'Nonprofit',
+    description: 'Donor portals, program tracking, and transparency reports',
+    longDescription: 'Transparency-first platform for nonprofits with donor portals, program KPIs, and automated reporting.',
+    image: '/portfolio/fintech.png',
+    technologies: ['Next.js', 'Hasura', 'PostgreSQL', 'Cloud Functions'],
+    features: [
+      'Donor portal and receipts',
+      'Program KPIs and dashboards',
+      'Impact reporting',
+      'Grant workflows',
+      'Role-based access'
+    ],
+    results: [
+      { metric: '3x', value: '3x', description: 'Donor engagement increase' },
+      { metric: '60%', value: '60%', description: 'Reporting time saved' },
+      { metric: '25%', value: '25%', description: 'Admin overhead reduction' },
+      { metric: '2x', value: '2x', description: 'Grant throughput' }
+    ],
+    client: 'AidTrack Org',
+    duration: '4 months',
+    budget: '$13,000',
+    icon: <Users className="w-8 h-8" />,
+    color: 'from-emerald-500 to-emerald-600'
+  },
+  {
+    id: 13,
+    title: 'CivicFlow Services Portal',
+    category: 'Government',
+    description: 'Citizen services with payments, queues, and notifications',
+    longDescription: 'A citizen portal for service applications, queue management, and digital notifications, with accessibility and audit logs.',
+    image: '/portfolio/agritech.png',
+    technologies: ['Next.js', 'Node.js', 'Keycloak', 'PostgreSQL', 'Kubernetes'],
+    features: [
+      'Service applications and status',
+      'Digital payments and receipts',
+      'Queues and appointments',
+      'Accessibility and localization',
+      'Audit logs and analytics'
+    ],
+    results: [
+      { metric: '45%', value: '45%', description: 'Queue times reduced' },
+      { metric: '70%', value: '70%', description: 'Online adoption' },
+      { metric: '99.9%', value: '99.9%', description: 'Availability' },
+      { metric: '50%', value: '50%', description: 'Printing cost reduced' }
+    ],
+    client: 'County e-Services',
+    duration: '7 months',
+    budget: '$32,000',
+    icon: <Globe className="w-8 h-8" />,
+    color: 'from-blue-500 to-blue-600'
+  },
+  {
+    id: 14,
+    title: 'GridSense Energy Monitor',
+    category: 'Energy',
+    description: 'IoT-based energy monitoring and anomaly detection',
+    longDescription: 'Monitoring platform for industrial energy use with sensors, anomaly detection, and cost optimization recommendations.',
+    image: '/portfolio/fashionfwd.png',
+    technologies: ['React', 'Go', 'TimescaleDB', 'MQTT', 'Grafana'],
+    features: [
+      'Sensor ingestion and storage',
+      'Anomaly detection',
+      'Alerts and dashboards',
+      'Cost optimization insights',
+      'Reporting and exports'
+    ],
+    results: [
+      { metric: '18%', value: '18%', description: 'Energy cost reduction' },
+      { metric: '95%', value: '95%', description: 'Anomaly detection accuracy' },
+      { metric: '24h', value: '24h', description: 'Deployment time to sites' },
+      { metric: '3x', value: '3x', description: 'ROI in one year' }
+    ],
+    client: 'GridSense Ltd.',
+    duration: '5 months',
+    budget: '$21,000',
+    icon: <BarChart3 className="w-8 h-8" />,
+    color: 'from-amber-500 to-amber-600'
+  }
 ];
-
-const categories = ['All', 'Healthcare', 'Agriculture', 'Marketing', 'FinTech'];
 
 export default function PortfolioPage() {
   const isHydrated = useHydration();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const categories = useMemo(
+    () => ['All', ...Array.from(new Set(projects.map((p) => p.category)))],
+    []
+  );
+
+  useEffect(() => {
+    if (!categories.includes(selectedCategory)) {
+      setSelectedCategory('All');
+    }
+  }, [categories, selectedCategory]);
 
   const filteredProjects = selectedCategory === 'All' 
     ? projects 
@@ -183,7 +466,8 @@ export default function PortfolioPage() {
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 }
+    exit: { opacity: 0, y: 60 },
+    transition: { duration: 0.3 }
   };
 
   const staggerContainer = {
@@ -215,7 +499,7 @@ export default function PortfolioPage() {
                           Our <span className="text-[#FFD700]">Portfolio</span>
                         </h1>
                         <p className="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed px-4 sm:px-0 max-w-2xl mx-auto lg:mx-0">
-                          Real projects, real results. See how we've helped Kenyan businesses transform their digital presence.
+                          Real projects, real results. See how we've helped Kenyan and international businesses transform their digital presence.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start px-4 sm:px-0">
                           <button className="bg-[#FFD700] text-[#1C1C1C] px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-[#E6C200] transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 w-full sm:w-auto">
@@ -424,7 +708,7 @@ export default function PortfolioPage() {
               animate="animate"
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
             >
-              <AnimatePresence>
+              <AnimatePresence initial={false} mode="sync">
                 {filteredProjects.map((project) => (
                   <motion.div
                     key={project.id}
@@ -434,10 +718,15 @@ export default function PortfolioPage() {
                     onClick={() => setSelectedProject(project)}
                   >
                     <div className="relative">
-                      <div className="h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
-                        <div className={`w-16 h-16 rounded-xl bg-gradient-to-r ${project.color} flex items-center justify-center text-white`}>
-                          {project.icon}
-                        </div>
+                      <div className="h-48 relative bg-gray-100">
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                          className="object-cover"
+                          priority={project.id === 1}
+                        />
                       </div>
                       <div className="absolute top-4 left-4">
                         <span className="px-3 py-1 bg-white/90 rounded-full text-sm font-medium text-gray-700">
@@ -567,10 +856,15 @@ export default function PortfolioPage() {
                 </div>
 
                 {/* Project Image */}
-                <div className="h-64 bg-gradient-to-br from-gray-200 to-gray-300 rounded-xl mb-8 flex items-center justify-center">
-                  <div className={`w-20 h-20 rounded-xl bg-gradient-to-r ${selectedProject.color} flex items-center justify-center text-white`}>
-                    {selectedProject.icon}
-                  </div>
+                <div className="h-64 relative rounded-xl mb-8 overflow-hidden">
+                  <Image
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    fill
+                    sizes="(min-width: 1024px) 800px, 100vw"
+                    className="object-cover"
+                    priority
+                  />
                 </div>
 
                 {/* Description */}

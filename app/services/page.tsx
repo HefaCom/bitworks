@@ -505,7 +505,7 @@ export default function ServicesPage() {
             </motion.div>
           </div>
         </section>
-
+        <SEODeepDive />
         {/* CTA Section */}
         <section className="py-20 bg-[#0047AB] text-white">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -535,7 +535,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <SEODeepDive />
+       
       </main>
 
       <Footer />

@@ -48,29 +48,79 @@ function sectionsForContext(ctx: PageContext, service?: ReturnType<typeof getSer
     </div>
   );
 
-  const generatorParagraph = (topic: string, angle: string) => (
-    `In Kenya's fast-changing digital economy, ${topic} must translate into outcomes that matter for the business. ` +
-    `We use a delivery model centered on discovery, rapid prototyping, and iterative validation. ` +
-    `The advantage of this approach is simple: it reduces uncertainty while maintaining speed. ` +
-    `From infrastructure and analytics to UX and content, ${angle} is instrumented for measurement so decisions can be guided by evidence. ` +
-    `This means the work is not only shippable—it is learnable, adaptable, and accountable.`
-  );
+  function generateParagraphsForSection(heading: string): string[] {
+    const location = 'Kenya';
+    const serviceKeyword = service?.name || 'Digital Strategy';
+    const ctxKeyword =
+      ctx === 'services' ? 'digital services' :
+      ctx === 'service' ? serviceKeyword :
+      ctx === 'blog' ? 'insights and playbooks' :
+      ctx === 'blogPost' ? 'practical takeaways' :
+      ctx === 'portfolio' ? 'case studies and outcomes' :
+      ctx === 'about' ? 'operating principles' :
+      ctx === 'contact' ? 'scoping and timelines' :
+      'digital growth';
+    const isSEO =
+      service?.slug === 'seo-optimization' ||
+      heading.toLowerCase().includes('seo') ||
+      heading.toLowerCase().includes('measurement');
+    const isQuality =
+      heading.toLowerCase().includes('quality') ||
+      heading.toLowerCase().includes('security') ||
+      heading.toLowerCase().includes('performance');
+    const isDelivery =
+      heading.toLowerCase().includes('discovery') ||
+      heading.toLowerCase().includes('deployment') ||
+      heading.toLowerCase().includes('from');
+
+    const p1 =
+      `For ${ctxKeyword} in ${location}, we frame ${heading.toLowerCase()} around outcomes: traffic, conversion, and reliability. ` +
+      `Every initiative starts with a clear problem statement, constraints, and success metrics grounded in business goals.`;
+
+    const p2 =
+      `Implementation pairs ${serviceKeyword.toLowerCase()} with a discovery-led cadence: research, rapid prototyping, validation, and iteration. ` +
+      `This reduces uncertainty while maintaining speed, improving time-to-value and ROI.`;
+
+    const p3 =
+      isSEO
+        ? `Technical SEO is embedded from day one: Core Web Vitals, crawl budget hygiene, structured data, XML sitemaps, and internal linking. ` +
+          `We map topics to search intent and architect content clusters that compound.` 
+        : isQuality
+        ? `Quality is enforced via automated checks: type safety, tests, accessibility, and performance budgets with error budgets and SLOs. ` +
+          `Observability (logs, metrics, tracing) ensures fast feedback and safe iteration.`
+        : `Architecture choices prioritize simplicity, performance, and security. ` +
+          `We choose tools that minimize operational toil and maximize maintainability.`;
+
+    const p4 =
+      isDelivery
+        ? `From discovery to deployment, we maintain crisp handoffs: requirements → design → build → review → release. ` +
+          `Checkpoints and quality gates keep scope honest and timelines predictable.`
+        : `We translate insights into backlog items with acceptance criteria, then ship in small, verifiable increments. ` +
+          `This keeps learning continuous and risk contained.`;
+
+    const p5 =
+      `Measurement is built-in: analytics events, funnels, and dashboards tied to KPIs (e.g., activated users, qualified leads, revenue-attributed sessions). ` +
+      `We establish a weekly review loop to decide what to keep, change, or cut.`;
+
+    const p6 =
+      isSEO
+        ? `Search distribution compounds: content clusters, internal links, and schema drive visibility, while CWV and UX reduce bounce. ` +
+          `We track rankings, CTR, and engagement to guide the next iteration.`
+        : `Distribution matters: performance, usability, and content structure support acquisition and retention. ` +
+          `We use evidence, not opinion, to prioritize the next most valuable change.`;
+
+    return [p1, p2, p3, p4, p5, p6];
+  }
 
   const repeat = (str: string, times: number) => Array.from({ length: times }).map(() => str);
 
   // Build 2500+ words without hardcoding giant blocks by composing reusable paragraphs
   const baseParas = [
-    generatorParagraph('every initiative', 'each milestone'),
-    generatorParagraph('user journeys', 'content and messaging'),
-    generatorParagraph('engineering choices', 'performance and security'),
-    generatorParagraph('analytics pipelines', 'reporting and feedback loops'),
+    'every initiative',
+    'user journeys and content',
+    'engineering choices',
+    'analytics pipelines',
   ];
-
-  const more = repeat(generatorParagraph('delivery cadence', 'quality gates and reviews'), 8);
-  const evenMore = repeat(generatorParagraph('stakeholder communication', 'risk management and scope control'), 8);
-  const extras = repeat(generatorParagraph('technical SEO and distribution', 'library of modules and templates'), 8);
-
-  const paragraphs = [...baseParas, ...more, ...evenMore, ...extras];
 
   const h3s = service?.h3s || [
     'Principles that guide execution',
@@ -89,7 +139,7 @@ function sectionsForContext(ctx: PageContext, service?: ReturnType<typeof getSer
       {h3s.map((h, i) => (
         <div key={h} className="mt-8">
           <h3 className="text-xl font-bold text-[#1C1C1C]">{i + 1}. {h}</h3>
-          {paragraphs.slice(i * 6, i * 6 + 6).map((p, idx) => (
+          {generateParagraphsForSection(h).map((p, idx) => (
             <p key={`${h}-${idx}`} className="mt-3 text-gray-700 leading-relaxed">{p}</p>
           ))}
         </div>
@@ -201,7 +251,7 @@ export default function SEODeepDive() {
                 </div>
               </div>
               <div className="mt-6 rounded-lg border border-gray-200 bg-gray-50 p-4">
-                <h3 className="text-sm font-semibold text-[#1C1C1C]">What you will learn</h3>
+                <h3 className="text-sm font-semibold text-[#1C1C1C]">Our Guides</h3>
                 <ul className="mt-2 list-disc pl-5 text-sm text-gray-700 space-y-1">
                   <li>How we translate strategy into measurable delivery</li>
                   <li>The checkpoints we use to guarantee quality and speed</li>
