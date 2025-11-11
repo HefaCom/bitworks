@@ -569,13 +569,18 @@ export default function ContactPage() {
                 viewport={{ once: true }}
                 className="space-y-8"
               >
-                {/* Map Placeholder */}
-                <div className="bg-gray-200 rounded-2xl h-64 flex items-center justify-center">
-                  <div className="text-center">
-                    <MapPin className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                    <p className="text-gray-500">Interactive Map</p>
-                    <p className="text-sm text-gray-400">Nairobi, Kenya</p>
-                  </div>
+                {/* Map */}
+                <div className="rounded-2xl overflow-hidden h-64">
+                  <iframe
+                    title="Nairobi Office Map"
+                    src="https://www.google.com/maps?q=Westlands,+Nairobi,+Kenya&output=embed"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    allowFullScreen
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
                 </div>
 
                 {/* Quick Actions */}
