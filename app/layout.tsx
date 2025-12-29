@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
-import { Poppins, Inter } from "next/font/google";
-import "./globals.css";
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-});
+import type { Metadata } from 'next';
+import { Inter, Poppins } from 'next/font/google';
+import './globals.css';
 
 const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
+const poppins = Poppins({
+  weight: ['400', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-poppins',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -56,8 +58,8 @@ export default function RootLayout({
                     ];
                     
                     attributesToRemove.forEach(attr => {
-                      html.removeAttribute(attr);
-                      body.removeAttribute(attr);
+                      if (html) html.removeAttribute(attr);
+                      if (body) body.removeAttribute(attr);
                     });
                   };
                   

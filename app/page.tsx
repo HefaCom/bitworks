@@ -17,7 +17,7 @@ export default function Home() {
         <Services />
         <Stats />
         <Testimonials />
-        <SEODeepDive />
+        {/* <SEODeepDive /> */}
       </main>
       <Footer />
     </div>
