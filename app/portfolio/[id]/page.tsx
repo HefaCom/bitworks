@@ -9,7 +9,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id } = await params;
-    const project = projects.find((p) => p.id === Number(id));
+    const project = projects.find((p) => p.id === id);
 
     if (!project) {
         return {

@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { useHydration } from '../hooks/useHydration';
-import { 
-  Target, 
-  Eye, 
-  Heart, 
-  Users, 
-  Award, 
+import {
+  Target,
+  Eye,
+  Heart,
+  Users,
+  Award,
   Clock,
   CheckCircle,
   ArrowRight,
@@ -169,207 +169,207 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen mt-20">
       <Navigation />
-      
+
       <main>
-                {/* Hero Section */}
-                <section className="pt-20 pb-16 bg-gradient-to-br from-[#0047AB] to-[#00C896] text-white">
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                      {/* Left Side - Content */}
-                      <motion.div
-                        initial={{ opacity: 0, x: -60 }}
-                        animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="space-y-6 sm:space-y-8 text-center lg:text-left"
-                      >
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight px-4 sm:px-0">
-                          About <span className="text-[#FFD700]">BitWorks Kenya</span>
-                        </h1>
-                        <p className="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed px-4 sm:px-0 max-w-2xl mx-auto lg:mx-0">
-                          We're a passionate team of developers, designers, and data scientists dedicated to transforming Kenyan businesses through innovative digital solutions.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start px-4 sm:px-0">
-                          <a
-                            href="/contact"
-                            className="bg-[#FFD700] text-[#1C1C1C] px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-[#E6C200] transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 w-full sm:w-auto"
-                          >
-                            <span>Meet Our Team</span>
-                            <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
-                          </a>
-                          <a
-                            href="/portfolio"
-                            className="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-white hover:text-[#0047AB] transition-colors text-center w-full sm:w-auto"
-                          >
-                            Our Story
-                          </a>
-                        </div>
-                      </motion.div>
+        {/* Hero Section */}
+        <section className="pt-20 pb-16 bg-gradient-to-br from-[#0047AB] to-[#00C896] text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+              {/* Left Side - Content */}
+              <motion.div
+                initial={{ opacity: 0, x: -60 }}
+                animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                className="space-y-6 sm:space-y-8 text-center lg:text-left"
+              >
+                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight px-4 sm:px-0">
+                  About <span className="text-[#FFD700]">BitWorks Kenya</span>
+                </h1>
+                <p className="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed px-4 sm:px-0 max-w-2xl mx-auto lg:mx-0">
+                  We're a passionate team of developers, designers, and data scientists dedicated to transforming Kenyan businesses through innovative digital solutions.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start px-4 sm:px-0">
+                  <a
+                    href="/contact"
+                    className="bg-[#FFD700] text-[#1C1C1C] px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-[#E6C200] transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 w-full sm:w-auto"
+                  >
+                    <span>Meet Our Team</span>
+                    <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
+                  </a>
+                  <a
+                    href="/portfolio"
+                    className="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-white hover:text-[#0047AB] transition-colors text-center w-full sm:w-auto"
+                  >
+                    Our Story
+                  </a>
+                </div>
+              </motion.div>
 
-                      {/* Right Side - Visual - Desktop Only */}
-                      <motion.div
-                        initial={{ opacity: 0, x: 60 }}
-                        animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="relative hidden lg:block"
-                      >
-                        <div className="relative">
-                          {/* Background Circle */}
-                          <motion.div
-                            className="absolute inset-0 w-full h-full"
-                            animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
-                            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                          >
-                            <div className="w-full h-full border-4 border-white/20 rounded-full"></div>
-                          </motion.div>
+              {/* Right Side - Visual - Desktop Only */}
+              <motion.div
+                initial={{ opacity: 0, x: 60 }}
+                animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="relative hidden lg:block"
+              >
+                <div className="relative">
+                  {/* Background Circle */}
+                  <motion.div
+                    className="absolute inset-0 w-full h-full"
+                    animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  >
+                    <div className="w-full h-full border-4 border-white/20 rounded-full"></div>
+                  </motion.div>
 
-                          {/* Team Values Grid */}
-                          <div className="relative z-10 grid grid-cols-2 gap-4 p-8">
-                            <motion.div
-                              className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <div className="w-8 h-8 bg-[#FFD700] rounded-full flex items-center justify-center mx-auto mb-2">
-                                <span className="text-[#1C1C1C] font-bold text-sm">I</span>
-                              </div>
-                              <p className="text-white text-sm font-medium">Innovation</p>
-                            </motion.div>
-                            <motion.div
-                              className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <div className="w-8 h-8 bg-[#00C896] rounded-full flex items-center justify-center mx-auto mb-2">
-                                <span className="text-white font-bold text-sm">Q</span>
-                              </div>
-                              <p className="text-white text-sm font-medium">Quality</p>
-                            </motion.div>
-                            <motion.div
-                              className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <div className="w-8 h-8 bg-[#FF6B6B] rounded-full flex items-center justify-center mx-auto mb-2">
-                                <span className="text-white font-bold text-sm">T</span>
-                              </div>
-                              <p className="text-white text-sm font-medium">Trust</p>
-                            </motion.div>
-                            <motion.div
-                              className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <div className="w-8 h-8 bg-[#FFD700] rounded-full flex items-center justify-center mx-auto mb-2">
-                                <span className="text-[#1C1C1C] font-bold text-sm">E</span>
-                              </div>
-                              <p className="text-white text-sm font-medium">Excellence</p>
-                            </motion.div>
-                          </div>
+                  {/* Team Values Grid */}
+                  <div className="relative z-10 grid grid-cols-2 gap-4 p-8">
+                    <motion.div
+                      className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <div className="w-8 h-8 bg-[#FFD700] rounded-full flex items-center justify-center mx-auto mb-2">
+                        <span className="text-[#1C1C1C] font-bold text-sm">I</span>
+                      </div>
+                      <p className="text-white text-sm font-medium">Innovation</p>
+                    </motion.div>
+                    <motion.div
+                      className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <div className="w-8 h-8 bg-[#00C896] rounded-full flex items-center justify-center mx-auto mb-2">
+                        <span className="text-white font-bold text-sm">Q</span>
+                      </div>
+                      <p className="text-white text-sm font-medium">Quality</p>
+                    </motion.div>
+                    <motion.div
+                      className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <div className="w-8 h-8 bg-[#FF6B6B] rounded-full flex items-center justify-center mx-auto mb-2">
+                        <span className="text-white font-bold text-sm">T</span>
+                      </div>
+                      <p className="text-white text-sm font-medium">Trust</p>
+                    </motion.div>
+                    <motion.div
+                      className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <div className="w-8 h-8 bg-[#FFD700] rounded-full flex items-center justify-center mx-auto mb-2">
+                        <span className="text-[#1C1C1C] font-bold text-sm">E</span>
+                      </div>
+                      <p className="text-white text-sm font-medium">Excellence</p>
+                    </motion.div>
+                  </div>
 
-                          {/* Floating Elements */}
-                          <motion.div
-                            className="absolute -top-4 -right-4 w-16 h-16 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                            animate={isHydrated ? {
-                              y: [0, -10, 0],
-                              scale: [1, 1.1, 1]
-                            } : { y: 0, scale: 1 }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                          >
-                            <Users className="w-8 h-8 text-[#1C1C1C]" />
-                          </motion.div>
+                  {/* Floating Elements */}
+                  <motion.div
+                    className="absolute -top-4 -right-4 w-16 h-16 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
+                    animate={isHydrated ? {
+                      y: [0, -10, 0],
+                      scale: [1, 1.1, 1]
+                    } : { y: 0, scale: 1 }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    <Users className="w-8 h-8 text-[#1C1C1C]" />
+                  </motion.div>
 
-                          <motion.div
-                            className="absolute -bottom-4 -left-4 w-12 h-12 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                            animate={isHydrated ? {
-                              y: [0, 10, 0],
-                              scale: [1, 1.1, 1]
-                            } : { y: 0, scale: 1 }}
-                            transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
-                          >
-                            <Star className="w-6 h-6 text-white" />
-                          </motion.div>
-                        </div>
-                      </motion.div>
+                  <motion.div
+                    className="absolute -bottom-4 -left-4 w-12 h-12 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
+                    animate={isHydrated ? {
+                      y: [0, 10, 0],
+                      scale: [1, 1.1, 1]
+                    } : { y: 0, scale: 1 }}
+                    transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
+                  >
+                    <Star className="w-6 h-6 text-white" />
+                  </motion.div>
+                </div>
+              </motion.div>
 
-                      {/* Mobile Visual - Simple floating elements */}
-                      <motion.div
-                        className="relative lg:hidden flex justify-center items-center py-8"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                      >
-                        <div className="relative w-64 h-64 flex items-center justify-center">
-                          {/* Mobile Background Circle */}
-                          <motion.div
-                            className="absolute inset-0 w-full h-full"
-                            animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
-                            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                          >
-                            <div className="w-full h-full border-2 border-white/20 rounded-full"></div>
-                          </motion.div>
+              {/* Mobile Visual - Simple floating elements */}
+              <motion.div
+                className="relative lg:hidden flex justify-center items-center py-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+              >
+                <div className="relative w-64 h-64 flex items-center justify-center">
+                  {/* Mobile Background Circle */}
+                  <motion.div
+                    className="absolute inset-0 w-full h-full"
+                    animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  >
+                    <div className="w-full h-full border-2 border-white/20 rounded-full"></div>
+                  </motion.div>
 
-                          {/* Mobile Central Visual */}
-                          <div className="relative z-10 w-48 h-48 bg-gradient-to-br from-white/20 to-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
-                            <div className="w-32 h-32 bg-gradient-to-br from-[#FFD700]/20 to-[#00C896]/20 rounded-full flex items-center justify-center">
-                              <Users className="w-16 h-16 text-white/80" />
-                            </div>
-                          </div>
-
-                          {/* Mobile Floating Elements */}
-                          <motion.div
-                            className="absolute -top-2 -right-2 w-12 h-12 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                            animate={isHydrated ? { 
-                              y: [0, -8, 0],
-                              scale: [1, 1.1, 1]
-                            } : { y: 0, scale: 1 }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                          >
-                            <Star className="w-6 h-6 text-[#1C1C1C]" />
-                          </motion.div>
-
-                          <motion.div
-                            className="absolute -bottom-2 -left-2 w-10 h-10 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                            animate={isHydrated ? { 
-                              y: [0, 8, 0],
-                              scale: [1, 1.1, 1]
-                            } : { y: 0, scale: 1 }}
-                            transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
-                          >
-                            <Users className="w-5 h-5 text-white" />
-                          </motion.div>
-
-                          {/* Mobile Values Indicators */}
-                          <motion.div
-                            className="absolute top-4 -left-4 bg-white/95 rounded-xl p-3 shadow-lg max-w-[200px] backdrop-blur-sm"
-                            initial={{ opacity: 0, scale: 0 }}
-                            animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 1 }}
-                          >
-                            <div className="flex items-center space-x-1 mb-1">
-                              <div className="w-1.5 h-1.5 bg-[#00C896] rounded-full"></div>
-                              <div className="w-1.5 h-1.5 bg-[#FFD700] rounded-full"></div>
-                              <div className="w-1.5 h-1.5 bg-[#FF6B6B] rounded-full"></div>
-                            </div>
-                            <p className="text-xs text-gray-700 font-medium">Our Values</p>
-                          </motion.div>
-
-                          <motion.div
-                            className="absolute bottom-4 -right-4 bg-[#FFD700] rounded-xl p-3 shadow-lg max-w-[180px]"
-                            initial={{ opacity: 0, scale: 0 }}
-                            animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 1.5 }}
-                          >
-                            <div className="flex items-center space-x-1">
-                              <Star className="w-3 h-3 text-[#1C1C1C]" />
-                              <span className="text-xs font-bold text-[#1C1C1C]">Excellence</span>
-                            </div>
-                            <p className="text-xs text-[#1C1C1C] mt-0.5">Quality First</p>
-                          </motion.div>
-                        </div>
-                      </motion.div>
+                  {/* Mobile Central Visual */}
+                  <div className="relative z-10 w-48 h-48 bg-gradient-to-br from-white/20 to-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
+                    <div className="w-32 h-32 bg-gradient-to-br from-[#FFD700]/20 to-[#00C896]/20 rounded-full flex items-center justify-center">
+                      <Users className="w-16 h-16 text-white/80" />
                     </div>
                   </div>
-                </section>
+
+                  {/* Mobile Floating Elements */}
+                  <motion.div
+                    className="absolute -top-2 -right-2 w-12 h-12 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
+                    animate={isHydrated ? {
+                      y: [0, -8, 0],
+                      scale: [1, 1.1, 1]
+                    } : { y: 0, scale: 1 }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    <Star className="w-6 h-6 text-[#1C1C1C]" />
+                  </motion.div>
+
+                  <motion.div
+                    className="absolute -bottom-2 -left-2 w-10 h-10 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
+                    animate={isHydrated ? {
+                      y: [0, 8, 0],
+                      scale: [1, 1.1, 1]
+                    } : { y: 0, scale: 1 }}
+                    transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
+                  >
+                    <Users className="w-5 h-5 text-white" />
+                  </motion.div>
+
+                  {/* Mobile Values Indicators */}
+                  <motion.div
+                    className="absolute top-4 -left-4 bg-white/95 rounded-xl p-3 shadow-lg max-w-[200px] backdrop-blur-sm"
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, delay: 1 }}
+                  >
+                    <div className="flex items-center space-x-1 mb-1">
+                      <div className="w-1.5 h-1.5 bg-[#00C896] rounded-full"></div>
+                      <div className="w-1.5 h-1.5 bg-[#FFD700] rounded-full"></div>
+                      <div className="w-1.5 h-1.5 bg-[#FF6B6B] rounded-full"></div>
+                    </div>
+                    <p className="text-xs text-gray-700 font-medium">Our Values</p>
+                  </motion.div>
+
+                  <motion.div
+                    className="absolute bottom-4 -right-4 bg-[#FFD700] rounded-xl p-3 shadow-lg max-w-[180px]"
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, delay: 1.5 }}
+                  >
+                    <div className="flex items-center space-x-1">
+                      <Star className="w-3 h-3 text-[#1C1C1C]" />
+                      <span className="text-xs font-bold text-[#1C1C1C]">Excellence</span>
+                    </div>
+                    <p className="text-xs text-[#1C1C1C] mt-0.5">Quality First</p>
+                  </motion.div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
 
         {/* Mission, Vision, Values */}
         <section className="py-20 bg-white">
@@ -390,11 +390,11 @@ export default function AboutPage() {
                   <div className={`w-20 h-20 rounded-2xl bg-gradient-to-r ${value.color} flex items-center justify-center text-white mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
                     {value.icon}
                   </div>
-                  
+
                   <h3 className="text-2xl font-bold text-[#1C1C1C] mb-4">
                     {value.title}
                   </h3>
-                  
+
                   <p className="text-gray-600 leading-relaxed">
                     {value.description}
                   </p>
@@ -499,7 +499,7 @@ export default function AboutPage() {
 
             <div className="relative">
               <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#0047AB] to-[#00C896]"></div>
-              
+
               <motion.div
                 variants={staggerContainer}
                 initial="initial"
@@ -531,9 +531,9 @@ export default function AboutPage() {
                         </p>
                       </div>
                     </div>
-                    
+
                     <div className="w-4 h-4 bg-[#0047AB] rounded-full border-4 border-white shadow-lg z-10"></div>
-                    
+
                     <div className="w-1/2"></div>
                   </motion.div>
                 ))}
@@ -576,15 +576,15 @@ export default function AboutPage() {
                   <div className="w-20 h-20 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">
                     {member.image}
                   </div>
-                  
+
                   <h3 className="text-xl font-bold text-[#1C1C1C] mb-2">
                     {member.name}
                   </h3>
-                  
+
                   <div className="text-[#0047AB] font-medium mb-4">
                     {member.role}
                   </div>
-                  
+
                   <p className="text-gray-600 text-sm mb-4 leading-relaxed">
                     {member.bio}
                   </p>
@@ -689,7 +689,7 @@ export default function AboutPage() {
               <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
                 Let's discuss your project and see how we can help transform your business with innovative digital solutions.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button className="bg-[#0047AB] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#003A8A] transition-colors flex items-center justify-center space-x-2">
                   <Mail className="w-5 h-5" />

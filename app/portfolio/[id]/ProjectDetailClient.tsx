@@ -23,7 +23,7 @@ import { motion } from 'framer-motion';
 
 export default function ProjectDetailClient() {
     const { id } = useParams();
-    const project = projects.find((p) => p.id === Number(id));
+    const project = projects.find((p) => p.id === id);
 
     if (!project) {
         return notFound();
@@ -266,8 +266,20 @@ export default function ProjectDetailClient() {
 
                                     <div className="mt-8 pt-6 border-t border-gray-100">
                                         <div className="flex -space-x-3 justify-center mb-3">
-                                            {[1, 2, 3].map(i => (
-                                                <div key={i} className="w-8 h-8 rounded-full bg-gray-200 border-2 border-white"></div>
+                                            {[
+                                                'https://randomuser.me/api/portraits/women/44.jpg',
+                                                'https://randomuser.me/api/portraits/men/32.jpg',
+                                                'https://randomuser.me/api/portraits/women/68.jpg'
+                                            ].map((url, i) => (
+                                                <div key={i} className="relative w-8 h-8 rounded-full border-2 border-white overflow-hidden bg-gray-200">
+                                                    <Image
+                                                        src={url}
+                                                        alt="Satisfied Client"
+                                                        fill
+                                                        className="object-cover"
+                                                        sizes="32px"
+                                                    />
+                                                </div>
                                             ))}
                                         </div>
                                         <p className="text-center text-xs text-gray-500">Join 50+ satisfied clients</p>

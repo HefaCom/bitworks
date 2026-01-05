@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 export interface Project {
-    id: number;
+    id: string;
     title: string;
     category: string;
     description: string;
@@ -35,7 +35,7 @@ export interface Project {
 
 export const projects: Project[] = [
     {
-        id: 1,
+        id: 'mediconsult',
         title: 'MediConsult',
         category: 'Healthcare',
         description: 'Online medical booking system with M-Pesa integration and SMS alerts',
@@ -66,7 +66,7 @@ export const projects: Project[] = [
         color: 'from-blue-500 to-blue-600'
     },
     {
-        id: 2,
+        id: 'agritech-analytics',
         title: 'AgriTech Analytics Dashboard',
         category: 'Agriculture',
         description: 'Real-time supply chain analytics and demand prediction system',
@@ -97,7 +97,7 @@ export const projects: Project[] = [
         color: 'from-emerald-500 to-emerald-600'
     },
     {
-        id: 3,
+        id: 'influencer-campaign-manager',
         title: 'Influencer Campaign Manager',
         category: 'Marketing',
         description: 'End-to-end influencer campaign management and payment platform',
@@ -128,7 +128,7 @@ export const projects: Project[] = [
         color: 'from-purple-500 to-purple-600'
     },
     {
-        id: 4,
+        id: 'mobile-banking-app',
         title: 'Mobile Banking App',
         category: 'FinTech',
         description: 'Secure mobile banking application with biometric authentication',
@@ -158,7 +158,7 @@ export const projects: Project[] = [
         color: 'from-orange-500 to-orange-600'
     },
     {
-        id: 5,
+        id: 'chamac-connect-sacco',
         title: 'ChamaConnect SACCO Suite',
         category: 'SACCO',
         description: 'Savings, loans, and dividend management with M-Pesa and audit trails',
@@ -186,7 +186,7 @@ export const projects: Project[] = [
         color: 'from-sky-500 to-sky-600'
     },
     {
-        id: 6,
+        id: 'quickcart-ecommerce',
         title: 'QuickCart E-commerce',
         category: 'E-commerce',
         description: 'High-performance storefront with payments and fulfillment tracking',
@@ -213,7 +213,7 @@ export const projects: Project[] = [
         color: 'from-rose-500 to-rose-600'
     },
     {
-        id: 7,
+        id: 'edupath-lms',
         title: 'EduPath LMS',
         category: 'Education',
         description: 'Learning management with quizzes, cohorts, and certificates',
@@ -240,7 +240,7 @@ export const projects: Project[] = [
         color: 'from-indigo-500 to-indigo-600'
     },
     {
-        id: 8,
+        id: 'fleetflow-logistics',
         title: 'FleetFlow Logistics',
         category: 'Logistics',
         description: 'Fleet tracking, routing, and proof-of-delivery system',
@@ -267,7 +267,7 @@ export const projects: Project[] = [
         color: 'from-lime-500 to-lime-600'
     },
     {
-        id: 9,
+        id: 'staynow-hospitality',
         title: 'StayNow Hospitality',
         category: 'Hospitality',
         description: 'Booking engine with channel manager integrations',
@@ -294,7 +294,7 @@ export const projects: Project[] = [
         color: 'from-yellow-500 to-yellow-600'
     },
     {
-        id: 10,
+        id: 'propflow-real-estate',
         title: 'PropFlow Real Estate CRM',
         category: 'Real Estate',
         description: 'Lead routing, listings, and site builder for agents',
@@ -321,7 +321,7 @@ export const projects: Project[] = [
         color: 'from-cyan-500 to-cyan-600'
     },
     {
-        id: 11,
+        id: 'pulse-media-cms',
         title: 'Pulse Media CMS',
         category: 'Media',
         description: 'Headless CMS with live publishing and A/B testing',
@@ -348,7 +348,7 @@ export const projects: Project[] = [
         color: 'from-fuchsia-500 to-fuchsia-600'
     },
     {
-        id: 12,
+        id: 'aidtrack-nonprofit',
         title: 'AidTrack Nonprofit Platform',
         category: 'Nonprofit',
         description: 'Donor portals, program tracking, and transparency reports',
@@ -375,7 +375,7 @@ export const projects: Project[] = [
         color: 'from-emerald-500 to-emerald-600'
     },
     {
-        id: 13,
+        id: 'civicflow-services',
         title: 'CivicFlow Services Portal',
         category: 'Government',
         description: 'Citizen services with payments, queues, and notifications',
@@ -402,7 +402,7 @@ export const projects: Project[] = [
         color: 'from-blue-500 to-blue-600'
     },
     {
-        id: 14,
+        id: 'gridsense-energy',
         title: 'GridSense Energy Monitor',
         category: 'Energy',
         description: 'IoT-based energy monitoring and anomaly detection',

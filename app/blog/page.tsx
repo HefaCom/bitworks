@@ -6,10 +6,10 @@ import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { useHydration } from '../hooks/useHydration';
 import Link from 'next/link';
-import { 
-  Calendar, 
-  User, 
-  Tag, 
+import {
+  Calendar,
+  User,
+  Tag,
   ArrowRight,
   Search,
   Filter,
@@ -136,8 +136,8 @@ export default function BlogPage() {
   const filteredPosts = blogPosts.filter(post => {
     const matchesCategory = selectedCategory === 'All' || post.category === selectedCategory;
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCategory && matchesSearch;
   });
 
@@ -162,7 +162,7 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen mt-20">
       <Navigation />
-      
+
       <main>
         {/* Hero Section */}
         <section className="pt-20 pb-16 bg-gradient-to-br from-[#0047AB] to-[#00C896] text-white">
@@ -256,7 +256,7 @@ export default function BlogPage() {
                   {/* Floating Elements */}
                   <motion.div
                     className="absolute -top-4 -right-4 w-16 h-16 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? { 
+                    animate={isHydrated ? {
                       y: [0, -10, 0],
                       scale: [1, 1.1, 1]
                     } : { y: 0, scale: 1 }}
@@ -267,7 +267,7 @@ export default function BlogPage() {
 
                   <motion.div
                     className="absolute -bottom-4 -left-4 w-12 h-12 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? { 
+                    animate={isHydrated ? {
                       y: [0, 10, 0],
                       scale: [1, 1.1, 1]
                     } : { y: 0, scale: 1 }}
@@ -305,7 +305,7 @@ export default function BlogPage() {
                   {/* Mobile Floating Elements */}
                   <motion.div
                     className="absolute -top-2 -right-2 w-12 h-12 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? { 
+                    animate={isHydrated ? {
                       y: [0, -8, 0],
                       scale: [1, 1.1, 1]
                     } : { y: 0, scale: 1 }}
@@ -316,7 +316,7 @@ export default function BlogPage() {
 
                   <motion.div
                     className="absolute -bottom-2 -left-2 w-10 h-10 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? { 
+                    animate={isHydrated ? {
                       y: [0, 8, 0],
                       scale: [1, 1.1, 1]
                     } : { y: 0, scale: 1 }}
@@ -380,11 +380,10 @@ export default function BlogPage() {
                   <button
                     key={category}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${
-                      selectedCategory === category
-                        ? 'bg-[#0047AB] text-white'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
+                    className={`px-4 py-2 rounded-full font-medium transition-all duration-300 ${selectedCategory === category
+                      ? 'bg-[#0047AB] text-white'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      }`}
                   >
                     {category}
                   </button>
@@ -419,61 +418,61 @@ export default function BlogPage() {
                 {featuredPosts.map((post, index) => (
                   <Link key={post.id} href={`/blog/${post.slug}`}>
                     <motion.article
-                      
+
                       variants={fadeInUp}
                       className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group"
                     >
-                    <div className="relative">
-                      <div className="h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
-                        <div className="w-16 h-16 bg-gradient-to-r from-[#0047AB] to-[#00C896] rounded-xl flex items-center justify-center text-white">
-                          <span className="text-2xl font-bold">B</span>
+                      <div className="relative">
+                        <div className="h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+                          <div className="w-16 h-16 bg-gradient-to-r from-[#0047AB] to-[#00C896] rounded-xl flex items-center justify-center text-white">
+                            <span className="text-2xl font-bold">B</span>
+                          </div>
                         </div>
-                      </div>
-                      <div className="absolute top-4 left-4">
-                        <span className="px-3 py-1 bg-[#FFD700] text-[#1C1C1C] rounded-full text-sm font-medium">
-                          Featured
-                        </span>
-                      </div>
-                    </div>
-                    
-                    <div className="p-6">
-                      <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
-                        <span className="flex items-center space-x-1">
-                          <Calendar className="w-4 h-4" />
-                          <span>{new Date(post.date).toLocaleDateString()}</span>
-                        </span>
-                        <span className="flex items-center space-x-1">
-                          <Clock className="w-4 h-4" />
-                          <span>{post.readTime}</span>
-                        </span>
-                        <span className="flex items-center space-x-1">
-                          <Eye className="w-4 h-4" />
-                          <span>{post.views} views</span>
-                        </span>
+                        <div className="absolute top-4 left-4">
+                          <span className="px-3 py-1 bg-[#FFD700] text-[#1C1C1C] rounded-full text-sm font-medium">
+                            Featured
+                          </span>
+                        </div>
                       </div>
 
-                      <h3 className="text-xl font-bold text-[#1C1C1C] mb-3 group-hover:text-[#0047AB] transition-colors">
-                        {post.title}
-                      </h3>
-                      
-                      <p className="text-gray-600 mb-4 leading-relaxed">
-                        {post.excerpt}
-                      </p>
-
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2">
-                          <User className="w-4 h-4 text-gray-400" />
-                          <span className="text-sm text-gray-600">{post.author}</span>
+                      <div className="p-6">
+                        <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
+                          <span className="flex items-center space-x-1">
+                            <Calendar className="w-4 h-4" />
+                            <span>{new Date(post.date).toLocaleDateString('en-GB')}</span>
+                          </span>
+                          <span className="flex items-center space-x-1">
+                            <Clock className="w-4 h-4" />
+                            <span>{post.readTime}</span>
+                          </span>
+                          <span className="flex items-center space-x-1">
+                            <Eye className="w-4 h-4" />
+                            <span>{post.views} views</span>
+                          </span>
                         </div>
-                        
-                        <div className="flex items-center text-[#0047AB] font-medium group-hover:translate-x-1 transition-transform">
-                          <span>Read More</span>
-                          <ArrowRight className="w-4 h-4 ml-1" />
+
+                        <h3 className="text-xl font-bold text-[#1C1C1C] mb-3 group-hover:text-[#0047AB] transition-colors">
+                          {post.title}
+                        </h3>
+
+                        <p className="text-gray-600 mb-4 leading-relaxed">
+                          {post.excerpt}
+                        </p>
+
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-2">
+                            <User className="w-4 h-4 text-gray-400" />
+                            <span className="text-sm text-gray-600">{post.author}</span>
+                          </div>
+
+                          <div className="flex items-center text-[#0047AB] font-medium group-hover:translate-x-1 transition-transform">
+                            <span>Read More</span>
+                            <ArrowRight className="w-4 h-4 ml-1" />
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </motion.article>
-                </Link>
+                    </motion.article>
+                  </Link>
                 ))}
               </motion.div>
             </div>
@@ -506,73 +505,72 @@ export default function BlogPage() {
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
             >
               {regularPosts.map((post, index) => (
-                <Link href={`/blog/${post.slug}`}>
+                <Link key={post.id} href={`/blog/${post.slug}`}>
                   <motion.article
-                    key={post.id}
                     variants={fadeInUp}
                     className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer group border border-gray-100"
                   >
-                  <div className="relative">
-                    <div className="h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
-                      <div className="w-12 h-12 bg-gradient-to-r from-[#0047AB] to-[#00C896] rounded-xl flex items-center justify-center text-white">
-                        <span className="text-lg font-bold">B</span>
+                    <div className="relative">
+                      <div className="h-48 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+                        <div className="w-12 h-12 bg-gradient-to-r from-[#0047AB] to-[#00C896] rounded-xl flex items-center justify-center text-white">
+                          <span className="text-lg font-bold">B</span>
+                        </div>
                       </div>
-                    </div>
-                    <div className="absolute top-4 left-4">
-                      <span className="px-3 py-1 bg-white/90 rounded-full text-sm font-medium text-gray-700">
-                        {post.category}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <div className="p-6">
-                    <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
-                      <span className="flex items-center space-x-1">
-                        <Calendar className="w-4 h-4" />
-                        <span>{new Date(post.date).toLocaleDateString()}</span>
-                      </span>
-                      <span className="flex items-center space-x-1">
-                        <Clock className="w-4 h-4" />
-                        <span>{post.readTime}</span>
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-bold text-[#1C1C1C] mb-3 group-hover:text-[#0047AB] transition-colors line-clamp-2">
-                      {post.title}
-                    </h3>
-                    
-                    <p className="text-gray-600 mb-4 leading-relaxed line-clamp-3">
-                      {post.excerpt}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {post.tags.slice(0, 2).map((tag, tagIndex) => (
-                        <span
-                          key={tagIndex}
-                          className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs"
-                        >
-                          {tag}
+                      <div className="absolute top-4 left-4">
+                        <span className="px-3 py-1 bg-white/90 rounded-full text-sm font-medium text-gray-700">
+                          {post.category}
                         </span>
-                      ))}
-                      {post.tags.length > 2 && (
-                        <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">
-                          +{post.tags.length - 2} more
-                        </span>
-                      )}
+                      </div>
                     </div>
 
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2">
-                        <User className="w-4 h-4 text-gray-400" />
-                        <span className="text-sm text-gray-600">{post.author}</span>
+                    <div className="p-6">
+                      <div className="flex items-center space-x-4 text-sm text-gray-500 mb-3">
+                        <span className="flex items-center space-x-1">
+                          <Calendar className="w-4 h-4" />
+                          <span>{new Date(post.date).toLocaleDateString('en-GB')}</span>
+                        </span>
+                        <span className="flex items-center space-x-1">
+                          <Clock className="w-4 h-4" />
+                          <span>{post.readTime}</span>
+                        </span>
                       </div>
-                      
-                      <div className="flex items-center text-[#0047AB] font-medium group-hover:translate-x-1 transition-transform">
-                        <span className="text-sm">Read</span>
-                        <ArrowRight className="w-4 h-4 ml-1" />
+
+                      <h3 className="text-lg font-bold text-[#1C1C1C] mb-3 group-hover:text-[#0047AB] transition-colors line-clamp-2">
+                        {post.title}
+                      </h3>
+
+                      <p className="text-gray-600 mb-4 leading-relaxed line-clamp-3">
+                        {post.excerpt}
+                      </p>
+
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {post.tags.slice(0, 2).map((tag, tagIndex) => (
+                          <span
+                            key={tagIndex}
+                            className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                        {post.tags.length > 2 && (
+                          <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs">
+                            +{post.tags.length - 2} more
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-2">
+                          <User className="w-4 h-4 text-gray-400" />
+                          <span className="text-sm text-gray-600">{post.author}</span>
+                        </div>
+
+                        <div className="flex items-center text-[#0047AB] font-medium group-hover:translate-x-1 transition-transform">
+                          <span className="text-sm">Read</span>
+                          <ArrowRight className="w-4 h-4 ml-1" />
+                        </div>
                       </div>
                     </div>
-                  </div>
                   </motion.article>
                 </Link>
               ))}
@@ -605,7 +603,7 @@ export default function BlogPage() {
               <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
                 Subscribe to our newsletter and never miss the latest insights, trends, and updates from the world of digital transformation.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
                 <input
                   type="email"
