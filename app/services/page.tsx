@@ -24,6 +24,7 @@ import {
   Target
 } from 'lucide-react';
 import SEODeepDive from '../components/SEODeepDive';
+import ScrollytellingSection from '../components/ScrollytellingSection';
 
 const services = [
   {
@@ -173,206 +174,28 @@ export default function ServicesPage() {
       <Navigation />
 
       <main>
-        {/* Hero Section */}
-        <section className="pt-20 pb-16 bg-gradient-to-br from-[#0047AB] to-[#00C896] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              {/* Left Side - Content */}
-              <motion.div
-                initial={{ opacity: 0, x: -60 }}
-                animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="space-y-6 sm:space-y-8 text-center lg:text-left"
-              >
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight px-4 sm:px-0">
-                  Our <span className="text-[#FFD700]">Services</span>
-                </h1>
-                <p className="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed px-4 sm:px-0 max-w-2xl mx-auto lg:mx-0">
-                  Comprehensive digital solutions designed to accelerate your business growth in Kenya's competitive market.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start px-4 sm:px-0">
-                  <Link
-                    href="/contact"
-                    className="bg-[#FFD700] text-[#1C1C1C] px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-[#E6C200] transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 w-full sm:w-auto"
-                  >
-                    <span>Get Started</span>
-                    <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
-                  </Link>
-                  <Link
-                    href="/portfolio"
-                    className="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-white hover:text-[#0047AB] transition-colors text-center w-full sm:w-auto"
-                  >
-                    View Portfolio
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Right Side - Visual - Desktop Only */}
-              <motion.div
-                initial={{ opacity: 0, x: 60 }}
-                animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative hidden lg:block"
-              >
-                <div className="relative">
-                  {/* Background Circle */}
-                  <motion.div
-                    className="absolute inset-0 w-full h-full"
-                    animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  >
-                    <div className="w-full h-full border-4 border-white/20 rounded-full"></div>
-                  </motion.div>
-
-                  {/* Service Icons Grid */}
-                  <div className="relative z-10 grid grid-cols-2 gap-4 p-6">
-                    <motion.div
-                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Globe className="w-10 h-10 text-[#FFD700] mx-auto mb-3" />
-                      <h3 className="text-white font-bold text-sm">Web Development</h3>
-                    </motion.div>
-                    <motion.div
-                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <BarChart3 className="w-10 h-10 text-[#00C896] mx-auto mb-3" />
-                      <h3 className="text-white font-bold text-sm">Data Analytics</h3>
-                    </motion.div>
-                    <motion.div
-                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Users className="w-10 h-10 text-[#FF6B6B] mx-auto mb-3" />
-                      <h3 className="text-white font-bold text-sm">Influencer Systems</h3>
-                    </motion.div>
-                    <motion.div
-                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Zap className="w-10 h-10 text-[#FFD700] mx-auto mb-3" />
-                      <h3 className="text-white font-bold text-sm">Automation</h3>
-                    </motion.div>
-                    <motion.div
-                      className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center col-span-2"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Search className="w-10 h-10 text-[#FF6B6B] mx-auto mb-3" />
-                      <h3 className="text-white font-bold text-sm">SEO & Digital Marketing</h3>
-                    </motion.div>
-                  </div>
-
-                  {/* Floating Elements */}
-                  <motion.div
-                    className="absolute -top-4 -right-4 w-16 h-16 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? {
-                      y: [0, -10, 0],
-                      scale: [1, 1.1, 1]
-                    } : { y: 0, scale: 1 }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    <CheckCircle className="w-8 h-8 text-[#1C1C1C]" />
-                  </motion.div>
-
-                  <motion.div
-                    className="absolute -bottom-4 -left-4 w-12 h-12 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? {
-                      y: [0, 10, 0],
-                      scale: [1, 1.1, 1]
-                    } : { y: 0, scale: 1 }}
-                    transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
-                  >
-                    <Star className="w-6 h-6 text-white" />
-                  </motion.div>
-                </div>
-              </motion.div>
-
-              {/* Mobile Visual - Simple floating elements */}
-              <motion.div
-                className="relative lg:hidden flex justify-center items-center py-8"
-                initial={{ opacity: 0, y: 20 }}
-                animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-              >
-                <div className="relative w-64 h-64 flex items-center justify-center">
-                  {/* Mobile Background Circle */}
-                  <motion.div
-                    className="absolute inset-0 w-full h-full"
-                    animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  >
-                    <div className="w-full h-full border-2 border-white/20 rounded-full"></div>
-                  </motion.div>
-
-                  {/* Mobile Central Visual */}
-                  <div className="relative z-10 w-48 h-48 bg-gradient-to-br from-white/20 to-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
-                    <div className="w-32 h-32 bg-gradient-to-br from-[#FFD700]/20 to-[#00C896]/20 rounded-full flex items-center justify-center">
-                      <Globe className="w-16 h-16 text-white/80" />
-                    </div>
-                  </div>
-
-                  {/* Mobile Floating Elements */}
-                  <motion.div
-                    className="absolute -top-2 -right-2 w-12 h-12 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? {
-                      y: [0, -8, 0],
-                      scale: [1, 1.1, 1]
-                    } : { y: 0, scale: 1 }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    <CheckCircle className="w-6 h-6 text-[#1C1C1C]" />
-                  </motion.div>
-
-                  <motion.div
-                    className="absolute -bottom-2 -left-2 w-10 h-10 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? {
-                      y: [0, 8, 0],
-                      scale: [1, 1.1, 1]
-                    } : { y: 0, scale: 1 }}
-                    transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
-                  >
-                    <Star className="w-5 h-5 text-white" />
-                  </motion.div>
-
-                  {/* Mobile Service Indicators */}
-                  <motion.div
-                    className="absolute top-4 -left-4 bg-white/95 rounded-xl p-3 shadow-lg max-w-[200px] backdrop-blur-sm"
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, delay: 1 }}
-                  >
-                    <div className="flex items-center space-x-1 mb-1">
-                      <Globe className="w-3 h-3 text-[#FFD700]" />
-                      <BarChart3 className="w-3 h-3 text-[#00C896]" />
-                      <Users className="w-3 h-3 text-[#FF6B6B]" />
-                      <Search className="w-3 h-3 text-[#FF6B6B]" />
-                    </div>
-                    <p className="text-xs text-gray-700 font-medium">Our Services</p>
-                  </motion.div>
-
-                  <motion.div
-                    className="absolute bottom-4 -right-4 bg-[#FFD700] rounded-xl p-3 shadow-lg max-w-[180px]"
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, delay: 1.5 }}
-                  >
-                    <div className="flex items-center space-x-1">
-                      <Zap className="w-3 h-3 text-[#1C1C1C]" />
-                      <span className="text-xs font-bold text-[#1C1C1C]">Automation</span>
-                    </div>
-                    <p className="text-xs text-[#1C1C1C] mt-0.5">Digital Solutions</p>
-                  </motion.div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        <ScrollytellingSection
+          slides={[
+            {
+              title: <>Our <span className="text-[#00C896]">Services</span></>,
+              subtitle: "Comprehensive digital solutions designed to accelerate your business growth in Kenya's competitive market."
+            },
+            {
+              title: <>Engineered <span className="text-[#FFD700]">Solutions</span></>,
+              subtitle: "",
+              details: [
+                { title: "Web/Mobile", desc: "Performance-first applications.", color: "#00C896" },
+                { title: "Data & AI", desc: "Insights that drive decisions.", color: "#FFD700" },
+                { title: "Automation", desc: "Streamlining your operations.", color: "#FF6B6B" }
+              ]
+            },
+            {
+              title: <>Let's <span className="text-white">Build</span></>,
+              subtitle: "Turn your ideas into deployed reality with our expert team.",
+              cta: { text: "Get Started", href: "/contact" }
+            }
+          ]}
+        />
 
         {/* Services Grid */}
         <section className="py-20 bg-gray-50">

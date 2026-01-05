@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { projects } from '../data/projects';
+import ScrollytellingSection from '../components/ScrollytellingSection';
 
 export default function PortfolioPage() {
   const isHydrated = useHydration();
@@ -59,138 +60,30 @@ export default function PortfolioPage() {
       <Navigation />
 
       <main>
-        {/* Hero Section */}
-        <section className="pt-20 pb-16 bg-gradient-to-br from-[#0047AB] to-[#00C896] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              {/* Left Side - Content */}
-              <motion.div
-                initial={{ opacity: 0, x: -60 }}
-                animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="space-y-6 sm:space-y-8 text-center lg:text-left"
-              >
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight px-4 sm:px-0">
-                  Our <span className="text-[#FFD700]">Portfolio</span>
-                </h1>
-                <p className="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed px-4 sm:px-0 max-w-2xl mx-auto lg:mx-0">
-                  Real projects, real results. See how we've helped Kenyan and international businesses transform their digital presence.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start px-4 sm:px-0">
-                  <a href="#projects-grid" className="bg-[#FFD700] text-[#1C1C1C] px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-[#E6C200] transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 w-full sm:w-auto">
-                    <span>View Projects</span>
-                    <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
-                  </a>
-                  <Link href="/contact" className="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-white hover:text-[#0047AB] transition-colors text-center w-full sm:w-auto">
-                    Start Your Project
-                  </Link>
-                </div>
-              </motion.div>
-
-              {/* Right Side - Visual - Desktop Only */}
-              <motion.div
-                initial={{ opacity: 0, x: 60 }}
-                animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative hidden lg:block"
-              >
-                <div className="relative">
-                  {/* Background Circle */}
-                  <motion.div
-                    className="absolute inset-0 w-full h-full"
-                    animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  >
-                    <div className="w-full h-full border-4 border-white/20 rounded-full"></div>
-                  </motion.div>
-
-                  {/* Project Categories Grid */}
-                  <div className="relative z-10 grid grid-cols-2 gap-4 p-8">
-                    <motion.div
-                      className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <div className="w-8 h-8 bg-[#FFD700] rounded-full flex items-center justify-center mx-auto mb-2">
-                        <span className="text-[#1C1C1C] font-bold text-sm">W</span>
-                      </div>
-                      <p className="text-white text-sm font-medium">Web Apps</p>
-                    </motion.div>
-                    <motion.div
-                      className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <div className="w-8 h-8 bg-[#00C896] rounded-full flex items-center justify-center mx-auto mb-2">
-                        <span className="text-white font-bold text-sm">M</span>
-                      </div>
-                      <p className="text-white text-sm font-medium">Mobile Apps</p>
-                    </motion.div>
-                    <motion.div
-                      className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <div className="w-8 h-8 bg-[#FF6B6B] rounded-full flex items-center justify-center mx-auto mb-2">
-                        <span className="text-white font-bold text-sm">D</span>
-                      </div>
-                      <p className="text-white text-sm font-medium">Data Analytics</p>
-                    </motion.div>
-                    <motion.div
-                      className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <div className="w-8 h-8 bg-[#FFD700] rounded-full flex items-center justify-center mx-auto mb-2">
-                        <span className="text-[#1C1C1C] font-bold text-sm">A</span>
-                      </div>
-                      <p className="text-white text-sm font-medium">Automation</p>
-                    </motion.div>
-                  </div>
-
-                  {/* Floating Elements */}
-                  <motion.div
-                    className="absolute -top-4 -right-4 w-16 h-16 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? {
-                      y: [0, -10, 0],
-                      scale: [1, 1.1, 1]
-                    } : { y: 0, scale: 1 }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    <Star className="w-8 h-8 text-[#1C1C1C]" />
-                  </motion.div>
-
-                  <motion.div
-                    className="absolute -bottom-4 -left-4 w-12 h-12 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                    animate={isHydrated ? {
-                      y: [0, 10, 0],
-                      scale: [1, 1.1, 1]
-                    } : { y: 0, scale: 1 }}
-                    transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
-                  >
-                    <CheckCircle className="w-6 h-6 text-white" />
-                  </motion.div>
-                </div>
-              </motion.div>
-
-              {/* Mobile Visual */}
-              <motion.div
-                className="relative lg:hidden flex justify-center items-center py-8"
-                initial={{ opacity: 0, y: 20 }}
-                animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-              >
-                {/* Simplified Mobile Visuals intentionally omitted for brevity but can be matched to desktop style */}
-                <div className="relative w-64 h-64 flex items-center justify-center">
-                  <div className="absolute inset-0 w-full h-full border-2 border-white/20 rounded-full animate-spin-slow"></div>
-                  <div className="w-32 h-32 bg-gradient-to-br from-[#FFD700]/20 to-[#00C896]/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                    <Star className="w-12 h-12 text-white/80" />
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        {/* Scrollytelling Section */}
+        {/* Scrollytelling Section */}
+        <ScrollytellingSection
+          slides={[
+            {
+              title: <>Beyond the <span className="text-[#00C896]">Surface</span></>,
+              subtitle: "We track progress through every layer of development. Scroll to see how we break down complex problems."
+            },
+            {
+              title: <>Full Stack <span className="text-[#FFD700]">Precision</span></>,
+              subtitle: "",
+              details: [
+                { title: "Architecture", desc: "Scalable cloud infrastructure designed for millions of users.", color: "#00C896" },
+                { title: "Frontend", desc: "Pixel-perfect, high-performance interfaces interacting with complex data.", color: "#FFD700" },
+                { title: "Security", desc: "Enterprise-grade protection woven into every line of code.", color: "#FF6B6B" }
+              ]
+            },
+            {
+              title: <>Ready to <span className="text-white">Build?</span></>,
+              subtitle: "The components are ready. The strategy is set. Let's assemble your vision.",
+              cta: { text: "Start Your Project", href: "/contact" }
+            }
+          ]}
+        />
 
         {/* Filter Tabs */}
         <section className="py-8 bg-white border-b sticky top-[80px] z-30 shadow-sm">

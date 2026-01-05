@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
+import ScrollytellingSection from './ScrollytellingSection';
 
 interface Testimonial {
   id: number;
@@ -103,134 +104,29 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-[#1C1C1C] mb-6">
-            What Our Clients Say
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Don't just take our word for it. Here's what Kenyan business leaders say about working with us.
-          </p>
-        </motion.div>
-
-        {/* Testimonials Carousel */}
-        <div className="relative max-w-4xl mx-auto">
-          <div
-            className="relative overflow-hidden rounded-2xl"
-            onMouseEnter={() => setIsAutoPlaying(false)}
-            onMouseLeave={() => setIsAutoPlaying(true)}
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex}
-                variants={fadeInUp}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="bg-white p-8 md:p-12 shadow-xl"
-              >
-                <div className="text-center">
-                  {/* Quote Icon */}
-                  <div className="w-16 h-16 bg-[#0047AB] rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Quote className="w-8 h-8 text-white" />
-                  </div>
-
-                  {/* Rating */}
-                  <div className="flex justify-center mb-6">
-                    {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-[#FFD700] fill-current" />
-                    ))}
-                  </div>
-
-                  {/* Content */}
-                  <blockquote className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-8 italic">
-                    "{testimonials[currentIndex].content}"
-                  </blockquote>
-
-                  {/* Author */}
-                  <div className="flex items-center justify-center space-x-4">
-                    <div className="w-16 h-16 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white font-bold text-lg">
-                      {testimonials[currentIndex].avatar}
-                    </div>
-                    <div className="text-left">
-                      <div className="font-bold text-[#1C1C1C] text-lg">
-                        {testimonials[currentIndex].name}
-                      </div>
-                      <div className="text-gray-600">
-                        {testimonials[currentIndex].role}
-                      </div>
-                      <div className="text-[#0047AB] font-medium">
-                        {testimonials[currentIndex].company}
-                      </div>
-                      <div className="text-sm text-gray-500">
-                        Project: {testimonials[currentIndex].project}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Navigation Arrows */}
-            <button
-              onClick={prevTestimonial}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
-            >
-              <ChevronLeft className="w-6 h-6 text-[#0047AB]" />
-            </button>
-
-            <button
-              onClick={nextTestimonial}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
-            >
-              <ChevronRight className="w-6 h-6 text-[#0047AB]" />
-            </button>
-          </div>
-
-          {/* Dots Indicator */}
-          <div className="flex justify-center space-x-2 mt-8">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToTestimonial(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentIndex
-                    ? 'bg-[#0047AB] scale-125'
-                    : 'bg-gray-300 hover:bg-gray-400'
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="text-center mt-16"
-        >
-          <p className="text-gray-600 text-lg mb-6">
-            Ready to join our success stories?
-          </p>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-[#0047AB] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#003A8A] transition-colors shadow-lg"
-          >
-            Start Your Success Story
-          </motion.button>
-        </motion.div>
-      </div>
+    <section className="relative">
+      <ScrollytellingSection
+        slides={[
+          {
+            title: <>What Our <span className="text-[#FFD700]">Clients Say</span></>,
+            subtitle: "Don't just take our word for it. Here's what Kenyan business leaders say about working with us."
+          },
+          {
+            title: <>Success <span className="text-[#00C896]">Stories</span></>,
+            subtitle: "",
+            details: testimonials.map(t => ({
+              title: t.name,
+              desc: `"${t.content.substring(0, 100)}..." - ${t.company}`,
+              color: "#FFD700"
+            }))
+          },
+          {
+            title: <>Join the <span className="text-white">Movement</span></>,
+            subtitle: "Ready to join our success stories?",
+            cta: { text: "Start Your Success Story", href: "/contact" }
+          }
+        ]}
+      />
     </section>
   );
 }

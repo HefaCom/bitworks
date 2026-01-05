@@ -5,10 +5,10 @@ import { motion } from 'framer-motion';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { useHydration } from '../hooks/useHydration';
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
+import {
+  Phone,
+  Mail,
+  MapPin,
   Clock,
   Send,
   CheckCircle,
@@ -16,6 +16,7 @@ import {
   Calendar,
   ArrowRight
 } from 'lucide-react';
+import ScrollytellingSection from '../components/ScrollytellingSection';
 
 const contactInfo = [
   {
@@ -84,13 +85,13 @@ export default function ContactPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     await new Promise(resolve => setTimeout(resolve, 2000));
-    
+
     setIsSubmitting(false);
     setIsSubmitted(true);
-    
+
     // Reset form after 3 seconds
     setTimeout(() => {
       setIsSubmitted(false);
@@ -125,193 +126,30 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen mt-20">
       <Navigation />
-      
+
       <main>
-                {/* Hero Section */}
-                <section className="pt-20 pb-16 bg-gradient-to-br from-[#0047AB] to-[#00C896] text-white">
-                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                      {/* Left Side - Content */}
-                      <motion.div
-                        initial={{ opacity: 0, x: -60 }}
-                        animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="space-y-6 sm:space-y-8 text-center lg:text-left"
-                      >
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight px-4 sm:px-0">
-                          Get In <span className="text-[#FFD700]">Touch</span>
-                        </h1>
-                        <p className="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed px-4 sm:px-0 max-w-2xl mx-auto lg:mx-0">
-                          Ready to transform your business? Let's discuss your project and create something amazing together.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start px-4 sm:px-0">
-                          <button className="bg-[#FFD700] text-[#1C1C1C] px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-[#E6C200] transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 w-full sm:w-auto">
-                            <span>Start Project</span>
-                            <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5" />
-                          </button>
-                          <button className="border-2 border-white text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:bg-white hover:text-[#0047AB] transition-colors text-center w-full sm:w-auto">
-                            Call Us Now
-                          </button>
-                        </div>
-                      </motion.div>
-
-                      {/* Right Side - Visual - Desktop Only */}
-                      <motion.div
-                        initial={{ opacity: 0, x: 60 }}
-                        animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="relative hidden lg:block"
-                      >
-                        <div className="relative">
-                          {/* Background Circle */}
-                          <motion.div
-                            className="absolute inset-0 w-full h-full"
-                            animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
-                            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                          >
-                            <div className="w-full h-full border-4 border-white/20 rounded-full"></div>
-                          </motion.div>
-
-                          {/* Contact Methods Grid */}
-                          <div className="relative z-10 grid grid-cols-2 gap-4 p-8">
-                            <motion.div
-                              className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <Phone className="w-8 h-8 text-[#FFD700] mx-auto mb-2" />
-                              <p className="text-white text-sm font-medium">Call Us</p>
-                            </motion.div>
-                            <motion.div
-                              className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <Mail className="w-8 h-8 text-[#00C896] mx-auto mb-2" />
-                              <p className="text-white text-sm font-medium">Email Us</p>
-                            </motion.div>
-                            <motion.div
-                              className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <Calendar className="w-8 h-8 text-[#FF6B6B] mx-auto mb-2" />
-                              <p className="text-white text-sm font-medium">Schedule</p>
-                            </motion.div>
-                            <motion.div
-                              className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center"
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.3 }}
-                            >
-                              <MessageCircle className="w-8 h-8 text-[#FFD700] mx-auto mb-2" />
-                              <p className="text-white text-sm font-medium">Chat</p>
-                            </motion.div>
-                          </div>
-
-                          {/* Floating Elements */}
-                          <motion.div
-                            className="absolute -top-4 -right-4 w-16 h-16 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                            animate={isHydrated ? {
-                              y: [0, -10, 0],
-                              scale: [1, 1.1, 1]
-                            } : { y: 0, scale: 1 }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                          >
-                            <Phone className="w-8 h-8 text-[#1C1C1C]" />
-                          </motion.div>
-
-                          <motion.div
-                            className="absolute -bottom-4 -left-4 w-12 h-12 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                            animate={isHydrated ? {
-                              y: [0, 10, 0],
-                              scale: [1, 1.1, 1]
-                            } : { y: 0, scale: 1 }}
-                            transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
-                          >
-                            <Mail className="w-6 h-6 text-white" />
-                          </motion.div>
-                        </div>
-                      </motion.div>
-
-                      {/* Mobile Visual - Simple floating elements */}
-                      <motion.div
-                        className="relative lg:hidden flex justify-center items-center py-8"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                      >
-                        <div className="relative w-64 h-64 flex items-center justify-center">
-                          {/* Mobile Background Circle */}
-                          <motion.div
-                            className="absolute inset-0 w-full h-full"
-                            animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
-                            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                          >
-                            <div className="w-full h-full border-2 border-white/20 rounded-full"></div>
-                          </motion.div>
-
-                          {/* Mobile Central Visual */}
-                          <div className="relative z-10 w-48 h-48 bg-gradient-to-br from-white/20 to-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
-                            <div className="w-32 h-32 bg-gradient-to-br from-[#FFD700]/20 to-[#00C896]/20 rounded-full flex items-center justify-center">
-                              <Phone className="w-16 h-16 text-white/80" />
-                            </div>
-                          </div>
-
-                          {/* Mobile Floating Elements */}
-                          <motion.div
-                            className="absolute -top-2 -right-2 w-12 h-12 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                            animate={isHydrated ? { 
-                              y: [0, -8, 0],
-                              scale: [1, 1.1, 1]
-                            } : { y: 0, scale: 1 }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                          >
-                            <Phone className="w-6 h-6 text-[#1C1C1C]" />
-                          </motion.div>
-
-                          <motion.div
-                            className="absolute -bottom-2 -left-2 w-10 h-10 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                            animate={isHydrated ? { 
-                              y: [0, 8, 0],
-                              scale: [1, 1.1, 1]
-                            } : { y: 0, scale: 1 }}
-                            transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
-                          >
-                            <Mail className="w-5 h-5 text-white" />
-                          </motion.div>
-
-                          {/* Mobile Contact Indicators */}
-                          <motion.div
-                            className="absolute top-4 -left-4 bg-white/95 rounded-xl p-3 shadow-lg max-w-[200px] backdrop-blur-sm"
-                            initial={{ opacity: 0, scale: 0 }}
-                            animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 1 }}
-                          >
-                            <div className="flex items-center space-x-1 mb-1">
-                              <Phone className="w-3 h-3 text-[#FFD700]" />
-                              <Mail className="w-3 h-3 text-[#00C896]" />
-                              <Calendar className="w-3 h-3 text-[#FF6B6B]" />
-                            </div>
-                            <p className="text-xs text-gray-700 font-medium">Contact Us</p>
-                          </motion.div>
-
-                          <motion.div
-                            className="absolute bottom-4 -right-4 bg-[#FFD700] rounded-xl p-3 shadow-lg max-w-[180px]"
-                            initial={{ opacity: 0, scale: 0 }}
-                            animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 1.5 }}
-                          >
-                            <div className="flex items-center space-x-1">
-                              <MessageCircle className="w-3 h-3 text-[#1C1C1C]" />
-                              <span className="text-xs font-bold text-[#1C1C1C]">Chat</span>
-                            </div>
-                            <p className="text-xs text-[#1C1C1C] mt-0.5">24/7 Support</p>
-                          </motion.div>
-                        </div>
-                      </motion.div>
-                    </div>
-                  </div>
-                </section>
+        <ScrollytellingSection
+          slides={[
+            {
+              title: <>Get In <span className="text-[#00C896]">Touch</span></>,
+              subtitle: "Ready to transform your business? Let's discuss your project and create something amazing together."
+            },
+            {
+              title: <>Global <span className="text-[#FFD700]">Reach</span></>,
+              subtitle: "",
+              details: [
+                { title: "Nairobi", desc: "Our HQ in the heart of the Silicon Savannah.", color: "#00C896" },
+                { title: "Remote", desc: "Serving clients worldwide with seamless communication.", color: "#FFD700" },
+                { title: "Support", desc: "Round-the-clock assistance for critical systems.", color: "#FF6B6B" }
+              ]
+            },
+            {
+              title: <>Start <span className="text-white">Now</span></>,
+              subtitle: "Your next big project starts with a simple conversation.",
+              cta: { text: "Contact Us", href: "#contact-form" }
+            }
+          ]}
+        />
 
         {/* Contact Info */}
         <section className="py-16 bg-white">
@@ -336,15 +174,15 @@ export default function ContactPage() {
                     <div className="w-16 h-16 bg-gradient-to-r from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
                       {info.icon}
                     </div>
-                    
+
                     <h3 className="text-lg font-bold text-[#1C1C1C] group-hover:text-white mb-2">
                       {info.title}
                     </h3>
-                    
+
                     <div className="text-[#0047AB] group-hover:text-white font-medium mb-2">
                       {info.details}
                     </div>
-                    
+
                     <p className="text-gray-600 group-hover:text-white/80 text-sm">
                       {info.description}
                     </p>
@@ -356,7 +194,7 @@ export default function ContactPage() {
         </section>
 
         {/* Contact Form & Map */}
-        <section className="py-20 bg-gray-50">
+        <section id="contact-form" className="py-20 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -411,7 +249,7 @@ export default function ContactPage() {
                           placeholder="Your full name"
                         />
                       </div>
-                      
+
                       <div>
                         <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
                           Email Address *
@@ -444,7 +282,7 @@ export default function ContactPage() {
                           placeholder="+254 700 000 000"
                         />
                       </div>
-                      
+
                       <div>
                         <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
                           Company
@@ -482,7 +320,7 @@ export default function ContactPage() {
                           ))}
                         </select>
                       </div>
-                      
+
                       <div>
                         <label htmlFor="budget" className="block text-sm font-medium text-gray-700 mb-2">
                           Budget Range
@@ -588,7 +426,7 @@ export default function ContactPage() {
                   <h3 className="text-xl font-bold text-[#1C1C1C] mb-4">
                     Quick Actions
                   </h3>
-                  
+
                   <div className="space-y-4">
                     <a
                       href="https://wa.me/254707615535"
