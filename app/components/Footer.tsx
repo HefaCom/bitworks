@@ -1,13 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { 
-  Phone, 
-  Mail, 
-  MapPin, 
-  Linkedin, 
-  Instagram, 
-  Twitter, 
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Linkedin,
+  Instagram,
+  Twitter,
   MessageCircle,
   ArrowRight,
   Globe,
@@ -82,7 +82,7 @@ export default function Footer() {
               </div>
               <span className="text-xl font-bold">BitWorks Kenya</span>
             </div>
-            
+
             <p className="text-gray-300 mb-6 leading-relaxed">
               Turning ideas into digital reality. We help Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.
             </p>
@@ -124,7 +124,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <Link 
+                  <Link
                     href={link.href}
                     className={`${isActive(link.href) ? 'text-[#00C896]' : 'text-gray-300 hover:text-[#00C896]'} transition-colors`}
                     aria-current={isActive(link.href) ? 'page' : undefined}
@@ -139,7 +139,7 @@ export default function Footer() {
           {/* Newsletter & Social */}
           <motion.div variants={fadeInUp}>
             <h3 className="text-lg font-bold mb-6">Stay Connected</h3>
-            
+
             {/* Newsletter Signup */}
             <div className="mb-6">
               <p className="text-gray-300 text-sm mb-4">
@@ -183,10 +183,10 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-gray-400 text-sm">
-              © 2025
- BitWorks Kenya. All rights reserved.
+              © 2021 - {" "}{new Date().getFullYear()}{" "}
+              BitWorks Kenya. All rights reserved.
             </div>
-            
+
             <div className="flex space-x-6 text-sm">
               <Link href="/privacy" className="text-gray-400 hover:text-white transition-colors">
                 Privacy Policy

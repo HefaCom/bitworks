@@ -35,6 +35,38 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        id: 'pentao-sacco',
+        title: 'Penta-O Sacco Management System',
+        category: 'FinTech',
+        description: 'Comprehensive mobile banking and management solution for SACCOs',
+        longDescription: 'A modern, full-featured mobile application designed to digitize operations for Startup SACCOs. The platform streamlines member onboarding, loan management, savings tracking, and administrative workflows, replacing manual paper-based processes with a secure, automated digital system.',
+        image: '/images/penta-o sacco mobile app.svg', // Placeholder image path
+        technologies: ['React Native', 'Expo SDK 54', 'Firebase', 'NativeWind (Tailwind CSS)', 'TypeScript', 'Zustand'],
+        features: [
+            'Role-Based Access Control (Super Admin, Admin, Member, Staff)',
+            'Digital KYC Verification & Document Upload',
+            'Automated Loan Application & Approval Workflows',
+            'Real-time Financial Tracking (Savings, Shares, Loans)',
+            'Interactive Admin Dashboards with Analytics',
+            'Secure Transaction History & Reporting',
+            'Animated Onboarding Experience',
+            'Multi-level User Management System'
+        ],
+        results: [
+            { metric: '100%', value: '100%', description: 'Digitization of paper records' },
+            { metric: '90%', value: '90%', description: 'Reduction in loan processing time' },
+            { metric: '24/7', value: '24/7', description: 'Member access to financial data' },
+            { metric: '4', value: '4', description: 'Distinct user roles supported' }
+        ],
+        client: 'Penta-O SACCO, Nairobi',
+        duration: '3 months',
+        budget: 'Ksh 250,000',
+        liveUrl: 'https://www.pentaosacco.com/', // Based on firebase config
+        icon: Smartphone, // Changed to Smartphone as it's a mobile app
+        color: 'from-teal-500 to-teal-700' // Matches the primary brand colors #14b8a6 to #115e59
+    },
+
+    {
         id: 'mediconsult',
         title: 'MediConsult',
         category: 'Healthcare',
