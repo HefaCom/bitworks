@@ -24,6 +24,7 @@ import {
   Target
 } from 'lucide-react';
 import SEODeepDive from '../components/SEODeepDive';
+import CTA from '../components/CTA';
 
 const services = [
   {
@@ -507,15 +508,16 @@ export default function ServicesPage() {
         </section>
         {/* <SEODeepDive /> */}
         {/* CTA Section */}
-        <section className="py-20 bg-[#0047AB] text-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <section className="pt-20 text-white">
+          <div className=" ">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              <CTA />
+              {/* <h2 className="text-4xl md:text-5xl font-bold mb-6">
                 Ready to Transform Your Business?
               </h2>
               <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
@@ -530,10 +532,11 @@ export default function ServicesPage() {
                 <button className="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-[#0047AB] transition-colors">
                   View Our Portfolio
                 </button>
-              </div>
+              </div> */}
             </motion.div>
           </div>
         </section>
+
 
 
       </main>
