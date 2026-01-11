@@ -15,7 +15,7 @@ export default function Hero() {
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(150);
 
-  const words = ["Businesses", "Startups", "Influencers", "Enterprises", "Nonprofits"];
+  const words = ["Businesses", "Startups", "Enterprises"];
 
   useEffect(() => {
     const handleType = () => {
@@ -41,315 +41,182 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, [text, isDeleting, loopNum, typingSpeed]);
 
+  const fadeInUp = {
+    initial: { opacity: 0, y: 30 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, ease: "easeOut" }
+  };
+
   const staggerContainer = {
     initial: {},
     animate: {
       transition: {
-        staggerChildren: 0.1
+        staggerChildren: 0.15
       }
     }
   };
 
-  const slideInLeft = {
-    initial: { opacity: 0, x: -60 },
-    animate: { opacity: 1, x: 0 },
-    transition: { duration: 0.8 }
-  };
-
-  const slideInRight = {
-    initial: { opacity: 0, x: 60 },
-    animate: { opacity: 1, x: 0 },
-    transition: { duration: 0.8 }
-  };
-
   const floatAnimation = {
-    y: [0, -20, 0],
+    y: [0, -15, 0],
+    transition: { duration: 6, repeat: Infinity, ease: "easeInOut" }
+  };
+
+  const pulseAnimation = {
+    scale: [1, 1.05, 1],
+    opacity: [0.6, 1, 0.6],
     transition: { duration: 4, repeat: Infinity, ease: "easeInOut" }
   };
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#0047AB] via-[#003A8A] to-[#00C896] pt-16">
-      {/* Enhanced Background Elements - Responsive */}
-      <div className="absolute inset-0">
-        <div className="absolute top-10 sm:top-20 left-4 sm:left-10 w-48 sm:w-72 h-48 sm:h-72 bg-white/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-10 sm:bottom-20 right-4 sm:right-10 w-64 sm:w-96 h-64 sm:h-96 bg-[#FFD700]/10 rounded-full blur-3xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] lg:w-[800px] h-[400px] sm:h-[600px] lg:h-[800px] bg-white/5 rounded-full blur-3xl"></div>
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#0A0F1C] pt-16">
+      {/* Premium Animated Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        {/* Deep mesh gradients */}
+        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-[#0047AB]/20 rounded-full blur-[120px] animate-pulse"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[60%] bg-[#00C896]/10 rounded-full blur-[100px]"></div>
+        <div className="absolute top-[40%] left-[40%] w-[30%] h-[30%] bg-[#FFD700]/5 rounded-full blur-[80px]"></div>
 
-        {/* Additional floating elements - Hidden on mobile */}
-        <motion.div
-          className="hidden sm:block absolute top-32 right-32 w-3 h-3 bg-white/20 rounded-full"
-          animate={isHydrated ? floatAnimation as any : { y: 0 }}
-        />
-        <motion.div
-          className="hidden sm:block absolute bottom-40 left-20 w-4 h-4 bg-[#FFD700]/30 rounded-full"
-          animate={isHydrated ? { ...floatAnimation as any, transition: { ...floatAnimation.transition, delay: 1 } } : { y: 0 }}
-        />
+        {/* Grid overlay */}
+        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5"></div>
       </div>
 
-      <div className="relative z-10 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-8 sm:mt-0">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left Side - Content */}
           <motion.div
             variants={staggerContainer}
             initial="initial"
             animate={isHydrated ? "animate" : "initial"}
-            className="space-y-6 sm:space-y-8 text-center lg:text-left"
+            className="space-y-8 text-center lg:text-left pt-10 sm:pt-0"
           >
-            {/* Main Heading - Refined Typography */}
-            <motion.h1
-              variants={slideInLeft}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight min-h-[160px] sm:min-h-[auto]"
+            {/* Trusted By Badge - Social Proof */}
+            <motion.div
+              variants={fadeInUp}
+              className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mx-auto lg:mx-0"
             >
-              We help {" "}
-              <span className="text-[#00C896] inline-block min-w-[280px]">
+              <div className="flex -space-x-2">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className={`w-5 h-5 rounded-full border border-[#0A0F1C] bg-gray-600 flex items-center justify-center text-[8px] text-white font-bold`}>
+                    {i === 3 ? '+' : ''}
+                  </div>
+                ))}
+              </div>
+              <span className="text-white/60 text-xs font-medium tracking-wide">Trusted by 50+ Innovators</span>
+            </motion.div>
+
+            {/* Main Headline */}
+            <motion.h1
+              variants={fadeInUp}
+              className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight tracking-tight"
+            >
+              Transforming <br className="hidden lg:block" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00C896] via-[#4ADE80] to-[#00C896] animate-gradient-x">
                 {text}
-                <motion.span
-                  animate={{ opacity: [1, 0] }}
-                  transition={{ duration: 0.5, repeat: Infinity }}
-                  className="inline-block w-[3px] h-[0.8em] bg-[#00C896] ml-1 align-middle"
-                />
-              </span>{' '}
-              <span className="block mt-2">
-                <motion.span
-                  className="relative inline-block text-[#FFD700]"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8, delay: 0.5 }}
-                >
-                  turn data and code
-                  <motion.div
-                    className="absolute -bottom-1 left-0 h-1.5 bg-[#FFD700]/80 rounded-full"
-                    initial={{ width: 0 }}
-                    animate={{ width: "100%" }}
-                    transition={{ duration: 1.5, delay: 1.2, ease: "easeOut" }}
-                  />
-                </motion.span>
-                <span className="block">into growth.</span>
               </span>
+              <span className="inline-block w-[3px] h-[0.8em] bg-[#00C896] ml-2 align-middle animate-pulse"></span>
             </motion.h1>
 
-            {/* Subheading - Refined */}
             <motion.p
-              variants={slideInLeft}
-              className="text-lg sm:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light"
+              variants={fadeInUp}
+              className="text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light"
             >
-              Websites. Mobile Apps. Data Analytics. AI Solutions. <br className="hidden md:block" />
-              Built for scale in Kenya and beyond.
+              We engineer <span className="text-white font-medium">digital ecosystems</span> that turn complex ideas and data into growth. From AI-powered analytics to scalable web and mobile platforms.
             </motion.p>
 
-            {/* CTA Buttons - Premium Styles */}
+            {/* CTAs */}
             <motion.div
-              variants={slideInLeft}
-              className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center justify-center lg:justify-start pt-2"
+              variants={fadeInUp}
+              className="flex flex-col sm:flex-row gap-5 items-center justify-center lg:justify-start pt-4"
             >
               <Link
                 href="/contact"
-                className="group relative px-8 py-4 rounded-full bg-[#FFD700] text-[#1C1C1C] font-bold text-lg overflow-hidden shadow-[0_0_20px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] transition-all duration-300 w-full sm:w-auto flex justify-center items-center"
+                className="group relative px-8 py-4 rounded-full bg-[#FFD700] text-[#0A0F1C] font-bold text-lg hover:shadow-[0_0_40px_rgba(255,215,0,0.4)] transition-all duration-300 w-full sm:w-auto overflow-hidden"
               >
-                <span className="relative z-10 flex items-center">
-                  Let's Talk
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                <div className="absolute inset-0 bg-white/40 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12"></div>
+                <span className="relative flex items-center justify-center gap-2">
+                  Let's Build Future
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </span>
-                <div className="absolute inset-0 bg-white/20 transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out"></div>
               </Link>
-
-              <button className="group flex items-center space-x-4 text-white hover:text-[#FFD700] transition-colors w-full sm:w-auto justify-center px-6 py-4 rounded-full hover:bg-white/5 border border-transparent hover:border-white/10">
-                <div className="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:bg-[#FFD700] group-hover:text-[#1C1C1C] transition-all duration-300">
-                  <Play className="w-5 h-5 ml-1 fill-current" />
+              <Link href="/portfolio" className="px-8 py-4 rounded-full text-white border border-white/10 hover:bg-white/5 transition-colors font-medium text-lg w-full sm:w-auto flex items-center justify-center gap-3 group">
+                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Play className="w-4 h-4 fill-white" />
                 </div>
-                <span className="text-lg font-medium">Watch Our Work</span>
-              </button>
-            </motion.div>
-
-            {/* Glassmorphic Stats Row */}
-            <motion.div
-              variants={slideInLeft}
-              className="hidden sm:grid grid-cols-3 gap-6 pt-8 mt-4 border-t border-white/10"
-            >
-              <div className="text-left">
-                <div className="text-3xl font-bold text-white mb-1">50+</div>
-                <div className="text-white/60 text-sm font-medium uppercase tracking-wider">Projects</div>
-              </div>
-              <div className="text-left">
-                <div className="text-3xl font-bold text-white mb-1">98%</div>
-                <div className="text-white/60 text-sm font-medium uppercase tracking-wider">Satisfaction</div>
-              </div>
-              <div className="text-left">
-                <div className="text-3xl font-bold text-white mb-1">24/7</div>
-                <div className="text-white/60 text-sm font-medium uppercase tracking-wider">Support</div>
-              </div>
+                View Case Studies
+              </Link>
             </motion.div>
           </motion.div>
 
-          {/* Right Side - Premium Visuals */}
+          {/* Right Side - Digital Ecosystem Node Graph */}
           <motion.div
-            variants={slideInRight}
-            initial="initial"
-            animate={isHydrated ? "animate" : "initial"}
-            className="relative hidden lg:block h-[600px]"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+            transition={{ duration: 1 }}
+            className="relative hidden lg:block h-[600px] w-full"
           >
             <div className="absolute inset-0 flex items-center justify-center">
-              {/* Refined Orbit Rings */}
-              <motion.div
-                className="absolute w-[500px] h-[500px] border border-white/5 rounded-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-              />
-              <motion.div
-                className="absolute w-[350px] h-[350px] border border-white/10 rounded-full border-dashed"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-              />
-
-              {/* Central Glass Sphere */}
-              <div className="relative w-72 h-72 bg-gradient-to-br from-white/10 to-transparent rounded-full backdrop-blur-md border border-white/20 flex items-center justify-center shadow-[0_0_50px_rgba(0,0,0,0.1)]">
-                <div className="w-48 h-48 bg-gradient-to-tr from-[#0047AB]/30 to-[#00C896]/30 rounded-full flex items-center justify-center backdrop-blur-lg border border-white/10">
-                  <div className="relative z-10 bg-white/10 p-6 rounded-2xl backdrop-blur-xl border border-white/20 shadow-2xl">
-                    <Users className="w-16 h-16 text-white" />
+              {/* Central Core */}
+              <div className="relative z-20">
+                <div className="w-32 h-32 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-2xl rotate-45 flex items-center justify-center shadow-[0_0_100px_rgba(0,200,150,0.3)] animate-pulse-slow">
+                  <div className="w-24 h-24 bg-[#0A0F1C] rounded-xl flex items-center justify-center -rotate-45">
+                    <Zap className="w-12 h-12 text-[#FFD700]" />
                   </div>
                 </div>
               </div>
 
-              {/* Sophisticated Floating Cards */}
+              {/* Orbital Nodes */}
+              {[0, 1, 2].map((i) => (
+                <motion.div
+                  key={i}
+                  className="absolute border border-white/5 rounded-full"
+                  style={{
+                    width: `${400 + i * 150}px`,
+                    height: `${400 + i * 150}px`,
+                  }}
+                  animate={{ rotate: i % 2 === 0 ? 360 : -360 }}
+                  transition={{ duration: 40 + i * 10, repeat: Infinity, ease: "linear" }}
+                >
+                  <div className="absolute top-1/2 left-0 w-4 h-4 bg-[#00C896] rounded-full shadow-[0_0_20px_#00C896]"></div>
+                  {i === 1 && <div className="absolute bottom-0 left-1/2 w-3 h-3 bg-[#0047AB] rounded-full shadow-[0_0_20px_#0047AB]"></div>}
+                </motion.div>
+              ))}
+
+              {/* Floating Info Cards - Human Element */}
               <motion.div
-                className="absolute top-20 left-0 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl shadow-2xl flex items-center gap-4 max-w-[240px]"
-                animate={isHydrated ? { y: [0, -15, 0] } : { y: 0 }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute top-20 right-10 bg-[#0A0F1C]/80 backdrop-blur-xl border border-white/10 p-4 rounded-xl shadow-2xl z-30 flex items-center gap-4"
+                animate={isHydrated ? floatAnimation as any : {}}
               >
-                <div className="w-10 h-10 rounded-full bg-[#00C896] flex items-center justify-center shadow-lg">
-                  <CheckCircle className="w-6 h-6 text-white" />
+                <div className="relative">
+                  <div className="w-12 h-12 bg-gray-700 rounded-full overflow-hidden border-2 border-white/10">
+                    {/* Placeholder Avatar */}
+                    <Users className="w-full h-full p-2 text-gray-400" />
+                  </div>
+                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#00C896] rounded-full border-2 border-[#0A0F1C]"></div>
                 </div>
                 <div>
-                  <p className="text-xs text-white/60 font-medium uppercase tracking-wide">Status</p>
-                  <p className="text-sm font-bold text-white">Project Complete</p>
+                  <p className="text-white font-bold text-sm">System Active</p>
+                  <p className="text-[#00C896] text-xs">Optimization 99.9%</p>
                 </div>
               </motion.div>
 
               <motion.div
-                className="absolute bottom-32 -right-8 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-xl shadow-2xl max-w-[260px]"
-                animate={isHydrated ? { y: [0, 15, 0] } : { y: 0 }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="absolute bottom-40 left-0 bg-[#0A0F1C]/80 backdrop-blur-xl border border-white/10 p-4 rounded-xl shadow-2xl z-30"
+                animate={isHydrated ? { ...floatAnimation, transition: { ...floatAnimation.transition, delay: 2 } } as any : {}}
               >
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="flex -space-x-2">
-                    <div className="w-8 h-8 rounded-full bg-blue-400 border-2 border-white/20"></div>
-                    <div className="w-8 h-8 rounded-full bg-purple-400 border-2 border-white/20"></div>
-                    <div className="w-8 h-8 rounded-full bg-emerald-400 border-2 border-white/20 text-[10px] flex items-center justify-center text-white font-bold">+5</div>
+                  <div className="w-8 h-8 rounded-full bg-[#FFD700]/20 flex items-center justify-center text-[#FFD700]">
+                    <Star className="w-4 h-4 fill-current" />
                   </div>
-                  <div className="flex gap-0.5">
-                    {[1, 2, 3, 4, 5].map(i => <Star key={i} className="w-3 h-3 text-[#FFD700] fill-current" />)}
-                  </div>
+                  <span className="text-white font-bold">New Milestone</span>
                 </div>
-                <p className="text-sm text-white/90 font-medium italic">"Exceptional work on the platform!"</p>
-              </motion.div>
-
-              {/* Decorative Icons */}
-              <motion.div
-                className="absolute top-10 right-20 w-12 h-12 bg-white/5 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/10"
-                animate={{ rotate: [0, 10, 0, -10, 0], scale: [1, 1.1, 1] }}
-                transition={{ duration: 8, repeat: Infinity }}
-              >
-                <Zap className="w-6 h-6 text-[#FFD700]" />
-              </motion.div>
-
-              <motion.div
-                className="absolute bottom-20 left-10 w-14 h-14 bg-white/5 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/10"
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 5, repeat: Infinity }}
-              >
-                <TrendingUp className="w-7 h-7 text-[#00C896]" />
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Mobile Visual - Simple floating elements */}
-          <motion.div
-            className="relative lg:hidden flex justify-center items-center py-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="relative w-64 h-64 flex items-center justify-center">
-              {/* Mobile Background Circle */}
-              <motion.div
-                className="absolute inset-0 w-full h-full"
-                animate={isHydrated ? { rotate: 360 } : { rotate: 0 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              >
-                <div className="w-full h-full border-2 border-white/20 rounded-full"></div>
-              </motion.div>
-
-              {/* Mobile Central Visual */}
-              <div className="relative z-10 w-48 h-48 bg-gradient-to-br from-white/20 to-white/10 rounded-full flex items-center justify-center backdrop-blur-sm">
-                <div className="w-32 h-32 bg-gradient-to-br from-[#FFD700]/20 to-[#00C896]/20 rounded-full flex items-center justify-center">
-                  <Users className="w-16 h-16 text-white/80" />
+                <div className="h-1.5 w-32 bg-white/10 rounded-full overflow-hidden">
+                  <div className="h-full w-[85%] bg-gradient-to-r from-[#FFD700] to-[#FFA500]"></div>
                 </div>
-              </div>
-
-              {/* Mobile Floating Elements */}
-              <motion.div
-                className="absolute -top-2 -right-2 w-12 h-12 bg-[#FFD700] rounded-full flex items-center justify-center shadow-lg"
-                animate={isHydrated ? {
-                  y: [0, -8, 0],
-                  scale: [1, 1.1, 1]
-                } : { y: 0, scale: 1 }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                <Star className="w-6 h-6 text-[#1C1C1C]" />
-              </motion.div>
-
-              <motion.div
-                className="absolute -bottom-2 -left-2 w-10 h-10 bg-[#00C896] rounded-full flex items-center justify-center shadow-lg"
-                animate={isHydrated ? {
-                  y: [0, 8, 0],
-                  scale: [1, 1.1, 1]
-                } : { y: 0, scale: 1 }}
-                transition={{ duration: 2.5, repeat: Infinity, delay: 0.5 }}
-              >
-                <Award className="w-5 h-5 text-white" />
-              </motion.div>
-
-              {/* Mobile Chat Bubbles */}
-              <motion.div
-                className="absolute top-4 -left-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-3 shadow-lg max-w-[200px]"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 1 }}
-              >
-                <div className="flex items-center space-x-1 mb-1">
-                  <div className="w-1.5 h-1.5 bg-[#00C896] rounded-full"></div>
-                  <div className="w-1.5 h-1.5 bg-[#00C896] rounded-full"></div>
-                  <div className="w-1.5 h-1.5 bg-[#00C896] rounded-full"></div>
-                </div>
-                <p className="text-xs text-white font-medium">Great work!</p>
-              </motion.div>
-
-              <motion.div
-                className="absolute bottom-4 -right-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-3 shadow-lg max-w-[180px]"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={isHydrated ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 1.5 }}
-              >
-                <div className="flex items-center space-x-1">
-                  <Zap className="w-3 h-3 text-white" />
-                  <span className="text-xs font-bold text-white">Project Complete</span>
-                </div>
-                <p className="text-xs text-white mt-0.5">Ready!</p>
               </motion.div>
             </div>
           </motion.div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden md:flex flex-col items-center gap-2 cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
-        animate={{ y: [0, 5, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      >
-        <div className="w-[1px] h-8 bg-gradient-to-b from-transparent via-white to-transparent"></div>
-        <span className="text-white/60 text-xs tracking-[0.2em] uppercase">Scroll</span>
-      </motion.div>
     </section>
   );
 }

@@ -105,10 +105,18 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">B</span>
+            <div className="relative w-80 h-60 flex items-center">
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 bg-[#00C896]/30 rounded-full animate-ping"></div>
+              <Image
+                src="/images/branding/logo-full-transparent.png"
+                alt="BitWorks Kenya"
+                fill
+                className="object-contain object-left animate-pulse"
+                priority
+
+              />
+              {/* <span className="text-xl font-bold text-[#1C1C1C]">BitWorks Kenya</span> */}
             </div>
-            <span className="text-xl font-bold text-[#1C1C1C]">BitWorks Kenya</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -118,8 +126,8 @@ export default function Navigation() {
                 {item.name === 'Services' ? (
                   <div
                     className={`transition-colors duration-200 font-medium relative cursor-pointer ${isActive(item.href) || isServicesHovered
-                        ? 'text-[#0047AB]'
-                        : 'text-[#1C1C1C] hover:text-[#0047AB]'
+                      ? 'text-[#0047AB]'
+                      : 'text-[#1C1C1C] hover:text-[#0047AB]'
                       }`}
                     onMouseEnter={handleMouseEnter}
                     onMouseLeave={handleMouseLeave}
@@ -135,8 +143,8 @@ export default function Navigation() {
                   <Link
                     href={item.href}
                     className={`transition-colors duration-200 font-medium relative ${isActive(item.href)
-                        ? 'text-[#0047AB]'
-                        : 'text-[#1C1C1C] hover:text-[#0047AB]'
+                      ? 'text-[#0047AB]'
+                      : 'text-[#1C1C1C] hover:text-[#0047AB]'
                       }`}
                   >
                     {item.name}

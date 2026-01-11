@@ -2,10 +2,10 @@ import { motion } from 'framer-motion';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import BlogPostClient from './BlogPostClient';
-import { 
-  Calendar, 
-  User, 
-  Tag, 
+import {
+  Calendar,
+  User,
+  Tag,
   ArrowRight,
   Clock,
   Eye,
@@ -131,13 +131,13 @@ const blogPosts: BlogPost[] = [
       <p>Kenya's e-commerce sector is at an inflection point, with tremendous opportunities for businesses willing to innovate and adapt. By understanding current trends and preparing for future changes, businesses can position themselves for success in this rapidly evolving market.</p>
     `,
     author: {
-      name: 'John Mwangi',
+      name: 'Hezron Okoko',
       bio: 'Full-stack developer with 8+ years experience in building scalable e-commerce solutions. Passionate about using technology to solve real-world problems in Kenya.',
-      avatar: 'JM',
+      avatar: 'HO',
       social: {
-        twitter: 'https://twitter.com/johnmwangi',
-        linkedin: 'https://linkedin.com/in/johnmwangi',
-        github: 'https://github.com/johnmwangi'
+        twitter: 'https://x.com/_hezron__',
+        linkedin: 'https://www.linkedin.com/in/hezron-okoko',
+        github: 'https://github.com/HefaCom'
       }
     },
     date: '2024-01-15',
@@ -605,7 +605,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = blogPosts.find(p => p.slug === slug);
-  
+
   if (!post) {
     return {
       title: 'Blog Post Not Found | BitWorks Kenya',

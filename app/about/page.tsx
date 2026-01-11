@@ -43,14 +43,14 @@ const values = [
 
 const teamMembers = [
   {
-    name: 'John Mwangi',
+    name: 'Hezron Okoko',
     role: 'Founder & CEO',
-    bio: 'Full-stack developer with 8+ years experience in building scalable web applications. Passionate about using technology to solve real-world problems in Kenya.',
-    image: 'JM',
+    bio: 'Full-stack developer with 8+ years experience in building scalable web & Mobile applications. Passionate about using technology, AI and data science to solve real-world problems in Kenya.',
+    image: 'HO',
     social: {
-      linkedin: '#',
-      twitter: '#',
-      github: '#'
+      twitter: 'https://x.com/_hezron__',
+      linkedin: 'https://www.linkedin.com/in/hezron-okoko',
+      github: 'https://github.com/HefaCom'
     },
     expertise: ['React', 'Node.js', 'Python', 'AWS']
   },

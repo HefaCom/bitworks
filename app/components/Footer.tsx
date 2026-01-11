@@ -17,6 +17,7 @@ import {
   Search
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 export default function Footer() {
@@ -77,10 +78,14 @@ export default function Footer() {
           {/* Company Info */}
           <motion.div variants={fadeInUp} className="lg:col-span-1">
             <div className="flex items-center space-x-2 mb-6">
-              <div className="w-8 h-8 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">B</span>
+              <div className="relative w-40 h-20">
+                <Image
+                  src="/images/branding/logo-full-transparent.png"
+                  alt="BitWorks Kenya"
+                  fill
+                  className="object-contain object-left"
+                />
               </div>
-              <span className="text-xl font-bold">BitWorks Kenya</span>
             </div>
 
             <p className="text-gray-300 mb-6 leading-relaxed">
