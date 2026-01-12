@@ -2,11 +2,11 @@ import { motion } from 'framer-motion';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import ServicePageClient from './ServicePageClient';
-import { 
-  Globe, 
-  Smartphone, 
-  BarChart3, 
-  Users, 
+import {
+  Globe,
+  Smartphone,
+  BarChart3,
+  Users,
   Zap,
   CheckCircle,
   ArrowRight,
@@ -70,6 +70,12 @@ interface Service {
     description: string;
     keywords: string[];
   };
+  subServices?: {
+    id: string;
+    title: string;
+    description: string;
+    icon: React.ReactNode;
+  }[];
 }
 
 const services: Service[] = [
@@ -96,6 +102,20 @@ const services: Service[] = [
     technologies: ['React', 'Next.js', 'React Native', 'Node.js', 'TypeScript', 'Tailwind CSS', 'MongoDB', 'PostgreSQL', 'AWS', 'Vercel'],
     color: 'from-blue-500 to-blue-600',
     bgColor: 'bg-blue-50',
+    subServices: [
+      {
+        id: 'web-development',
+        title: 'Web Development',
+        description: 'Custom, high-performance websites and web applications built with Next.js and React.',
+        icon: <Globe className="w-8 h-8" />
+      },
+      {
+        id: 'mobile-app-development',
+        title: 'Mobile App Development',
+        description: 'Native and cross-platform mobile apps for iOS and Android using React Native.',
+        icon: <Smartphone className="w-8 h-8" />
+      }
+    ],
     pricing: {
       basic: {
         name: 'Starter',
@@ -184,6 +204,200 @@ const services: Service[] = [
       title: 'Web & Mobile Development Services Kenya | BitWorks Kenya',
       description: 'Professional web and mobile app development services in Kenya. Custom websites, mobile apps, M-Pesa integration, and e-commerce solutions. Get a free quote today!',
       keywords: ['web development Kenya', 'mobile app development Kenya', 'M-Pesa integration', 'e-commerce Kenya', 'website design Nairobi', 'React development Kenya']
+    }
+  },
+  {
+    id: 'web-development',
+    title: 'Web Development',
+    description: 'Create impactful, responsive websites and web applications tailored to your business needs.',
+    longDescription: 'Our web development service focuses on building fast, secure, and SEO-friendly websites using the latest technologies like Next.js and React. Whether you need a corporate website, an e-commerce platform, or a custom web application, we deliver solutions that drive growth and user engagement.',
+    icon: <Globe className="w-12 h-12" />,
+    features: [
+      'Custom React/Next.js Development',
+      'Responsive & Mobile-First Design',
+      'SEO Optimization & Performance Tuning',
+      'E-commerce & M-Pesa Integration',
+      'CMS Development (Sanity, Strapi)',
+      'API Integration & Development',
+      'Progressive Web Apps (PWA)',
+      'Website Maintenance & Support'
+    ],
+    technologies: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
+    color: 'from-cyan-500 to-blue-500',
+    bgColor: 'bg-cyan-50',
+    pricing: {
+      basic: {
+        name: 'Business Website',
+        price: 'KSh 80,000',
+        features: [
+          '5-page custom design',
+          'Mobile responsive',
+          'Contact form',
+          'Basic SEO',
+          '1 month support'
+        ]
+      },
+      professional: {
+        name: 'E-commerce / App',
+        price: 'KSh 180,000',
+        features: [
+          'Online store / Web App',
+          'Payment integration (M-Pesa)',
+          'Admin dashboard',
+          'Advanced SEO',
+          '3 months support'
+        ],
+        popular: true
+      },
+      enterprise: {
+        name: 'Custom Platform',
+        price: 'Custom',
+        features: [
+          'Complex web platform',
+          'Custom APIs',
+          'Scalable architecture',
+          'Advanced security',
+          'Priority support'
+        ]
+      }
+    },
+    process: [
+      {
+        step: '01',
+        title: 'Planning & Design',
+        description: 'We map out the user journey and design high-fidelity mockups.',
+        icon: <Target className="w-8 h-8" />
+      },
+      {
+        step: '02',
+        title: 'Development',
+        description: 'We code your website using modern frameworks for speed and security.',
+        icon: <Code className="w-8 h-8" />
+      },
+      {
+        step: '03',
+        title: 'Testing & Launch',
+        description: 'Thorough testing across devices before going live.',
+        icon: <CheckCircle className="w-8 h-8" />
+      },
+      {
+        step: '04',
+        title: 'Growth',
+        description: 'Ongoing support and optimization for better results.',
+        icon: <TrendingUp className="w-8 h-8" />
+      }
+    ],
+    faqs: [
+      {
+        question: 'Do you use templates?',
+        answer: 'No, we build custom websites tailored to your specific brand and requirements using code for better performance and flexibility.'
+      },
+      {
+        question: 'Is hosting included?',
+        answer: 'We can help you set up hosting on platforms like Vercel or local providers, but hosting fees are typically separate.'
+      }
+    ],
+    seo: {
+      title: 'Web Development Services Kenya | Custom Websites | BitWorks Kenya',
+      description: 'Expert web development in Kenya. Custom websites, e-commerce stores, and web applications built with React and Next.js.',
+      keywords: ['web design Kenya', 'website development Nairobi', 'custom websites Kenya', 'React developers Kenya']
+    }
+  },
+  {
+    id: 'mobile-app-development',
+    title: 'Mobile App Development',
+    description: 'Launch high-quality iOS and Android apps that users love.',
+    longDescription: 'We specialize in building cross-platform mobile applications using React Native. This allows us to deliver native-like performance for both iOS and Android from a single codebase, reducing development time and cost while maintaining high quality.',
+    icon: <Smartphone className="w-12 h-12" />,
+    features: [
+      'iOS & Android Apps (React Native)',
+      'App Store & Play Store Deployment',
+      'Push Notifications',
+      'Offline Functionality',
+      'Maps & Location Services',
+      'Camera & Hardware Integration',
+      'In-App Purchases',
+      'User Authentication'
+    ],
+    technologies: ['React Native', 'Expo', 'Firebase', 'Redux', 'TypeScript', 'Node.js'],
+    color: 'from-indigo-500 to-purple-600',
+    bgColor: 'bg-indigo-50',
+    pricing: {
+      basic: {
+        name: 'MVP App',
+        price: 'KSh 250,000',
+        features: [
+          'Core features only',
+          'iOS & Android',
+          'Basic UI/UX',
+          'Firebase backend',
+          '2 months support'
+        ]
+      },
+      professional: {
+        name: 'Pro App',
+        price: 'KSh 500,000',
+        features: [
+          'Full feature set',
+          'Custom UI/UX design',
+          'Advanced backend',
+          'Push notifications',
+          '6 months support'
+        ],
+        popular: true
+      },
+      enterprise: {
+        name: 'Enterprise Solution',
+        price: 'Custom',
+        features: [
+          'Complex ecosystem',
+          'Custom integrations',
+          'High security',
+          'Dedicated team',
+          'SLA support'
+        ]
+      }
+    },
+    process: [
+      {
+        step: '01',
+        title: 'App Strategy',
+        description: 'Defining core features, user flow, and technical architecture.',
+        icon: <Target className="w-8 h-8" />
+      },
+      {
+        step: '02',
+        title: 'UI/UX Design',
+        description: 'Creating intuitive and engaging mobile interfaces.',
+        icon: <Zap className="w-8 h-8" />
+      },
+      {
+        step: '03',
+        title: 'App Development',
+        description: 'Building the app with React Native for peak performance.',
+        icon: <Code className="w-8 h-8" />
+      },
+      {
+        step: '04',
+        title: 'Store Launch',
+        description: 'Handling submission and approval on Apple App Store and Google Play.',
+        icon: <Shield className="w-8 h-8" />
+      }
+    ],
+    faqs: [
+      {
+        question: 'Does the price include both iOS and Android?',
+        answer: 'Yes! Since we use React Native, we build for both platforms simultaneously, saving you time and money.'
+      },
+      {
+        question: 'Who owns the code?',
+        answer: 'You have full ownership of the source code and intellectual property once the project is paid for.'
+      }
+    ],
+    seo: {
+      title: 'Mobile App Development Kenya | iOS Android Apps | BitWorks Kenya',
+      description: 'Top-rated mobile app development in Kenya. Native iOS and Android apps built with React Native. Get your app idea built today.',
+      keywords: ['mobile apps Kenya', 'android app development Nairobi', 'iOS developers Kenya', 'React Native Kenya']
     }
   },
   {
@@ -685,7 +899,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ServicePageProps) {
   const { slug } = await params;
   const service = services.find(s => s.id === slug);
-  
+
   if (!service) {
     return {
       title: 'Service Not Found | BitWorks Kenya',
