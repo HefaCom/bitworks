@@ -23,7 +23,7 @@ const testimonials: Testimonial[] = [
     role: 'Founder & CEO',
     content: 'BitWorks transformed our manual appointment system into a seamless digital platform. Our patient processing time improved by 40% and missed appointments dropped by 60%. The M-Pesa integration was flawless.',
     rating: 5,
-    avatar: 'SW',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200&h=200',
     project: 'Medical Booking System'
   },
   {
@@ -33,7 +33,7 @@ const testimonials: Testimonial[] = [
     role: 'Operations Director',
     content: 'The data analytics dashboard they built gives us real-time insights into our supply chain. We can now predict demand patterns and optimize our inventory. Revenue increased by 35% in just 6 months.',
     rating: 5,
-    avatar: 'JM',
+    avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200&h=200',
     project: 'Supply Chain Analytics'
   },
   {
@@ -43,7 +43,7 @@ const testimonials: Testimonial[] = [
     role: 'Marketing Manager',
     content: 'Their influencer campaign management system streamlined our entire process. From discovery to payment, everything is automated. We\'ve managed 200+ campaigns with 90% efficiency improvement.',
     rating: 5,
-    avatar: 'GA',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200&h=200',
     project: 'Influencer Management Platform'
   },
   {
@@ -53,7 +53,7 @@ const testimonials: Testimonial[] = [
     role: 'CTO',
     content: 'The mobile app they developed for our fintech solution is robust and scalable. The security features and user experience are top-notch. We\'ve processed over 1M transactions without issues.',
     rating: 5,
-    avatar: 'DK',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200&h=200',
     project: 'Mobile Banking App'
   },
   {
@@ -63,7 +63,7 @@ const testimonials: Testimonial[] = [
     role: 'Business Owner',
     content: 'BitWorks helped us automate our entire e-commerce workflow. From inventory management to customer support, everything runs smoothly. Our sales increased by 150% in the first year.',
     rating: 5,
-    avatar: 'MN',
+    avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e16fd3c?auto=format&fit=crop&q=80&w=200&h=200',
     project: 'E-commerce Automation'
   }
 ];
@@ -157,8 +157,12 @@ export default function Testimonials() {
 
                   {/* Author */}
                   <div className="flex items-center justify-center space-x-4">
-                    <div className="w-16 h-16 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white font-bold text-lg">
-                      {testimonials[currentIndex].avatar}
+                    <div className="w-16 h-16 bg-gray-200 rounded-full overflow-hidden border-2 border-[#0047AB]/20">
+                      <img
+                        src={testimonials[currentIndex].avatar}
+                        alt={testimonials[currentIndex].name}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                     <div className="text-left">
                       <div className="font-bold text-[#1C1C1C] text-lg">
@@ -202,8 +206,8 @@ export default function Testimonials() {
                 key={index}
                 onClick={() => goToTestimonial(index)}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${index === currentIndex
-                    ? 'bg-[#0047AB] scale-125'
-                    : 'bg-gray-300 hover:bg-gray-400'
+                  ? 'bg-[#0047AB] scale-125'
+                  : 'bg-gray-300 hover:bg-gray-400'
                   }`}
               />
             ))}

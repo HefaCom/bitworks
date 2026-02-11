@@ -143,7 +143,7 @@ export default function Services() {
             transition={{ delay: 0.1 }}
             className="text-xl text-gray-600 leading-relaxed"
           >
-            Comprehensive tech services designed to accelerate your growth in Kenya's competitive market.
+            Comprehensive tech services designed to accelerate your growth in the world's dynamic competitive market.
           </motion.p>
         </div>
 

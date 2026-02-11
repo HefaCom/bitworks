@@ -95,9 +95,13 @@ export default function Hero() {
               className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mx-auto lg:mx-0"
             >
               <div className="flex -space-x-2">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className={`w-5 h-5 rounded-full border border-[#0A0F1C] bg-gray-600 flex items-center justify-center text-[8px] text-white font-bold`}>
-                    {i === 3 ? '+' : ''}
+                {[
+                  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100",
+                  "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=100&h=100",
+                  "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&q=80&w=100&h=100"
+                ].map((src, i) => (
+                  <div key={i} className="w-5 h-5 rounded-full border border-[#0A0F1C] bg-gray-600 overflow-hidden">
+                    <img src={src} alt="User Avatar" className="w-full h-full object-cover" />
                   </div>
                 ))}
               </div>
@@ -187,9 +191,12 @@ export default function Hero() {
                 animate={isHydrated ? floatAnimation as any : {}}
               >
                 <div className="relative">
-                  <div className="w-12 h-12 bg-gray-700 rounded-full overflow-hidden border-2 border-white/10">
-                    {/* Placeholder Avatar */}
-                    <Users className="w-full h-full p-2 text-gray-400" />
+                  <div className="w-12 h-12 bg-gray-800 rounded-full overflow-hidden border-2 border-white/10">
+                    <img
+                      src="https://static.vecteezy.com/system/resources/previews/069/098/452/non_2x/change-system-multi-color-concept-icon-active-transitional-stage-lewin-change-management-model-business-development-round-shape-line-illustration-abstract-idea-graphic-design-easy-to-use-vector.jpg?auto=format&fit=crop&q=80&w=100&h=100"
+                      alt="Bitworks professional web & application development agency"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#00C896] rounded-full border-2 border-[#0A0F1C]"></div>
                 </div>

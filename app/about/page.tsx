@@ -47,7 +47,7 @@ const teamMembers = [
     name: 'Hezron Okoko',
     role: 'Founder & CEO',
     bio: 'Full-stack developer with 8+ years experience in building scalable web & Mobile applications. Passionate about using technology, AI and data science to solve real-world problems in Kenya.',
-    image: 'HO',
+    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200&h=200',
     social: {
       twitter: 'https://x.com/_hezron__',
       linkedin: 'https://www.linkedin.com/in/hezron-okoko',
@@ -59,7 +59,7 @@ const teamMembers = [
     name: 'Sarah Wanjiku',
     role: 'Lead Designer',
     bio: 'UI/UX designer with a keen eye for creating intuitive and beautiful digital experiences. Specializes in mobile-first design and user research.',
-    image: 'SW',
+    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200&h=200',
     social: {
       linkedin: '#',
       twitter: '#',
@@ -71,7 +71,7 @@ const teamMembers = [
     name: 'David Kimani',
     role: 'Data Scientist',
     bio: 'Machine learning engineer with expertise in predictive analytics and business intelligence. Helps businesses make data-driven decisions.',
-    image: 'DK',
+    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200&h=200',
     social: {
       linkedin: '#',
       twitter: '#',
@@ -83,7 +83,7 @@ const teamMembers = [
     name: 'Grace Akinyi',
     role: 'Mobile Developer',
     bio: 'Mobile app specialist with experience in both iOS and Android development. Focuses on creating performant and user-friendly mobile experiences.',
-    image: 'GA',
+    image: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=200&h=200',
     social: {
       linkedin: '#',
       twitter: '#',
@@ -603,8 +603,12 @@ export default function AboutPage() {
                   variants={fadeInUp}
                   className="bg-white rounded-2xl p-6 text-center hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2"
                 >
-                  <div className="w-20 h-20 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">
-                    {member.image}
+                  <div className="w-20 h-20 bg-gray-200 rounded-full overflow-hidden mx-auto mb-4 border-2 border-[#0047AB]/20">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
 
                   <h3 className="text-xl font-bold text-[#1C1C1C] mb-2">
