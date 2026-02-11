@@ -142,9 +142,15 @@ const services = [
             'Custom automation solutions',
             'CRM integrations',
             'Email marketing automation',
-            'Inventory management'
+            'Inventory management',
+            'Data synchronization',
+            'Custom webhooks',
+            'Zapier alternatives',
+            'Business process automation',
+            'Custom automation solutions',
+            'AI-powered automation & n8n',
         ],
-        technologies: ['n8n', 'Python', 'Zapier', 'Webhooks', 'REST APIs', 'GraphQL', 'Docker'],
+        technologies: ['Python', 'Zapier', 'Webhooks', 'REST APIs', 'GraphQL', 'Docker', 'AWS Lambda', 'Node.js', 'PostgreSQL', 'n8n', 'AI', 'Aws Lambda', 'LLMs', 'LangChain', 'LangGraph'],
         color: 'from-orange-500 to-orange-600',
         bgColor: 'bg-orange-50',
         mvpPackage: {
