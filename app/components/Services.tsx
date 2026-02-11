@@ -24,6 +24,7 @@ interface Service {
   examples: string[];
   color: string;
   gradient: string;
+  landingSlug: string;
 }
 
 const services: Service[] = [
@@ -46,7 +47,8 @@ const services: Service[] = [
       'Custom web applications'
     ],
     color: 'bg-blue-500',
-    gradient: 'from-[#0047AB] to-[#00C896]'
+    gradient: 'from-[#0047AB] to-[#00C896]',
+    landingSlug: 'web-mobile-development'
   },
   {
     id: 'data-analytics',
@@ -67,7 +69,8 @@ const services: Service[] = [
       'Inventory optimization'
     ],
     color: 'bg-emerald-500',
-    gradient: 'from-[#059669] to-[#34D399]'
+    gradient: 'from-[#059669] to-[#34D399]',
+    landingSlug: 'data-analytics-ai'
   },
   {
     id: 'influencer-systems',
@@ -88,7 +91,8 @@ const services: Service[] = [
       'Content management'
     ],
     color: 'bg-purple-500',
-    gradient: 'from-[#7C3AED] to-[#C084FC]'
+    gradient: 'from-[#7C3AED] to-[#C084FC]',
+    landingSlug: 'influencer-campaign-systems'
   },
   {
     id: 'automation',
@@ -109,7 +113,8 @@ const services: Service[] = [
       'Customer support bots'
     ],
     color: 'bg-orange-500',
-    gradient: 'from-[#EA580C] to-[#FB923C]'
+    gradient: 'from-[#EA580C] to-[#FB923C]',
+    landingSlug: 'automation-integration'
   }
 ];
 
@@ -156,32 +161,33 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group cursor-pointer"
-              onClick={() => setSelectedService(service)}
+              className="group"
             >
-              <div className="bg-white rounded-3xl p-8 h-full shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 hover:border-gray-200 relative overflow-hidden">
+              <Link href={`/${service.landingSlug}`} className="block h-full">
+                <div className="bg-white rounded-3xl p-8 h-full shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 hover:border-gray-200 relative overflow-hidden">
 
-                {/* Hover Gradient Overlay */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
+                  {/* Hover Gradient Overlay */}
+                  <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`}></div>
 
-                {/* Icon */}
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center text-white mb-8 shadow-lg group-hover:scale-110 transition-transform duration-500`}>
-                  {service.icon}
+                  {/* Icon */}
+                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center text-white mb-8 shadow-lg group-hover:scale-110 transition-transform duration-500`}>
+                    {service.icon}
+                  </div>
+
+                  <h3 className="text-xl font-bold text-[#1C1C1C] mb-4 group-hover:text-[#0047AB] transition-colors duration-300">
+                    {service.title}
+                  </h3>
+
+                  <p className="text-gray-600 mb-8 leading-relaxed text-sm">
+                    {service.description}
+                  </p>
+
+                  <div className="flex items-center text-[#0047AB] font-bold text-sm mt-auto group-hover:translate-x-2 transition-transform duration-300">
+                    <span>Learn More</span>
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </div>
                 </div>
-
-                <h3 className="text-xl font-bold text-[#1C1C1C] mb-4 group-hover:text-[#0047AB] transition-colors duration-300">
-                  {service.title}
-                </h3>
-
-                <p className="text-gray-600 mb-8 leading-relaxed text-sm">
-                  {service.description}
-                </p>
-
-                <div className="flex items-center text-[#0047AB] font-bold text-sm mt-auto group-hover:translate-x-2 transition-transform duration-300">
-                  <span>Explore Service</span>
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </div>
-              </div>
+              </Link>
             </motion.div>
           ))}
         </div>
@@ -260,14 +266,14 @@ export default function Services() {
                   </div>
 
                   <div className="flex gap-4">
-                    <Link href="/contact" className="flex-1">
+                    <Link href={`/${selectedService.landingSlug}`} className="flex-1">
                       <button className="w-full bg-[#0047AB] text-white py-4 rounded-xl font-bold hover:bg-[#003A8A] transition-colors shadow-lg hover:shadow-xl hover:-translate-y-0.5 transform duration-200">
-                        Get Started
+                        View Full Details
                       </button>
                     </Link>
-                    <Link href="/portfolio" className="flex-1">
+                    <Link href="/contact" className="flex-1">
                       <button className="w-full bg-white text-[#1C1C1C] border border-gray-200 py-4 rounded-xl font-bold hover:bg-gray-50 transition-colors">
-                        View Work
+                        Get a Quote
                       </button>
                     </Link>
                   </div>

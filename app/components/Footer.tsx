@@ -42,11 +42,12 @@ export default function Footer() {
   };
 
   const services = [
-    { name: 'Web Development', icon: <Globe className="w-4 h-4" />, href: '/services/web-mobile-development' },
-    { name: 'Mobile Apps', icon: <Smartphone className="w-4 h-4" />, href: '/services/web-mobile-development' },
-    { name: 'Data Analytics', icon: <BarChart3 className="w-4 h-4" />, href: '/services/data-analytics-ai' },
-    { name: 'Influencer Systems', icon: <Users className="w-4 h-4" />, href: '/services/influencer-campaign-systems' },
-    { name: 'SEO & Digital Marketing', icon: <Search className="w-4 h-4" />, href: '/services/seo-optimization' }
+    { name: 'Web Development', icon: <Globe className="w-4 h-4" />, href: '/web-development' },
+    { name: 'Mobile Apps', icon: <Smartphone className="w-4 h-4" />, href: '/mobile-app-development' },
+    { name: 'Data Analytics & AI', icon: <BarChart3 className="w-4 h-4" />, href: '/data-analytics-ai' },
+    { name: 'Influencer Systems', icon: <Users className="w-4 h-4" />, href: '/influencer-campaign-systems' },
+    { name: 'Automation', icon: <Search className="w-4 h-4" />, href: '/automation-integration' },
+    { name: 'SEO & Digital Marketing', icon: <Search className="w-4 h-4" />, href: '/seo-optimization' },
   ];
 
   const quickLinks = [

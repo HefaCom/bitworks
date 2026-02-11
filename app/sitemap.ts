@@ -1,8 +1,10 @@
 import { MetadataRoute } from 'next'
+import { services } from './data/services'
+import { cities } from './data/cities'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://bitworkske.com'
-  
+
   // Static pages
   const staticPages = [
     {
@@ -43,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
-  // Service pages
+  // Existing service pages (under /services/)
   const servicePages = [
     'web-mobile-development',
     'data-analytics-ai',
@@ -55,6 +57,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }))
+
+  // Root-level SEO landing pages (e.g. /web-development, /automation-integration)
+  const landingPages = services.map((service) => ({
+    url: `${baseUrl}/${service.id}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.9,
+  }))
+
+  // City-specific landing pages (e.g. /web-development/nairobi)
+  const cityPages: MetadataRoute.Sitemap = []
+  for (const service of services) {
+    for (const city of cities) {
+      cityPages.push({
+        url: `${baseUrl}/${service.id}/${city.slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+      })
+    }
+  }
 
   // Blog post pages
   const blogPages = [
@@ -68,5 +91,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...staticPages, ...servicePages, ...blogPages]
+  return [...staticPages, ...servicePages, ...landingPages, ...cityPages, ...blogPages]
 }

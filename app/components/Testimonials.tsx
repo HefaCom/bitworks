@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
+import Link from 'next/link';
 
 interface Testimonial {
   id: number;
@@ -225,13 +226,15 @@ export default function Testimonials() {
           <p className="text-gray-600 text-lg mb-6">
             Ready to join our success stories?
           </p>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-[#0047AB] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#003A8A] transition-colors shadow-lg"
-          >
-            Start Your Success Story
-          </motion.button>
+          <Link href="/contact">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-[#0047AB] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#003A8A] transition-colors shadow-lg"
+            >
+              Start Your Success Story
+            </motion.button>
+          </Link>
         </motion.div>
       </div>
     </section>
