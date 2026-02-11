@@ -25,7 +25,7 @@ const values = [
   {
     icon: <Target className="w-8 h-8" />,
     title: 'Mission',
-    description: 'To empower Kenyan businesses with cutting-edge digital solutions that drive growth, innovation, and sustainable success in the digital economy.',
+    description: 'To empower Startups & businesses with cutting-edge digital solutions that drive growth, innovation, and sustainable success in the digital economy.',
     color: 'from-blue-500 to-blue-600'
   },
   {
@@ -53,7 +53,7 @@ const teamMembers = [
       linkedin: 'https://www.linkedin.com/in/hezron-okoko',
       github: 'https://github.com/HefaCom'
     },
-    expertise: ['React', 'Node.js', 'Python', 'AWS']
+    expertise: ['React', 'Node.js', 'Python', 'AWS', 'AI & ML', 'Data Science', 'Databases', 'Cloud Computing', 'PHP']
   },
   {
     name: 'Sarah Wanjiku',
@@ -97,7 +97,7 @@ const timeline = [
   {
     year: '2020',
     title: 'Company Founded',
-    description: 'Started BitWorks Kenya with a vision to transform how Kenyan businesses approach digital technology.',
+    description: 'Started BitWorks with a vision to transform how Kenyan businesses approach digital technology.',
     icon: <Award className="w-6 h-6" />
   },
   {
@@ -193,10 +193,10 @@ export default function AboutPage() {
                 className="space-y-6 sm:space-y-8 text-center lg:text-left"
               >
                 <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight px-4 sm:px-0 text-white">
-                  About <span className="text-[#FFD700]">BitWorks Kenya</span>
+                  About <span className="text-[#FFD700]">BitWorks</span>
                 </h1>
                 <p className="text-lg sm:text-xl text-white/90 leading-relaxed px-4 sm:px-0 max-w-xl mx-auto lg:mx-0 font-light">
-                  We're a passionate team of developers, designers, and data scientists dedicated to transforming Kenyan businesses through innovative digital solutions.
+                  We're a passionate team of developers, designers, and data scientists dedicated to transforming and scaling businesses through innovative digital solutions.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start px-4 sm:px-0">
                   <Link
@@ -448,7 +448,7 @@ export default function AboutPage() {
                 Our Story
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Founded in 2020, BitWorks Kenya emerged from a simple belief: technology should solve real problems and create opportunities for growth.
+                Founded in 2020, BitWorks emerged from a simple belief: technology should solve real problems and create opportunities for growth.
               </p>
             </motion.div>
 

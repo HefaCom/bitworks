@@ -1,7 +1,7 @@
 # 🚀 Startup Agency Website Specification — Kenya Digital Solutions
 
 ## 🏢 Project Overview
-This document defines the full design, content, and technical blueprint for the official website of **[BitWorks Kenya]**, a web, mobile app, and data science agency helping Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.
+This document defines the full design, content, and technical blueprint for the official website of **[BitWorks]**, a web, mobile app, and data science agency helping Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.
 
 The site will serve as the **central hub** for lead generation, service showcase, and brand positioning — aiming to convert visitors into demo requests and booked consultations within 30 days.
 
@@ -28,7 +28,7 @@ The site will serve as the **central hub** for lead generation, service showcase
 ## 💡 Brand Identity
 | Element | Description |
 |----------|--------------|
-| **Brand Name** | [BitWorks Kenya] |
+| **Brand Name** | [BitWorks] |
 | **Tagline** | “Turning Ideas into Digital Reality” |
 | **Tone** | Professional, innovative, approachable |
 | **Primary Colors** | Royal Blue `#0047AB`, White `#FFFFFF`, Charcoal `#1C1C1C` |

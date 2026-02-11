@@ -13,16 +13,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     if (!project) {
         return {
-            title: 'Project Not Found | BitWorks Kenya',
+            title: 'Project Not Found | BitWorks',
             description: 'The requested project could not be found.',
         };
     }
 
     return {
-        title: `${project.title} | BitWorks Kenya Portfolio`,
+        title: `${project.title} | BitWorks Portfolio`,
         description: project.description,
         openGraph: {
-            title: `${project.title} | BitWorks Kenya Portfolio`,
+            title: `${project.title} | BitWorks Portfolio`,
             description: project.description,
             type: 'website',
             images: [
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
         twitter: {
             card: 'summary_large_image',
-            title: `${project.title} | BitWorks Kenya Portfolio`,
+            title: `${project.title} | BitWorks Portfolio`,
             description: project.description,
             images: [project.image],
         },

@@ -92,7 +92,7 @@ export default function Navigation() {
     { name: 'Services', href: '/services' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'About', href: '/about' },
-    { name: 'Blog', href: '/blog' },
+    // { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
   ];
 
@@ -109,13 +109,13 @@ export default function Navigation() {
               <div className="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 bg-[#00C896]/30 rounded-full animate-ping"></div>
               <Image
                 src="/images/branding/logo-full-transparent.png"
-                alt="BitWorks Kenya"
+                alt="BitWorks"
                 fill
                 className="object-contain object-left animate-pulse"
                 priority
 
               />
-              {/* <span className="text-xl font-bold text-[#1C1C1C]">BitWorks Kenya</span> */}
+              {/* <span className="text-xl font-bold text-[#1C1C1C]">BitWorks</span> */}
             </div>
           </Link>
 

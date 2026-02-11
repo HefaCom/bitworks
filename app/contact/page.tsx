@@ -42,7 +42,7 @@ const contactInfo = [
   {
     icon: <Clock className="w-6 h-6" />,
     title: 'Hours',
-    details: 'Mon - Fri: 8AM - 6PM',
+    details: 'Sun - Fri: 6AM - 9PM',
     description: 'EAT (East Africa Time)',
     action: '#'
   }
@@ -690,7 +690,7 @@ export default function ContactPage() {
                   <h3 className="text-xl font-bold mb-4">
                     Response Time
                   </h3>
-                  <div className="space-y-3">
+                  <div className="space-y-3 sm:flex sm:flex-col-3 sm:gap-4">
                     <div className="flex items-center space-x-3">
                       <Clock className="w-5 h-5" />
                       <div>

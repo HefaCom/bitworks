@@ -148,7 +148,7 @@ export default function Features() {
           >
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0047AB]/5 text-[#0047AB] text-xs font-bold uppercase tracking-widest mb-6 border border-[#0047AB]/10">
               <span className="w-2 h-2 rounded-full bg-[#0047AB] animate-pulse"></span>
-              Why BitWorks Kenya
+              Why BitWorks
             </span>
             <h2 className="text-4xl lg:text-5xl font-bold text-[#1C1C1C] mb-6 leading-tight">
               Engineered for Growth, <br className="hidden sm:block" />

@@ -1,6 +1,6 @@
-# 🚀 BitWorks Kenya - Digital Solutions Agency Website
+# 🚀 BitWorks - Digital Solutions Agency Website
 
-A modern, responsive website for BitWorks Kenya, a web, mobile app, and data science agency helping Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.
+A modern, responsive website for BitWorks, a web, mobile app, and data science agency helping Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.
 
 ## 🌟 Features
 
@@ -186,7 +186,7 @@ The website is fully responsive with breakpoints:
 
 ## 📄 License
 
-This project is proprietary to BitWorks Kenya. All rights reserved.
+This project is proprietary to BitWorks. All rights reserved.
 
 ## 🙏 Acknowledgments
 
@@ -197,6 +197,6 @@ This project is proprietary to BitWorks Kenya. All rights reserved.
 
 ---
 
-**Built with ❤️ by BitWorks Kenya**
+**Built with ❤️ by BitWorks**
 
 *Turning Ideas into Digital Reality*

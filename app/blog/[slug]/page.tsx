@@ -148,7 +148,7 @@ const blogPosts: BlogPost[] = [
     image: '/api/placeholder/800/400',
     featured: true,
     seo: {
-      title: 'Future of E-commerce in Kenya: Trends & Opportunities 2024 | BitWorks Kenya',
+      title: 'Future of E-commerce in Kenya: Trends & Opportunities 2024 | BitWorks',
       description: 'Discover the latest e-commerce trends in Kenya including mobile commerce, social selling, AI personalization, and growth opportunities for online businesses.',
       keywords: ['e-commerce Kenya', 'online retail trends', 'mobile commerce Kenya', 'M-Pesa integration', 'digital transformation Kenya', 'e-commerce opportunities']
     },
@@ -342,7 +342,7 @@ app.post('/callback', (req, res) => {
     image: '/api/placeholder/800/400',
     featured: true,
     seo: {
-      title: 'M-Pesa Integration Guide for Developers | Complete API Tutorial | BitWorks Kenya',
+      title: 'M-Pesa Integration Guide for Developers | Complete API Tutorial | BitWorks',
       description: 'Complete guide to M-Pesa integration for developers. Learn STK Push, C2B, B2C APIs with code examples, security best practices, and production deployment tips.',
       keywords: ['M-Pesa integration', 'payment API Kenya', 'mobile money integration', 'STK Push tutorial', 'M-Pesa developer guide', 'payment gateway Kenya']
     },
@@ -535,7 +535,7 @@ app.post('/callback', (req, res) => {
       <p>If you need help implementing data analytics for your small business, consider:</p>
       <ul>
         <li>Hiring a data analyst consultant</li>
-        <li>Using analytics services from companies like BitWorks Kenya</li>
+        <li>Using analytics services from companies like BitWorks</li>
         <li>Taking online courses on business analytics</li>
         <li>Joining local business groups focused on digital transformation</li>
       </ul>
@@ -561,7 +561,7 @@ app.post('/callback', (req, res) => {
     image: '/api/placeholder/800/400',
     featured: false,
     seo: {
-      title: 'Data Analytics for Small Businesses Kenya | Complete Guide 2024 | BitWorks Kenya',
+      title: 'Data Analytics for Small Businesses Kenya | Complete Guide 2024 | BitWorks',
       description: 'Learn how small businesses in Kenya can use data analytics to make better decisions, improve operations, and drive growth. Free tools, best practices, and ROI tips.',
       keywords: ['data analytics Kenya', 'small business analytics', 'business intelligence Kenya', 'data-driven decisions', 'analytics tools Kenya', 'business growth']
     },
@@ -608,7 +608,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
   if (!post) {
     return {
-      title: 'Blog Post Not Found | BitWorks Kenya',
+      title: 'Blog Post Not Found | BitWorks',
       description: 'The requested blog post could not be found.',
     };
   }
@@ -623,7 +623,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       description: post.seo.description,
       type: 'article',
       locale: 'en_KE',
-      siteName: 'BitWorks Kenya',
+      siteName: 'BitWorks',
       publishedTime: post.date,
       authors: [post.author.name],
       tags: post.tags,

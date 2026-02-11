@@ -16,12 +16,12 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "BitWorks Kenya - Turning Ideas into Digital Reality",
+  title: "BitWorks - Turning Ideas into Digital Reality",
   description: "Web, mobile app, and data science agency helping Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.",
   keywords: "web developers Kenya, M-Pesa website integration, app developers Nairobi, data analytics Kenya, AI automation Kenya, startup MVP Kenya",
-  authors: [{ name: "BitWorks Kenya" }],
+  authors: [{ name: "BitWorks" }],
   openGraph: {
-    title: "BitWorks Kenya - Digital Solutions for Kenyan Businesses",
+    title: "BitWorks - Digital Solutions for Kenyan Businesses",
     description: "Professional web development, mobile apps, and data analytics services in Kenya",
     type: "website",
     locale: "en_KE",

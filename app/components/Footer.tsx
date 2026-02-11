@@ -53,7 +53,7 @@ export default function Footer() {
     { name: 'About Us', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Portfolio', href: '/portfolio' },
-    { name: 'Blog', href: '/blog' },
+    // { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' }
   ];
 
@@ -81,7 +81,7 @@ export default function Footer() {
               <div className="relative w-40 h-20">
                 <Image
                   src="/images/branding/logo-full-transparent.png"
-                  alt="BitWorks Kenya"
+                  alt="BitWorks"
                   fill
                   className="object-contain object-left"
                 />
@@ -189,7 +189,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-gray-400 text-sm">
               © 2021 - {" "}{new Date().getFullYear()}{" "}
-              BitWorks Kenya. All rights reserved.
+              BitWorks. All rights reserved.
             </div>
 
             <div className="flex space-x-6 text-sm">

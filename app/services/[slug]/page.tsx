@@ -201,7 +201,7 @@ const services: Service[] = [
       }
     ],
     seo: {
-      title: 'Web & Mobile Development Services Kenya | BitWorks Kenya',
+      title: 'Web & Mobile Development Services Kenya | BitWorks',
       description: 'Professional web and mobile app development services in Kenya. Custom websites, mobile apps, M-Pesa integration, and e-commerce solutions. Get a free quote today!',
       keywords: ['web development Kenya', 'mobile app development Kenya', 'M-Pesa integration', 'e-commerce Kenya', 'website design Nairobi', 'React development Kenya']
     }
@@ -298,7 +298,7 @@ const services: Service[] = [
       }
     ],
     seo: {
-      title: 'Web Development Services Kenya | Custom Websites | BitWorks Kenya',
+      title: 'Web Development Services Kenya | Custom Websites | BitWorks',
       description: 'Expert web development in Kenya. Custom websites, e-commerce stores, and web applications built with React and Next.js.',
       keywords: ['web design Kenya', 'website development Nairobi', 'custom websites Kenya', 'React developers Kenya']
     }
@@ -395,7 +395,7 @@ const services: Service[] = [
       }
     ],
     seo: {
-      title: 'Mobile App Development Kenya | iOS Android Apps | BitWorks Kenya',
+      title: 'Mobile App Development Kenya | iOS Android Apps | BitWorks',
       description: 'Top-rated mobile app development in Kenya. Native iOS and Android apps built with React Native. Get your app idea built today.',
       keywords: ['mobile apps Kenya', 'android app development Nairobi', 'iOS developers Kenya', 'React Native Kenya']
     }
@@ -508,7 +508,7 @@ const services: Service[] = [
       }
     ],
     seo: {
-      title: 'Data Analytics & AI Services Kenya | Business Intelligence | BitWorks Kenya',
+      title: 'Data Analytics & AI Services Kenya | Business Intelligence | BitWorks',
       description: 'Transform your business with data analytics and AI solutions in Kenya. Custom dashboards, predictive analytics, machine learning, and business intelligence services.',
       keywords: ['data analytics Kenya', 'business intelligence Kenya', 'AI services Kenya', 'machine learning Kenya', 'predictive analytics', 'data visualization Kenya']
     }
@@ -621,7 +621,7 @@ const services: Service[] = [
       }
     ],
     seo: {
-      title: 'Influencer Campaign Management Platform Kenya | BitWorks Kenya',
+      title: 'Influencer Campaign Management Platform Kenya | BitWorks',
       description: 'Professional influencer marketing platform in Kenya. Manage campaigns, track performance, process payments, and scale your influencer marketing efforts.',
       keywords: ['influencer marketing Kenya', 'campaign management platform', 'influencer platform Kenya', 'social media marketing', 'influencer payments Kenya']
     }
@@ -732,7 +732,7 @@ const services: Service[] = [
       }
     ],
     seo: {
-      title: 'Business Automation & Integration Services Kenya | BitWorks Kenya',
+      title: 'Business Automation & Integration Services Kenya | BitWorks',
       description: 'Automate your business processes and integrate tools in Kenya. Workflow automation, API development, CRM integration, and custom automation solutions.',
       keywords: ['business automation Kenya', 'workflow automation', 'API integration Kenya', 'CRM integration', 'business process automation', 'Zapier alternative Kenya']
     }
@@ -858,7 +858,7 @@ const services: Service[] = [
       }
     ],
     seo: {
-      title: 'SEO & Digital Marketing Services Kenya | Search Engine Optimization | BitWorks Kenya',
+      title: 'SEO & Digital Marketing Services Kenya | Search Engine Optimization | BitWorks',
       description: 'Professional SEO and digital marketing services in Kenya. Boost your online visibility, drive qualified traffic, and grow your business with our proven SEO strategies.',
       keywords: ['SEO services Kenya', 'digital marketing Kenya', 'search engine optimization', 'local SEO Kenya', 'content marketing Kenya', 'Google Analytics Kenya']
     }
@@ -902,7 +902,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
 
   if (!service) {
     return {
-      title: 'Service Not Found | BitWorks Kenya',
+      title: 'Service Not Found | BitWorks',
       description: 'The requested service could not be found.',
     };
   }
@@ -916,7 +916,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
       description: service.seo.description,
       type: 'website',
       locale: 'en_KE',
-      siteName: 'BitWorks Kenya',
+      siteName: 'BitWorks',
     },
     twitter: {
       card: 'summary_large_image',
