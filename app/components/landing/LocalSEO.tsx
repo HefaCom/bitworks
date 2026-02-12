@@ -30,13 +30,13 @@ export default function LocalSEO({ serviceSlug, serviceTitle, nearMeKeywords }: 
                 >
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0047AB]/5 border border-[#0047AB]/10 mb-6">
                         <MapPin className="w-4 h-4 text-[#0047AB]" />
-                        <span className="text-sm font-bold text-[#0047AB] tracking-wide">Serving All of Kenya</span>
+                        <span className="text-sm font-bold text-[#0047AB] tracking-wide">Serving All of Kenya and abroad</span>
                     </div>
                     <h2 className="text-3xl md:text-4xl font-bold text-[#1C1C1C] mb-4">
                         {serviceTitle} Near Me — Across Kenya
                     </h2>
                     <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                        Based in Nairobi, we serve businesses across Kenya with professional {serviceTitle.toLowerCase()} services — remotely and on-site.
+                        Based in Nairobi, we serve businesses across Kenya and abroad with professional {serviceTitle.toLowerCase()} services — remotely and on-site.
                     </p>
                 </motion.div>
 

@@ -13,11 +13,17 @@ const stats = [
 
 const recentActivities = [
     { city: 'Nairobi', action: 'requested a quote', timeAgo: '3 min ago' },
-    { city: 'Mombasa', action: 'started a project', timeAgo: '12 min ago' },
-    { city: 'Kisumu', action: 'booked a consultation', timeAgo: '28 min ago' },
-    { city: 'Nakuru', action: 'requested a quote', timeAgo: '41 min ago' },
-    { city: 'Eldoret', action: 'started a project', timeAgo: '1 hr ago' },
-    { city: 'Thika', action: 'requested a demo', timeAgo: '2 hrs ago' },
+    { city: 'Johannesburg', action: 'started a project', timeAgo: '7 min ago' },
+    { city: 'Cairo', action: 'booked a consultation', timeAgo: '12 min ago' },
+    { city: 'Kampala', action: 'requested a quote', timeAgo: '18 min ago' },
+    { city: 'Riyadh', action: 'started a project', timeAgo: '24 min ago' },
+    { city: 'Casablanca', action: 'booked a consultation', timeAgo: '31 min ago' },
+    { city: 'Cape Town', action: 'requested a demo', timeAgo: '38 min ago' },
+    { city: 'Mombasa', action: 'started a project', timeAgo: '45 min ago' },
+    { city: 'Mogadishu', action: 'requested a quote', timeAgo: '52 min ago' },
+    { city: 'Jeddah', action: 'booked a consultation', timeAgo: '1 hr ago' },
+    { city: 'Marrakesh', action: 'started a project', timeAgo: '1 hr ago' },
+    { city: 'Durban', action: 'requested a demo', timeAgo: '2 hrs ago' },
 ];
 
 interface SocialProofBarProps {
