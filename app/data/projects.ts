@@ -40,7 +40,7 @@ export const projects: Project[] = [
         category: 'FinTech',
         description: 'Comprehensive mobile banking and management solution for SACCOs',
         longDescription: 'A modern, full-featured mobile application designed to digitize operations for Startup SACCOs. The platform streamlines member onboarding, loan management, savings tracking, and administrative workflows, replacing manual paper-based processes with a secure, automated digital system.',
-        image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800',
+        image: '/images/penta-o sacco mobile app.svg',
         technologies: ['React Native', 'Expo SDK 54', 'Firebase', 'NativeWind (Tailwind CSS)', 'TypeScript', 'Zustand'],
         features: [
             'Role-Based Access Control (Super Admin, Admin, Member, Staff)',
@@ -72,7 +72,7 @@ export const projects: Project[] = [
         category: 'Healthcare',
         description: 'Online medical booking system with M-Pesa integration and SMS alerts',
         longDescription: 'A comprehensive healthcare platform that digitized appointment scheduling for a growing medical practice in Nairobi. The system includes patient management, automated reminders, and seamless payment processing.',
-        image: 'https://images.unsplash.com/photo-1576091160550-217359f51f8c?auto=format&fit=crop&q=80&w=800',
+        image: 'https://www.mediconsulteg.com/img/carousel-2.jpg',
         technologies: ['React', 'Node.js', 'MongoDB', 'M-Pesa API', 'Twilio SMS', 'Firebase'],
         features: [
             'Online appointment booking',
@@ -165,7 +165,7 @@ export const projects: Project[] = [
         category: 'FinTech',
         description: 'Secure mobile banking application with biometric authentication',
         longDescription: 'A robust mobile banking solution that enables secure financial transactions with advanced security features and seamless user experience.',
-        image: 'https://images.unsplash.com/photo-1556742044-3c52d6e881ee?auto=format&fit=crop&q=80&w=800',
+        image: 'https://d1tzxux72fvryy.cloudfront.net/M87920126cb176d6696b42d7c0cba37a91714978424766/preview/M87920126cb176d6696b42d7c0cba37a91714978424766.png',
         technologies: ['React Native', 'Node.js', 'PostgreSQL', 'Biometric Auth', 'Encryption', 'AWS'],
         features: [
             'Biometric authentication',
