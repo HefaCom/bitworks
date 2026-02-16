@@ -635,7 +635,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       creator: `@${post.author.social.twitter.split('/').pop()}`,
     },
     alternates: {
-      canonical: `https://bitworkske.com/blog/${post.slug}`,
+      canonical: `https://www.bitworkske.com/blog/${post.slug}`,
     },
   };
 }

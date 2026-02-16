@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
             type: 'website',
             locale: 'en_KE',
             siteName: 'BitWorks',
-            url: `https://bitworkske.com/${service.id}`,
+            url: `https://www.bitworkske.com/${service.id}`,
         },
         twitter: {
             card: 'summary_large_image',
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
             description: service.seo.description,
         },
         alternates: {
-            canonical: `https://bitworkske.com/${service.id}`,
+            canonical: `https://www.bitworkske.com/${service.id}`,
         },
     };
 }

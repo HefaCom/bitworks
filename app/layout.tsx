@@ -16,6 +16,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.bitworkske.com'),
   title: "BitWorks - Turning Ideas into Digital Reality",
   description: "Web, mobile app, and data science agency helping Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.",
   keywords: "web developers Kenya, M-Pesa website integration, app developers Nairobi, data analytics Kenya, AI automation Kenya, startup MVP Kenya",

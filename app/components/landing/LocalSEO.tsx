@@ -33,7 +33,7 @@ export default function LocalSEO({ serviceSlug, serviceTitle, nearMeKeywords }: 
                         <span className="text-sm font-bold text-[#0047AB] tracking-wide">Serving All of Kenya and abroad</span>
                     </div>
                     <h2 className="text-3xl md:text-4xl font-bold text-[#1C1C1C] mb-4">
-                        {serviceTitle} Near Me — Across Kenya
+                        {serviceTitle} Near Me — Across Kenya and abroad
                     </h2>
                     <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                         Based in Nairobi, we serve businesses across Kenya and abroad with professional {serviceTitle.toLowerCase()} services — remotely and on-site.

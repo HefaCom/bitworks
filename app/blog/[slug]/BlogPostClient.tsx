@@ -317,7 +317,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                   <h3 className="font-bold text-[#1C1C1C] mb-4">Share this article</h3>
                   <div className="flex space-x-3">
                     <a
-                      href={`https://www.facebook.com/sharer/sharer.php?u=https://bitworkske.com/blog/${post.slug}`}
+                      href={`https://www.facebook.com/sharer/sharer.php?u=https://www.bitworkske.com/blog/${post.slug}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors"
@@ -325,7 +325,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                       <Facebook className="w-5 h-5" />
                     </a>
                     <a
-                      href={`https://twitter.com/intent/tweet?url=https://bitworkske.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`}
+                      href={`https://twitter.com/intent/tweet?url=https://www.bitworkske.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-blue-400 text-white rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors"
@@ -333,7 +333,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                       <Twitter className="w-5 h-5" />
                     </a>
                     <a
-                      href={`https://www.linkedin.com/sharing/share-offsite/?url=https://bitworkske.com/blog/${post.slug}`}
+                      href={`https://www.linkedin.com/sharing/share-offsite/?url=https://www.bitworkske.com/blog/${post.slug}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-blue-700 text-white rounded-full flex items-center justify-center hover:bg-blue-800 transition-colors"
@@ -341,7 +341,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                       <Linkedin className="w-5 h-5" />
                     </a>
                     <a
-                      href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`Check out this article: https://bitworkske.com/blog/${post.slug}`)}`}
+                      href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`Check out this article: https://www.bitworkske.com/blog/${post.slug}`)}`}
                       className="w-10 h-10 bg-gray-600 text-white rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors"
                     >
                       <Mail className="w-5 h-5" />

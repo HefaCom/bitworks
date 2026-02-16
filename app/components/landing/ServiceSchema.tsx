@@ -7,7 +7,7 @@ interface ServiceSchemaProps {
 }
 
 export default function ServiceSchema({ service, cityName }: ServiceSchemaProps) {
-    const baseUrl = 'https://bitworkske.com';
+    const baseUrl = 'https://www.bitworkske.com';
     const serviceUrl = cityName
         ? `${baseUrl}/${service.id}/${cityName.toLowerCase()}`
         : `${baseUrl}/${service.id}`;

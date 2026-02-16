@@ -26,7 +26,7 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
             '@type': 'ListItem',
             position: index + 1,
             name: item.label,
-            ...(item.href ? { item: `https://bitworkske.com${item.href}` } : {}),
+            ...(item.href ? { item: `https://www.bitworkske.com${item.href}` } : {}),
         })),
     };
 

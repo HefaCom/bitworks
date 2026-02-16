@@ -3,7 +3,7 @@ import { services } from './data/services'
 import { cities } from './data/cities'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://bitworkske.com'
+  const baseUrl = 'https://www.bitworkske.com'
 
   // Static pages
   const staticPages = [

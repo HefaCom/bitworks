@@ -53,10 +53,21 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     }
 
     const cityContent = service.cityContent[city];
-    const title = `${service.title} in ${cityData.name}, Kenya | BitWorks`;
+    const country = cityData.country;
+    const title = `${service.title} in ${cityData.name}, ${country} | BitWorks`;
     const description = cityContent
         ? `${cityContent.intro} Professional ${service.title.toLowerCase()} services in ${cityData.name}. Get a free quote today.`
-        : `Professional ${service.title.toLowerCase()} services in ${cityData.name}, Kenya. Local expertise, world-class results. Contact BitWorks today.`;
+        : `Professional ${service.title.toLowerCase()} services in ${cityData.name}, ${country}. Local expertise, world-class results. Contact BitWorks today.`;
+
+    const localeMap: Record<string, string> = {
+        'Kenya': 'en_KE',
+        'Uganda': 'en_UG',
+        'Somalia': 'so_SO',
+        'South Africa': 'en_ZA',
+        'Egypt': 'ar_EG',
+        'Morocco': 'fr_MA',
+        'Saudi Arabia': 'ar_SA',
+    };
 
     return {
         title,
@@ -65,15 +76,15 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
             ...service.seo.keywords,
             `${service.title.toLowerCase()} ${cityData.name}`,
             `${service.title.toLowerCase()} near me ${cityData.name}`,
-            `${service.title.toLowerCase()} ${cityData.name} Kenya`,
+            `${service.title.toLowerCase()} ${cityData.name} ${country}`,
         ].join(', '),
         openGraph: {
             title,
             description,
             type: 'website',
-            locale: 'en_KE',
+            locale: localeMap[country] || 'en_KE',
             siteName: 'BitWorks',
-            url: `https://bitworkske.com/${service.id}/${cityData.slug}`,
+            url: `https://www.bitworkske.com/${service.id}/${cityData.slug}`,
         },
         twitter: {
             card: 'summary_large_image',
@@ -81,7 +92,7 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
             description,
         },
         alternates: {
-            canonical: `https://bitworkske.com/${service.id}/${cityData.slug}`,
+            canonical: `https://www.bitworkske.com/${service.id}/${cityData.slug}`,
         },
     };
 }

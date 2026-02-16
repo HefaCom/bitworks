@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/private/', '/admin/'],
     },
-    sitemap: 'https://bitworkske.com/sitemap.xml',
+    sitemap: 'https://www.bitworkske.com/sitemap.xml',
   }
 }

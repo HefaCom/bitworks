@@ -926,7 +926,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
       description: service.seo.description,
     },
     alternates: {
-      canonical: `https://bitworkske.com/services/${service.id}`,
+      canonical: `https://www.bitworkske.com/services/${service.id}`,
     },
   };
 }

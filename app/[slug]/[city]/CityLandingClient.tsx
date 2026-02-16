@@ -28,7 +28,27 @@ import type { City } from '../../data/cities';
 import Breadcrumbs from '../../components/landing/Breadcrumbs';
 import PainPoints from '../../components/landing/PainPoints';
 import RelatedServices from '../../components/landing/RelatedServices';
+import { isKenyanCountry, convertPriceToUSD, convertSavingsToUSD } from '../../utils/currency';
 import SocialProofBar from '../../components/landing/SocialProofBar';
+
+const countryAdjectives: Record<string, string> = {
+    'Kenya': 'Kenyan',
+    'Uganda': 'Ugandan',
+    'Somalia': 'Somali',
+    'South Africa': 'South African',
+    'Egypt': 'Egyptian',
+    'Morocco': 'Moroccan',
+    'Saudi Arabia': 'Saudi',
+};
+
+/** Replace hardcoded "Kenyan" references with the correct country adjective */
+function localiseText(text: string, country: string): string {
+    const adj = countryAdjectives[country];
+    if (!adj || adj === 'Kenyan') return text;
+    return text
+        .replace(/\bKenyan\b/g, adj)
+        .replace(/\bKenya\b/g, country);
+}
 
 interface CityLandingClientProps {
     service: Service;
@@ -63,14 +83,14 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                     >
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8">
                             <MapPin className="w-4 h-4" />
-                            <span className="text-sm font-semibold tracking-wide">{city.name}, Kenya</span>
+                            <span className="text-sm font-semibold tracking-wide">{city.name}, {city.country}</span>
                         </div>
                         <div className="mb-6">{service.icon}</div>
                         <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
                             {cityContent?.headline || `${service.title} in ${city.name}`}
                         </h1>
                         <p className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed">
-                            {cityContent?.intro || service.description}
+                            {cityContent?.intro || localiseText(service.description, city.country)}
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <Link
@@ -134,7 +154,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                         Why {city.name} Businesses Choose BitWorks
                                     </h2>
                                     <p className="text-lg text-gray-600 leading-relaxed mb-6">
-                                        {service.longDescription}
+                                        {localiseText(service.longDescription, city.country)}
                                     </p>
                                     <div className="p-6 bg-[#0047AB]/5 rounded-2xl border border-[#0047AB]/10">
                                         <div className="flex items-start gap-3">
@@ -206,7 +226,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                 className="flex items-start gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm"
                             >
                                 <CheckCircle className="w-5 h-5 text-[#00C896] mt-0.5 flex-shrink-0" />
-                                <span className="text-gray-700 font-medium">{feature}</span>
+                                <span className="text-gray-700 font-medium">{localiseText(feature, city.country)}</span>
                             </motion.div>
                         ))}
                     </div>
@@ -268,6 +288,9 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[service.pricing.basic, service.pricing.professional, service.pricing.enterprise].map((plan, index) => {
                             const isProfessional = index === 1 && service.pricing.professional.popular;
+                            const isKenya = isKenyanCountry(city.country);
+                            const fmt = (p: string) => isKenya ? p : convertPriceToUSD(p);
+                            const fmtSave = (s: string) => isKenya ? s : convertSavingsToUSD(s);
                             const anchoredValues = ['KSh 350,000', 'KSh 600,000', ''];
                             const savings = ['Save KSh 50,000+', 'Save KSh 150,000+', ''];
                             const showAnchor = plan.price !== 'Custom' && anchoredValues[index];
@@ -296,17 +319,17 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                     <div className="mb-6">
                                         {showAnchor && (
                                             <span className={`text-lg line-through ${isProfessional ? 'text-white/50' : 'text-gray-400'} mr-2`}>
-                                                {anchoredValues[index]}
+                                                {fmt(anchoredValues[index])}
                                             </span>
                                         )}
                                         <span className={`text-3xl font-bold ${isProfessional ? 'text-white' : 'text-[#0047AB]'}`}>
-                                            {plan.price}
+                                            {fmt(plan.price)}
                                         </span>
                                         {plan.price !== 'Custom' && <span className={`text-sm font-normal ${isProfessional ? 'text-white/70' : 'text-gray-400'}`}>/project</span>}
                                         {showAnchor && (
                                             <div className="mt-1">
                                                 <span className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full ${isProfessional ? 'bg-[#FFD700]/20 text-[#FFD700]' : 'bg-green-50 text-green-600'}`}>
-                                                    <TrendingUp className="w-3 h-3" /> {savings[index]}
+                                                    <TrendingUp className="w-3 h-3" /> {fmtSave(savings[index])}
                                                 </span>
                                             </div>
                                         )}
@@ -422,7 +445,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                         transition={{ duration: 0.3 }}
                                         className="px-6 pb-6"
                                     >
-                                        <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                                        <p className="text-gray-600 leading-relaxed">{localiseText(faq.answer, city.country)}</p>
                                     </motion.div>
                                 )}
                             </motion.div>
