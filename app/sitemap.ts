@@ -79,6 +79,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  // SEO service-region landing pages
+  const seoLandingPages = [
+    'professional-web-developers-in-kenya',
+    'professional-web-developers-in-nairobi',
+    'professional-mobile-app-developers-in-kenya',
+    'professional-mobile-app-developers-in-nairobi',
+    'professional-data-analytics-ai-experts-in-kenya',
+    'professional-data-analytics-ai-experts-in-nairobi',
+    'professional-influencer-marketing-agencies-in-kenya',
+    'professional-influencer-marketing-agencies-in-nairobi',
+    'professional-business-automation-experts-in-kenya',
+    'professional-business-automation-experts-in-nairobi',
+    'professional-seo-digital-marketing-experts-in-kenya',
+    'professional-seo-digital-marketing-experts-in-nairobi',
+  ].map((slug) => ({
+    url: `${baseUrl}/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.9,
+  }))
+
   // Blog post pages
   const blogPages = [
     'future-ecommerce-kenya-trends-opportunities',
@@ -91,5 +112,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...staticPages, ...servicePages, ...landingPages, ...cityPages, ...blogPages]
+  return [...staticPages, ...servicePages, ...landingPages, ...cityPages, ...seoLandingPages, ...blogPages]
 }
