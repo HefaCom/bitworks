@@ -36,6 +36,13 @@ export interface SEOLandingPageData {
     }[];
     proofStat?: string;
 
+    /* ── Pricing ── */
+    pricing: {
+        basic: { name: string; price: string; features: string[] };
+        professional: { name: string; price: string; features: string[]; popular: boolean };
+        enterprise: { name: string; price: string; features: string[] };
+    };
+
     /* ── Long-Tail Keyword Sections ── */
     longTailSections: {
         heading: string;

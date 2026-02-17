@@ -52,6 +52,26 @@ export const data: SEOLandingPageData = {
     ],
     proofStat: '"Our Nairobi online orders tripled within 60 days of the new site" — FreshMart Kenya',
 
+    /* ── Pricing ── */
+    pricing: {
+        basic: {
+            name: 'Starter',
+            price: 'KSh 150,000',
+            features: ['5-page responsive website', 'Mobile optimization', 'Basic SEO setup', 'Contact form integration', '3 months support'],
+        },
+        professional: {
+            name: 'Professional',
+            price: 'KSh 350,000',
+            features: ['10-page responsive website', 'Mobile app (iOS/Android)', 'M-Pesa integration', 'Advanced SEO optimization', 'Admin dashboard', '6 months support', 'Performance optimization'],
+            popular: true,
+        },
+        enterprise: {
+            name: 'Enterprise',
+            price: 'Custom',
+            features: ['Unlimited pages', 'Custom mobile app', 'Multiple payment integrations', 'Advanced analytics', 'Custom features', '12 months support', 'Dedicated project manager'],
+        },
+    },
+
     longTailSections: [
         {
             heading: 'Website Development for Nairobi Startups & Small Businesses',

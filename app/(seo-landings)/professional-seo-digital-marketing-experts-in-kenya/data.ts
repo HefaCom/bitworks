@@ -52,6 +52,26 @@ export const data: SEOLandingPageData = {
     ],
     proofStat: '"We went from page 5 to position #1 on Google in 90 days" — Kenyan Service Business',
 
+    /* ── Pricing ── */
+    pricing: {
+        basic: {
+            name: 'SEO Starter',
+            price: 'KSh 120,000',
+            features: ['SEO audit & strategy', 'On-page optimization', 'Google My Business setup', 'Monthly ranking reports', '3 months management'],
+        },
+        professional: {
+            name: 'Professional',
+            price: 'KSh 300,000',
+            features: ['Full SEO + PPC management', 'Content marketing strategy', 'Social media management', 'Link building campaign', 'Conversion optimization', 'Weekly analytics', '6 months management'],
+            popular: true,
+        },
+        enterprise: {
+            name: 'Enterprise',
+            price: 'Custom',
+            features: ['Omnichannel digital strategy', 'Dedicated marketing team', 'Video & content production', 'Advanced A/B testing', 'Marketing automation', '12 months management', 'Quarterly strategy reviews'],
+        },
+    },
+
     longTailSections: [
         {
             heading: 'Local SEO Services for Kenyan Businesses',

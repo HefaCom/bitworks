@@ -52,6 +52,26 @@ export const data: SEOLandingPageData = {
     ],
     proofStat: '"Our data-driven insights increased sales conversion by 45% in the first quarter" — Enterprise Client',
 
+    /* ── Pricing ── */
+    pricing: {
+        basic: {
+            name: 'Insights Starter',
+            price: 'KSh 200,000',
+            features: ['Data audit & assessment', 'Basic dashboard setup', 'Up to 3 data sources', 'Monthly reporting', '3 months support'],
+        },
+        professional: {
+            name: 'Professional',
+            price: 'KSh 450,000',
+            features: ['Custom AI/ML models', 'Advanced dashboards', 'Up to 10 data sources', 'Predictive analytics', 'Real-time insights', 'Team training', '6 months support'],
+            popular: true,
+        },
+        enterprise: {
+            name: 'Enterprise',
+            price: 'Custom',
+            features: ['Full data infrastructure', 'Custom AI solutions', 'Unlimited data sources', 'Dedicated data engineer', 'SLA guarantees', '12 months support', '24/7 monitoring'],
+        },
+    },
+
     longTailSections: [
         {
             heading: 'Business Intelligence Dashboards for Kenyan Enterprises',

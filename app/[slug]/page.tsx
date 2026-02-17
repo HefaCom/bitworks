@@ -156,4 +156,3 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
         description: 'The requested service could not be found.',
     };
 }
-

@@ -52,6 +52,26 @@ export const data: SEOLandingPageData = {
     ],
     proofStat: '"Our Nairobi influencer campaigns now generate 4x ROI consistently" — FMCG Brand',
 
+    /* ── Pricing ── */
+    pricing: {
+        basic: {
+            name: 'Starter Campaign',
+            price: 'KSh 150,000',
+            features: ['3 micro-influencers', '1 social platform', 'Campaign strategy', 'Content approval', 'Performance report'],
+        },
+        professional: {
+            name: 'Professional',
+            price: 'KSh 350,000',
+            features: ['8 influencers (micro + macro)', 'Multi-platform campaign', 'Content creation support', 'Real-time analytics dashboard', 'A/B testing', 'Monthly reporting', '3 months management'],
+            popular: true,
+        },
+        enterprise: {
+            name: 'Enterprise',
+            price: 'Custom',
+            features: ['15+ influencers', 'Celebrity partnerships', 'Full creative direction', 'Video production', 'Cross-platform strategy', 'Dedicated account manager', '6 months management'],
+        },
+    },
+
     longTailSections: [
         {
             heading: 'Influencer Campaign Management Platforms for Nairobi Agencies & Brands',

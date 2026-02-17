@@ -52,6 +52,26 @@ export const data: SEOLandingPageData = {
     ],
     proofStat: '"10,000 Nairobi downloads in 30 days" — SwiftDeliveries, launched with Bitworks',
 
+    /* ── Pricing ── */
+    pricing: {
+        basic: {
+            name: 'Starter App',
+            price: 'KSh 250,000',
+            features: ['Single platform (iOS or Android)', 'Up to 5 screens', 'Basic UI/UX design', 'Push notifications', '3 months support'],
+        },
+        professional: {
+            name: 'Professional',
+            price: 'KSh 500,000',
+            features: ['Cross-platform (iOS + Android)', 'Up to 15 screens', 'Custom UI/UX design', 'M-Pesa integration', 'Admin dashboard', 'Analytics & reporting', '6 months support'],
+            popular: true,
+        },
+        enterprise: {
+            name: 'Enterprise',
+            price: 'Custom',
+            features: ['Unlimited screens', 'Custom backend API', 'Multiple payment gateways', 'Real-time features', 'CI/CD pipeline', '12 months support', 'Dedicated project manager'],
+        },
+    },
+
     longTailSections: [
         {
             heading: 'Mobile App Development for Nairobi Startups & Entrepreneurs',

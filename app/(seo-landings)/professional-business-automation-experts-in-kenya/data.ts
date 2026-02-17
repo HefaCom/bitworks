@@ -52,6 +52,26 @@ export const data: SEOLandingPageData = {
     ],
     proofStat: '"Automation saved us 120 hours per month and KSh 500K in operational costs" — Kenyan SME',
 
+    /* ── Pricing ── */
+    pricing: {
+        basic: {
+            name: 'Automation Starter',
+            price: 'KSh 180,000',
+            features: ['Process audit & mapping', 'Up to 3 workflows automated', 'M-Pesa payment automation', 'Basic CRM setup', '3 months support'],
+        },
+        professional: {
+            name: 'Professional',
+            price: 'KSh 400,000',
+            features: ['Full business process overhaul', 'Up to 10 workflows automated', 'Custom CRM integration', 'Automated reporting', 'Staff training', 'API integrations', '6 months support'],
+            popular: true,
+        },
+        enterprise: {
+            name: 'Enterprise',
+            price: 'Custom',
+            features: ['End-to-end digital transformation', 'Unlimited workflows', 'ERP integration', 'Custom AI automation', 'Dedicated support team', '12 months support', 'SLA guarantees'],
+        },
+    },
+
     longTailSections: [
         {
             heading: 'M-Pesa Payment Automation for Kenyan Businesses',
