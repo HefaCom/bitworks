@@ -303,7 +303,7 @@ export default function PortfolioPage() {
                         <div className={`absolute inset-0 bg-gradient-to-br ${project.color} mix-blend-overlay opacity-60 group-hover:opacity-0 transition-all duration-500 z-10`}></div>
 
                         <Image
-                          src={project.image}
+                          src={project.images[0]}
                           alt={project.title}
                           fill
                           className="object-cover group-hover:scale-105 transition-transform duration-700"

@@ -113,7 +113,7 @@ export default function ProjectDetailClient() {
                                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 transform rotate-1 hover:rotate-0 transition-transform duration-500 bg-gray-900 group">
                                     <div className="aspect-[4/3] relative">
                                         <Image
-                                            src={project.image}
+                                            src={project.images[0]}
                                             alt={project.title}
                                             fill
                                             priority
@@ -219,6 +219,28 @@ export default function ProjectDetailClient() {
                                     ))}
                                 </div>
                             </motion.section>
+
+                            {/* Image Gallery */}
+                            {project.images.length > 1 && (
+                                <motion.section variants={stagger} initial="initial" whileInView="animate" viewport={{ once: true }}>
+                                    <h2 className="text-3xl font-bold text-[#1C1C1C] mb-8 flex items-center">
+                                        Project Gallery
+                                    </h2>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                        {project.images.slice(1).map((img, i) => (
+                                            <motion.div key={i} variants={fadeIn} className="relative rounded-2xl overflow-hidden shadow-md aspect-video group bg-gray-100">
+                                                <Image
+                                                    src={img}
+                                                    alt={`${project.title} gallery image ${i + 1}`}
+                                                    fill
+                                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                                    sizes="(min-width: 1024px) 50vw, 100vw"
+                                                />
+                                            </motion.div>
+                                        ))}
+                                    </div>
+                                </motion.section>
+                            )}
 
                             {/* Impact/Results */}
                             <motion.section variants={fadeIn} initial="initial" whileInView="animate" viewport={{ once: true }} className="bg-[#1C1C1C] rounded-3xl p-8 md:p-12 text-white relative overflow-hidden">

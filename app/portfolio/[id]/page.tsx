@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             type: 'website',
             images: [
                 {
-                    url: project.image,
+                    url: project.images[0],
                     width: 1200,
                     height: 630,
                     alt: project.title,
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             card: 'summary_large_image',
             title: `${project.title} | BitWorks Portfolio`,
             description: project.description,
-            images: [project.image],
+            images: [project.images[0]],
         },
     };
 }
