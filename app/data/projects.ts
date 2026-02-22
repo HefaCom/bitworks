@@ -38,7 +38,7 @@ export const projects: Project[] = [
     {
         id: 'haoswipe-real-estate',
         title: 'HaoSwipe: Elite Real Estate Platform',
-        category: 'PropTech',
+        category: 'Real Estate',
         description: 'A premium, highly interactive mobile application redefining luxury property discovery in Kenya.',
         longDescription: 'HaoSwipe was engineered to solve the disjointed and visually unappealing experience of hunting for high-end real estate in Nairobi. The platform replaces static, low-quality property listings with performant, bespoke cinematic motion tours built natively. It streamlines the entire user journey—from initial discovery to acquisition—by integrating social proof mechanisms (comments/likes), direct verified agent chats, and instant M-Pesa deposit payments, all within a highly stable, elite-branded environment.',
         images: [
