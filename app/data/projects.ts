@@ -45,7 +45,12 @@ export const projects: Project[] = [
             '/images/marketing-ui-spotlight.png',
             '/images/marketing-showcase.png',
             '/images/marketing-lifestyle.png',
-            '/images/marketing-banner.png'
+            '/images/marketing-banner.png',
+            '/images/haoswipe2.png',
+            '/images/haoswipe1.png',
+            '/images/haoswipe3.png',
+            '/images/haoswipe4.png',
+            '/images/haoswipe5.png'
         ],
         technologies: [
             'React Native',
