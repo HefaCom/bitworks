@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Open_Sans, Montserrat } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
+const openSans = Open_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-open-sans',
   display: 'swap',
 });
 
-const poppins = Poppins({
-  weight: ['400', '600', '700'],
+const montserrat = Montserrat({
+  weight: ['400', '600', '700', '800'],
   subsets: ['latin'],
-  variable: '--font-poppins',
+  variable: '--font-montserrat',
   display: 'swap',
 });
 
@@ -76,7 +76,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${poppins.variable} ${inter.variable} font-sans antialiased`}
+        className={`${montserrat.variable} ${openSans.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
         {children}
