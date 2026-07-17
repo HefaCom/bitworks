@@ -66,9 +66,7 @@ export default async function ProductPage({ params }: PageProps) {
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-gray-900 mt-20">
       <Navigation />
-      <main className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24">
-        <ProductDetailClient product={product} />
-      </main>
+      <ProductDetailClient product={product} />
       <Footer />
     </div>
   );
