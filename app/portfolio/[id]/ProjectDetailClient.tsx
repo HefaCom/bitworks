@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { projects } from '../../data/projects';
 import Navigation from '../../components/Navigation';
@@ -24,6 +25,29 @@ import { motion } from 'framer-motion';
 export default function ProjectDetailClient() {
     const { id } = useParams();
     const project = projects.find((p) => p.id === id);
+    const [backUrl, setBackUrl] = useState('/portfolio');
+
+    // Referrer tracking for breadcrumbs back url
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const referrer = document.referrer;
+            if (referrer) {
+                try {
+                    const refUrl = new URL(referrer);
+                    if (refUrl.origin === window.location.origin && refUrl.pathname !== window.location.pathname && refUrl.pathname.startsWith('/portfolio')) {
+                        sessionStorage.setItem('portfolio_project_referrer', refUrl.pathname + refUrl.search);
+                        setBackUrl(refUrl.pathname + refUrl.search);
+                        return;
+                    }
+                } catch (e) {}
+            }
+            
+            const savedReferrer = sessionStorage.getItem('portfolio_project_referrer');
+            if (savedReferrer) {
+                setBackUrl(savedReferrer);
+            }
+        }
+    }, []);
 
     if (!project) {
         return notFound();
@@ -56,7 +80,7 @@ export default function ProjectDetailClient() {
 
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                         <Link
-                            href="/portfolio"
+                            href={backUrl}
                             className="inline-flex items-center text-white/80 hover:text-white mb-8 transition-colors group"
                         >
                             <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />

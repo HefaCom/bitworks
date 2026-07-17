@@ -40,13 +40,36 @@ const parseProductImages = (imagesStr: string): string[] => {
 
 export default function ProductDetailClient({ product }: ProductDetailClientProps) {
   const router = useRouter();
+  const [backUrl, setBackUrl] = useState('/shop');
+
+  // Referrer tracking for breadcrumbs back url
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const referrer = document.referrer;
+      if (referrer) {
+        try {
+          const refUrl = new URL(referrer);
+          if (refUrl.origin === window.location.origin && refUrl.pathname !== window.location.pathname && refUrl.pathname.startsWith('/shop')) {
+            sessionStorage.setItem('shop_product_referrer', refUrl.pathname + refUrl.search);
+            setBackUrl(refUrl.pathname + refUrl.search);
+            return;
+          }
+        } catch (e) {}
+      }
+      
+      const savedReferrer = sessionStorage.getItem('shop_product_referrer');
+      if (savedReferrer) {
+        setBackUrl(savedReferrer);
+      }
+    }
+  }, []);
   
   if (!product) {
     return (
       <div className="text-center py-20 space-y-4">
         <h2 className="text-2xl font-bold text-gray-900">Product Node Not Found</h2>
         <p className="text-gray-500">The product you are looking for does not exist or has been archived.</p>
-        <Link href="/shop" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-500 font-bold text-sm">
+        <Link href={backUrl} className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-500 font-bold text-sm">
           <ChevronLeft className="w-4 h-4" /> Back to Shop
         </Link>
       </div>
@@ -147,7 +170,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
       <div className="absolute top-10 left-1/3 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-3xl pointer-events-none z-0"></div>
 
       {/* Back button */}
-      <Link href="/shop" className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-600 font-black uppercase tracking-wider transition-colors relative z-10">
+      <Link href={backUrl} className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-blue-600 font-black uppercase tracking-wider transition-colors relative z-10">
         <ChevronLeft className="w-3.5 h-3.5" />
         Back to Resource Hub
       </Link>

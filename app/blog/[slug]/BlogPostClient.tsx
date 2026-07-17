@@ -144,6 +144,29 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
   const [visibleCommentsCount, setVisibleCommentsCount] = useState(3);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [headings, setHeadings] = useState<{ id: string; text: string }[]>([]);
+  const [backUrl, setBackUrl] = useState('/blog');
+
+  // Referrer tracking for breadcrumbs back url
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const referrer = document.referrer;
+      if (referrer) {
+        try {
+          const refUrl = new URL(referrer);
+          if (refUrl.origin === window.location.origin && refUrl.pathname !== window.location.pathname && refUrl.pathname.startsWith('/blog')) {
+            sessionStorage.setItem('blog_post_referrer', refUrl.pathname + refUrl.search);
+            setBackUrl(refUrl.pathname + refUrl.search);
+            return;
+          }
+        } catch (e) {}
+      }
+      
+      const savedReferrer = sessionStorage.getItem('blog_post_referrer');
+      if (savedReferrer) {
+        setBackUrl(savedReferrer);
+      }
+    }
+  }, []);
 
   const toggleReplies = (commentId: number) => {
     setExpandedCommentIds(prev =>
@@ -356,7 +379,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
           >
             {/* Breadcrumb */}
             <nav className="mb-8">
-              <Link href="/blog" className="text-white/80 hover:text-white transition-colors flex items-center space-x-2 inline-flex bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+              <Link href={backUrl} className="text-white/80 hover:text-white transition-colors flex items-center space-x-2 inline-flex bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
                 <ChevronLeft className="w-4 h-4" />
                 <span className="text-sm font-medium">Back to Blog</span>
               </Link>
