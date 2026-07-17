@@ -36,6 +36,20 @@ export default function AdminRegisterPage() {
 
     try {
       await createUserWithEmailAndPassword(auth, email, password);
+      
+      // Trigger welcome and alert emails
+      try {
+        await fetch('/api/admin/register-email', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+      } catch (mailErr) {
+        console.error('Failed to trigger registration notification emails:', mailErr);
+      }
+
       setSuccess('Administrator node successfully created. Redirecting...');
       setTimeout(() => {
         router.push('/admin/dashboard');

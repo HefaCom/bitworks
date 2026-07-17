@@ -77,7 +77,7 @@ export const blogPosts: BlogPost[] = [
         category: 'Insights',
         categoryImage: categoryImages['Insights'],
         tags: ['E-commerce', 'Digital Trends', 'Analytics'],
-        image: '/api/placeholder/400/250',
+        image: 'https://placehold.co/400x250.png',
         accentColors: { top: '#0047AB', bottom: '#FF6B6B' },
         featured: true,
         seo: {
@@ -115,7 +115,7 @@ export const blogPosts: BlogPost[] = [
         category: 'Tips',
         categoryImage: categoryImages['Tips'],
         tags: ['Workplace', 'Culture', 'Mental Health'],
-        image: '/api/placeholder/400/250',
+        image: 'https://placehold.co/400x250.png',
         accentColors: { top: '#00C896', bottom: '#0047AB' },
         featured: true,
         seo: {
@@ -151,7 +151,7 @@ export const blogPosts: BlogPost[] = [
         category: 'Insight',
         categoryImage: categoryImages['Insight'],
         tags: ['Leadership', 'Security', 'Culture'],
-        image: '/api/placeholder/400/250',
+        image: 'https://placehold.co/400x250.png',
         accentColors: { top: '#FF6B6B', bottom: '#8A2BE2' },
         featured: false,
         seo: {
@@ -189,7 +189,7 @@ export const blogPosts: BlogPost[] = [
         category: 'Development',
         categoryImage: categoryImages['Development'],
         tags: ['Mobile-First', 'Web Design', 'UX'],
-        image: '/api/placeholder/400/250',
+        image: 'https://placehold.co/400x250.png',
         accentColors: { top: '#FF6B6B', bottom: '#FFD700' },
         featured: false,
         seo: {
@@ -227,7 +227,7 @@ export const blogPosts: BlogPost[] = [
         category: 'AI & ML',
         categoryImage: categoryImages['AI & ML'],
         tags: ['AI', 'Machine Learning', 'Automation'],
-        image: '/api/placeholder/400/250',
+        image: 'https://placehold.co/400x250.png',
         accentColors: { top: '#0047AB', bottom: '#00C896' },
         featured: false,
         seo: {
@@ -265,7 +265,7 @@ export const blogPosts: BlogPost[] = [
         category: 'Success Stories',
         categoryImage: categoryImages['Success Stories'],
         tags: ['Startups', 'Technology', 'Funding'],
-        image: '/api/placeholder/400/250',
+        image: 'https://placehold.co/400x250.png',
         accentColors: { top: '#FFD700', bottom: '#FF6B6B' },
         featured: false,
         seo: {

@@ -6,7 +6,7 @@
     {
       "binding": "DB",
       "database_name": "bitworks-db",
-      "database_id": "YOUR_D1_DATABASE_ID_HERE"
+      "database_id": "704c5f79-963e-45b2-a840-2d336abe650e"
     }
   ],
   "r2_buckets": [

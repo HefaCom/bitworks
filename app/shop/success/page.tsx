@@ -21,6 +21,40 @@ function SuccessPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const productId = searchParams.get('product_id') || '';
+  const reference = searchParams.get('reference') || searchParams.get('trxref') || '';
+
+  const [verifying, setVerifying] = useState(true);
+  const [verificationError, setVerificationError] = useState('');
+
+  useEffect(() => {
+    if (!reference) {
+      setVerifying(false);
+      return;
+    }
+
+    const verifyOrder = async () => {
+      try {
+        const res = await fetch('/api/order-verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ reference, productId })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Failed to verify transaction.');
+        }
+        setVerifying(false);
+      } catch (err: any) {
+        console.error('Order verification failed:', err);
+        setVerificationError(err.message || 'Error occurred during transaction validation.');
+        setVerifying(false);
+      }
+    };
+
+    verifyOrder();
+  }, [reference, productId]);
 
   const getProductDetails = () => {
     switch (productId) {
@@ -57,6 +91,35 @@ function SuccessPageContent() {
 
   const product = getProductDetails();
   const Icon = product.icon;
+
+  if (verifying) {
+    return (
+      <main className="max-w-xl mx-auto px-4 pt-16 pb-24 text-center space-y-8 animate-fade-in mt-20">
+        <div className="w-16 h-16 border-4 border-blue-500/20 border-t-4 border-t-blue-600 rounded-full animate-spin mx-auto"></div>
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">Reconciling Transaction</h1>
+          <p className="text-xs text-gray-500 mt-2">Please wait while we verify your purchase credentials and dispatch your assets...</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (verificationError) {
+    return (
+      <main className="max-w-xl mx-auto px-4 pt-16 pb-24 text-center space-y-8 animate-fade-in mt-20">
+        <div className="w-16 h-16 bg-red-50 text-red-500 border border-red-100 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">!</div>
+        <div>
+          <h1 className="text-xl font-bold text-gray-900">Verification Failure</h1>
+          <p className="text-xs text-red-500 mt-2">{verificationError}</p>
+        </div>
+        <div className="pt-4">
+          <Link href="/shop" className="text-xs font-bold text-blue-600 hover:underline">
+            Return to Shop
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="max-w-xl mx-auto px-4 pt-16 pb-24 text-center space-y-8 animate-fade-in mt-20">

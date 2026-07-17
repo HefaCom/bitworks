@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     const res = await runQuery(`
       INSERT INTO posts (title, slug, excerpt, content, author_name, date, read_time, category, image, featured, created_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `, [title, slug, excerpt || '', content, author_name || 'Admin', date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }), read_time || '5 min read', category || 'Insights', image || '/api/placeholder/400/250', isFeatured, created_at]);
+    `, [title, slug, excerpt || '', content, author_name || 'Admin', date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }), read_time || '5 min read', category || 'Insights', image || 'https://placehold.co/400x250.png', isFeatured, created_at]);
 
     if (!res.success) {
       return NextResponse.json({ success: false, error: res.error || 'Failed to create post' }, { status: 500 });

@@ -11,12 +11,17 @@ export async function GET(request: Request) {
     let leads: any[] = [];
     let orders: any[] = [];
 
-    if (type === 'all' || type === 'leads') {
+    if (type === 'all') {
+      const [leadsRes, ordersRes] = await Promise.all([
+        runQuery<any>('SELECT * FROM leads ORDER BY id DESC'),
+        runQuery<any>('SELECT * FROM orders ORDER BY id DESC')
+      ]);
+      leads = leadsRes.results;
+      orders = ordersRes.results;
+    } else if (type === 'leads') {
       const res = await runQuery('SELECT * FROM leads ORDER BY id DESC');
       leads = res.results;
-    }
-
-    if (type === 'all' || type === 'orders') {
+    } else if (type === 'orders') {
       const res = await runQuery('SELECT * FROM orders ORDER BY id DESC');
       orders = res.results;
     }

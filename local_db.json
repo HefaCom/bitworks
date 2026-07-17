@@ -1,0 +1,95 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "slug": "future-ecommerce-kenya-trends-opportunities",
+      "title": "The Future of E-commerce: Emerging Trends to Watch",
+      "excerpt": "Technological advancements, data analytics, and industry disruptions navigating the evolving landscape...",
+      "content": "<h2>Tracking Emerging Digital Trends</h2><p>The pace of technological advancement is accelerating rapidly. For businesses to thrive in the modern era, understanding these shifts is no longer optional—it's imperative.</p>",
+      "author_name": "John Mwangi",
+      "date": "October 18, 2026",
+      "read_time": "7 min read",
+      "category": "Insights",
+      "image": "https://placehold.co/400x250.png",
+      "featured": 1,
+      "created_at": "2026-07-16T10:00:00Z"
+    }
+  ],
+  "leads": [
+    {
+      "id": 1,
+      "name": "Karanja Njoroge",
+      "email": "karanja@njorogeholdings.co.ke",
+      "phone": "+254712345678",
+      "message": "I would like a custom e-commerce website with Lipa na M-Pesa integrated.",
+      "status": "new",
+      "created_at": "2026-07-16T12:00:00Z"
+    },
+    {
+      "id": 1784213326059,
+      "name": "Hezron Okoko",
+      "email": "okokohhezron254@gmail.com",
+      "phone": "0707615535",
+      "message": " GET /shop/success?product_id=mpesa-boilerplate&trxref=68aakmijp7&reference=68aakmijp7 200 in 1150ms\n ✓ Compiled in 1453ms (1425 modules)\nrestore API has not been used in project bitworks-ke before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/firestore.googleapis.com/overview?project=bitworks-ke then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\n[2026-07-16T14:27:41.566Z]  @firebase/firestore: Firestore (12.9.0): Could not reach Cloud Firestore backend. Connection failed 1 times. Most recent error: FirebaseError: [code=permission-denied]: 7 PERMISSION_DENIED: Cloud Firestore API has not been used in project bitworks-ke before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/firestore.googleapis.com/overview?project=bitworks-ke then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\nThis typically indicates that your device does not have a healthy Internet connection at the moment. The client will operate in offline mode until it is able to successfully connect to the backend.\n GET /api/admin/products 200 in 2744ms\n POST /shop 200 in 793ms\n GET /shop/success?product_id=sme-notion-os&trxref=zcz3uqthav&reference=zcz3uqthav 200 in 593ms\n\n",
+      "status": "2026-07-16T14:48:46.058Z"
+    },
+    {
+      "id": 1784214338310,
+      "name": "Hezron Okoko",
+      "email": "okokohhezron254@gmail.com",
+      "phone": "0707615535",
+      "message": " GET /shop/success?product_id=mpesa-boilerplate&trxref=68aakmijp7&reference=68aakmijp7 200 in 1150ms\n ✓ Compiled in 1453ms (1425 modules)\nrestore API has not been used in project bitworks-ke before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/firestore.googleapis.com/overview?project=bitworks-ke then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\n[2026-07-16T14:27:41.566Z]  @firebase/firestore: Firestore (12.9.0): Could not reach Cloud Firestore backend. Connection failed 1 times. Most recent error: FirebaseError: [code=permission-denied]: 7 PERMISSION_DENIED: Cloud Firestore API has not been used in project bitworks-ke before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/firestore.googleapis.com/overview?project=bitworks-ke then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\nThis typically indicates that your device does not have a healthy Internet connection at the moment. The client will operate in offline mode until it is able to successfully connect to the backend.\n GET /api/admin/products 200 in 2744ms\n POST /shop 200 in 793ms\n GET /shop/success?product_id=sme-notion-os&trxref=zcz3uqthav&reference=zcz3uqthav 200 in 593ms\n\n",
+      "status": "2026-07-16T15:05:38.208Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1784213813718,
+      "email": "okokohhezron254@gmail.com",
+      "amount": 1200,
+      "product_id": "local-seo-blueprint",
+      "reference": "eogfpcgjd5",
+      "status": "2026-07-16T14:56:53.718Z"
+    },
+    {
+      "id": 1784214153098,
+      "email": "toptutor0001@gmail.com",
+      "amount": 6400,
+      "product_id": "mpesa-boilerplate",
+      "reference": "ket6qzl9aj",
+      "status": "2026-07-16T15:02:32.846Z"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "M-Pesa API Integration Boilerplate",
+      "slug": "mpesa-boilerplate",
+      "price": 6400,
+      "description": "Clean, production-ready Next.js & React Native code to trigger STK Push payments, verify signatures, and receive webhooks.",
+      "file_url": "https://bitworkske.com/downloads/mpesa-boilerplate.zip",
+      "category": "Developer Kits",
+      "created_at": "2026-07-16T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Kenyan SME Growth OS (Notion Template)",
+      "slug": "sme-notion-os",
+      "price": 2500,
+      "description": "All-in-one Notion workspace tailored for local businesses, featuring Sales Ledger, KRA Tax Estimator, Invoicing, and Cashflow planner.",
+      "file_url": "https://notion.so/templates/sme-growth-os",
+      "category": "Business Templates",
+      "created_at": "2026-07-16T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Local SEO & Google Business Profile Blueprint",
+      "slug": "local-seo-blueprint",
+      "price": 1200,
+      "description": "Step-by-step PDF playbook showing how to optimize your Nairobi/Kenyan local business for Google Map packs and ranking.",
+      "file_url": "https://bitworkske.com/downloads/local-seo-blueprint.pdf",
+      "category": "E-Books",
+      "created_at": "2026-07-16T10:00:00Z"
+    }
+  ]
+}

@@ -95,11 +95,19 @@ export default function ContactPage() {
     setSubmitError('');
 
     try {
-      await addDoc(collection(db, 'contact_inquiries'), {
-        ...formData,
-        createdAt: serverTimestamp(),
-        status: 'new',
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       });
+
+      const resData = await response.json();
+
+      if (!response.ok || !resData.success) {
+        throw new Error(resData.error || 'Failed to submit inquiry.');
+      }
 
       setIsSubmitted(true);
 
@@ -117,9 +125,9 @@ export default function ContactPage() {
           timeline: ''
         });
       }, 3000);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Failed to submit inquiry:', error);
-      setSubmitError('Something went wrong. Please try again or reach out via WhatsApp.');
+      setSubmitError(error.message || 'Something went wrong. Please try again or reach out via WhatsApp.');
     } finally {
       setIsSubmitting(false);
     }

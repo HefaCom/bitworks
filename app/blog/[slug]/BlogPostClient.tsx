@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useHydration } from '../../hooks/useHydration';
 import {
@@ -19,10 +20,12 @@ import {
   Mail,
   Star,
   CheckCircle,
-  Sparkles
+  Sparkles,
+  MessageSquare
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { fetchFromApi } from '@/lib/api-client';
 
 interface BlogPost {
   id: number;
@@ -30,7 +33,7 @@ interface BlogPost {
   title: string;
   excerpt: string;
   content: string;
-  author: {
+  author?: {
     name: string;
     bio: string;
     avatar: string;
@@ -40,21 +43,23 @@ interface BlogPost {
       github: string;
     };
   };
+  author_name?: string;
   date: string;
-  readTime: string;
+  readTime?: string;
+  read_time?: string;
   views: number;
   category: string;
-  categoryImage: string;
-  tags: string[];
-  image: string;
-  accentColors: { top: string; bottom: string };
-  featured: boolean;
-  seo: {
+  categoryImage?: string;
+  tags?: any;
+  image?: string;
+  accentColors?: { top: string; bottom: string };
+  featured?: any;
+  seo?: {
     title: string;
     description: string;
     keywords: string[];
   };
-  relatedPosts: number[];
+  relatedPosts?: number[];
 }
 
 interface BlogPostClientProps {
@@ -64,6 +69,86 @@ interface BlogPostClientProps {
 
 export default function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
   const isHydrated = useHydration();
+
+  const [comments, setComments] = useState<any[]>([]);
+  const [loadingComments, setLoadingComments] = useState(true);
+  const [cmtName, setCmtName] = useState('');
+  const [cmtEmail, setCmtEmail] = useState('');
+  const [cmtContent, setCmtContent] = useState('');
+  const [submittingCmt, setSubmittingCmt] = useState(false);
+  const [cmtMessage, setCmtMessage] = useState('');
+
+  // 1. Increment page views on mount
+  useEffect(() => {
+    fetchFromApi('/api/blog/view', {
+      method: 'POST',
+      body: JSON.stringify({ slug: post.slug })
+    }).catch(err => console.error('Failed to increment view count:', err));
+  }, [post.slug]);
+
+  // 2. Fetch approved comments
+  const fetchApprovedComments = () => {
+    if (!post.id) return;
+    setLoadingComments(true);
+    fetchFromApi<any[]>(`/api/comments?post_id=${post.id}&status=approved`)
+      .then(res => {
+        if (res.success && res.data) {
+          setComments(res.data);
+        }
+        setLoadingComments(false);
+      })
+      .catch(err => {
+        console.error('Failed to fetch comments:', err);
+        setLoadingComments(false);
+      });
+  };
+
+  useEffect(() => {
+    fetchApprovedComments();
+  }, [post.id]);
+
+  // 3. Handle comment submission
+  const handleCommentSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!cmtName || !cmtEmail || !cmtContent) {
+      setCmtMessage('Please fill all required fields.');
+      return;
+    }
+
+    setSubmittingCmt(true);
+    setCmtMessage('');
+
+    try {
+      const data = await fetchFromApi('/api/comments', {
+        method: 'POST',
+        body: JSON.stringify({
+          post_id: post.id,
+          author_name: cmtName,
+          author_email: cmtEmail,
+          content: cmtContent
+        })
+      });
+      if (data.success) {
+        setCmtName('');
+        setCmtEmail('');
+        setCmtContent('');
+        setCmtMessage('Thank you! Your comment has been submitted and is awaiting approval.');
+      } else {
+        setCmtMessage(`Failed to submit comment: ${data.error}`);
+      }
+    } catch (err: any) {
+      console.error('Failed to post comment:', err);
+      setCmtMessage('Failed to submit comment due to a server connection error.');
+    } finally {
+      setSubmittingCmt(false);
+    }
+  };
+
+  const postTagsList: string[] = typeof post.tags === 'string'
+    ? post.tags.split(',').map((t: string) => t.trim()).filter(Boolean)
+    : Array.isArray(post.tags)
+      ? post.tags
+      : [];
 
   const fadeInUp = {
     initial: { opacity: 0, y: 60 },
@@ -87,8 +172,8 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
-            src={post.categoryImage}
-            alt={post.category}
+            src={post.categoryImage || post.image || 'https://placehold.co/1200x500.png'}
+            alt={post.category || 'Insights'}
             fill
             className="object-cover object-center"
             priority
@@ -135,10 +220,10 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
             <div className="flex flex-wrap items-center gap-6 pt-6 mt-6 border-t border-white/20">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white font-bold text-sm">
-                  {post.author.avatar}
+                  {post.author?.avatar || (post.author_name || 'Admin')[0].toUpperCase()}
                 </div>
                 <div>
-                  <p className="text-white font-medium text-sm">{post.author.name}</p>
+                  <p className="text-white font-medium text-sm">{post.author?.name || post.author_name || 'Admin'}</p>
                 </div>
               </div>
 
@@ -149,11 +234,11 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 </div>
                 <div className="flex items-center space-x-2">
                   <Clock className="w-4 h-4" />
-                  <span>{post.readTime}</span>
+                  <span>{post.readTime || post.read_time || '5 min read'}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Eye className="w-4 h-4" />
-                  <span>{post.views.toLocaleString()}</span>
+                  <span>{(post.views || 0).toLocaleString()}</span>
                 </div>
               </div>
             </div>
@@ -174,6 +259,96 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 className="prose prose-lg max-w-none w-full prose-headings:text-gray-900 prose-a:text-[#0047AB] hover:prose-a:text-[#FF6B6B]"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
+
+              {/* Comments Section */}
+              <div className="mt-16 pt-12 border-t border-gray-100 space-y-10">
+                <h3 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                  <MessageSquare className="w-6 h-6 text-[#0047AB]" />
+                  Comments ({comments.length})
+                </h3>
+
+                {/* Submit Form */}
+                <form onSubmit={handleCommentSubmit} className="bg-gray-50 p-6 sm:p-8 rounded-3xl border border-gray-100 space-y-4">
+                  <span className="text-sm font-bold text-gray-900 block">Leave a comment</span>
+                  <p className="text-xs text-gray-500">Your email address will not be published. Required fields are marked *</p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-gray-700 block">Name *</label>
+                      <input
+                        type="text"
+                        required
+                        value={cmtName}
+                        onChange={(e) => setCmtName(e.target.value)}
+                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0047AB] transition-all"
+                        placeholder="John Doe"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-bold text-gray-700 block">Email *</label>
+                      <input
+                        type="email"
+                        required
+                        value={cmtEmail}
+                        onChange={(e) => setCmtEmail(e.target.value)}
+                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0047AB] transition-all"
+                        placeholder="john@example.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-gray-700 block">Comment *</label>
+                    <textarea
+                      required
+                      value={cmtContent}
+                      onChange={(e) => setCmtContent(e.target.value)}
+                      rows={4}
+                      className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0047AB] transition-all resize-none"
+                      placeholder="Type your comment here..."
+                    />
+                  </div>
+
+                  {cmtMessage && (
+                    <div className={`text-xs font-bold ${cmtMessage.includes('Failed') ? 'text-red-500 bg-red-50 px-4 py-2 rounded-xl border border-red-100' : 'text-emerald-500 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-100'}`}>
+                      {cmtMessage}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submittingCmt}
+                    className="px-6 py-3 rounded-full bg-[#0047AB] hover:bg-[#0047AB]/90 text-white font-bold text-xs tracking-wider uppercase transition-all shadow-md shadow-blue-500/10 cursor-pointer disabled:opacity-50"
+                  >
+                    {submittingCmt ? 'Submitting...' : 'Post Comment'}
+                  </button>
+                </form>
+
+                {/* Comments List */}
+                {loadingComments ? (
+                  <div className="flex items-center justify-center py-8">
+                    <div className="w-6 h-6 rounded-full border-2 border-[#0047AB]/20 border-t-2 border-t-[#0047AB] animate-spin"></div>
+                  </div>
+                ) : comments.length === 0 ? (
+                  <p className="text-sm text-gray-500 italic">No comments yet. Be the first to share your thoughts!</p>
+                ) : (
+                  <div className="space-y-6">
+                    {comments.map((cmt) => (
+                      <div key={cmt.id} className="bg-white border border-gray-100 p-6 rounded-2xl flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm font-bold text-gray-900">{cmt.author_name}</span>
+                            <span className="text-[10px] text-gray-400 font-mono">
+                              {new Date(cmt.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                            </span>
+                          </div>
+                        </div>
+                        <p className="text-sm text-gray-700 leading-relaxed font-sans">{cmt.content}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Sidebar */}
@@ -225,7 +400,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 shadow-sm">
                   <h3 className="font-bold text-gray-900 mb-4">Tags</h3>
                   <div className="flex flex-wrap gap-2">
-                    {post.tags.map((tag, index) => (
+                    {postTagsList.map((tag: string, index: number) => (
                       <Link
                         key={index}
                         href={`/blog/tag/${encodeURIComponent(tag.toLowerCase())}`}
@@ -242,13 +417,15 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                   <h3 className="font-bold text-gray-900 mb-6 text-center">About the Author</h3>
                   <div className="flex flex-col items-center text-center">
                     <div className="w-20 h-20 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg mb-4 ring-4 ring-white">
-                      {post.author.avatar}
+                      {post.author?.avatar || (post.author_name || 'Admin')[0].toUpperCase()}
                     </div>
-                    <h4 className="font-bold text-gray-900 text-lg">{post.author.name}</h4>
-                    <p className="text-gray-600 text-sm mt-3 mb-6 leading-relaxed">{post.author.bio}</p>
+                    <h4 className="font-bold text-gray-900 text-lg">{post.author?.name || post.author_name || 'Admin'}</h4>
+                    <p className="text-gray-600 text-sm mt-3 mb-6 leading-relaxed">
+                      {post.author?.bio || 'Experienced software developer, author, and technical writer sharing insights on modern tech systems.'}
+                    </p>
                     <div className="flex space-x-4">
                       <a
-                        href={post.author.social.twitter}
+                        href={post.author?.social?.twitter || '#'}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-gray-400 hover:text-black transition-colors"
@@ -256,7 +433,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                         <Twitter className="w-5 h-5" />
                       </a>
                       <a
-                        href={post.author.social.linkedin}
+                        href={post.author?.social?.linkedin || '#'}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-gray-400 hover:text-blue-600 transition-colors"
@@ -343,7 +520,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                     <div className="relative h-56 overflow-hidden">
                       {/* Using the static placeholder image like main blog page */}
                       <Image
-                        src={relatedPost.image}
+                        src={relatedPost.image || 'https://placehold.co/400x250.png'}
                         alt={relatedPost.title}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -353,13 +530,13 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                       <div
                         className="absolute top-0 right-0 w-32 h-32 opacity-80"
                         style={{
-                          background: `radial-gradient(circle at top right, ${relatedPost.accentColors.top}, transparent 70%)`
+                          background: `radial-gradient(circle at top right, ${relatedPost.accentColors?.top || '#0047AB'}, transparent 70%)`
                         }}
                       />
                       <div
                         className="absolute bottom-0 left-0 w-40 h-40 opacity-80"
                         style={{
-                          background: `radial-gradient(circle at bottom left, ${relatedPost.accentColors.bottom}, transparent 70%)`
+                          background: `radial-gradient(circle at bottom left, ${relatedPost.accentColors?.bottom || '#00C896'}, transparent 70%)`
                         }}
                       />
 
@@ -380,7 +557,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                         <span>•</span>
                         <span className="flex items-center">
                           <Clock className="w-4 h-4 mr-1.5 text-[#00C896]" />
-                          {relatedPost.readTime}
+                          {relatedPost.readTime || relatedPost.read_time || '5 min read'}
                         </span>
                       </div>
 

@@ -20,51 +20,48 @@ app.use('*', cors({
 // Setup Route: Initialize Database Schema in D1 SQLite
 app.get('/api/setup', async (c) => {
   try {
-    // 1. Create tables
-    await c.env.DB.exec(`
-      CREATE TABLE IF NOT EXISTS posts (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        slug TEXT UNIQUE,
-        title TEXT,
-        excerpt TEXT,
-        content TEXT,
-        author_name TEXT,
-        date TEXT,
-        read_time TEXT,
-        category TEXT,
-        image TEXT,
-        featured INTEGER DEFAULT 0,
-        created_at TEXT
-      );
-      CREATE TABLE IF NOT EXISTS leads (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT,
-        email TEXT,
-        phone TEXT,
-        message TEXT,
-        status TEXT DEFAULT 'new',
-        created_at TEXT
-      );
-      CREATE TABLE IF NOT EXISTS orders (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        email TEXT,
-        amount REAL,
-        product_id TEXT,
-        reference TEXT,
-        status TEXT,
-        created_at TEXT
-      );
-      CREATE TABLE IF NOT EXISTS products (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT,
-        slug TEXT UNIQUE,
-        price REAL,
-        description TEXT,
-        file_url TEXT,
-        category TEXT,
-        created_at TEXT
-      );
-    `);
+    // 1. Create base tables
+    await c.env.DB.prepare("CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT UNIQUE, title TEXT, excerpt TEXT, content TEXT, author_name TEXT, date TEXT, read_time TEXT, category TEXT, image TEXT, featured INTEGER DEFAULT 0, created_at TEXT)").run();
+    await c.env.DB.prepare("CREATE TABLE IF NOT EXISTS leads (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT, phone TEXT, message TEXT, status TEXT DEFAULT 'new', created_at TEXT)").run();
+    await c.env.DB.prepare("CREATE TABLE IF NOT EXISTS orders (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT, amount REAL, product_id TEXT, reference TEXT, status TEXT, created_at TEXT)").run();
+    await c.env.DB.prepare("CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, slug TEXT UNIQUE, price REAL, description TEXT, file_url TEXT, category TEXT, created_at TEXT)").run();
+
+    // D1 Table migrations for WordPress-like features
+    try {
+      await c.env.DB.prepare("ALTER TABLE posts ADD COLUMN status TEXT DEFAULT 'draft'").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE posts ADD COLUMN tags TEXT").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE posts ADD COLUMN views INTEGER DEFAULT 0").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE posts ADD COLUMN meta_title TEXT").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE posts ADD COLUMN meta_description TEXT").run();
+    } catch (e) {}
+
+    // D1 Table migrations for Products new premium fields
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN short_description TEXT").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN meta_title TEXT").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN meta_description TEXT").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN images TEXT").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN status TEXT DEFAULT 'published'").run();
+    } catch (e) {}
+
+    // Create comments table
+    await c.env.DB.prepare("CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, author_name TEXT, author_email TEXT, content TEXT, status TEXT DEFAULT 'pending', created_at TEXT, FOREIGN KEY(post_id) REFERENCES posts(id) ON DELETE CASCADE)").run();
 
     // Add seed data if posts is empty
     const checkPosts = await c.env.DB.prepare('SELECT count(*) as count FROM posts').first<{ count: number }>();
@@ -72,7 +69,7 @@ app.get('/api/setup', async (c) => {
 
     if (postsCount === 0) {
       await c.env.DB.prepare(`
-        INSERT INTO posts (slug, title, excerpt, content, author_name, date, read_time, category, image, featured, created_at)
+        INSERT INTO posts (slug, title, excerpt, content, author_name, date, read_time, category, image, featured, status, tags, views, meta_title, meta_description, created_at)
         VALUES (
           'future-ecommerce-kenya-trends-opportunities',
           'The Future of E-commerce: Emerging Trends to Watch',
@@ -82,8 +79,13 @@ app.get('/api/setup', async (c) => {
           'October 18, 2026',
           '7 min read',
           'Insights',
-          '/api/placeholder/400/250',
+          'https://placehold.co/400x250.png',
           1,
+          'published',
+          'E-commerce, Kenya, Business',
+          142,
+          'The Future of E-commerce in Kenya',
+          'Read about emerging digital trends and strategies for local business growth.',
           '2026-07-16T10:00:00Z'
         )
       `).run();
@@ -100,6 +102,16 @@ app.get('/api/setup', async (c) => {
         )
       `).run();
     }
+
+    // Create indices
+    try {
+      await c.env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_posts_status ON posts(status)").run();
+      await c.env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_posts_category ON posts(category)").run();
+      await c.env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_comments_post_id ON comments(post_id)").run();
+      await c.env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_comments_status ON comments(status)").run();
+      await c.env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status)").run();
+      await c.env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_orders_reference ON orders(reference)").run();
+    } catch (e) {}
 
     // Seed products if empty
     const checkProducts = await c.env.DB.prepare('SELECT count(*) as count FROM products').first<{ count: number }>();
@@ -150,6 +162,17 @@ app.get('/api/blog', async (c) => {
   try {
     const id = c.req.query('id');
     const slug = c.req.query('slug');
+    const status = c.req.query('status'); // 'published', 'draft', or undefined for all
+    const isAdmin = !!c.req.header('Authorization');
+
+    // Edge cache lookup for public reads
+    const cache = caches.default;
+    if (!isAdmin && !id) {
+      const cachedResponse = await cache.match(c.req.raw);
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+    }
 
     if (id) {
       const post = await c.env.DB.prepare('SELECT * FROM posts WHERE id = ?').bind(id).first();
@@ -158,11 +181,29 @@ app.get('/api/blog', async (c) => {
 
     if (slug) {
       const post = await c.env.DB.prepare('SELECT * FROM posts WHERE slug = ?').bind(slug).first();
-      return c.json({ success: true, data: post });
+      const res = c.json({ success: true, data: post });
+      if (!isAdmin) {
+        res.headers.set('Cache-Control', 'public, max-age=30, s-maxage=30');
+        c.executionCtx.waitUntil(cache.put(c.req.raw, res.clone()));
+      }
+      return res;
     }
 
-    const { results } = await c.env.DB.prepare('SELECT * FROM posts ORDER BY id DESC').all();
-    return c.json({ success: true, data: results });
+    let query = 'SELECT * FROM posts';
+    const params: any[] = [];
+    if (status) {
+      query += ' WHERE status = ?';
+      params.push(status);
+    }
+    query += ' ORDER BY id DESC';
+
+    const { results } = await c.env.DB.prepare(query).bind(...params).all();
+    const res = c.json({ success: true, data: results });
+    if (!isAdmin && status === 'published') {
+      res.headers.set('Cache-Control', 'public, max-age=30, s-maxage=30');
+      c.executionCtx.waitUntil(cache.put(c.req.raw, res.clone()));
+    }
+    return res;
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);
   }
@@ -171,7 +212,7 @@ app.get('/api/blog', async (c) => {
 app.post('/api/blog', async (c) => {
   try {
     const body = await c.req.json();
-    const { title, slug, excerpt, content, author_name, date, read_time, category, image, featured } = body;
+    const { title, slug, excerpt, content, author_name, date, read_time, category, image, featured, status, tags, meta_title, meta_description } = body;
 
     if (!title || !slug || !content) {
       return c.json({ success: false, error: 'Title, slug, and content are required' }, 400);
@@ -179,10 +220,14 @@ app.post('/api/blog', async (c) => {
 
     const created_at = new Date().toISOString();
     const isFeatured = featured ? 1 : 0;
+    const postStatus = status || 'draft';
+    const postTags = tags || '';
+    const mTitle = meta_title || title;
+    const mDesc = meta_description || excerpt || '';
 
     await c.env.DB.prepare(`
-      INSERT INTO posts (title, slug, excerpt, content, author_name, date, read_time, category, image, featured, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO posts (title, slug, excerpt, content, author_name, date, read_time, category, image, featured, status, tags, views, meta_title, meta_description, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?)
     `).bind(
       title, 
       slug, 
@@ -192,8 +237,12 @@ app.post('/api/blog', async (c) => {
       date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }), 
       read_time || '5 min read', 
       category || 'Insights', 
-      image || '/api/placeholder/400/250', 
+      image || 'https://placehold.co/400x250.png', 
       isFeatured, 
+      postStatus,
+      postTags,
+      mTitle,
+      mDesc,
       created_at
     ).run();
 
@@ -206,19 +255,39 @@ app.post('/api/blog', async (c) => {
 app.put('/api/blog', async (c) => {
   try {
     const body = await c.req.json();
-    const { id, title, slug, excerpt, content, author_name, date, read_time, category, image, featured } = body;
+    const { id, title, slug, excerpt, content, author_name, date, read_time, category, image, featured, status, tags, meta_title, meta_description } = body;
 
     if (!id || !title || !slug || !content) {
       return c.json({ success: false, error: 'ID, title, slug, and content are required' }, 400);
     }
 
     const isFeatured = featured ? 1 : 0;
+    const postStatus = status || 'draft';
+    const postTags = tags || '';
+    const mTitle = meta_title || title;
+    const mDesc = meta_description || excerpt || '';
 
     await c.env.DB.prepare(`
       UPDATE posts 
-      SET title = ?, slug = ?, excerpt = ?, content = ?, author_name = ?, date = ?, read_time = ?, category = ?, image = ?, featured = ?
+      SET title = ?, slug = ?, excerpt = ?, content = ?, author_name = ?, date = ?, read_time = ?, category = ?, image = ?, featured = ?, status = ?, tags = ?, meta_title = ?, meta_description = ?
       WHERE id = ?
-    `).bind(title, slug, excerpt || '', content, author_name || 'Admin', date || '', read_time || '', category || '', image || '', isFeatured, id).run();
+    `).bind(
+      title, 
+      slug, 
+      excerpt || '', 
+      content, 
+      author_name || 'Admin', 
+      date || '', 
+      read_time || '', 
+      category || '', 
+      image || '', 
+      isFeatured, 
+      postStatus,
+      postTags,
+      mTitle,
+      mDesc,
+      id
+    ).run();
 
     return c.json({ success: true, message: 'Post updated successfully' });
   } catch (err: any) {
@@ -245,6 +314,16 @@ app.get('/api/products', async (c) => {
   try {
     const id = c.req.query('id');
     const slug = c.req.query('slug');
+    const isAdmin = !!c.req.header('Authorization');
+
+    // Edge cache lookup for public reads
+    const cache = caches.default;
+    if (!isAdmin) {
+      const cachedResponse = await cache.match(c.req.raw);
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+    }
 
     if (id) {
       const product = await c.env.DB.prepare('SELECT * FROM products WHERE id = ?').bind(id).first();
@@ -253,11 +332,21 @@ app.get('/api/products', async (c) => {
 
     if (slug) {
       const product = await c.env.DB.prepare('SELECT * FROM products WHERE slug = ?').bind(slug).first();
-      return c.json({ success: true, data: product });
+      const res = c.json({ success: true, data: product });
+      if (!isAdmin) {
+        res.headers.set('Cache-Control', 'public, max-age=30, s-maxage=30');
+        c.executionCtx.waitUntil(cache.put(c.req.raw, res.clone()));
+      }
+      return res;
     }
 
     const { results } = await c.env.DB.prepare('SELECT * FROM products ORDER BY id DESC').all();
-    return c.json({ success: true, data: results });
+    const res = c.json({ success: true, data: results });
+    if (!isAdmin) {
+      res.headers.set('Cache-Control', 'public, max-age=30, s-maxage=30');
+      c.executionCtx.waitUntil(cache.put(c.req.raw, res.clone()));
+    }
+    return res;
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);
   }
@@ -266,7 +355,7 @@ app.get('/api/products', async (c) => {
 app.post('/api/products', async (c) => {
   try {
     const body = await c.req.json();
-    const { name, slug, price, description, file_url, category } = body;
+    const { name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category, status } = body;
 
     if (!name || !slug || !price) {
       return c.json({ success: false, error: 'Name, slug, and price are required' }, 400);
@@ -275,9 +364,9 @@ app.post('/api/products', async (c) => {
     const created_at = new Date().toISOString();
 
     await c.env.DB.prepare(`
-      INSERT INTO products (name, slug, price, description, file_url, category, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `).bind(name, slug, Number(price), description || '', file_url || '', category || 'Other', created_at).run();
+      INSERT INTO products (name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category, status, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).bind(name, slug, Number(price), description || '', short_description || '', meta_title || '', meta_description || '', images || '', file_url || '', category || 'Other', status || 'published', created_at).run();
 
     return c.json({ success: true, message: 'Product created successfully' }, 201);
   } catch (err: any) {
@@ -288,7 +377,7 @@ app.post('/api/products', async (c) => {
 app.put('/api/products', async (c) => {
   try {
     const body = await c.req.json();
-    const { id, name, slug, price, description, file_url, category } = body;
+    const { id, name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category, status } = body;
 
     if (!id || !name || !slug || !price) {
       return c.json({ success: false, error: 'ID, name, slug, and price are required' }, 400);
@@ -296,9 +385,9 @@ app.put('/api/products', async (c) => {
 
     await c.env.DB.prepare(`
       UPDATE products 
-      SET name = ?, slug = ?, price = ?, description = ?, file_url = ?, category = ?
+      SET name = ?, slug = ?, price = ?, description = ?, short_description = ?, meta_title = ?, meta_description = ?, images = ?, file_url = ?, category = ?, status = ?
       WHERE id = ?
-    `).bind(name, slug, Number(price), description || '', file_url || '', category || '', id).run();
+    `).bind(name, slug, Number(price), description || '', short_description || '', meta_title || '', meta_description || '', images || '', file_url || '', category || '', status || 'published', id).run();
 
     return c.json({ success: true, message: 'Product updated successfully' });
   } catch (err: any) {
@@ -385,6 +474,47 @@ app.put('/api/crm', async (c) => {
   }
 });
 
+// List Files from Cloudflare R2
+app.get('/api/media', async (c) => {
+  try {
+    const listResult = await c.env.ASSETS_BUCKET.list({ prefix: 'blog/' });
+    const requestUrl = new URL(c.req.url);
+    const publicUrlBase = `${requestUrl.origin}/api/media/file`;
+    
+    const objects = (listResult.objects || []).map(obj => {
+      const filename = obj.key.replace(/^blog\//, '');
+      return {
+        key: obj.key,
+        url: `${publicUrlBase}/${filename}`,
+        size: obj.size,
+        uploaded: obj.uploaded
+      };
+    });
+
+    return c.json({ success: true, media: objects });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+// Serve R2 Files directly from worker to bypass domain setup
+app.get('/api/media/file/:filename', async (c) => {
+  try {
+    const filename = c.req.param('filename');
+    const object = await c.env.ASSETS_BUCKET.get(`blog/${filename}`);
+    if (!object) {
+      return c.text('File not found', 404);
+    }
+    const headers = new Headers();
+    object.writeHttpMetadata(headers);
+    headers.set('etag', object.httpEtag);
+    headers.set('Cache-Control', 'public, max-age=31536000');
+    return new Response(object.body, { headers });
+  } catch (err: any) {
+    return c.text(err.message, 500);
+  }
+});
+
 // File Upload to Cloudflare R2
 app.post('/api/media', async (c) => {
   try {
@@ -402,7 +532,8 @@ app.post('/api/media', async (c) => {
       httpMetadata: { contentType: file.type }
     });
 
-    const publicUrl = `${c.env.NEXT_PUBLIC_R2_PUBLIC_URL || 'https://assets.bitworkske.com'}/blog/${filename}`;
+    const requestUrl = new URL(c.req.url);
+    const publicUrl = `${requestUrl.origin}/api/media/file/${filename}`;
     return c.json({ success: true, url: publicUrl });
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);
@@ -412,7 +543,7 @@ app.post('/api/media', async (c) => {
 // Paystack Webhook Handler
 app.post('/api/paystack-webhook', async (c) => {
   try {
-    const secretKey = c.env.PAYSTACK_SECRET_KEY || '';
+    const secretKey = (c.env.PAYSTACK_SECRET_KEY || '').replace(/^\ufeff/, '').trim();
     const payload = await c.req.text();
     const signature = c.req.header('x-paystack-signature');
 
@@ -461,6 +592,146 @@ app.post('/api/paystack-webhook', async (c) => {
     }
 
     return c.json({ received: true });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+// Secure D1 Query Proxy for Next.js Local Fallback
+app.post('/api/query', async (c) => {
+  try {
+    const authHeader = c.req.header('Authorization');
+    const secretKey = (c.env.PAYSTACK_SECRET_KEY || '').replace(/^\ufeff/, '').trim();
+
+    if (!authHeader || authHeader !== `Bearer ${secretKey}`) {
+      return c.json({ success: false, error: 'Unauthorized D1 access key' }, 401);
+    }
+
+    const { sql, params } = await c.req.json();
+
+    if (!sql) {
+      return c.json({ success: false, error: 'SQL query parameter is required' }, 400);
+    }
+
+    const stmt = c.env.DB.prepare(sql);
+    let queryResult;
+
+    if (sql.trim().toLowerCase().startsWith('select')) {
+      queryResult = await stmt.bind(...(params || [])).all();
+    } else {
+      queryResult = await stmt.bind(...(params || [])).run();
+    }
+
+    return c.json({
+      success: true,
+      results: queryResult.results || []
+    });
+  } catch (err: any) {
+    console.error('Remote D1 execute failure:', err);
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+// View Increment Endpoint
+app.post('/api/blog/view', async (c) => {
+  try {
+    const { slug } = await c.req.json();
+    if (!slug) {
+      return c.json({ success: false, error: 'Slug is required' }, 400);
+    }
+    await c.env.DB.prepare('UPDATE posts SET views = views + 1 WHERE slug = ?').bind(slug).run();
+    return c.json({ success: true, message: 'View count incremented' });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+// Comments Management Endpoints
+app.get('/api/comments', async (c) => {
+  try {
+    const postId = c.req.query('post_id');
+    const status = c.req.query('status');
+    
+    let query = 'SELECT c.*, p.title as post_title, p.slug as post_slug FROM comments c JOIN posts p ON c.post_id = p.id';
+    const params: any[] = [];
+    
+    const conditions: string[] = [];
+    if (postId) {
+      conditions.push('c.post_id = ?');
+      params.push(postId);
+    }
+    if (status) {
+      conditions.push('c.status = ?');
+      params.push(status);
+    }
+    
+    if (conditions.length > 0) {
+      query += ' WHERE ' + conditions.join(' AND ');
+    }
+    
+    query += ' ORDER BY c.id DESC';
+    
+    const { results } = await c.env.DB.prepare(query).bind(...params).all();
+    return c.json({ success: true, data: results });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+app.post('/api/comments', async (c) => {
+  try {
+    const { post_id, author_name, author_email, content } = await c.req.json();
+    if (!post_id || !author_name || !author_email || !content) {
+      return c.json({ success: false, error: 'All fields are required' }, 400);
+    }
+    
+    const created_at = new Date().toISOString();
+    await c.env.DB.prepare(`
+      INSERT INTO comments (post_id, author_name, author_email, content, status, created_at)
+      VALUES (?, ?, ?, ?, 'pending', ?)
+    `).bind(post_id, author_name, author_email, content, created_at).run();
+    
+    return c.json({ success: true, message: 'Comment submitted and awaiting approval.' }, 201);
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+app.put('/api/comments', async (c) => {
+  try {
+    const authHeader = c.req.header('Authorization');
+    const secretKey = (c.env.PAYSTACK_SECRET_KEY || '').replace(/^\ufeff/, '').trim();
+    if (!authHeader || authHeader !== `Bearer ${secretKey}`) {
+      return c.json({ success: false, error: 'Unauthorized D1 access key' }, 401);
+    }
+    
+    const { id, status } = await c.req.json();
+    if (!id || !status) {
+      return c.json({ success: false, error: 'ID and status are required' }, 400);
+    }
+    
+    await c.env.DB.prepare('UPDATE comments SET status = ? WHERE id = ?').bind(status, id).run();
+    return c.json({ success: true, message: 'Comment moderated successfully.' });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+app.delete('/api/comments', async (c) => {
+  try {
+    const authHeader = c.req.header('Authorization');
+    const secretKey = (c.env.PAYSTACK_SECRET_KEY || '').replace(/^\ufeff/, '').trim();
+    if (!authHeader || authHeader !== `Bearer ${secretKey}`) {
+      return c.json({ success: false, error: 'Unauthorized D1 access key' }, 401);
+    }
+    
+    const id = c.req.query('id');
+    if (!id) {
+      return c.json({ success: false, error: 'ID is required' }, 400);
+    }
+    
+    await c.env.DB.prepare('DELETE FROM comments WHERE id = ?').bind(id).run();
+    return c.json({ success: true, message: 'Comment deleted successfully.' });
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);
   }

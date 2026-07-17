@@ -2,20 +2,20 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { fetchFromApi } from '@/lib/api-client';
-import { initializePayment } from '../actions/paystack';
 import { 
   ShoppingBag, 
   Code, 
   BookOpen, 
   Calendar, 
-  Check, 
-  CreditCard,
-  X,
-  Cpu,
-  ArrowRight
+  ArrowRight,
+  Search,
+  Sparkles,
+  ChevronRight,
+  Filter
 } from 'lucide-react';
 
 const categoryIcons: Record<string, any> = {
@@ -24,16 +24,21 @@ const categoryIcons: Record<string, any> = {
   'E-Books': BookOpen
 };
 
+const parseProductImages = (imagesStr: string): string[] => {
+  if (!imagesStr) return [];
+  try {
+    const parsed = JSON.parse(imagesStr);
+    if (Array.isArray(parsed)) return parsed.filter(Boolean);
+  } catch (e) {}
+  return imagesStr.split(',').map(s => s.trim()).filter(Boolean);
+};
+
 export default function ShopPage() {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [search, setSearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   
-  // Checkout Form
-  const [email, setEmail] = useState('');
-  const [checkoutLoading, setCheckoutLoading] = useState(false);
-  const [error, setError] = useState('');
-
   // Fallback products if DB is empty/loading fails
   const fallbackProducts = [
     {
@@ -42,7 +47,10 @@ export default function ShopPage() {
       slug: 'mpesa-boilerplate',
       price: 6400,
       description: 'Clean, production-ready Next.js & React Native code to trigger STK Push payments, verify signatures, and receive webhooks.',
-      category: 'Developer Kits'
+      short_description: 'Clean, production-ready Next.js & React Native STK Push billing code.',
+      category: 'Developer Kits',
+      images: JSON.stringify(['https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80']),
+      status: 'published'
     },
     {
       id: 2,
@@ -50,7 +58,10 @@ export default function ShopPage() {
       slug: 'sme-notion-os',
       price: 2500,
       description: 'All-in-one Notion workspace tailored for local businesses, featuring Sales Ledger, KRA Tax Estimator, Invoicing, and Cashflow planner.',
-      category: 'Business Templates'
+      short_description: 'All-in-one Notion workspace with Cashflow and KRA Tax Ledger.',
+      category: 'Business Templates',
+      images: JSON.stringify(['https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&auto=format&fit=crop&q=80']),
+      status: 'published'
     },
     {
       id: 3,
@@ -58,7 +69,10 @@ export default function ShopPage() {
       slug: 'local-seo-blueprint',
       price: 1200,
       description: 'Step-by-step PDF playbook showing how to optimize your Nairobi/Kenyan local business for Google Map packs and ranking.',
-      category: 'E-Books'
+      short_description: 'PDF playbook showing how to optimize Google local search results.',
+      category: 'E-Books',
+      images: JSON.stringify(['https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&auto=format&fit=crop&q=80']),
+      status: 'published'
     }
   ];
 
@@ -79,99 +93,147 @@ export default function ShopPage() {
       });
   }, []);
 
-  const handleCheckoutSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
+  // Filter logic
+  const filteredProducts = products
+    .filter(p => p.status !== 'draft')
+    .filter(p => {
+      const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase()) || 
+                            p.description.toLowerCase().includes(search.toLowerCase());
+      const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
+      return matchesSearch && matchesCategory;
+    });
 
-    setCheckoutLoading(true);
-    setError('');
-
-    try {
-      const { authorizationUrl } = await initializePayment({
-        email,
-        amountKsh: selectedProduct.price,
-        productId: selectedProduct.slug
-      });
-
-      // Redirect user to Paystack checkout hosted gateway
-      window.location.href = authorizationUrl;
-    } catch (err: any) {
-      console.error(err);
-      setError(err.message || 'Decryption channel error: Paystack handshake failed.');
-      setCheckoutLoading(false);
-    }
-  };
+  const categories = ['All', 'Developer Kits', 'Business Templates', 'E-Books'];
 
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900 mt-20">
+    <div className="min-h-screen bg-[#f8fafc] font-sans text-slate-900 mt-20 relative overflow-hidden">
+      
+      {/* Decorative Gradients */}
+      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-400/5 rounded-full blur-3xl pointer-events-none z-0"></div>
+      <div className="absolute top-1/3 right-1/4 w-[600px] h-[600px] bg-indigo-400/5 rounded-full blur-3xl pointer-events-none z-0"></div>
+
       <Navigation />
 
-      <main className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32 relative z-10">
         
-        {/* Header Hook */}
-        <div className="text-center max-w-3xl mx-auto mb-20 space-y-6">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[10px] font-bold uppercase tracking-wider text-blue-600 border border-blue-100">
-            <ShoppingBag className="w-3 h-3" />
-            Digital Resource Hub
+        {/* Header Hero */}
+        <div className="text-center max-w-4xl mx-auto mb-16 space-y-6">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-[10px] font-black uppercase tracking-widest text-blue-600 border border-blue-100 shadow-sm animate-pulse">
+            <ShoppingBag className="w-3.5 h-3.5" />
+            Engineering Resource Hub
           </span>
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-gray-900">
-            High-Value Digital Assets Built for Growth
+          <h1 className="text-4xl sm:text-7xl font-black tracking-tight text-slate-900 leading-none">
+            High-Value Digital Assets <br />
+            <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 bg-clip-text text-transparent">
+              Engineered for Scale
+            </span>
           </h1>
-          <p className="text-lg text-gray-500 leading-relaxed font-light">
-            Skip weeks of coding and planning. Download ready-made boilerplates, systems, and guidelines vetted by BitWorks engineers to scale your operations.
+          <p className="text-md sm:text-lg text-slate-500 leading-relaxed font-light max-w-2xl mx-auto">
+            Skip development cycles. Leverage battle-tested templates, integrations, and playbooks curated by engineering leads to scale business logic and SEO rankings.
           </p>
+        </div>
+
+        {/* Filter Toolbar */}
+        <div className="bg-white border border-slate-100 rounded-3xl p-4 sm:p-6 mb-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Categories select cards */}
+          <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-thin">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-4 py-2.5 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap
+                  ${selectedCategory === cat 
+                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20 scale-[0.98]' 
+                    : 'bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-slate-800'}`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Search bar widget */}
+          <div className="relative w-full md:max-w-xs shrink-0">
+            <Search className="absolute left-4 top-3.5 w-4 h-4 text-slate-400" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search catalog..."
+              className="w-full bg-slate-50 border border-slate-100 rounded-2xl py-3 pl-11 pr-4 text-xs text-slate-950 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:bg-white transition-all shadow-inner"
+            />
+          </div>
         </div>
 
         {/* Store Grid */}
         {loading ? (
-          <div className="h-64 flex items-center justify-center">
-            <div className="w-8 h-8 rounded-full border-2 border-blue-500/20 border-t-2 border-t-blue-500 animate-spin"></div>
+          <div className="h-96 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full border-2 border-blue-500/20 border-t-2 border-t-blue-600 animate-spin"></div>
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div className="bg-white border border-slate-100 rounded-3xl p-20 text-center shadow-sm max-w-xl mx-auto space-y-4">
+            <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto text-slate-400">
+              <Filter className="w-8 h-8" />
+            </div>
+            <h3 className="text-lg font-bold text-slate-800">No resources found</h3>
+            <p className="text-xs text-slate-400">Try adjusting your filters or refining your search parameters.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {products.map((product) => {
+            {filteredProducts.map((product) => {
               const Icon = categoryIcons[product.category] || Code;
+              const productImages = parseProductImages(product.images || product.image_url);
+              const coverImage = productImages[0] || 'https://placehold.co/800x600.png?text=No+Image';
+
               return (
                 <div 
                   key={product.id}
-                  className="bg-white rounded-3xl border border-gray-100 hover:border-gray-200 p-8 flex flex-col justify-between h-[360px] shadow-sm hover:shadow-md transition-all duration-300 group"
+                  className="bg-white rounded-[2.5rem] border border-slate-100 hover:border-slate-200/80 overflow-hidden flex flex-col h-[480px] shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 group relative"
                 >
-                  <div className="space-y-4">
-                    {/* Header */}
-                    <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
-                        {product.category}
-                      </span>
-                    </div>
-
-                    {/* Title & Desc */}
-                    <h3 className="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
-                      {product.name}
-                    </h3>
-                    <p className="text-xs text-gray-500 leading-relaxed line-clamp-3">
-                      {product.description}
-                    </p>
+                  {/* Thumbnail Cover Banner */}
+                  <div className="h-48 w-full overflow-hidden bg-slate-100 relative relative z-0">
+                    <img 
+                      src={coverImage} 
+                      alt={product.name} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100" 
+                    />
+                    {/* Category Overlay Tag */}
+                    <span className="absolute top-4 left-4 inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-white/90 backdrop-blur text-[8px] font-black uppercase tracking-widest text-blue-600 shadow-sm">
+                      <Icon className="w-2.5 h-2.5" />
+                      {product.category}
+                    </span>
                   </div>
 
-                  {/* Pricing Footer */}
-                  <div className="pt-6 border-t border-gray-50 flex items-center justify-between">
-                    <div>
-                      <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider block">Investment</span>
-                      <span className="text-xl font-black text-gray-900">
-                        Ksh {product.price.toLocaleString()}
-                      </span>
+                  {/* Body Info */}
+                  <div className="p-8 flex flex-col justify-between flex-1 relative z-10 bg-white">
+                    <div className="space-y-3">
+                      <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
+                        {product.name}
+                      </h3>
+                      <p className="text-xs text-slate-400 font-medium leading-relaxed italic line-clamp-2">
+                        "{product.short_description || product.description}"
+                      </p>
+                      <p className="text-[11px] text-slate-500 font-light leading-relaxed line-clamp-2">
+                        {product.description}
+                      </p>
                     </div>
-                    
-                    <button
-                      onClick={() => setSelectedProduct(product)}
-                      className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#0047AB] hover:bg-blue-600 text-white font-bold text-xs tracking-wider transition-all cursor-pointer shadow-lg shadow-blue-500/10 hover:translate-x-0.5"
-                    >
-                      Instant Purchase
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+
+                    {/* Pricing / CTA Row */}
+                    <div className="pt-5 border-t border-slate-100 flex items-center justify-between">
+                      <div>
+                        <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest block font-mono">Investment</span>
+                        <span className="text-2xl font-black text-slate-900 leading-tight">
+                          Ksh {product.price.toLocaleString()}
+                        </span>
+                      </div>
+                      
+                      <Link
+                        href={`/shop/${product.slug}`}
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/10 text-white font-bold text-xs tracking-wider transition-all cursor-pointer hover:translate-x-0.5"
+                      >
+                        Get Access
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               );
@@ -180,85 +242,6 @@ export default function ShopPage() {
         )}
 
       </main>
-
-      {/* Checkout Dialog Modal */}
-      {selectedProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setSelectedProduct(null)}></div>
-          
-          <div className="bg-white rounded-3xl border border-gray-100 p-8 w-full max-w-md relative z-10 shadow-2xl animate-fade-in space-y-6">
-            <button 
-              onClick={() => setSelectedProduct(null)}
-              className="absolute top-5 right-5 text-gray-400 hover:text-gray-900 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Modal Header */}
-            <div className="space-y-2">
-              <span className="text-[9px] font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-2.5 py-1 rounded-md">
-                Secure Checkout
-              </span>
-              <h3 className="text-xl font-bold text-gray-900 pt-1">{selectedProduct.name}</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">{selectedProduct.description}</p>
-            </div>
-
-            {/* Price review */}
-            <div className="p-4 bg-gray-50 rounded-2xl flex justify-between items-center">
-              <span className="text-xs font-bold text-gray-500">Price (Paystack checkout)</span>
-              <span className="text-md font-black text-gray-900">Ksh {selectedProduct.price.toLocaleString()}</span>
-            </div>
-
-            {/* Error Message */}
-            {error && (
-              <p className="text-xs text-red-500 bg-red-50 border border-red-100 p-3 rounded-xl font-medium">
-                {error}
-              </p>
-            )}
-
-            {/* Form */}
-            <form onSubmit={handleCheckoutSubmit} className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block">Your Delivery Email</label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@company.co.ke"
-                  required
-                  className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-xs text-gray-900 focus:outline-none focus:border-[#0047AB] focus:ring-1 focus:ring-[#0047AB] transition-all"
-                />
-                <span className="text-[9px] text-gray-400 block leading-tight">Your download link and invoices will be sent to this email.</span>
-              </div>
-
-              <button
-                type="submit"
-                disabled={checkoutLoading}
-                className="w-full py-3.5 bg-[#0047AB] hover:bg-blue-600 text-white font-bold text-xs tracking-wider rounded-xl transition-all shadow-lg shadow-blue-500/10 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {checkoutLoading ? (
-                  <>
-                    <div className="w-4 h-4 rounded-full border-2 border-white/20 border-t-2 border-t-white animate-spin"></div>
-                    Connecting Paystack...
-                  </>
-                ) : (
-                  <>
-                    <CreditCard className="w-4 h-4" />
-                    Pay Ksh {selectedProduct.price.toLocaleString()}
-                  </>
-                )}
-              </button>
-            </form>
-
-            <div className="text-center">
-              <p className="text-[9px] text-gray-400 font-mono flex items-center justify-center gap-1">
-                <Cpu className="w-3 h-3 text-emerald-500" />
-                M-Pesa and Card payments processed securely by Paystack.
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
 
       <Footer />
     </div>
