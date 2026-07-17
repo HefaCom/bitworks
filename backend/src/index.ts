@@ -125,15 +125,13 @@ app.get('/api/setup', async (c) => {
 
     if (productsCount === 0) {
       await c.env.DB.prepare(`
-        INSERT INTO products (name, slug, price, description, short_description, images, file_url, category, created_at)
+        INSERT INTO products (name, slug, price, description, file_url, category, created_at)
         VALUES 
         (
           'M-Pesa API Integration Boilerplate',
           'mpesa-boilerplate',
           6400,
           'Clean, production-ready Next.js & React Native code to trigger STK Push payments, verify signatures, and receive webhooks.',
-          'Clean, production-ready Next.js & React Native STK Push billing code.',
-          '["https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80"]',
           'https://bitworkske.com/downloads/mpesa-boilerplate.zip',
           'Developer Kits',
           '2026-07-16T10:00:00Z'
@@ -143,8 +141,6 @@ app.get('/api/setup', async (c) => {
           'sme-notion-os',
           2500,
           'All-in-one Notion workspace tailored for local businesses, featuring Sales Ledger, KRA Tax Estimator, Invoicing, and Cashflow planner.',
-          'All-in-one Notion workspace with Cashflow and KRA Tax Ledger.',
-          '["https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&auto=format&fit=crop&q=80"]',
           'https://notion.so/templates/sme-growth-os',
           'Business Templates',
           '2026-07-16T10:00:00Z'
@@ -154,38 +150,12 @@ app.get('/api/setup', async (c) => {
           'local-seo-blueprint',
           1200,
           'Step-by-step PDF playbook showing how to optimize your Nairobi/Kenyan local business for Google Map packs and ranking.',
-          'PDF playbook showing how to optimize Google local search results.',
-          '["https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&auto=format&fit=crop&q=80"]',
           'https://bitworkske.com/downloads/local-seo-blueprint.pdf',
           'E-Books',
           '2026-07-16T10:00:00Z'
         )
       `).run();
     }
-
-    // Update existing products with short descriptions and images to override old placeholders
-    try {
-      await c.env.DB.prepare(`
-        UPDATE products 
-        SET images = '["https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80"]',
-            short_description = 'Clean, production-ready Next.js & React Native STK Push billing code.'
-        WHERE slug = 'mpesa-boilerplate'
-      `).run();
-      
-      await c.env.DB.prepare(`
-        UPDATE products 
-        SET images = '["https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&auto=format&fit=crop&q=80"]',
-            short_description = 'All-in-one Notion workspace with Cashflow and KRA Tax Ledger.'
-        WHERE slug = 'sme-notion-os'
-      `).run();
-      
-      await c.env.DB.prepare(`
-        UPDATE products 
-        SET images = '["https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&auto=format&fit=crop&q=80"]',
-            short_description = 'PDF playbook showing how to optimize Google local search results.'
-        WHERE slug = 'local-seo-blueprint'
-      `).run();
-    } catch (e) {}
 
     return c.json({ success: true, message: 'Database setup and seeding completed successfully.' });
   } catch (err: any) {
