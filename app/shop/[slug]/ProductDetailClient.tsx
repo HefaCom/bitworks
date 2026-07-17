@@ -115,14 +115,20 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
     setError('');
 
     try {
-      const { authorizationUrl } = await initializePayment({
+      const res = await initializePayment({
         email,
         amountKsh: product.price,
         productId: product.slug
       });
 
+      if (!res.success) {
+        setError(res.error || 'Payment initialization failed.');
+        setCheckoutLoading(false);
+        return;
+      }
+
       // Redirect user to Paystack checkout hosted gateway
-      window.location.href = authorizationUrl;
+      window.location.href = res.authorizationUrl!;
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'Decryption channel error: Paystack handshake failed.');
