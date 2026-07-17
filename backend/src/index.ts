@@ -758,4 +758,60 @@ app.post('/api/comments/like', async (c) => {
   }
 });
 
+// Media Management Endpoints: List & Upload to R2 Bucket
+app.get('/api/media', async (c) => {
+  try {
+    if (c.env.ASSETS_BUCKET) {
+      const objects = await c.env.ASSETS_BUCKET.list({ prefix: 'blog/' });
+      const r2PublicUrl = c.env.NEXT_PUBLIC_R2_PUBLIC_URL || 'https://assets.bitworkske.com';
+      
+      const files = objects.objects.map((obj) => ({
+        name: obj.key.replace('blog/', ''),
+        url: `${r2PublicUrl}/${obj.key}`,
+        size: obj.size,
+        uploadedAt: obj.uploaded
+      }));
+      
+      return c.json({ success: true, data: files });
+    }
+    return c.json({ success: true, data: [] });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+app.post('/api/media', async (c) => {
+  try {
+    const formData = await c.req.formData();
+    const file = formData.get('file') as File | null;
+    if (!file) {
+      return c.json({ success: false, error: 'No file uploaded' }, 400);
+    }
+
+    const bytes = await file.arrayBuffer();
+    const fileExtension = file.name.split('.').pop() || 'png';
+    const filename = `img-${Date.now()}.${fileExtension}`;
+    
+    if (c.env.ASSETS_BUCKET) {
+      await c.env.ASSETS_BUCKET.put(`blog/${filename}`, bytes, {
+        httpMetadata: {
+          contentType: file.type || 'image/png',
+        }
+      });
+      
+      const r2PublicUrl = c.env.NEXT_PUBLIC_R2_PUBLIC_URL || 'https://assets.bitworkske.com';
+      const publicUrl = `${r2PublicUrl}/blog/${filename}`;
+      
+      return c.json({
+        success: true,
+        url: publicUrl
+      });
+    } else {
+      return c.json({ success: false, error: 'Assets bucket binding is not configured' }, 500);
+    }
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
 export default app;

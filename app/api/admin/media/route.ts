@@ -3,6 +3,31 @@ import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
+// GET list of local media files
+export async function GET() {
+  try {
+    const uploadDir = path.join(process.cwd(), 'public', 'uploads');
+    if (!fs.existsSync(uploadDir)) {
+      return NextResponse.json({ success: true, data: [] });
+    }
+
+    const files = fs.readdirSync(uploadDir).map((filename) => {
+      const filePath = path.join(uploadDir, filename);
+      const stat = fs.statSync(filePath);
+      return {
+        name: filename,
+        url: `/uploads/${filename}`,
+        size: stat.size,
+        uploadedAt: stat.mtime
+      };
+    });
+
+    return NextResponse.json({ success: true, data: files });
+  } catch (err: any) {
+    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const formData = await request.formData();
