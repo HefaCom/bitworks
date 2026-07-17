@@ -21,11 +21,75 @@ import {
   Star,
   CheckCircle,
   Sparkles,
-  MessageSquare
+  MessageSquare,
+  ThumbsUp,
+  Reply,
+  CornerDownRight
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { fetchFromApi } from '@/lib/api-client';
+
+const parseMarkdownContent = (htmlContent: string): string => {
+  if (!htmlContent) return '';
+  // Replace ![alt](url) with <img src="url" alt="alt" />
+  let parsed = htmlContent.replace(
+    /!\[([^\]]*)\]\(([^)]+)\)/g,
+    '<img src="$2" alt="$1" class="rounded-3xl border border-gray-100 my-8 w-full object-cover max-h-[500px]" />'
+  );
+  // Also parse markdown links: [text](url) -> <a href="url">text</a>
+  parsed = parsed.replace(
+    /\[([^\]]+)\]\(([^)]+)\)/g,
+    '<a href="$2" class="text-[#0047AB] hover:underline hover:text-[#FF6B6B]" target="_blank" rel="noopener noreferrer">$1</a>'
+  );
+
+  // Inject ids into H2 headings for Table of Contents smooth scrolling
+  parsed = parsed.replace(
+    /<h2>(.*?)<\/h2>/g,
+    (match, text) => {
+      const cleanText = text.replace(/<[^>]*>/g, '').trim();
+      const id = cleanText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      return `<h2 id="${id}">${text}</h2>`;
+    }
+  );
+
+  // Inject in-article sponsored ad banner before the second H2 heading
+  let h2Count = 0;
+  parsed = parsed.replace(
+    /<h2 id="([^"]+)">/g,
+    (match, id) => {
+      h2Count++;
+      if (h2Count === 2) {
+        const adHtml = `
+          <div class="my-10 p-6 sm:p-8 bg-gradient-to-br from-blue-50/70 via-indigo-50/40 to-transparent border border-blue-100 rounded-3xl flex flex-col md:flex-row items-center gap-6 justify-between shadow-sm hover:shadow-md transition-all duration-300">
+            <div class="space-y-2 text-left">
+              <span class="text-[9px] font-black uppercase tracking-widest text-[#0047AB] bg-blue-100/60 px-2 py-0.5 rounded-md">Featured Placement</span>
+              <h4 class="text-base font-extrabold text-gray-900 leading-tight">Kenyan SME Growth OS (Notion Workspace)</h4>
+              <p class="text-xs text-gray-600 max-w-lg leading-relaxed">Complete sales tracking ledger, KRA tax estimator, cashflow planner, and invoice templates custom built for Kenyan SMEs.</p>
+            </div>
+            <a href="/shop/sme-notion-os" class="px-5 py-3 bg-[#0047AB] hover:bg-[#0047AB]/90 text-white rounded-full font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap shadow-md shadow-blue-500/10">Get OS Template</a>
+          </div>
+        `;
+        return adHtml + match;
+      }
+      return match;
+    }
+  );
+
+  return parsed;
+};
+
+const getReadTime = (content: string, configuredReadTime?: string): string => {
+  if (configuredReadTime && configuredReadTime !== '5 min read' && configuredReadTime.trim() !== '') {
+    return configuredReadTime;
+  }
+  if (!content) return '1 min read';
+  const textOnly = content.replace(/<[^>]*>/g, '').trim();
+  if (!textOnly) return '1 min read';
+  const words = textOnly.split(/\s+/).filter(Boolean).length;
+  const time = Math.max(1, Math.ceil(words / 225)); // 225 words per min avg
+  return `${time} min read`;
+};
 
 interface BlogPost {
   id: number;
@@ -71,7 +135,87 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
   const isHydrated = useHydration();
 
   const [comments, setComments] = useState<any[]>([]);
+  const [views, setViews] = useState(post.views || 0);
   const [loadingComments, setLoadingComments] = useState(true);
+  const [likedComments, setLikedComments] = useState<number[]>([]);
+  const [replyToCommentId, setReplyToCommentId] = useState<number | null>(null);
+  const [replyToAuthorName, setReplyToAuthorName] = useState('');
+  const [expandedCommentIds, setExpandedCommentIds] = useState<number[]>([]);
+  const [visibleCommentsCount, setVisibleCommentsCount] = useState(3);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [headings, setHeadings] = useState<{ id: string; text: string }[]>([]);
+
+  const toggleReplies = (commentId: number) => {
+    setExpandedCommentIds(prev =>
+      prev.includes(commentId)
+        ? prev.filter(id => id !== commentId)
+        : [...prev, commentId]
+    );
+  };
+
+  // Extract headings from post content for dynamic Table of Contents
+  useEffect(() => {
+    if (!post.content) return;
+    const regex = /<h2>(.*?)<\/h2>/g;
+    const matches: { id: string; text: string }[] = [];
+    let match;
+    while ((match = regex.exec(post.content)) !== null) {
+      const text = match[1].replace(/<[^>]*>/g, '').trim();
+      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      matches.push({ id, text });
+    }
+    setHeadings(matches);
+  }, [post.content]);
+
+  // Track scroll progress for scroll indicator bar
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalScroll > 0) {
+        setScrollProgress((window.scrollY / totalScroll) * 100);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Load comment details & likes from localStorage
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedName = localStorage.getItem('bitworks_comment_name') || '';
+      const savedEmail = localStorage.getItem('bitworks_comment_email') || '';
+      if (savedName) setCmtName(savedName);
+      if (savedEmail) setCmtEmail(savedEmail);
+
+      try {
+        const liked = JSON.parse(localStorage.getItem('bitworks_liked_comments') || '[]');
+        if (Array.isArray(liked)) {
+          setLikedComments(liked);
+        }
+      } catch (e) { }
+    }
+  }, []);
+
+  const handleLikeComment = async (commentId: number) => {
+    if (likedComments.includes(commentId)) return;
+
+    // Optimistic update
+    setComments(prev => prev.map(c => c.id === commentId ? { ...c, likes: (c.likes || 0) + 1 } : c));
+    const newLiked = [...likedComments, commentId];
+    setLikedComments(newLiked);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('bitworks_liked_comments', JSON.stringify(newLiked));
+    }
+
+    try {
+      await fetchFromApi('/api/comments/like', {
+        method: 'POST',
+        body: JSON.stringify({ id: commentId })
+      });
+    } catch (e) {
+      console.error('Failed to register comment like:', e);
+    }
+  };
   const [cmtName, setCmtName] = useState('');
   const [cmtEmail, setCmtEmail] = useState('');
   const [cmtContent, setCmtContent] = useState('');
@@ -80,10 +224,21 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
   // 1. Increment page views on mount
   useEffect(() => {
-    fetchFromApi('/api/blog/view', {
+    fetchFromApi<any>('/api/blog/view', {
       method: 'POST',
       body: JSON.stringify({ slug: post.slug })
-    }).catch(err => console.error('Failed to increment view count:', err));
+    })
+      .then(res => {
+        if (res.success && typeof res.views === 'number') {
+          setViews(res.views);
+        } else {
+          setViews(v => v + 1);
+        }
+      })
+      .catch(err => {
+        console.error('Failed to increment view count:', err);
+        setViews(v => v + 1);
+      });
   }, [post.slug]);
 
   // 2. Fetch approved comments
@@ -125,13 +280,18 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
           post_id: post.id,
           author_name: cmtName,
           author_email: cmtEmail,
-          content: cmtContent
+          content: cmtContent,
+          parent_id: replyToCommentId
         })
       });
       if (data.success) {
-        setCmtName('');
-        setCmtEmail('');
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('bitworks_comment_name', cmtName);
+          localStorage.setItem('bitworks_comment_email', cmtEmail);
+        }
         setCmtContent('');
+        setReplyToCommentId(null);
+        setReplyToAuthorName('');
         setCmtMessage('Thank you! Your comment has been submitted and is awaiting approval.');
       } else {
         setCmtMessage(`Failed to submit comment: ${data.error}`);
@@ -166,8 +326,14 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
   };
 
   return (
-    <main>
-      {/* Hero Section */}
+    <>
+      {/* Scroll Progress Bar */}
+      <div
+        className="fixed top-0 left-0 h-[3.5px] bg-gradient-to-r from-blue-500 via-[#00C896] to-[#0047AB] z-50 transition-all duration-75"
+        style={{ width: `${scrollProgress}%` }}
+      />
+
+      {/* Blog Detail Header */}
       <section className="relative pt-32 pb-32 overflow-hidden min-h-[70vh] flex flex-col justify-end">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
@@ -181,7 +347,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
           <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-gray-900/40" />
         </div>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
@@ -220,10 +386,10 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
             <div className="flex flex-wrap items-center gap-6 pt-6 mt-6 border-t border-white/20">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white font-bold text-sm">
-                  {post.author?.avatar || (post.author_name || 'Admin')[0].toUpperCase()}
+                  {post.author?.avatar || (post.author_name || 'BitWorks')[0].toUpperCase()}
                 </div>
                 <div>
-                  <p className="text-white font-medium text-sm">{post.author?.name || post.author_name || 'Admin'}</p>
+                  <p className="text-white font-medium text-sm">{post.author?.name || post.author_name || 'BitWorks'}</p>
                 </div>
               </div>
 
@@ -234,11 +400,11 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 </div>
                 <div className="flex items-center space-x-2">
                   <Clock className="w-4 h-4" />
-                  <span>{post.readTime || post.read_time || '5 min read'}</span>
+                  <span>{getReadTime(post.content, post.readTime || post.read_time)}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Eye className="w-4 h-4" />
-                  <span>{(post.views || 0).toLocaleString()}</span>
+                  <span>{views.toLocaleString()} views</span>
                 </div>
               </div>
             </div>
@@ -246,19 +412,96 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         </div>
       </section>
 
-      {/* Article Content */}
       <article className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            {/* Left Sticky Share Bar (Desktop Only) */}
+            <div className="hidden lg:block lg:col-span-1">
+              <div className="sticky top-28 flex flex-col items-center gap-4">
+                <span className="text-[9px] font-black uppercase text-gray-400 tracking-widest [writing-mode:vertical-lr] rotate-180 mb-2">Share</span>
+                <a
+                  href={`https://www.facebook.com/sharer/sharer.php?u=https://www.bitworkske.com/blog/${post.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 bg-white border border-gray-100 text-gray-400 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm cursor-pointer"
+                  title="Share on Facebook"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+                <a
+                  href={`https://twitter.com/intent/tweet?url=https://www.bitworkske.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 bg-white border border-gray-100 text-gray-400 rounded-full flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all shadow-sm cursor-pointer"
+                  title="Share on Twitter"
+                >
+                  <Twitter className="w-4 h-4" />
+                </a>
+                <a
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=https://www.bitworkske.com/blog/${post.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 bg-white border border-gray-100 text-gray-400 rounded-full flex items-center justify-center hover:bg-blue-700 hover:text-white hover:border-blue-700 transition-all shadow-sm cursor-pointer"
+                  title="Share on LinkedIn"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+                <a
+                  href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`Check out this article: https://www.bitworkske.com/blog/${post.slug}`)}`}
+                  className="w-10 h-10 bg-white border border-gray-100 text-gray-400 rounded-full flex items-center justify-center hover:bg-[#00C896] hover:text-white hover:border-[#00C896] transition-all shadow-sm cursor-pointer"
+                  title="Share via Email"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
             {/* Main Content */}
-            <div className="lg:col-span-3">
+            <div className="lg:col-span-7">
               <motion.div
                 initial={{ opacity: 0, y: 40 }}
                 animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
                 className="prose prose-lg max-w-none w-full prose-headings:text-gray-900 prose-a:text-[#0047AB] hover:prose-a:text-[#FF6B6B]"
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: parseMarkdownContent(post.content) }}
               />
+
+              {/* Mobile Share Bar */}
+              <div className="lg:hidden mt-8 py-6 border-t border-b border-gray-100 flex items-center justify-between">
+                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Share this article:</span>
+                <div className="flex space-x-3">
+                  <a
+                    href={`https://www.facebook.com/sharer/sharer.php?u=https://www.bitworkske.com/blog/${post.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 bg-gray-50 text-gray-500 border border-gray-100 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all cursor-pointer"
+                  >
+                    <Facebook className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={`https://twitter.com/intent/tweet?url=https://www.bitworkske.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 bg-gray-50 text-gray-500 border border-gray-100 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-pointer"
+                  >
+                    <Twitter className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=https://www.bitworkske.com/blog/${post.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 bg-gray-50 text-gray-500 border border-gray-100 rounded-full flex items-center justify-center hover:bg-blue-700 hover:text-white transition-all cursor-pointer"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`Check out this article: https://www.bitworkske.com/blog/${post.slug}`)}`}
+                    className="w-9 h-9 bg-gray-50 text-gray-500 border border-gray-100 rounded-full flex items-center justify-center hover:bg-[#00C896] hover:text-white transition-all cursor-pointer"
+                  >
+                    <Mail className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
 
               {/* Comments Section */}
               <div className="mt-16 pt-12 border-t border-gray-100 space-y-10">
@@ -268,9 +511,27 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 </h3>
 
                 {/* Submit Form */}
-                <form onSubmit={handleCommentSubmit} className="bg-gray-50 p-6 sm:p-8 rounded-3xl border border-gray-100 space-y-4">
-                  <span className="text-sm font-bold text-gray-900 block">Leave a comment</span>
-                  <p className="text-xs text-gray-500">Your email address will not be published. Required fields are marked *</p>
+                <form id="comment-form" onSubmit={handleCommentSubmit} className="bg-gray-50 p-6 sm:p-8 rounded-3xl border border-gray-100 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <span className="text-sm font-bold text-gray-900 block">
+                        {replyToCommentId ? 'Post a Reply' : 'Leave a comment'}
+                      </span>
+                      <p className="text-xs text-gray-500 mt-0.5">Your email address will not be published. Required fields are marked *</p>
+                    </div>
+                    {replyToCommentId && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setReplyToCommentId(null);
+                          setReplyToAuthorName('');
+                        }}
+                        className="px-3 py-1 bg-red-50 border border-red-200 text-red-500 rounded-xl text-[10px] font-black uppercase tracking-wider hover:bg-red-100 cursor-pointer self-start sm:self-auto"
+                      >
+                        ✕ Cancel Reply
+                      </button>
+                    )}
+                  </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
@@ -333,67 +594,177 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                   <p className="text-sm text-gray-500 italic">No comments yet. Be the first to share your thoughts!</p>
                 ) : (
                   <div className="space-y-6">
-                    {comments.map((cmt) => (
-                      <div key={cmt.id} className="bg-white border border-gray-100 p-6 rounded-2xl flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-gray-900">{cmt.author_name}</span>
-                            <span className="text-[10px] text-gray-400 font-mono">
-                              {new Date(cmt.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                            </span>
-                          </div>
+                    {(() => {
+                      const topLevelComments = comments.filter(c => !c.parent_id);
+                      const repliesByParentId = comments.reduce((acc, c) => {
+                        if (c.parent_id) {
+                          if (!acc[c.parent_id]) acc[c.parent_id] = [];
+                          acc[c.parent_id].push(c);
+                        }
+                        return acc;
+                      }, {} as Record<number, any[]>);
+
+                      const visibleTopLevel = topLevelComments.slice(0, visibleCommentsCount);
+
+                      return (
+                        <div className="space-y-6">
+                          {visibleTopLevel.map((cmt) => {
+                            const replies = repliesByParentId[cmt.id] || [];
+                            const isExpanded = expandedCommentIds.includes(cmt.id);
+
+                            return (
+                              <div key={cmt.id} className="space-y-4">
+                                {/* Top Level Comment Card */}
+                                <div className="bg-white border border-gray-100 p-6 rounded-2xl flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+                                  <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2">
+                                      <span className="text-sm font-bold text-gray-900">{cmt.author_name}</span>
+                                      <span className="text-[10px] text-gray-400 font-mono">
+                                        {new Date(cmt.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <p className="text-sm text-gray-700 leading-relaxed font-sans">{cmt.content}</p>
+
+                                  {/* Actions Footer */}
+                                  <div className="flex items-center gap-3 pt-2 border-t border-gray-50 mt-1">
+                                    <button
+                                      onClick={() => handleLikeComment(cmt.id)}
+                                      className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border transition-all cursor-pointer focus:outline-none
+                                        ${likedComments.includes(cmt.id)
+                                          ? 'bg-blue-50 border-blue-200 text-[#0047AB]'
+                                          : 'bg-slate-50 border-slate-100 text-slate-400 hover:text-slate-700 hover:bg-slate-100'}`}
+                                    >
+                                      <ThumbsUp className="w-3.5 h-3.5" />
+                                      <span>{(cmt.likes || 0).toLocaleString()} Likes</span>
+                                    </button>
+
+                                    <button
+                                      onClick={() => {
+                                        setReplyToCommentId(cmt.id);
+                                        setReplyToAuthorName(cmt.author_name);
+                                        document.getElementById('comment-form')?.scrollIntoView({ behavior: 'smooth' });
+                                      }}
+                                      className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border border-slate-100 bg-slate-50 text-slate-400 hover:text-slate-755 hover:bg-slate-100 transition-all cursor-pointer focus:outline-none"
+                                    >
+                                      <Reply className="w-3.5 h-3.5" />
+                                      <span>Reply</span>
+                                    </button>
+
+                                    {replies.length > 0 && (
+                                      <button
+                                        onClick={() => toggleReplies(cmt.id)}
+                                        className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border border-slate-100 bg-slate-50 text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-all cursor-pointer focus:outline-none ml-auto"
+                                      >
+                                        <span>{isExpanded ? 'Hide Replies' : `Show Replies (${replies.length})`}</span>
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+
+                                {/* Nested Replies */}
+                                {isExpanded && replies.map((reply: any) => (
+                                  <div key={reply.id} className="ml-8 border-l-2 border-slate-100 pl-6 space-y-3 relative animate-fade-in">
+                                    <div className="absolute -left-[25px] top-6 w-5 h-px bg-slate-200"></div>
+                                    <div className="bg-slate-50/50 border border-slate-100 p-5 rounded-2xl flex flex-col gap-2 shadow-sm">
+                                      <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-2">
+                                          <span className="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+                                            <CornerDownRight className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                                            {reply.author_name}
+                                          </span>
+                                          <span className="text-[10px] text-gray-400 font-mono">
+                                            {new Date(reply.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                                          </span>
+                                        </div>
+                                      </div>
+                                      <p className="text-sm text-gray-700 leading-relaxed font-sans">{reply.content}</p>
+
+                                      <div className="flex items-center justify-between pt-2 border-t border-gray-100 mt-1">
+                                        <button
+                                          onClick={() => handleLikeComment(reply.id)}
+                                          className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border transition-all cursor-pointer focus:outline-none
+                                            ${likedComments.includes(reply.id)
+                                              ? 'bg-blue-50 border-blue-200 text-[#0047AB]'
+                                              : 'bg-slate-50 border-slate-100 text-slate-400 hover:text-slate-700 hover:bg-slate-100'}`}
+                                        >
+                                          <ThumbsUp className="w-3.5 h-3.5" />
+                                          <span>{(reply.likes || 0).toLocaleString()} Likes</span>
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            );
+                          })}
+
+                          {topLevelComments.length > visibleCommentsCount && (
+                            <div className="flex justify-center pt-6 border-t border-slate-50">
+                              <button
+                                onClick={() => setVisibleCommentsCount(prev => prev + 5)}
+                                className="px-6 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-800 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer focus:outline-none shadow-sm"
+                              >
+                                Load More Comments
+                              </button>
+                            </div>
+                          )}
                         </div>
-                        <p className="text-sm text-gray-700 leading-relaxed font-sans">{cmt.content}</p>
-                      </div>
-                    ))}
+                      );
+                    })()}
                   </div>
                 )}
               </div>
             </div>
 
             {/* Sidebar */}
-            <div className="lg:col-span-1">
+            <div className="lg:col-span-4">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="sticky top-24 space-y-8"
               >
-                {/* Share Buttons */}
-                <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 shadow-sm">
-                  <h3 className="font-bold text-gray-900 mb-4">Share this article</h3>
-                  <div className="flex space-x-3">
-                    <a
-                      href={`https://www.facebook.com/sharer/sharer.php?u=https://www.bitworkske.com/blog/${post.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 bg-white text-gray-600 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all shadow-sm"
-                    >
-                      <Facebook className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={`https://twitter.com/intent/tweet?url=https://www.bitworkske.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 bg-white text-gray-600 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-sm"
-                    >
-                      <Twitter className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={`https://www.linkedin.com/sharing/share-offsite/?url=https://www.bitworkske.com/blog/${post.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 bg-white text-gray-600 rounded-full flex items-center justify-center hover:bg-blue-700 hover:text-white transition-all shadow-sm"
-                    >
-                      <Linkedin className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`Check out this article: https://www.bitworkske.com/blog/${post.slug}`)}`}
-                      className="w-10 h-10 bg-white text-gray-600 rounded-full flex items-center justify-center hover:bg-[#00C896] hover:text-white transition-all shadow-sm"
-                    >
-                      <Mail className="w-5 h-5" />
-                    </a>
+
+                {/* Table of Contents */}
+                {headings.length > 0 && (
+                  <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 shadow-sm space-y-4">
+                    <h3 className="font-bold text-gray-900">Table of Contents</h3>
+                    <ul className="space-y-2.5">
+                      {headings.map((heading) => (
+                        <li key={heading.id}>
+                          <a
+                            href={`#${heading.id}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              document.getElementById(heading.id)?.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                            className="text-sm text-gray-600 hover:text-[#0047AB] transition-colors leading-relaxed block border-l-2 border-transparent hover:border-blue-500 pl-3 -ml-0.5 font-medium"
+                          >
+                            {heading.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
+                )}
+
+                {/* Custom Native Sidebar Banner Ad */}
+                <div className="bg-gradient-to-br from-[#0047AB] to-[#002D62] text-white p-6 rounded-3xl shadow-lg relative overflow-hidden flex flex-col gap-4">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl -mr-6 -mt-6"></div>
+                  <div className="space-y-1">
+                    <span className="text-[8px] font-bold tracking-widest bg-white/20 px-2 py-0.5 rounded uppercase">Sponsored Promotion</span>
+                    <h4 className="text-base font-extrabold leading-tight">Need a High-Converting Web Solution?</h4>
+                  </div>
+                  <p className="text-xs text-blue-100 leading-relaxed">
+                    Get custom e-commerce stores, automated billing systems, and Lipa na M-Pesa integrations built by BitWorks engineers.
+                  </p>
+                  <Link
+                    href="/#contact"
+                    className="mt-2 w-full py-2.5 bg-white text-[#0047AB] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-blue-50 transition-all text-center"
+                  >
+                    Get Free Consultation
+                  </Link>
                 </div>
 
                 {/* Tags */}
@@ -491,7 +862,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
       {/* Related Posts */}
       {relatedPosts.length > 0 && (
         <section className="py-24 bg-gray-50 border-t border-gray-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
@@ -585,6 +956,6 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
       )}
 
 
-    </main>
+    </>
   );
 }

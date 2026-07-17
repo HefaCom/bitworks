@@ -11,6 +11,18 @@ import { fetchFromApi } from '@/lib/api-client';
 
 import { BlogPost, blogPosts } from './data';
 
+const getReadTime = (content: string, configuredReadTime?: string): string => {
+  if (configuredReadTime && configuredReadTime !== '5 min read' && configuredReadTime.trim() !== '') {
+    return configuredReadTime;
+  }
+  if (!content) return '1 min read';
+  const textOnly = content.replace(/<[^>]*>/g, '').trim();
+  if (!textOnly) return '1 min read';
+  const words = textOnly.split(/\s+/).filter(Boolean).length;
+  const time = Math.max(1, Math.ceil(words / 225)); // 225 words per min avg
+  return `${time} min read`;
+};
+
 const categories = ['All', 'Development', 'Cloud & IT', 'AI & ML', 'Success Stories', 'Insights'];
 const pillCategories = ['All', 'Newsletter', 'Tips', 'Insight', 'Success Stories'];
 
@@ -233,9 +245,9 @@ export default function BlogPage() {
                     <div className="text-xs text-gray-400 font-medium tracking-wide flex items-center gap-1.5 flex-wrap">
                       <span>{post.date}</span>
                       <span>&middot;</span>
-                      <span>{post.readTime || post.read_time || '5 min read'}</span>
+                      <span>{getReadTime(post.content, post.readTime || post.read_time)}</span>
                       <span>&middot;</span>
-                      <span>{post.views || 0} views</span>
+                      <span>{(post.views || 0).toLocaleString()} views</span>
                     </div>
 
                     {/* Title */}

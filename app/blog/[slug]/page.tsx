@@ -51,8 +51,67 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     relatedPosts = blogPosts.filter(p => relatedIds.includes(p.id));
   }
 
+  const schemaMarkup = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.title,
+    "description": post.excerpt || post.meta_description,
+    "image": post.image || "https://placehold.co/800x450.png",
+    "author": {
+      "@type": "Person",
+      "name": post.author_name || 'Admin'
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "BitWorks",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.bitworkske.com/logo.png"
+      }
+    },
+    "datePublished": post.created_at || post.date,
+    "dateModified": post.created_at || post.date,
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://www.bitworkske.com/blog/${post.slug}`
+    }
+  };
+
+  const breadcrumbMarkup = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.bitworkske.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://www.bitworkske.com/blog"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": post.title,
+        "item": `https://www.bitworkske.com/blog/${post.slug}`
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaMarkup) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbMarkup) }}
+      />
       <Navigation />
       <BlogPostClient post={post} relatedPosts={relatedPosts} />
       <Footer />
@@ -101,11 +160,20 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       publishedTime: post.created_at || post.date,
       authors: [post.author_name || post.author?.name || 'Admin'],
       tags: post.tags ? post.tags.split(',').map((t: string) => t.trim()) : [],
+      images: [
+        {
+          url: post.image || 'https://placehold.co/1200x630.png',
+          width: 1200,
+          height: 630,
+          alt: title,
+        }
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [post.image || 'https://placehold.co/1200x630.png'],
     },
     alternates: {
       canonical: `https://www.bitworkske.com/blog/${post.slug}`,

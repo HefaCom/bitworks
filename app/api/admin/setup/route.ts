@@ -51,6 +51,9 @@ export async function GET() {
         FOREIGN KEY(post_id) REFERENCES posts(id) ON DELETE CASCADE
       )
     `);
+    try {
+      await runQuery("ALTER TABLE comments ADD COLUMN likes INTEGER DEFAULT 0");
+    } catch (e) {}
 
     // 2. Create leads table
     await runQuery(`

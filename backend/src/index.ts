@@ -62,6 +62,12 @@ app.get('/api/setup', async (c) => {
 
     // Create comments table
     await c.env.DB.prepare("CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, author_name TEXT, author_email TEXT, content TEXT, status TEXT DEFAULT 'pending', created_at TEXT, FOREIGN KEY(post_id) REFERENCES posts(id) ON DELETE CASCADE)").run();
+    try {
+      await c.env.DB.prepare("ALTER TABLE comments ADD COLUMN likes INTEGER DEFAULT 0").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE comments ADD COLUMN parent_id INTEGER").run();
+    } catch (e) {}
 
     // Add seed data if posts is empty
     const checkPosts = await c.env.DB.prepare('SELECT count(*) as count FROM posts').first<{ count: number }>();
@@ -640,7 +646,8 @@ app.post('/api/blog/view', async (c) => {
       return c.json({ success: false, error: 'Slug is required' }, 400);
     }
     await c.env.DB.prepare('UPDATE posts SET views = views + 1 WHERE slug = ?').bind(slug).run();
-    return c.json({ success: true, message: 'View count incremented' });
+    const post = await c.env.DB.prepare('SELECT views FROM posts WHERE slug = ?').bind(slug).first<{ views: number }>();
+    return c.json({ success: true, views: post?.views || 0 });
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);
   }
@@ -680,16 +687,16 @@ app.get('/api/comments', async (c) => {
 
 app.post('/api/comments', async (c) => {
   try {
-    const { post_id, author_name, author_email, content } = await c.req.json();
+    const { post_id, author_name, author_email, content, parent_id } = await c.req.json();
     if (!post_id || !author_name || !author_email || !content) {
       return c.json({ success: false, error: 'All fields are required' }, 400);
     }
     
     const created_at = new Date().toISOString();
     await c.env.DB.prepare(`
-      INSERT INTO comments (post_id, author_name, author_email, content, status, created_at)
-      VALUES (?, ?, ?, ?, 'pending', ?)
-    `).bind(post_id, author_name, author_email, content, created_at).run();
+      INSERT INTO comments (post_id, author_name, author_email, content, status, parent_id, created_at)
+      VALUES (?, ?, ?, ?, 'pending', ?, ?)
+    `).bind(post_id, author_name, author_email, content, parent_id || null, created_at).run();
     
     return c.json({ success: true, message: 'Comment submitted and awaiting approval.' }, 201);
   } catch (err: any) {
@@ -732,6 +739,20 @@ app.delete('/api/comments', async (c) => {
     
     await c.env.DB.prepare('DELETE FROM comments WHERE id = ?').bind(id).run();
     return c.json({ success: true, message: 'Comment deleted successfully.' });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+app.post('/api/comments/like', async (c) => {
+  try {
+    const { id } = await c.req.json();
+    if (!id) {
+      return c.json({ success: false, error: 'ID is required' }, 400);
+    }
+    await c.env.DB.prepare('UPDATE comments SET likes = likes + 1 WHERE id = ?').bind(id).run();
+    const comment = await c.env.DB.prepare('SELECT likes FROM comments WHERE id = ?').bind(id).first<{ likes: number }>();
+    return c.json({ success: true, likes: comment?.likes || 0 });
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);
   }
