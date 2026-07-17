@@ -772,9 +772,9 @@ app.get('/api/media', async (c) => {
         uploadedAt: obj.uploaded
       }));
       
-      return c.json({ success: true, data: files });
+      return c.json({ success: true, data: files, media: files });
     }
-    return c.json({ success: true, data: [] });
+    return c.json({ success: true, data: [], media: [] });
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);
   }
