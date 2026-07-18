@@ -45,6 +45,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
+  // ── Geo-specific landing pages ─────────────────────────────────────────────
+  const geoServiceSlugs = ['web-design', 'seo-marketing', 'mobile-apps', 'ai-automation'];
+  const geoPages = [
+    // US landing + services listing
+    { url: `${baseUrl}/us`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.95 },
+    { url: `${baseUrl}/us/services`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.9 },
+    // US individual service pages
+    ...geoServiceSlugs.map((slug) => ({
+      url: `${baseUrl}/us/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
+    // UK landing + services listing
+    { url: `${baseUrl}/uk`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.95 },
+    { url: `${baseUrl}/uk/services`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.9 },
+    // UK individual service pages
+    ...geoServiceSlugs.map((slug) => ({
+      url: `${baseUrl}/uk/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
+  ]
+
   // Existing service pages (under /services/)
   const servicePages = [
     'web-mobile-development',
@@ -112,5 +137,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...staticPages, ...servicePages, ...landingPages, ...cityPages, ...seoLandingPages, ...blogPages]
+  return [...staticPages, ...geoPages, ...servicePages, ...landingPages, ...cityPages, ...seoLandingPages, ...blogPages]
 }

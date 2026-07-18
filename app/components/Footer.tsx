@@ -78,8 +78,8 @@ export default function Footer() {
         >
           {/* Company Info */}
           <motion.div variants={fadeInUp} className="lg:col-span-1">
-            <div className="flex items-center space-x-2 mb-6">
-              <div className="relative w-40 h-20">
+            <div className="flex items-center space-x-2 ">
+              <div className="relative w-60 h-40">
                 <Image
                   src="/images/branding/logo-full-transparent.png"
                   alt="BitWorks"
@@ -96,11 +96,11 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center space-x-3 text-gray-300">
                 <Phone className="w-4 h-4 text-[#00C896]" />
-                <span>+254 707 615 535</span>
+                <span><a href="tel:254707615535">(707) 615 535</a></span>
               </div>
               <div className="flex items-center space-x-3 text-gray-300">
                 <Mail className="w-4 h-4 text-[#00C896]" />
-                <span>hello@bitworkske.com</span>
+                <span><a href="mailto:hello@bitworkske.com">hello@bitworkske.com</a></span>
               </div>
               <div className="flex items-center space-x-3 text-gray-300">
                 <MapPin className="w-4 h-4 text-[#00C896]" />
