@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, Phone, Star, Clock } from 'lucide-react';
+import { ArrowRight, Phone, CheckCircle } from 'lucide-react';
 import Link from 'next/link';
 
 interface GeoCTAProps {
@@ -11,20 +11,16 @@ interface GeoCTAProps {
 const ctaData = {
   us: {
     headline: 'Ready to Grow Your US Business?',
-    subline: 'Join 1,000+ American businesses already growing with BitWorks. Get a free strategy session — no pressure, no commitment.',
+    subline: 'Get a free strategy session with our engineering and growth team — no pressure, no obligation.',
     primary: 'Start My Free Strategy Session',
     secondary: 'View Pricing Plans',
-    urgency: 'Limited onboarding spots available this month',
-    phone: '+1 (800) BITWORKS',
     flag: '🇺🇸',
   },
   uk: {
     headline: 'Ready to Grow Your UK Business?',
-    subline: 'Join 1,000+ UK businesses already growing with BitWorks. Get a free strategy session — no pressure, no commitment.',
+    subline: 'Get a free strategy session with our engineering and growth team — no pressure, no obligation.',
     primary: 'Start My Free Strategy Session',
     secondary: 'View Pricing Plans',
-    urgency: 'Limited onboarding spots available this month',
-    phone: '+44 800 BITWORKS',
     flag: '🇬🇧',
   },
 };
@@ -58,71 +54,59 @@ export default function GeoCTA({ region }: GeoCTAProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight"
+          className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] mb-6 max-w-3xl mx-auto"
         >
           {data.headline}
         </motion.h2>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed"
+          className="text-lg sm:text-xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed"
         >
           {data.subline}
         </motion.p>
 
-        {/* Stars */}
+        {/* Action Buttons */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="flex items-center justify-center gap-2 mb-10"
-        >
-          {[...Array(5)].map((_, i) => (
-            <Star key={i} className="w-6 h-6 fill-[#FFD700] text-[#FFD700]" />
-          ))}
-          <span className="text-white/70 text-sm ml-2">4.9/5 from 500+ reviews</span>
-        </motion.div>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.35 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8"
+          transition={{ delay: 0.3 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8"
         >
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#0047AB] to-[#00C896] text-white rounded-2xl font-bold text-lg shadow-2xl hover:shadow-[#0047AB]/40 hover:-translate-y-1 transition-all duration-300"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-[#0047AB] to-[#00C896] text-white rounded-2xl font-bold text-lg shadow-2xl hover:shadow-[#0047AB]/30 transition-all duration-300"
           >
-            {data.primary} <ArrowRight className="w-5 h-5" />
+            {data.primary}
+            <ArrowRight className="w-5 h-5" />
           </Link>
-          <a
-            href={`/${region}#pricing`}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white/10 text-white border border-white/20 rounded-2xl font-bold text-lg backdrop-blur-sm hover:bg-white/20 transition-all duration-300"
+          <Link
+            href="#pricing"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 text-white border border-white/20 rounded-2xl font-bold text-lg backdrop-blur-sm hover:bg-white/20 transition-all duration-300"
           >
             {data.secondary}
-          </a>
+          </Link>
         </motion.div>
 
-        {/* Urgency + trust */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="flex flex-col items-center gap-3"
-        >
-          <div className="flex items-center gap-2 text-[#FFD700] text-sm font-semibold">
-            <Clock className="w-4 h-4" />
-            {data.urgency}
+        {/* Guarantees */}
+        <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+          <div className="flex items-center gap-2">
+            <CheckCircle className="w-4 h-4 text-[#00C896]" />
+            <span>No Long-Term Contracts</span>
           </div>
-          <p className="text-gray-500 text-sm">No contracts · No setup fees · Cancel anytime</p>
-        </motion.div>
+          <div className="flex items-center gap-2">
+            <CheckCircle className="w-4 h-4 text-[#00C896]" />
+            <span>Dedicated Account Engineer</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <CheckCircle className="w-4 h-4 text-[#00C896]" />
+            <span>Fast Turnaround</span>
+          </div>
+        </div>
       </div>
     </section>
   );

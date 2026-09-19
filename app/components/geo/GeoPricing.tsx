@@ -18,7 +18,7 @@ type PlanKey = 'starter' | 'professional' | 'business';
 const defaultPlans = {
   us: {
     symbol: '$',
-    tagline: 'Trusted by 1,000+ businesses. Plans start at less than $8 a day — less than your morning coffee.',
+    tagline: 'Transparent, predictable pricing. Plans start at less than $8 a day — less than your morning coffee.',
     starter: {
       name: 'Starter', subtitle: 'Get online fast and start getting found',
       price: 249, suffix: '/mo', popular: false, cta: 'Get Started →',

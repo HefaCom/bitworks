@@ -177,6 +177,8 @@ export default function Navigation() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle mobile menu"
+            aria-expanded={isOpen}
             className="md:hidden p-2 rounded-md text-[#1C1C1C] hover:bg-gray-100"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

@@ -95,9 +95,11 @@ export default function FAQ() {
                             className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
                         >
                             <button
+                                id={`faq-btn-${index}`}
                                 onClick={() => toggleFAQ(index)}
-                                className="w-full flex items-center justify-between p-6 text-left focus:outline-none bg-white hover:bg-gray-50 transition-colors"
+                                className="w-full flex items-center justify-between p-6 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047AB] focus-visible:ring-offset-2 bg-white hover:bg-gray-50 transition-colors"
                                 aria-expanded={openIndex === index}
+                                aria-controls={`faq-panel-${index}`}
                             >
                                 <span className="text-lg font-semibold text-[#1C1C1C] pr-8">
                                     {faq.question}
@@ -114,6 +116,9 @@ export default function FAQ() {
                             <AnimatePresence>
                                 {openIndex === index && (
                                     <motion.div
+                                        id={`faq-panel-${index}`}
+                                        role="region"
+                                        aria-labelledby={`faq-btn-${index}`}
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: "auto", opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}

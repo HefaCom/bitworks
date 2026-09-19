@@ -25,10 +25,10 @@ export default function CTA() {
                     transition={{ duration: 0.8 }}
                     className="space-y-8"
                 >
-                    {/* Eyebrow / Objection Handling */}
+                    {/* Eyebrow */}
                     <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
                         <Sparkles className="w-4 h-4 text-[#FFD700]" />
-                        <span className="text-[#00C896] text-sm font-bold tracking-wide uppercase">Limited Availability for New Clients</span>
+                        <span className="text-[#00C896] text-sm font-bold tracking-wide uppercase">Start Your Digital Transformation</span>
                     </div>
 
                     <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">

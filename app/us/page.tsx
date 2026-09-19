@@ -11,16 +11,6 @@ export const metadata: Metadata = {
   title: 'Web Design & Digital Marketing Services USA | BitWorks',
   description:
     'Professional web design, SEO, and digital marketing services for US businesses. Custom websites from $249/mo. No contracts. Start growing today.',
-  keywords: [
-    'web design USA',
-    'digital marketing agency United States',
-    'small business website USA',
-    'SEO services US',
-    'local SEO United States',
-    'website design company USA',
-    'affordable web design USA',
-    'Google Business Profile management USA',
-  ],
   openGraph: {
     title: 'Web Design & Digital Marketing Services USA | BitWorks',
     description:
@@ -29,14 +19,28 @@ export const metadata: Metadata = {
     locale: 'en_US',
     siteName: 'BitWorks',
     url: 'https://www.bitworkske.com/us',
+    images: [
+      {
+        url: 'https://www.bitworkske.com/images/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'BitWorks US Services',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Web Design & Digital Marketing Services USA | BitWorks',
     description: 'Professional web design and SEO for US businesses. From $249/mo. No contracts.',
+    images: ['https://www.bitworkske.com/images/og-image.png'],
   },
   alternates: {
     canonical: 'https://www.bitworkske.com/us',
+    languages: {
+      'en-KE': 'https://www.bitworkske.com',
+      'en-US': 'https://www.bitworkske.com/us',
+      'x-default': 'https://www.bitworkske.com',
+    },
   },
 };
 

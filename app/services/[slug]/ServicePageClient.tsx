@@ -121,7 +121,6 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                     <span>Get Free Proposal</span>
                     <ArrowRight className="w-5 h-5" />
                   </a>
-                  <p className="text-xs text-white/70 text-center mt-2 font-medium">Limited Strategy Sessions Available</p>
                 </div>
                 <a
                   href="/portfolio"

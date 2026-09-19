@@ -163,7 +163,7 @@ export default function Services() {
               transition={{ delay: index * 0.1 }}
               className="group"
             >
-              <Link href={`/${service.landingSlug}`} className="block h-full">
+              <Link href={`/services/${service.landingSlug}`} className="block h-full">
                 <div className="bg-white rounded-3xl p-8 h-full shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 hover:border-gray-200 relative overflow-hidden">
 
                   {/* Hover Gradient Overlay */}
@@ -266,7 +266,7 @@ export default function Services() {
                   </div>
 
                   <div className="flex gap-4">
-                    <Link href={`/${selectedService.landingSlug}`} className="flex-1">
+                    <Link href={`/services/${selectedService.landingSlug}`} className="flex-1">
                       <button className="w-full bg-[#0047AB] text-white py-4 rounded-xl font-bold hover:bg-[#003A8A] transition-colors shadow-lg hover:shadow-xl hover:-translate-y-0.5 transform duration-200">
                         View Full Details
                       </button>

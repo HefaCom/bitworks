@@ -242,9 +242,6 @@ export default function SEOLandingPageClient({ data }: SEOLandingPageClientProps
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[data.pricing.basic, data.pricing.professional, data.pricing.enterprise].map((plan, index) => {
                             const isProfessional = index === 1 && data.pricing.professional.popular;
-                            const anchoredValues = ['KSh 350,000', 'KSh 600,000', ''];
-                            const savings = ['Save KSh 50,000+', 'Save KSh 150,000+', ''];
-                            const showAnchor = plan.price !== 'Custom' && anchoredValues[index];
                             return (
                                 <motion.div
                                     key={index}
@@ -268,22 +265,10 @@ export default function SEOLandingPageClient({ data }: SEOLandingPageClientProps
                                         {plan.name}
                                     </h3>
                                     <div className="mb-6">
-                                        {showAnchor && (
-                                            <span className={`text-lg line-through ${isProfessional ? 'text-white/50' : 'text-gray-400'} mr-2`}>
-                                                {anchoredValues[index]}
-                                            </span>
-                                        )}
                                         <span className={`text-3xl font-bold ${isProfessional ? 'text-white' : 'text-[#0047AB]'}`}>
                                             {plan.price}
                                         </span>
                                         {plan.price !== 'Custom' && <span className={`text-sm font-normal ${isProfessional ? 'text-white/70' : 'text-gray-400'}`}>/project</span>}
-                                        {showAnchor && (
-                                            <div className="mt-1">
-                                                <span className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full ${isProfessional ? 'bg-[#FFD700]/20 text-[#FFD700]' : 'bg-green-50 text-green-600'}`}>
-                                                    <TrendingUp className="w-3 h-3" /> {savings[index]}
-                                                </span>
-                                            </div>
-                                        )}
                                     </div>
                                     <ul className="space-y-3 mb-8">
                                         {plan.features.map((feature, fIndex) => (

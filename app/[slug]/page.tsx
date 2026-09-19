@@ -4,7 +4,7 @@ import LandingPageClient from './LandingPageClient';
 import SEOLandingPageClient from '../components/landing/SEOLandingPageClient';
 import ServiceSchema from '../components/landing/ServiceSchema';
 import { getServiceById, getServiceSlugs } from '../data/services';
-import { getSeoLandingData, getSeoLandingSlugs } from '../(seo-landings)/_data/registry';
+import { getSeoLandingData, getSeoLandingSlugs } from '../data/seo-landings/_data/registry';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
@@ -105,14 +105,13 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
         return {
             title: service.seo.title,
             description: service.seo.description,
-            keywords: service.seo.keywords.join(', '),
             openGraph: {
                 title: service.seo.title,
                 description: service.seo.description,
                 type: 'website',
                 locale: 'en_KE',
                 siteName: 'BitWorks',
-                url: `https://www.bitworkske.com/${service.id}`,
+                url: `https://www.bitworkske.com/services/${service.id}`,
             },
             twitter: {
                 card: 'summary_large_image',
@@ -120,7 +119,7 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
                 description: service.seo.description,
             },
             alternates: {
-                canonical: `https://www.bitworkske.com/${service.id}`,
+                canonical: `https://www.bitworkske.com/services/${service.id}`,
             },
         };
     }
@@ -131,7 +130,6 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
         return {
             title: seoData.metaTitle,
             description: seoData.metaDescription,
-            keywords: seoData.keywords.join(', '),
             openGraph: {
                 title: seoData.metaTitle,
                 description: seoData.metaDescription,

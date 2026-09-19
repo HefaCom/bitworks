@@ -274,10 +274,6 @@ export default function LandingPageClient({ service }: LandingPageClientProps) {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[service.pricing.basic, service.pricing.professional, service.pricing.enterprise].map((plan, index) => {
                             const isProfessional = index === 1 && service.pricing.professional.popular;
-                            // Anchoring: show a "value" price that's ~1.5x the actual price
-                            const anchoredValues = ['KSh 350,000', 'KSh 600,000', ''];
-                            const savings = ['Save KSh 50,000+', 'Save KSh 150,000+', ''];
-                            const showAnchor = plan.price !== 'Custom' && anchoredValues[index];
                             return (
                                 <motion.div
                                     key={index}
@@ -301,22 +297,10 @@ export default function LandingPageClient({ service }: LandingPageClientProps) {
                                         {plan.name}
                                     </h3>
                                     <div className="mb-6">
-                                        {showAnchor && (
-                                            <span className={`text-lg line-through ${isProfessional ? 'text-white/50' : 'text-gray-400'} mr-2`}>
-                                                {anchoredValues[index]}
-                                            </span>
-                                        )}
                                         <span className={`text-3xl font-bold ${isProfessional ? 'text-white' : 'text-[#0047AB]'}`}>
                                             {plan.price}
                                         </span>
                                         {plan.price !== 'Custom' && <span className={`text-sm font-normal ${isProfessional ? 'text-white/70' : 'text-gray-400'}`}>/project</span>}
-                                        {showAnchor && (
-                                            <div className="mt-1">
-                                                <span className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full ${isProfessional ? 'bg-[#FFD700]/20 text-[#FFD700]' : 'bg-green-50 text-green-600'}`}>
-                                                    <TrendingUp className="w-3 h-3" /> {savings[index]}
-                                                </span>
-                                            </div>
-                                        )}
                                     </div>
                                     <ul className="space-y-3 mb-8">
                                         {plan.features.map((feature, fIndex) => (
@@ -480,14 +464,7 @@ export default function LandingPageClient({ service }: LandingPageClientProps) {
                         viewport={{ once: true }}
                         className="space-y-8"
                     >
-                        {/* Urgency badge */}
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
-                            </span>
-                            <span className="text-red-300 text-sm font-bold tracking-wide uppercase">Limited Spots Available This Month</span>
-                        </div>
+
 
                         {/* Loss Aversion headline */}
                         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
