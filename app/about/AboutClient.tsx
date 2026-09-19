@@ -26,19 +26,19 @@ const values = [
   {
     icon: <Target className="w-8 h-8" />,
     title: 'Mission',
-    description: 'To empower Startups & businesses with cutting-edge digital solutions that drive growth, innovation, and sustainable success in the digital economy.',
+    description: 'To empower businesses and startups with cutting-edge digital solutions that drive growth, innovation, and sustainable success in the modern digital economy.',
     color: 'from-blue-500 to-blue-600'
   },
   {
     icon: <Eye className="w-8 h-8" />,
     title: 'Vision',
-    description: 'To be the leading digital transformation partner in East Africa, recognized for our technical excellence and commitment to client success.',
+    description: 'To be a premier global digital engineering partner, recognized for our technical excellence, speed of delivery, and commitment to client success.',
     color: 'from-emerald-500 to-emerald-600'
   },
   {
     icon: <Heart className="w-8 h-8" />,
     title: 'Values',
-    description: 'We believe in integrity, innovation, and impact. Every project we undertake is driven by our passion for creating meaningful digital experiences.',
+    description: 'We believe in integrity, innovation, and measurable impact. Every project we build is driven by our passion for creating high-converting, reliable digital experiences.',
     color: 'from-purple-500 to-purple-600'
   }
 ];
@@ -47,19 +47,19 @@ const teamMembers = [
   {
     name: 'Hezron Okoko',
     role: 'Founder & Lead Engineer',
-    bio: 'Full-stack developer with 8+ years experience in building scalable web & Mobile applications. Passionate about using technology, AI and data science to solve real-world problems in Kenya.',
+    bio: 'Full-stack developer with 8+ years experience in building scalable web & mobile applications. Passionate about cloud architecture, modern full-stack systems, and AI automation.',
     image: 'https://media.licdn.com/dms/image/v2/D4D03AQH000a3bqHpjw/profile-displayphoto-scale_400_400/B4DZxXFKQjJUAk-/0/1770987498381?e=1772668800&v=beta&t=6SzqS0zqmIJzAv3FyTD24H8Icn8hzLH4YhXFHScLISw',
     social: {
       twitter: 'https://x.com/_hezron__',
       linkedin: 'https://www.linkedin.com/in/hezron-okoko',
       github: 'https://github.com/HefaCom'
     },
-    expertise: ['Next.js', 'React', 'TypeScript', 'Python', 'AWS', 'AI & ML', 'PostgreSQL', 'M-Pesa API']
+    expertise: ['Next.js', 'React', 'TypeScript', 'Python', 'AWS', 'AI & ML', 'PostgreSQL', 'API Integrations']
   },
   {
     name: 'Sarah Wanjiku',
     role: 'Lead UI/UX Designer',
-    bio: 'UI/UX designer with a keen eye for creating intuitive and conversion-focused digital experiences. Specializes in mobile-first design and user research for East African markets.',
+    bio: 'UI/UX designer with a keen eye for creating intuitive and conversion-focused digital experiences. Specializes in design systems, user research, and responsive interfaces.',
     image: 'https://media.licdn.com/dms/image/v2/D4D03AQH000a3bqHpjw/profile-displayphoto-scale_400_400/B4DZxXFKQjJUAk-/0/1770987498381?e=1772668800&v=beta&t=6SzqS0zqmIJzAv3FyTD24H8Icn8hzLH4YhXFHScLISw',
     social: {
       linkedin: 'https://www.linkedin.com/company/bitworkske/',
@@ -86,13 +86,13 @@ const timeline = [
   {
     year: '2021',
     title: 'Company Founded',
-    description: 'Started BitWorks in Nairobi with a vision to build world-class digital products for Kenyan businesses.',
+    description: 'Started BitWorks with a vision to build world-class digital products and high-performance engineering for modern businesses.',
     icon: <Award className="w-6 h-6" />
   },
   {
     year: '2022',
-    title: 'Fintech & M-Pesa Integrations',
-    description: 'Delivered high-volume e-commerce and M-Pesa Daraja payment checkout systems for regional businesses.',
+    title: 'Payment & Platform Engineering',
+    description: 'Delivered high-volume e-commerce platforms, secure API checkout systems, and custom web applications.',
     icon: <Users className="w-6 h-6" />
   },
   {
@@ -103,8 +103,8 @@ const timeline = [
   },
   {
     year: '2024+',
-    title: 'Regional Scale',
-    description: 'Scaling digital engineering solutions across Kenya, Uganda, and international markets.',
+    title: 'Global Delivery',
+    description: 'Delivering full-stack engineering, custom software, and SEO marketing for clients worldwide.',
     icon: <ArrowRight className="w-6 h-6" />
   }
 ];
@@ -245,7 +245,7 @@ export default function AboutClient() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold text-[#1C1C1C] mb-4">Our Journey</h2>
-              <p className="text-gray-600">How BitWorks grew into East Africa&apos;s trusted digital engineering partner.</p>
+              <p className="text-gray-600">How BitWorks grew into a trusted digital engineering partner.</p>
             </div>
             <div className="space-y-8">
               {timeline.map((item, idx) => (
