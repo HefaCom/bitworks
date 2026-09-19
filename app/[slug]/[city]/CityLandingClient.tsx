@@ -8,10 +8,6 @@ import {
     DollarSign,
     Star,
     ShieldCheck,
-    TrendingUp,
-    Users,
-    ChevronDown,
-    ChevronUp,
     HelpCircle,
     Lightbulb,
     MapPin,
@@ -20,6 +16,8 @@ import {
     Clock,
     Shield,
     Phone,
+    ChevronDown,
+    ChevronUp,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useHydration } from '../../hooks/useHydration';
@@ -28,27 +26,8 @@ import type { City } from '../../data/cities';
 import Breadcrumbs from '../../components/landing/Breadcrumbs';
 import PainPoints from '../../components/landing/PainPoints';
 import RelatedServices from '../../components/landing/RelatedServices';
-import { isKenyanCountry, convertPriceToUSD, convertSavingsToUSD } from '../../utils/currency';
+import { isKenyanCountry, convertPriceToUSD } from '../../utils/currency';
 import SocialProofBar from '../../components/landing/SocialProofBar';
-
-const countryAdjectives: Record<string, string> = {
-    'Kenya': 'Kenyan',
-    'Uganda': 'Ugandan',
-    'Somalia': 'Somali',
-    'South Africa': 'South African',
-    'Egypt': 'Egyptian',
-    'Morocco': 'Moroccan',
-    'Saudi Arabia': 'Saudi',
-};
-
-/** Replace hardcoded "Kenyan" references with the correct country adjective */
-function localiseText(text: string, country: string): string {
-    const adj = countryAdjectives[country];
-    if (!adj || adj === 'Kenyan') return text;
-    return text
-        .replace(/\bKenyan\b/g, adj)
-        .replace(/\bKenya\b/g, country);
-}
 
 interface CityLandingClientProps {
     service: Service;
@@ -67,7 +46,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
             <Breadcrumbs
                 items={[
                     { label: 'Services', href: '/services' },
-                    { label: service.title, href: `/${service.id}` },
+                    { label: service.title, href: `/services/${service.id}` },
                     { label: city.name },
                 ]}
             />
@@ -89,8 +68,8 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                         <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
                             {cityContent?.headline || `${service.title} in ${city.name}`}
                         </h1>
-                        <p className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed">
-                            {cityContent?.intro || localiseText(service.description, city.country)}
+                        <p className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed max-w-3xl mx-auto">
+                            {city.intro}
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <Link
@@ -104,7 +83,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                 <div className="absolute inset-0 -translate-x-[100%] group-hover:translate-x-[100%] bg-gradient-to-r from-transparent via-[#0047AB]/10 to-transparent transition-transform duration-1000 ease-in-out skew-x-12" />
                             </Link>
                             <Link
-                                href={`/${service.id}`}
+                                href={`/services/${service.id}`}
                                 className="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white/10 backdrop-blur-sm text-white font-bold text-lg border border-white/20 hover:bg-white/20 transition-all duration-300"
                             >
                                 View Full Service Details
@@ -133,69 +112,69 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
             {/* ── Social Proof Bar ── */}
             <SocialProofBar serviceTitle={service.title} cityName={city.name} />
 
-            {/* ── Local Context Section ── */}
-            {cityContent && (
-                <section className="py-20 bg-white">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            viewport={{ once: true }}
-                            className="max-w-4xl mx-auto"
-                        >
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                                <div>
-                                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0047AB]/5 border border-[#0047AB]/10 mb-6">
-                                        <Building2 className="w-4 h-4 text-[#0047AB]" />
-                                        <span className="text-sm font-bold text-[#0047AB] tracking-wide">Local Expertise</span>
-                                    </div>
-                                    <h2 className="text-3xl md:text-4xl font-bold text-[#1C1C1C] mb-6">
-                                        Why {city.name} Businesses Choose BitWorks
-                                    </h2>
-                                    <p className="text-lg text-gray-600 leading-relaxed mb-6">
-                                        {localiseText(service.longDescription, city.country)}
-                                    </p>
+            {/* ── Local Context & Local Proof Section ── */}
+            <section className="py-20 bg-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <motion.div
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        viewport={{ once: true }}
+                        className="max-w-4xl mx-auto"
+                    >
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0047AB]/5 border border-[#0047AB]/10 mb-6">
+                                    <Building2 className="w-4 h-4 text-[#0047AB]" />
+                                    <span className="text-sm font-bold text-[#0047AB] tracking-wide">Local Expertise</span>
+                                </div>
+                                <h2 className="text-3xl md:text-4xl font-bold text-[#1C1C1C] mb-6">
+                                    Why {city.name} Businesses Choose BitWorks
+                                </h2>
+                                <p className="text-lg text-gray-600 leading-relaxed mb-6">
+                                    {city.description}
+                                </p>
+                                {city.localProof && (
                                     <div className="p-6 bg-[#0047AB]/5 rounded-2xl border border-[#0047AB]/10">
                                         <div className="flex items-start gap-3">
                                             <Sparkles className="w-6 h-6 text-[#FFD700] flex-shrink-0 mt-0.5" />
                                             <div>
                                                 <p className="font-bold text-[#1C1C1C] mb-1">Local Track Record</p>
-                                                <p className="text-gray-600">{cityContent.localExample}</p>
+                                                <p className="text-gray-600">{city.localProof}</p>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div className="space-y-4">
-                                    <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
-                                        <h3 className="font-bold text-[#1C1C1C] mb-3 flex items-center gap-2">
-                                            <MapPin className="w-5 h-5 text-[#0047AB]" /> About {city.name}
-                                        </h3>
-                                        <p className="text-gray-600 mb-4">{city.description}</p>
-                                        <div className="flex flex-wrap gap-2">
-                                            {city.economicFocus.map(focus => (
-                                                <span key={focus} className="px-3 py-1 bg-white rounded-full text-sm text-gray-700 border border-gray-200 font-medium">
-                                                    {focus}
-                                                </span>
-                                            ))}
-                                        </div>
+                                )}
+                            </div>
+                            <div className="space-y-4">
+                                <div className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                                    <h3 className="font-bold text-[#1C1C1C] mb-3 flex items-center gap-2">
+                                        <MapPin className="w-5 h-5 text-[#0047AB]" /> About {city.name}
+                                    </h3>
+                                    <p className="text-gray-600 mb-4">{city.description}</p>
+                                    <div className="flex flex-wrap gap-2">
+                                        {city.economicFocus.map(focus => (
+                                            <span key={focus} className="px-3 py-1 bg-white rounded-full text-sm text-gray-700 border border-gray-200 font-medium">
+                                                {focus}
+                                            </span>
+                                        ))}
                                     </div>
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div className="p-4 bg-[#00C896]/10 rounded-2xl text-center">
-                                            <p className="text-2xl font-bold text-[#00C896]">{city.population}</p>
-                                            <p className="text-sm text-gray-600 font-medium">Population</p>
-                                        </div>
-                                        <div className="p-4 bg-[#FFD700]/10 rounded-2xl text-center">
-                                            <p className="text-2xl font-bold text-[#FFD700]">{city.region}</p>
-                                            <p className="text-sm text-gray-600 font-medium">Region</p>
-                                        </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="p-4 bg-[#00C896]/10 rounded-2xl text-center">
+                                        <p className="text-2xl font-bold text-[#00C896]">{city.population}</p>
+                                        <p className="text-sm text-gray-600 font-medium">Population</p>
+                                    </div>
+                                    <div className="p-4 bg-[#FFD700]/10 rounded-2xl text-center">
+                                        <p className="text-2xl font-bold text-[#FFD700]">{city.region}</p>
+                                        <p className="text-sm text-gray-600 font-medium">Region</p>
                                     </div>
                                 </div>
                             </div>
-                        </motion.div>
-                    </div>
-                </section>
-            )}
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
 
             {/* ── Pain Points ── */}
             <PainPoints painPoints={service.painPoints} serviceTitle={service.title} />
@@ -226,7 +205,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                 className="flex items-start gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm"
                             >
                                 <CheckCircle className="w-5 h-5 text-[#00C896] mt-0.5 flex-shrink-0" />
-                                <span className="text-gray-700 font-medium">{localiseText(feature, city.country)}</span>
+                                <span className="text-gray-700 font-medium">{feature}</span>
                             </motion.div>
                         ))}
                     </div>
@@ -266,7 +245,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                 </div>
             </section>
 
-            {/* ── Pricing ── */}
+            {/* ── Pricing (Clean — no fake anchors or fake save badges) ── */}
             <section className="py-20 bg-gray-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div
@@ -290,10 +269,6 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                             const isProfessional = index === 1 && service.pricing.professional.popular;
                             const isKenya = isKenyanCountry(city.country);
                             const fmt = (p: string) => isKenya ? p : convertPriceToUSD(p);
-                            const fmtSave = (s: string) => isKenya ? s : convertSavingsToUSD(s);
-                            const anchoredValues = ['KSh 350,000', 'KSh 600,000', ''];
-                            const savings = ['Save KSh 50,000+', 'Save KSh 150,000+', ''];
-                            const showAnchor = plan.price !== 'Custom' && anchoredValues[index];
                             return (
                                 <motion.div
                                     key={index}
@@ -317,22 +292,10 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                         {plan.name}
                                     </h3>
                                     <div className="mb-6">
-                                        {showAnchor && (
-                                            <span className={`text-lg line-through ${isProfessional ? 'text-white/50' : 'text-gray-400'} mr-2`}>
-                                                {fmt(anchoredValues[index])}
-                                            </span>
-                                        )}
                                         <span className={`text-3xl font-bold ${isProfessional ? 'text-white' : 'text-[#0047AB]'}`}>
                                             {fmt(plan.price)}
                                         </span>
                                         {plan.price !== 'Custom' && <span className={`text-sm font-normal ${isProfessional ? 'text-white/70' : 'text-gray-400'}`}>/project</span>}
-                                        {showAnchor && (
-                                            <div className="mt-1">
-                                                <span className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full ${isProfessional ? 'bg-[#FFD700]/20 text-[#FFD700]' : 'bg-green-50 text-green-600'}`}>
-                                                    <TrendingUp className="w-3 h-3" /> {fmtSave(savings[index])}
-                                                </span>
-                                            </div>
-                                        )}
                                     </div>
                                     <ul className="space-y-3 mb-8">
                                         {plan.features.map((feature, fIndex) => (
@@ -351,9 +314,6 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                     >
                                         {isProfessional ? 'Start Your Project Today' : 'Get Started'}
                                     </Link>
-                                    {isProfessional && (
-                                        <p className="text-center text-xs text-white/50 mt-3">No upfront payment required</p>
-                                    )}
                                 </motion.div>
                             );
                         })}
@@ -361,7 +321,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                 </div>
             </section>
 
-            {/* ── FAQs ── */}
+            {/* ── City Unique FAQs ── */}
             <section className="py-20 bg-white">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                     <motion.div
@@ -380,58 +340,23 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                         </h2>
                     </motion.div>
                     <div className="space-y-4">
-                        {/* City-specific FAQ */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 15 }}
-                            whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4 }}
-                            viewport={{ once: true }}
-                            className="bg-gray-50 rounded-2xl border border-[#0047AB]/10 shadow-sm overflow-hidden"
-                        >
-                            <button
-                                onClick={() => setOpenFaq(openFaq === -1 ? null : -1)}
-                                className="flex items-center justify-between w-full p-6 text-left cursor-pointer"
-                            >
-                                <h3 className="text-lg font-semibold text-[#1C1C1C] pr-4">
-                                    Do you offer {service.title.toLowerCase()} near me in {city.name}?
-                                </h3>
-                                {openFaq === -1 ? (
-                                    <ChevronUp className="w-5 h-5 text-[#0047AB] flex-shrink-0" />
-                                ) : (
-                                    <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                                )}
-                            </button>
-                            {openFaq === -1 && (
-                                <motion.div
-                                    initial={{ height: 0, opacity: 0 }}
-                                    animate={{ height: 'auto', opacity: 1 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="px-6 pb-6"
-                                >
-                                    <p className="text-gray-600 leading-relaxed">
-                                        Yes! BitWorks provides full {service.title.toLowerCase()} services to businesses in {city.name} and across the {city.region} region.
-                                        Whether you need on-site consultation or remote delivery, we ensure the same quality for all {city.name} clients.
-                                        {cityContent && ` ${cityContent.localExample}`}
-                                    </p>
-                                </motion.div>
-                            )}
-                        </motion.div>
-
-                        {/* Standard FAQs */}
-                        {service.faqs.map((faq, index) => (
+                        {/* Unique City FAQs from city.faqs */}
+                        {city.faqs.map((faq, index) => (
                             <motion.div
-                                key={index}
+                                key={`city-faq-${index}`}
                                 initial={{ opacity: 0, y: 15 }}
                                 whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                                transition={{ duration: 0.4, delay: (index + 1) * 0.05 }}
+                                transition={{ duration: 0.4, delay: index * 0.05 }}
                                 viewport={{ once: true }}
-                                className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"
+                                className="bg-gray-50 rounded-2xl border border-[#0047AB]/10 shadow-sm overflow-hidden"
                             >
                                 <button
                                     onClick={() => setOpenFaq(openFaq === index ? null : index)}
                                     className="flex items-center justify-between w-full p-6 text-left cursor-pointer"
                                 >
-                                    <h3 className="text-lg font-semibold text-[#1C1C1C] pr-4">{faq.question}</h3>
+                                    <h3 className="text-lg font-semibold text-[#1C1C1C] pr-4">
+                                        {faq.question}
+                                    </h3>
                                     {openFaq === index ? (
                                         <ChevronUp className="w-5 h-5 text-[#0047AB] flex-shrink-0" />
                                     ) : (
@@ -445,11 +370,50 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                         transition={{ duration: 0.3 }}
                                         className="px-6 pb-6"
                                     >
-                                        <p className="text-gray-600 leading-relaxed">{localiseText(faq.answer, city.country)}</p>
+                                        <p className="text-gray-600 leading-relaxed">
+                                            {faq.answer}
+                                        </p>
                                     </motion.div>
                                 )}
                             </motion.div>
                         ))}
+
+                        {/* Standard FAQs */}
+                        {service.faqs.map((faq, index) => {
+                            const faqIndex = city.faqs.length + index;
+                            return (
+                                <motion.div
+                                    key={`service-faq-${index}`}
+                                    initial={{ opacity: 0, y: 15 }}
+                                    whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.4, delay: (faqIndex + 1) * 0.05 }}
+                                    viewport={{ once: true }}
+                                    className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"
+                                >
+                                    <button
+                                        onClick={() => setOpenFaq(openFaq === faqIndex ? null : faqIndex)}
+                                        className="flex items-center justify-between w-full p-6 text-left cursor-pointer"
+                                    >
+                                        <h3 className="text-lg font-semibold text-[#1C1C1C] pr-4">{faq.question}</h3>
+                                        {openFaq === faqIndex ? (
+                                            <ChevronUp className="w-5 h-5 text-[#0047AB] flex-shrink-0" />
+                                        ) : (
+                                            <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                                        )}
+                                    </button>
+                                    {openFaq === faqIndex && (
+                                        <motion.div
+                                            initial={{ height: 0, opacity: 0 }}
+                                            animate={{ height: 'auto', opacity: 1 }}
+                                            transition={{ duration: 0.3 }}
+                                            className="px-6 pb-6"
+                                        >
+                                            <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                                        </motion.div>
+                                    )}
+                                </motion.div>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
@@ -457,7 +421,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
             {/* ── Related Services ── */}
             <RelatedServices currentServiceId={service.id} />
 
-            {/* ── CTA Section — Urgency + Loss Aversion + Risk Reversal ── */}
+            {/* ── CTA Section ── */}
             <section className="relative py-24 overflow-hidden bg-[#0A0F1C]">
                 <div className="absolute inset-0">
                     <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#0047AB]/20 rounded-full blur-[120px] animate-pulse" />
@@ -472,23 +436,12 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                         viewport={{ once: true }}
                         className="space-y-8"
                     >
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
-                            </span>
-                            <span className="text-red-300 text-sm font-bold tracking-wide uppercase">Limited Spots for {city.name} Clients</span>
-                        </div>
-
                         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                            {city.name} Businesses Without<br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFD700] via-[#FFA500] to-[#FFD700]">
-                                {service.title} Are Falling Behind
-                            </span>
+                            Ready to Transform Your Digital Presence in {city.name}?
                         </h2>
 
                         <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
-                            Your competitors in {city.name} are already investing. Don&apos;t let them capture the customers that should be yours.
+                            Partner with East Africa&apos;s leading digital engineering team to scale your business.
                         </p>
 
                         <div className="flex flex-wrap justify-center gap-4 md:gap-8 text-sm text-gray-300">
@@ -525,16 +478,10 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
 
                         <div className="flex flex-wrap justify-center gap-6 pt-4">
                             <Link
-                                href={`/${service.id}`}
-                                className="text-white/60 hover:text-white transition-colors text-sm underline underline-offset-4"
-                            >
-                                Full {service.title} details →
-                            </Link>
-                            <Link
                                 href={`/services/${service.id}`}
                                 className="text-white/60 hover:text-white transition-colors text-sm underline underline-offset-4"
                             >
-                                Service overview →
+                                Full {service.title} details →
                             </Link>
                             <Link
                                 href="/portfolio"

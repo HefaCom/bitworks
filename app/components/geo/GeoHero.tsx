@@ -1,9 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle, Star, Zap, Award, TrendingUp, Phone } from 'lucide-react';
+import { ArrowRight, CheckCircle, Zap } from 'lucide-react';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { COMPANY_STATS } from '../../../lib/company-stats';
 
 interface GeoHeroProps {
   region: 'us' | 'uk';
@@ -16,18 +16,17 @@ const regionData = {
     headline: 'Grow Your American Business with',
     gradient: 'text-transparent bg-clip-text bg-gradient-to-r from-[#0047AB] via-[#00C896] to-[#FFD700]',
     typewriterWords: ['Restaurants', 'Law Firms', 'Retail Stores', 'Healthcare Clinics', 'Real Estate'],
-    tagline: 'Trusted by 1,000+ businesses. Plans start at less than $8 a day — less than your morning coffee.',
+    tagline: `Modern web development and digital solutions. Plans start at less than $8 a day — less than your morning coffee.`,
     stats: [
-      { label: 'Businesses Served', value: '1,000+' },
-      { label: 'Client Retention', value: '97%' },
-      { label: 'Average Traffic Growth', value: '320%' },
-      { label: 'Days to Launch', value: '14' },
+      { label: 'Businesses Transformed', value: COMPANY_STATS.businessesServed },
+      { label: 'Projects Delivered', value: COMPANY_STATS.projectsDelivered },
+      { label: 'Experience', value: COMPANY_STATS.yearsOfExperience },
+      { label: 'Response Time', value: COMPANY_STATS.responseTime },
     ],
     trustedBy: 'Trusted by businesses across the US',
     cta1: 'Get My Free Strategy Session',
     cta2: 'See Our Work',
-    phone: '+1 (800) BITWORKS',
-    trustBadge: 'No contracts. No commitments. Cancel anytime.',
+    trustBadge: 'No long-term contracts. Transparent pricing. Cancel anytime.',
     checks: [
       'Custom responsive website included',
       'Domain, hosting & SSL — always free',
@@ -41,18 +40,17 @@ const regionData = {
     headline: 'Grow Your UK Business with',
     gradient: 'text-transparent bg-clip-text bg-gradient-to-r from-[#0047AB] via-[#00C896] to-[#CF122D]',
     typewriterWords: ['Restaurants', 'Law Firms', 'Retail Shops', 'Healthcare Clinics', 'Estate Agents'],
-    tagline: 'Trusted by 1,000+ businesses. Plans start at less than £6 a day — less than your morning coffee.',
+    tagline: `Modern web development and digital solutions. Plans start at less than £6 a day — less than your morning coffee.`,
     stats: [
-      { label: 'Businesses Served', value: '1,000+' },
-      { label: 'Client Retention', value: '97%' },
-      { label: 'Average Traffic Growth', value: '320%' },
-      { label: 'Days to Launch', value: '14' },
+      { label: 'Businesses Transformed', value: COMPANY_STATS.businessesServed },
+      { label: 'Projects Delivered', value: COMPANY_STATS.projectsDelivered },
+      { label: 'Experience', value: COMPANY_STATS.yearsOfExperience },
+      { label: 'Response Time', value: COMPANY_STATS.responseTime },
     ],
     trustedBy: 'Trusted by businesses across the UK',
     cta1: 'Get My Free Strategy Session',
     cta2: 'See Our Work',
-    phone: '+44 800 BITWORKS',
-    trustBadge: 'No contracts. No commitments. Cancel anytime.',
+    trustBadge: 'No long-term contracts. Transparent pricing. Cancel anytime.',
     checks: [
       'Custom responsive website included',
       'Domain, hosting & SSL — always free',
@@ -64,78 +62,45 @@ const regionData = {
 
 export default function GeoHero({ region }: GeoHeroProps) {
   const data = regionData[region];
-  const [text, setText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
-
-  useEffect(() => {
-    const handleType = () => {
-      const i = loopNum % data.typewriterWords.length;
-      const fullText = data.typewriterWords[i];
-      setText(isDeleting ? fullText.substring(0, text.length - 1) : fullText.substring(0, text.length + 1));
-      setTypingSpeed(isDeleting ? 30 : 150);
-      if (!isDeleting && text === fullText) {
-        setTimeout(() => setIsDeleting(true), 1500);
-      } else if (isDeleting && text === '') {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-      }
-    };
-    const timer = setTimeout(handleType, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [text, isDeleting, loopNum, typingSpeed, data.typewriterWords]);
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#0A0F1C] pt-16">
-      {/* Animated background */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-[#0047AB]/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[60%] bg-[#00C896]/10 rounded-full blur-[100px]" />
-        <div className="absolute top-[40%] left-[40%] w-[30%] h-[30%] bg-[#FFD700]/5 rounded-full blur-[80px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px]" />
+    <section className="relative min-h-[90vh] flex items-center bg-[#0A0F1C] overflow-hidden pt-24 pb-16">
+      {/* Background decorations */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#0047AB]/20 rounded-full blur-[128px] pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#00C896]/15 rounded-full blur-[128px] pointer-events-none" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left: Copy */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
           >
-            {/* Trust badge */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00C896]/10 border border-[#00C896]/20 mb-8"
-            >
-              <span>{data.flag}</span>
-              <span className="text-sm font-semibold text-[#00C896]">{data.trustedBy}</span>
-              <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-3 h-3 fill-[#FFD700] text-[#FFD700]" />
-                ))}
-              </div>
-            </motion.div>
+            {/* Flag / region pill */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm mb-6">
+              <span className="text-base">{data.flag}</span>
+              <span className="text-sm font-semibold text-white/90">
+                Dedicated Plans for {data.country} Businesses
+              </span>
+            </div>
 
             {/* Headline */}
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-4 leading-tight tracking-tight">
-              {data.headline}
-              <br />
-              <span className={data.gradient}>
-                {text}
-                <span className="animate-pulse text-[#00C896]">|</span>
-              </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1] mb-6">
+              {data.headline}{' '}
+              <span className={data.gradient}>World-Class Digital Tech</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-8 max-w-xl">
+            {/* Tagline */}
+            <p className="text-lg sm:text-xl text-gray-300 mb-8 leading-relaxed max-w-xl">
               {data.tagline}
             </p>
 
-            {/* Checklist */}
-            <ul className="space-y-3 mb-10">
+            {/* Check list */}
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
               {data.checks.map((check, i) => (
                 <motion.li
                   key={i}
@@ -206,29 +171,17 @@ export default function GeoHero({ region }: GeoHeroProps) {
                   ))}
                 </div>
 
-                {/* Live indicator */}
-                <div className="flex items-center gap-3 p-4 bg-[#00C896]/10 border border-[#00C896]/20 rounded-2xl">
-                  <div className="relative w-3 h-3">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-[#00C896] opacity-75 animate-ping" />
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-[#00C896]" />
-                  </div>
+                {/* Trust indicator */}
+                <div className="flex items-center gap-3 p-4 bg-[#0047AB]/10 border border-[#0047AB]/20 rounded-2xl">
+                  <CheckCircle className="w-5 h-5 text-[#00C896] shrink-0" />
                   <div>
-                    <div className="text-sm font-bold text-white">New client onboarded 2 hours ago</div>
-                    <div className="text-xs text-gray-400">Site live in 14 days · 97% satisfaction rate</div>
+                    <div className="text-sm font-bold text-white">Full-Stack Digital Engineering</div>
+                    <div className="text-xs text-gray-400">Reliable delivery · Direct communication</div>
                   </div>
                 </div>
 
-                {/* Awards */}
-                <div className="mt-6 flex items-center justify-center gap-6">
-                  <div className="flex items-center gap-2 text-gray-400 text-xs">
-                    <Award className="w-4 h-4 text-[#FFD700]" />
-                    <span>Top Rated Agency</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-gray-400 text-xs">
-                    <TrendingUp className="w-4 h-4 text-[#00C896]" />
-                    <span>Google Partner</span>
-                  </div>
-                </div>
+                {/* Badges placeholder */}
+                {/* {{TODO: HEZRON — confirm Google Partner / Top Rated Agency certification is held; if not, this block stays deleted}} */}
               </div>
             </div>
           </motion.div>

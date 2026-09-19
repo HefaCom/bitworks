@@ -187,14 +187,16 @@ export default function Testimonials() {
             {/* Navigation Arrows */}
             <button
               onClick={prevTestimonial}
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
+              aria-label="Previous testimonial"
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047AB]"
             >
               <ChevronLeft className="w-6 h-6 text-[#0047AB]" />
             </button>
 
             <button
               onClick={nextTestimonial}
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
+              aria-label="Next testimonial"
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047AB]"
             >
               <ChevronRight className="w-6 h-6 text-[#0047AB]" />
             </button>
@@ -206,7 +208,8 @@ export default function Testimonials() {
               <button
                 key={index}
                 onClick={() => goToTestimonial(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${index === currentIndex
+                aria-label={`Go to testimonial ${index + 1}`}
+                className={`w-3 h-3 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047AB] ${index === currentIndex
                   ? 'bg-[#0047AB] scale-125'
                   : 'bg-gray-300 hover:bg-gray-400'
                   }`}

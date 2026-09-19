@@ -144,12 +144,10 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
   const title = post.meta_title || post.title || post.seo?.title || 'BitWorks Blog';
   const description = post.meta_description || post.excerpt || post.seo?.description || '';
-  const keywords = post.tags || (post.seo?.keywords ? post.seo.keywords.join(', ') : '');
 
   return {
     title: `${title} | BitWorks`,
     description,
-    keywords,
     authors: [{ name: post.author_name || post.author?.name || 'Admin' }],
     openGraph: {
       title,

@@ -9,14 +9,6 @@ export const metadata: Metadata = {
   title: 'Web Design & Digital Marketing Services for US Businesses | BitWorks',
   description:
     'Explore all BitWorks services for US businesses — web design, SEO, mobile apps, and AI automation. Monthly plans from $249. No contracts.',
-  keywords: [
-    'web design services USA',
-    'SEO agency United States',
-    'digital marketing USA',
-    'mobile app development US',
-    'AI automation services USA',
-    'small business web agency US',
-  ],
   openGraph: {
     title: 'Web Design & Digital Marketing Services for US Businesses | BitWorks',
     description: 'All BitWorks services for US businesses. Monthly plans from $249. No contracts.',

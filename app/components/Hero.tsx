@@ -10,7 +10,7 @@ export default function Hero() {
   const isHydrated = useHydration();
 
   // Typewriter Effect State
-  const [text, setText] = useState('');
+  const [text, setText] = useState('Businesses');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(150);

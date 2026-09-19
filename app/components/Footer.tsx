@@ -42,19 +42,19 @@ export default function Footer() {
   };
 
   const services = [
-    { name: 'Web Development', icon: <Globe className="w-4 h-4" />, href: '/web-development' },
-    { name: 'Mobile Apps', icon: <Smartphone className="w-4 h-4" />, href: '/mobile-app-development' },
-    { name: 'Data Analytics & AI', icon: <BarChart3 className="w-4 h-4" />, href: '/data-analytics-ai' },
-    { name: 'Influencer Systems', icon: <Users className="w-4 h-4" />, href: '/influencer-campaign-systems' },
-    { name: 'Automation', icon: <Search className="w-4 h-4" />, href: '/automation-integration' },
-    { name: 'SEO & Digital Marketing', icon: <Search className="w-4 h-4" />, href: '/seo-optimization' },
+    { name: 'Web Development', icon: <Globe className="w-4 h-4" />, href: '/services/web-mobile-development' },
+    { name: 'Mobile Apps', icon: <Smartphone className="w-4 h-4" />, href: '/services/web-mobile-development' },
+    { name: 'Data Analytics & AI', icon: <BarChart3 className="w-4 h-4" />, href: '/services/data-analytics-ai' },
+    { name: 'Influencer Systems', icon: <Users className="w-4 h-4" />, href: '/services/influencer-campaign-systems' },
+    { name: 'Automation', icon: <Search className="w-4 h-4" />, href: '/services/automation-integration' },
+    { name: 'SEO & Digital Marketing', icon: <Search className="w-4 h-4" />, href: '/services/seo-optimization' },
   ];
 
   const quickLinks = [
     { name: 'About Us', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Portfolio', href: '/portfolio' },
-    // { name: 'Blog', href: '/blog' },
+    { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' }
   ];
 
@@ -90,17 +90,17 @@ export default function Footer() {
             </div>
 
             <p className="text-gray-300 mb-6 leading-relaxed">
-              Turning ideas into digital reality. We help Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.
+              Turning ideas into digital reality. We help businesses, startups, and creators digitize, scale, and grow through smart technology and data-driven innovation.
             </p>
 
             <div className="space-y-3">
               <div className="flex items-center space-x-3 text-gray-300">
                 <Phone className="w-4 h-4 text-[#00C896]" />
-                <span><a href="tel:254707615535">(707) 615 535</a></span>
+                <span><a href="tel:+254707615535" aria-label="Call BitWorks at +254 707 615 535">+254 707 615 535</a></span>
               </div>
               <div className="flex items-center space-x-3 text-gray-300">
                 <Mail className="w-4 h-4 text-[#00C896]" />
-                <span><a href="mailto:hello@bitworkske.com">hello@bitworkske.com</a></span>
+                <span><a href="mailto:hello@bitworkske.com" aria-label="Email BitWorks at hello@bitworkske.com">hello@bitworkske.com</a></span>
               </div>
               <div className="flex items-center space-x-3 text-gray-300">
                 <MapPin className="w-4 h-4 text-[#00C896]" />
@@ -130,11 +130,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <Link
-                    href={link.href}
-                    className={`${isActive(link.href) ? 'text-[#00C896]' : 'text-gray-300 hover:text-[#00C896]'} transition-colors`}
-                    aria-current={isActive(link.href) ? 'page' : undefined}
-                  >
+                  <Link href={link.href} className={`transition-colors ${isActive(link.href) ? 'text-[#00C896]' : 'text-gray-300 hover:text-[#00C896]'}`} aria-current={isActive(link.href) ? 'page' : undefined}>
                     {link.name}
                   </Link>
                 </li>
@@ -149,18 +145,25 @@ export default function Footer() {
             {/* Newsletter Signup */}
             <div className="mb-6">
               <p className="text-gray-300 text-sm mb-4">
-                Get the latest insights on digital transformation in Kenya.
+                Get the latest insights on digital transformation and technology.
               </p>
-              <div className="flex">
+              <form onSubmit={(e) => e.preventDefault()} className="flex" role="search" aria-label="Newsletter Subscription">
+                <label htmlFor="newsletter-email" className="sr-only">Email address</label>
                 <input
+                  id="newsletter-email"
                   type="email"
                   placeholder="Enter your email"
+                  aria-label="Email address for newsletter"
                   className="flex-1 px-4 py-2 bg-gray-800 text-white rounded-l-lg focus:outline-none focus:ring-2 focus:ring-[#00C896]"
                 />
-                <button className="bg-[#0047AB] px-4 py-2 rounded-r-lg hover:bg-[#003A8A] transition-colors">
+                <button
+                  type="submit"
+                  aria-label="Subscribe to newsletter"
+                  className="bg-[#0047AB] px-4 py-2 rounded-r-lg hover:bg-[#003A8A] transition-colors focus:outline-none focus:ring-2 focus:ring-[#00C896]"
+                >
                   <ArrowRight className="w-4 h-4" />
                 </button>
-              </div>
+              </form>
             </div>
 
             {/* Social Links */}
@@ -173,7 +176,8 @@ export default function Footer() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-[#0047AB] transition-colors"
+                    aria-label={`Follow BitWorks on ${social.name}`}
+                    className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-[#0047AB] transition-colors focus:outline-none focus:ring-2 focus:ring-[#00C896]"
                   >
                     {social.icon}
                   </a>

@@ -48,7 +48,7 @@ export default function RelatedServices({ currentServiceId }: RelatedServicesPro
                             viewport={{ once: true }}
                         >
                             <Link
-                                href={`/${service.id}`}
+                                href={`/services/${service.id}`}
                                 className="group block bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:border-[#0047AB]/20 transition-all duration-300 h-full"
                             >
                                 <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.color} text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>

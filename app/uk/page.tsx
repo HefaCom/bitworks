@@ -11,17 +11,6 @@ export const metadata: Metadata = {
   title: 'Web Design & Digital Marketing Services UK | BitWorks',
   description:
     'Professional web design, SEO, and digital marketing services for UK businesses. Custom websites from £199/mo. No contracts. GDPR compliant.',
-  keywords: [
-    'web design UK',
-    'digital marketing agency United Kingdom',
-    'small business website UK',
-    'SEO services UK',
-    'local SEO United Kingdom',
-    'website design company UK',
-    'affordable web design UK',
-    'Google Business Profile management UK',
-    'GDPR compliant web design',
-  ],
   openGraph: {
     title: 'Web Design & Digital Marketing Services UK | BitWorks',
     description:

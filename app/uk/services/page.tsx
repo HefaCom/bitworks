@@ -9,15 +9,6 @@ export const metadata: Metadata = {
   title: 'Web Design & Digital Marketing Services for UK Businesses | BitWorks',
   description:
     'Explore all BitWorks services for UK businesses — web design, SEO, mobile apps, and AI automation. Monthly plans from £199. No contracts. GDPR compliant.',
-  keywords: [
-    'web design services UK',
-    'SEO agency United Kingdom',
-    'digital marketing UK',
-    'mobile app development UK',
-    'AI automation services UK',
-    'small business web agency UK',
-    'GDPR compliant digital agency',
-  ],
   openGraph: {
     title: 'Web Design & Digital Marketing Services for UK Businesses | BitWorks',
     description: 'All BitWorks services for UK businesses. Monthly plans from £199. No contracts. GDPR compliant.',

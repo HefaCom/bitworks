@@ -62,22 +62,11 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     const localeMap: Record<string, string> = {
         'Kenya': 'en_KE',
         'Uganda': 'en_UG',
-        'Somalia': 'so_SO',
-        'South Africa': 'en_ZA',
-        'Egypt': 'ar_EG',
-        'Morocco': 'fr_MA',
-        'Saudi Arabia': 'ar_SA',
     };
 
     return {
         title,
         description,
-        keywords: [
-            ...service.seo.keywords,
-            `${service.title.toLowerCase()} ${cityData.name}`,
-            `${service.title.toLowerCase()} near me ${cityData.name}`,
-            `${service.title.toLowerCase()} ${cityData.name} ${country}`,
-        ].join(', '),
         openGraph: {
             title,
             description,

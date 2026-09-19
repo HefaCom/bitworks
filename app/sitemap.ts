@@ -1,111 +1,90 @@
-import { MetadataRoute } from 'next'
-import { services } from './data/services'
-import { cities } from './data/cities'
+import { MetadataRoute } from 'next';
+import { canonicalServices } from '../lib/services-data';
+import { cities } from './data/cities';
+import { blogPosts } from './blog/data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.bitworkske.com'
+  const baseUrl = 'https://www.bitworkske.com';
 
-  // Static pages
-  const staticPages = [
+  // 1. Core static pages
+  const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 1,
+      changeFrequency: 'weekly',
+      priority: 1.0,
     },
     {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/services`,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/portfolio`,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,
       lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
+      changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/contact`,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
-  ]
+  ];
 
-  // ── Geo-specific landing pages ─────────────────────────────────────────────
-  const geoServiceSlugs = ['web-design', 'seo-marketing', 'mobile-apps', 'ai-automation'];
-  const geoPages = [
-    // US landing + services listing
-    { url: `${baseUrl}/us`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.95 },
-    { url: `${baseUrl}/us/services`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.9 },
-    // US individual service pages
-    ...geoServiceSlugs.map((slug) => ({
-      url: `${baseUrl}/us/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    })),
-    // UK landing + services listing
-    { url: `${baseUrl}/uk`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.95 },
-    { url: `${baseUrl}/uk/services`, lastModified: new Date(), changeFrequency: 'monthly' as const, priority: 0.9 },
-    // UK individual service pages
-    ...geoServiceSlugs.map((slug) => ({
-      url: `${baseUrl}/uk/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    })),
-  ]
-
-  // Existing service pages (under /services/)
-  const servicePages = [
-    'web-mobile-development',
-    'data-analytics-ai',
-    'influencer-campaign-systems',
-    'automation-integration'
-  ].map((slug) => ({
-    url: `${baseUrl}/services/${slug}`,
+  // 2. Canonical service pages (under /services/<slug>)
+  const servicePages: MetadataRoute.Sitemap = canonicalServices.map((service) => ({
+    url: `${baseUrl}/services/${service.id}`,
     lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
-  }))
-
-  // Root-level SEO landing pages (e.g. /web-development, /automation-integration)
-  const landingPages = services.map((service) => ({
-    url: `${baseUrl}/${service.id}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
+    changeFrequency: 'weekly',
     priority: 0.9,
-  }))
+  }));
 
-  // City-specific landing pages (e.g. /web-development/nairobi)
-  const cityPages: MetadataRoute.Sitemap = []
-  for (const service of services) {
+  // 3. Surviving 4 City x Service pages (4 cities x canonical services)
+  const cityPages: MetadataRoute.Sitemap = [];
+  for (const service of canonicalServices) {
     for (const city of cities) {
       cityPages.push({
         url: `${baseUrl}/${service.id}/${city.slug}`,
         lastModified: new Date(),
-        changeFrequency: 'monthly' as const,
+        changeFrequency: 'monthly',
         priority: 0.7,
-      })
+      });
     }
   }
 
-  // SEO service-region landing pages
-  const seoLandingPages = [
+  // 4. Regional landing pages (/us, /uk)
+  const geoPages: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/us`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/uk`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+  ];
+
+  // 5. SEO keyword landing pages (specific long-tail landing pages)
+  const seoLandingPages: MetadataRoute.Sitemap = [
     'professional-web-developers-in-kenya',
     'professional-web-developers-in-nairobi',
     'professional-mobile-app-developers-in-kenya',
@@ -121,21 +100,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ].map((slug) => ({
     url: `${baseUrl}/${slug}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
-  }))
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
 
-  // Blog post pages
-  const blogPages = [
-    'future-ecommerce-kenya-trends-opportunities',
-    'mpesa-integration-complete-developer-guide',
-    'data-analytics-small-businesses-getting-started'
-  ].map((slug) => ({
-    url: `${baseUrl}/blog/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
+  // 6. Blog article pages
+  const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
 
-  return [...staticPages, ...geoPages, ...servicePages, ...landingPages, ...cityPages, ...seoLandingPages, ...blogPages]
+  return [
+    ...staticPages,
+    ...servicePages,
+    ...cityPages,
+    ...geoPages,
+    ...seoLandingPages,
+    ...blogPages,
+  ];
 }

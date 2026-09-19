@@ -40,6 +40,14 @@
       "phone": "0707615535",
       "message": " GET /shop/success?product_id=mpesa-boilerplate&trxref=68aakmijp7&reference=68aakmijp7 200 in 1150ms\n ✓ Compiled in 1453ms (1425 modules)\nrestore API has not been used in project bitworks-ke before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/firestore.googleapis.com/overview?project=bitworks-ke then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\n[2026-07-16T14:27:41.566Z]  @firebase/firestore: Firestore (12.9.0): Could not reach Cloud Firestore backend. Connection failed 1 times. Most recent error: FirebaseError: [code=permission-denied]: 7 PERMISSION_DENIED: Cloud Firestore API has not been used in project bitworks-ke before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/firestore.googleapis.com/overview?project=bitworks-ke then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\nThis typically indicates that your device does not have a healthy Internet connection at the moment. The client will operate in offline mode until it is able to successfully connect to the backend.\n GET /api/admin/products 200 in 2744ms\n POST /shop 200 in 793ms\n GET /shop/success?product_id=sme-notion-os&trxref=zcz3uqthav&reference=zcz3uqthav 200 in 593ms\n\n",
       "status": "2026-07-16T15:05:38.208Z"
+    },
+    {
+      "id": 1789823490845,
+      "name": "Test Hezron",
+      "email": "test@example.com",
+      "phone": "+254707615535",
+      "message": "Testing contact submission",
+      "status": "2026-09-19T13:11:30.073Z"
     }
   ],
   "orders": [
@@ -91,5 +99,6 @@
       "category": "E-Books",
       "created_at": "2026-07-16T10:00:00Z"
     }
-  ]
+  ],
+  "comments": []
 }

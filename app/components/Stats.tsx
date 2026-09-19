@@ -3,32 +3,33 @@
 import { motion } from 'framer-motion';
 import { Users, Award, TrendingUp } from 'lucide-react';
 import { useHydration } from '../hooks/useHydration';
+import { COMPANY_STATS } from '../../lib/company-stats';
 
 const stats = [
   {
     id: 1,
-    label: 'Clients',
-    value: '120+',
+    label: COMPANY_STATS.businessesServedLabel,
+    value: COMPANY_STATS.businessesServed,
     icon: Users,
-    description: 'Happy businesses transformed',
+    description: COMPANY_STATS.businessesServedDescription,
     color: 'text-[#0047AB]',
     bg: 'bg-[#0047AB]/10',
   },
   {
     id: 2,
-    label: 'Client Retention',
-    value: '85%',
+    label: COMPANY_STATS.projectsDeliveredLabel,
+    value: COMPANY_STATS.projectsDelivered,
     icon: Award,
-    description: 'Long-term partnerships',
+    description: COMPANY_STATS.projectsDeliveredDescription,
     color: 'text-[#00C896]',
     bg: 'bg-[#00C896]/10',
   },
   {
     id: 3,
-    label: 'Startups Scaled',
-    value: '30+',
+    label: COMPANY_STATS.yearsOfExperienceLabel,
+    value: COMPANY_STATS.yearsOfExperience,
     icon: TrendingUp,
-    description: 'From MVP to market leaders',
+    description: COMPANY_STATS.yearsOfExperienceDescription,
     color: 'text-[#FFD700]',
     bg: 'bg-[#FFD700]/10',
   },

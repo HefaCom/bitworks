@@ -127,15 +127,8 @@ export default function GeoNavigation({ region }: GeoNavigationProps) {
             ))}
           </div>
 
-          {/* Right side: region badge + CTA */}
+          {/* Right side: CTA */}
           <div className="hidden md:flex items-center gap-4">
-            {/* Region indicator */}
-            {/* <div className="flex items-center gap-2 px-3 py-1.5 bg-gray-100 rounded-full text-xs font-medium text-gray-600">
-              <span>{flag}</span>
-              <span>{countryLabel}</span>
-              <span className="text-gray-400">·</span>
-              <span>{currency}</span>
-            </div> */}
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0047AB] text-white rounded-xl font-semibold text-sm hover:bg-[#003A8A] transition-all duration-200 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
@@ -168,10 +161,6 @@ export default function GeoNavigation({ region }: GeoNavigationProps) {
                 </Link>
               ))}
               <div className="pt-4 border-t border-gray-100">
-                {/* <div className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-gray-500 mb-2">
-                  <span>{flag}</span>
-                  <span>{countryLabel} · {currency} pricing</span>
-                </div> */}
                 <Link
                   href="/contact"
                   onClick={() => setIsOpen(false)}
