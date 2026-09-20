@@ -1,4 +1,5 @@
-import { services, Service, getServiceById, getServiceSlugs, getRelatedServices } from '../app/data/services';
+import { services, Service, getServiceById, getServiceSlugs, getRelatedServices, getServicesByParent, megaMenuCategories } from '../app/data/services';
+import type { MegaMenuCategory, HeroStat, ExpertiseTab, IndustryServed, Testimonial } from '../app/data/services';
 
 /**
  * The 5 canonical services for bitworkske.com.
@@ -6,7 +7,7 @@ import { services, Service, getServiceById, getServiceSlugs, getRelatedServices 
  * must render from this list to prevent URL and data drift.
  */
 export const CANONICAL_SERVICE_SLUGS = [
-  'web-mobile-development',
+  'custom-software-development',
   'data-analytics-ai',
   'influencer-campaign-systems',
   'automation-integration',
@@ -23,5 +24,5 @@ export function getCanonicalService(slug: string): Service | undefined {
   return canonicalServices.find(s => s.id === slug);
 }
 
-export { services, getServiceById, getServiceSlugs, getRelatedServices };
-export type { Service };
+export { services, getServiceById, getServiceSlugs, getRelatedServices, getServicesByParent, megaMenuCategories };
+export type { Service, MegaMenuCategory, HeroStat, ExpertiseTab, IndustryServed, Testimonial };

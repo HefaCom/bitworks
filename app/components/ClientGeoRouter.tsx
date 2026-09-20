@@ -7,6 +7,8 @@ export default function ClientGeoRouter() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (!pathname) return;
+
     // If already on /us or /uk or exempt routes, don't redirect
     if (
       pathname.startsWith('/us') ||

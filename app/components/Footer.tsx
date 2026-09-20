@@ -23,6 +23,7 @@ import { usePathname } from 'next/navigation';
 export default function Footer() {
   const pathname = usePathname();
   const isActive = (href: string) => {
+    if (!pathname) return false;
     if (href === '/') return pathname === '/';
     return pathname === href || pathname.startsWith(href + '/');
   };
@@ -42,12 +43,12 @@ export default function Footer() {
   };
 
   const services = [
-    { name: 'Web Development', icon: <Globe className="w-4 h-4" />, href: '/services/web-mobile-development' },
-    { name: 'Mobile Apps', icon: <Smartphone className="w-4 h-4" />, href: '/services/web-mobile-development' },
+    { name: 'Custom Software', icon: <Globe className="w-4 h-4" />, href: '/services/custom-software-development' },
+    { name: 'Mobile Apps', icon: <Smartphone className="w-4 h-4" />, href: '/services/mobile-app-development' },
     { name: 'Data Analytics & AI', icon: <BarChart3 className="w-4 h-4" />, href: '/services/data-analytics-ai' },
     { name: 'Influencer Systems', icon: <Users className="w-4 h-4" />, href: '/services/influencer-campaign-systems' },
     { name: 'Automation', icon: <Search className="w-4 h-4" />, href: '/services/automation-integration' },
-    { name: 'SEO & Digital Marketing', icon: <Search className="w-4 h-4" />, href: '/services/seo-optimization' },
+    { name: 'SEO & Marketing', icon: <Search className="w-4 h-4" />, href: '/services/seo-optimization' },
   ];
 
   const quickLinks = [
@@ -78,13 +79,13 @@ export default function Footer() {
         >
           {/* Company Info */}
           <motion.div variants={fadeInUp} className="lg:col-span-1">
-            <div className="flex items-center space-x-2 ">
-              <div className="relative w-60 h-40">
+            <div className="flex items-center space-x-2 mb-4">
+              <div className="relative w-48 h-10">
                 <Image
-                  src="/images/branding/logo-full-transparent.png"
+                  src="/images/branding/logo-navbar.png"
                   alt="BitWorks"
                   fill
-                  className="object-contain object-left"
+                  className="object-contain object-left brightness-0 invert"
                 />
               </div>
             </div>

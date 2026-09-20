@@ -20,8 +20,8 @@ import Link from 'next/link';
 function SuccessPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const productId = searchParams.get('product_id') || '';
-  const reference = searchParams.get('reference') || searchParams.get('trxref') || '';
+  const productId = searchParams?.get('product_id') || '';
+  const reference = searchParams?.get('reference') || searchParams?.get('trxref') || '';
 
   const [verifying, setVerifying] = useState(true);
   const [verificationError, setVerificationError] = useState('');

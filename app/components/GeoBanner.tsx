@@ -43,13 +43,13 @@ export default function GeoBanner() {
 
   useEffect(() => {
     // Only show on root/Kenya pages, not on /us or /uk
-    if (pathname.startsWith('/us') || pathname.startsWith('/uk')) {
+    if (!pathname || pathname.startsWith('/us') || pathname.startsWith('/uk')) {
       setIsVisible(false);
       return;
     }
 
     // Check for manual URL override for testing (e.g. ?geo=us or ?geo=uk)
-    const geoQuery = searchParams.get('geo')?.toLowerCase();
+    const geoQuery = searchParams?.get('geo')?.toLowerCase();
     if (geoQuery === 'us' || geoQuery === 'uk') {
       setDetectedRegion(REGIONS[geoQuery]);
       setIsVisible(true);

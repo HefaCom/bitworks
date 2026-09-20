@@ -1,21 +1,12 @@
 import type { Metadata } from 'next';
-import Navigation from './components/Navigation';
-import Hero from './components/Hero';
-import Services from './components/Services';
-import Stats from './components/Stats';
-import Testimonials from './components/Testimonials';
-import Features from './components/Features';
-import FAQ from './components/FAQ';
-import CTA from './components/CTA';
-import Footer from './components/Footer';
-import Reviews from './components/Reviews';
+import DigisLandingPage from './components/landing/DigisLandingPage';
 
 export const metadata: Metadata = {
-  title: 'BitWorks - Digital Agency Nairobi | Web, Apps & AI Solutions',
-  description: 'BitWorks is a premier Nairobi digital engineering agency building high-performance web applications, mobile apps, M-Pesa checkouts, and AI automation for businesses in East Africa.',
+  title: 'BitWorks - Digital Engineering Agency Nairobi | Web, Apps & AI Solutions',
+  description: 'BitWorks is a premier digital engineering agency building high-performance web applications, mobile apps, M-Pesa checkouts, and AI automation for businesses across East Africa, the UK, and the US.',
   openGraph: {
-    title: 'BitWorks - Digital Agency Nairobi | Web, Apps & AI Solutions',
-    description: 'Premier Nairobi digital engineering agency building high-performance web applications, mobile apps, M-Pesa checkouts, and AI automation.',
+    title: 'BitWorks - Digital Engineering Agency Nairobi | Web, Apps & AI Solutions',
+    description: 'Premier digital engineering agency building high-performance web applications, mobile apps, M-Pesa checkouts, and AI automation.',
     type: 'website',
     url: 'https://www.bitworkske.com',
     locale: 'en_KE',
@@ -25,14 +16,14 @@ export const metadata: Metadata = {
         url: 'https://www.bitworkske.com/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'BitWorks Digital Agency Nairobi',
+        alt: 'BitWorks Digital Engineering Agency Nairobi',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BitWorks - Digital Agency Nairobi | Web, Apps & AI Solutions',
-    description: 'Premier Nairobi digital engineering agency building high-performance web applications, mobile apps, M-Pesa checkouts, and AI automation.',
+    title: 'BitWorks - Digital Engineering Agency Nairobi | Web, Apps & AI Solutions',
+    description: 'Premier digital engineering agency building high-performance web applications, mobile apps, M-Pesa checkouts, and AI automation.',
     images: ['https://www.bitworkske.com/images/og-image.png'],
   },
   alternates: {
@@ -40,6 +31,7 @@ export const metadata: Metadata = {
     languages: {
       'en-KE': 'https://www.bitworkske.com',
       'en-US': 'https://www.bitworkske.com/us',
+      'en-GB': 'https://www.bitworkske.com/uk',
       'x-default': 'https://www.bitworkske.com',
     },
   },
@@ -51,10 +43,10 @@ const homepageFaqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'How much does web design cost in Kenya?',
+      name: 'How much does custom software and web development cost?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Our web design pricing is tailored to your specific needs, ranging from starter packages (KSh 25,000–50,000) to custom corporate solutions (KSh 50,000–150,000) and full-scale e-commerce platforms with M-Pesa integration.',
+        text: 'Our engineering pricing is tailored to project scope, ranging from starter packages (KSh 25,000–50,000 / £199/mo / $249/mo) to custom corporate solutions and full-scale enterprise fintech platforms.',
       },
     },
     {
@@ -70,15 +62,15 @@ const homepageFaqSchema = {
       name: 'Can you build mobile apps for Android and iOS?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Absolutely. We develop high-performance cross-platform mobile applications using React Native and Flutter, with native M-Pesa mobile payment integration.',
+        text: 'Absolutely. We develop high-performance cross-platform mobile applications using React Native and Flutter, with native payment and biometric authentication.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What is data analytics and how can it help my business?',
+      name: 'What is data analytics and AI automation and how can it help my business?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Data analytics converts raw business transactions and website interactions into actionable dashboards and insights, helping you increase customer retention and optimize marketing spend.',
+        text: 'Data analytics and AI automation convert raw business transactions and customer interactions into actionable dashboards and autonomous workflows, helping you scale operations and increase profit margins.',
       },
     },
     {
@@ -86,31 +78,42 @@ const homepageFaqSchema = {
       name: 'How do I start a project with BitWorks?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Starting is easy. Visit our contact page or message us on WhatsApp (+254 707 615 535) for a free consultation and project quotation.',
+        text: 'Starting is easy. Fill out our contact form or call us directly (+254 707 615 535 / +44 20 7946 0912 / +1 415 555 2671) for a free architecture consultation and project quote.',
       },
     },
   ],
 };
 
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'BitWorks',
+  url: 'https://www.bitworkske.com',
+  logo: 'https://www.bitworkske.com/images/logo.png',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+254707615535',
+    contactType: 'customer service',
+    availableLanguage: ['English', 'Swahili'],
+  },
+  sameAs: [
+    'https://www.linkedin.com/company/bitworks',
+    'https://twitter.com/bitworkske',
+  ],
+};
+
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageFaqSchema) }}
       />
-      <Navigation />
-      <main>
-        <Hero />
-        <Features />
-        <Services />
-        <Stats />
-        <FAQ />
-        <Reviews />
-        <Testimonials />
-        <CTA />
-      </main>
-      <Footer />
-    </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <DigisLandingPage />
+    </>
   );
 }

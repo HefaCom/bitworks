@@ -18,8 +18,69 @@ export default async function ServicePage({ params }: ServicePageProps) {
     notFound();
   }
 
+  // JSON-LD structured data for SEO
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: service.title,
+    provider: {
+      '@type': 'Organization',
+      name: 'BitWorks',
+      description: service.longDescription,
+      url: 'https://www.bitworkske.com',
+      logo: 'https://www.bitworkske.com/images/branding/logo-full-transparent.png',
+      sameAs: [
+        'https://www.linkedin.com/company/bitworkske/',
+        'https://www.instagram.com/bitworkske/',
+        'https://x.com/bitworkske',
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+254707615535',
+        email: 'hello@bitworkske.com',
+        contactType: 'sales',
+        areaServed: ['KE', 'UG'],
+        availableLanguage: ['English', 'Swahili'],
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Nairobi',
+        addressRegion: 'Nairobi County',
+        postalCode: '00100',
+        addressCountry: 'KE',
+      },
+    },
+    description: service.seo.description,
+    areaServed: [
+      { '@type': 'Country', name: 'Kenya' },
+      { '@type': 'Country', name: 'Uganda' },
+    ],
+  };
+
+  // FAQ structured data
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: service.faqs.map(faq => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <div className="min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <Navigation />
       <ServicePageClient service={service} />
       <Footer />
@@ -27,7 +88,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   );
 }
 
-// Generate static params for all canonical services
+// Generate static params for all services
 export async function generateStaticParams() {
   return services.map((service) => ({
     slug: service.id,
@@ -49,6 +110,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
   return {
     title: service.seo.title,
     description: service.seo.description,
+    keywords: service.seo.keywords,
     openGraph: {
       title: service.seo.title,
       description: service.seo.description,
@@ -66,7 +128,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
       ],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: 'summary_large_image' as const,
       title: service.seo.title,
       description: service.seo.description,
       images: ['https://www.bitworkske.com/images/og-image.png'],

@@ -46,7 +46,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       setUser(currentUser);
       setLoading(false);
 
-      if (!currentUser && pathname !== '/admin' && !pathname.startsWith('/admin/register') && !pathname.startsWith('/admin/forgot-password')) {
+      const isAuthRoute = !pathname || pathname === '/admin' || pathname.startsWith('/admin/register') || pathname.startsWith('/admin/forgot-password');
+      if (!currentUser && !isAuthRoute) {
         router.push('/admin');
       } else if (currentUser && pathname === '/admin') {
         router.push('/admin/dashboard');
@@ -167,7 +168,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <nav className="flex-1 px-4 py-6 space-y-2">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const active = pathname.startsWith(item.href);
+            const active = pathname?.startsWith(item.href) ?? false;
             return (
               <Link
                 key={item.name}
@@ -256,7 +257,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <nav className="flex-grow space-y-2">
               {navItems.map((item) => {
                 const Icon = item.icon;
-                const active = pathname.startsWith(item.href);
+                const active = pathname?.startsWith(item.href) ?? false;
                 return (
                   <Link
                     key={item.name}

@@ -52,26 +52,41 @@ export default async function UKServicePage({ params }: Props) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Service',
-            name: service.title,
-            description: service.metaDescription,
-            provider: {
-              '@type': 'Organization',
-              name: 'BitWorks',
-              url: 'https://www.bitworkske.com',
-            },
-            areaServed: { '@type': 'Country', name: 'United Kingdom' },
-            url: `https://www.bitworkske.com/uk/${service.slug}`,
-            offers: {
-              '@type': 'AggregateOffer',
-              priceCurrency: 'GBP',
-              lowPrice: '199',
-              highPrice: '599',
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                billingDuration: 'P1M',
+            '@graph': [
+              {
+                '@type': 'Service',
+                name: service.title,
+                description: service.metaDescription,
+                provider: {
+                  '@type': 'Organization',
+                  name: 'BitWorks',
+                  url: 'https://www.bitworkske.com',
+                },
+                areaServed: { '@type': 'Country', name: 'United Kingdom' },
+                url: `https://www.bitworkske.com/uk/${service.slug}`,
+                offers: {
+                  '@type': 'AggregateOffer',
+                  priceCurrency: 'GBP',
+                  lowPrice: typeof service.pricing.starter.price === 'number' ? service.pricing.starter.price : 199,
+                  highPrice: typeof service.pricing.business.price === 'number' ? service.pricing.business.price : 599,
+                  priceSpecification: {
+                    '@type': 'UnitPriceSpecification',
+                    billingDuration: 'P1M',
+                  },
+                },
               },
-            },
+              {
+                '@type': 'FAQPage',
+                mainEntity: service.faqs.map((faq) => ({
+                  '@type': 'Question',
+                  name: faq.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: faq.answer,
+                  },
+                })),
+              },
+            ],
           }),
         }}
       />
