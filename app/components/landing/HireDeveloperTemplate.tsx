@@ -32,6 +32,7 @@ import {
 import { HireDeveloperPageData } from '../../data/hire-developers/hireDeveloperTypes';
 import HireModal, { HireModalContext } from '../programmatic/HireModal';
 import { projects } from '../../data/projects';
+import { getTechHireHref } from '../../utils/techHireLinks';
 
 interface HireDeveloperTemplateProps {
   data: HireDeveloperPageData;
@@ -502,22 +503,48 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
 
             {/* Right: 2x3 Grid of Clean White Logo Cards */}
             <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {data.techStack[activeTechCategory]?.items.map((item, iIdx) => (
-                <div
-                  key={iIdx}
-                  className="bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group min-h-[140px]"
-                >
-                  <div className="w-12 h-12 rounded-lg bg-[#f0f5ff] group-hover:bg-blue-600 text-[#061838] group-hover:text-white flex items-center justify-center font-black text-sm mb-3 transition-colors">
-                    <Code2 className="w-6 h-6" />
+              {data.techStack[activeTechCategory]?.items.map((item, iIdx) => {
+                const hireHref = getTechHireHref(item.name, region);
+                if (hireHref) {
+                  return (
+                    <Link
+                      key={iIdx}
+                      href={hireHref}
+                      title={`Hire ${item.name} Developers`}
+                      className="bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group min-h-[140px] cursor-pointer"
+                    >
+                      <div className="w-12 h-12 rounded-lg bg-[#f0f5ff] group-hover:bg-blue-600 text-[#061838] group-hover:text-white flex items-center justify-center font-black text-sm mb-3 transition-colors">
+                        <Code2 className="w-6 h-6" />
+                      </div>
+                      <div className="text-xs font-bold uppercase text-[#061838] group-hover:text-blue-600 tracking-wider transition-colors">
+                        {item.name}
+                      </div>
+                      <div className="text-[10px] text-slate-500 mt-1 line-clamp-1">
+                        {item.role}
+                      </div>
+                      <div className="text-[10px] font-bold text-[#FF9900] mt-2 uppercase tracking-wider group-hover:underline">
+                        Hire Experts →
+                      </div>
+                    </Link>
+                  );
+                }
+                return (
+                  <div
+                    key={iIdx}
+                    className="bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md transition-all group min-h-[140px]"
+                  >
+                    <div className="w-12 h-12 rounded-lg bg-[#f0f5ff] group-hover:bg-blue-600 text-[#061838] group-hover:text-white flex items-center justify-center font-black text-sm mb-3 transition-colors">
+                      <Code2 className="w-6 h-6" />
+                    </div>
+                    <div className="text-xs font-bold uppercase text-[#061838] tracking-wider">
+                      {item.name}
+                    </div>
+                    <div className="text-[10px] text-slate-500 mt-1 line-clamp-1">
+                      {item.role}
+                    </div>
                   </div>
-                  <div className="text-xs font-bold uppercase text-[#061838] tracking-wider">
-                    {item.name}
-                  </div>
-                  <div className="text-[10px] text-slate-500 mt-1 line-clamp-1">
-                    {item.role}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

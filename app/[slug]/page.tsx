@@ -1,6 +1,7 @@
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import LandingPageClient from './LandingPageClient';
+import ServicePageClient from '../services/[slug]/ServicePageClient';
 import SEOLandingPageClient from '../components/landing/SEOLandingPageClient';
 import ServiceSchema from '../components/landing/ServiceSchema';
 import { getServiceById, getServiceSlugs } from '../data/services';
@@ -24,7 +25,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
             <div className="min-h-screen">
                 <Navigation />
                 <ServiceSchema service={service} />
-                <LandingPageClient service={service} />
+                <ServicePageClient service={service} />
                 <Footer />
             </div>
         );

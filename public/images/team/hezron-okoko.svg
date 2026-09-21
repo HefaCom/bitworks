@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="hezron-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081836" />
+      <stop offset="60%" stop-color="#0F2B5C" />
+      <stop offset="100%" stop-color="#1B4282" />
+    </linearGradient>
+    <radialGradient id="hezron-glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#0066FF" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0066FF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hezron-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6F4628" />
+      <stop offset="100%" stop-color="#55341C" />
+    </linearGradient>
+    <linearGradient id="hezron-skin-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#805130" />
+      <stop offset="100%" stop-color="#623C20" />
+    </linearGradient>
+    <linearGradient id="hezron-suit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141E30" />
+      <stop offset="100%" stop-color="#243B55" />
+    </linearGradient>
+    <linearGradient id="hezron-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5A83B" />
+      <stop offset="100%" stop-color="#FFD166" />
+    </linearGradient>
+    <linearGradient id="hezron-glasses" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5A83B" />
+      <stop offset="100%" stop-color="#C58518" />
+    </linearGradient>
+    
+    <clipPath id="avatar-clip">
+      <circle cx="200" cy="200" r="190" />
+    </clipPath>
+  </defs>
+
+  <!-- Circular Base -->
+  <g clip-path="url(#avatar-clip)">
+    <!-- Base Background -->
+    <rect width="400" height="400" fill="url(#hezron-bg)" />
+    <circle cx="200" cy="160" r="160" fill="url(#hezron-glow)" />
+
+    <!-- Tech Architecture Grid & Node lines -->
+    <g stroke="#3B82F6" stroke-width="1.5" stroke-opacity="0.25" stroke-dasharray="4,4">
+      <line x1="60" y1="90" x2="140" y2="130" />
+      <line x1="260" y1="130" x2="340" y2="90" />
+      <line x1="80" y1="210" x2="140" y2="240" />
+      <line x1="260" y1="240" x2="320" y2="210" />
+    </g>
+    <!-- Circuit Nodes -->
+    <circle cx="60" cy="90" r="4" fill="#E5A83B" opacity="0.8" />
+    <circle cx="140" cy="130" r="3" fill="#60A5FA" opacity="0.9" />
+    <circle cx="260" cy="130" r="3" fill="#60A5FA" opacity="0.9" />
+    <circle cx="340" cy="90" r="4" fill="#E5A83B" opacity="0.8" />
+    <circle cx="80" cy="210" r="3" fill="#60A5FA" opacity="0.6" />
+    <circle cx="320" cy="210" r="3" fill="#60A5FA" opacity="0.6" />
+
+    <!-- Founder Figure -->
+    <!-- Shoulders & Jacket -->
+    <path d="M70 400 C75 320 110 280 150 265 L170 300 L200 310 L230 300 L250 265 C290 280 325 320 330 400 Z" fill="url(#hezron-suit)" />
+    
+    <!-- Lapels -->
+    <path d="M150 265 L185 365 L200 365 L170 290 Z" fill="#0D1525" opacity="0.8" />
+    <path d="M250 265 L215 365 L200 365 L230 290 Z" fill="#0D1525" opacity="0.8" />
+    
+    <!-- Inner Dark Crewneck with Gold Accent Edge -->
+    <path d="M170 290 L200 320 L230 290 L220 270 L180 270 Z" fill="#090E17" />
+    <path d="M178 282 Q200 300 222 282" stroke="url(#hezron-accent)" stroke-width="2" fill="none" opacity="0.85" />
+
+    <!-- Neck -->
+    <path d="M175 220 L175 280 Q200 295 225 280 L225 220 Z" fill="url(#hezron-skin)" />
+    <!-- Neck shadow under chin -->
+    <path d="M175 220 Q200 245 225 220 L225 235 Q200 255 175 235 Z" fill="#442814" opacity="0.6" />
+
+    <!-- Ears -->
+    <ellipse cx="130" cy="180" rx="11" ry="18" fill="url(#hezron-skin)" />
+    <ellipse cx="130" cy="180" rx="6" ry="10" fill="#4A2D17" />
+    <ellipse cx="270" cy="180" rx="11" ry="18" fill="url(#hezron-skin)" />
+    <ellipse cx="270" cy="180" rx="6" ry="10" fill="#4A2D17" />
+
+    <!-- Head / Jawline -->
+    <path d="M135 165 C135 115 155 95 200 95 C245 95 265 115 265 165 C265 210 245 240 200 242 C155 240 135 210 135 165 Z" fill="url(#hezron-skin)" />
+
+    <!-- Cheeks and highlight -->
+    <ellipse cx="170" cy="180" rx="18" ry="12" fill="url(#hezron-skin-light)" opacity="0.4" />
+    <ellipse cx="230" cy="180" rx="18" ry="12" fill="url(#hezron-skin-light)" opacity="0.4" />
+
+    <!-- Clean Sculpted Hair / Fade -->
+    <path d="M134 150 C132 110 152 80 200 78 C248 80 268 110 266 150 C264 120 248 92 200 92 C152 92 136 120 134 150 Z" fill="#1C140E" />
+    <path d="M140 120 C150 90 175 80 200 80 C225 80 250 90 260 120 C250 100 230 88 200 88 C170 88 150 100 140 120 Z" fill="#2B1D14" />
+
+    <!-- Neatly Groomed Beard & Mustache -->
+    <path d="M152 195 Q200 202 248 195 C250 225 235 242 200 242 C165 242 150 225 152 195 Z" fill="#1C140E" />
+    <path d="M180 198 Q200 190 220 198 Q200 205 180 198 Z" fill="#140E0A" />
+
+    <!-- Nose -->
+    <path d="M194 160 L191 182 Q200 187 209 182 L206 160 Z" fill="#52311A" />
+    <ellipse cx="193" cy="182" rx="4" ry="2.5" fill="#3D2312" />
+    <ellipse cx="207" cy="182" rx="4" ry="2.5" fill="#3D2312" />
+
+    <!-- Eyes -->
+    <ellipse cx="170" cy="160" rx="9" ry="5.5" fill="#FFFFFF" />
+    <circle cx="171" cy="160" r="4.5" fill="#1A110B" />
+    <circle cx="173" cy="158" r="1.5" fill="#FFFFFF" />
+
+    <ellipse cx="230" cy="160" rx="9" ry="5.5" fill="#FFFFFF" />
+    <circle cx="229" cy="160" r="4.5" fill="#1A110B" />
+    <circle cx="231" cy="158" r="1.5" fill="#FFFFFF" />
+
+    <!-- Eyebrows -->
+    <path d="M158 147 Q172 142 184 148" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" fill="none" />
+    <path d="M216 148 Q228 142 242 147" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" fill="none" />
+
+    <!-- Architect Eyeglasses (Gold/Amber Geometric Frames) -->
+    <!-- Left Rim -->
+    <rect x="154" y="148" width="34" height="26" rx="7" fill="#0066FF" fill-opacity="0.08" stroke="url(#hezron-glasses)" stroke-width="3" />
+    <!-- Right Rim -->
+    <rect x="212" y="148" width="34" height="26" rx="7" fill="#0066FF" fill-opacity="0.08" stroke="url(#hezron-glasses)" stroke-width="3" />
+    <!-- Bridge -->
+    <path d="M188 156 Q200 152 212 156" stroke="url(#hezron-glasses)" stroke-width="3" fill="none" />
+    <!-- Temples -->
+    <line x1="154" y1="156" x2="132" y2="154" stroke="url(#hezron-glasses)" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="246" y1="156" x2="268" y2="154" stroke="url(#hezron-glasses)" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Glass Glare Reflex -->
+    <line x1="160" y1="153" x2="175" y2="168" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+    <line x1="218" y1="153" x2="233" y2="168" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+
+    <!-- Role Badge in Corner -->
+    <g transform="translate(142, 350)">
+      <rect width="116" height="26" rx="13" fill="#081836" stroke="#E5A83B" stroke-width="1.5" />
+      <circle cx="15" cy="13" r="4" fill="#10B981" />
+      <text x="27" y="17" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">ARCHITECT</text>
+    </g>
+  </g>
+
+  <!-- Outer Ring Accent -->
+  <circle cx="200" cy="200" r="190" fill="none" stroke="#E5A83B" stroke-width="3" opacity="0.85" />
+</svg>

@@ -78,7 +78,7 @@ const homepageFaqSchema = {
       name: 'How do I start a project with BitWorks?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Starting is easy. Fill out our contact form or call us directly (+254 707 615 535 / +44 20 7946 0912 / +1 415 555 2671) for a free architecture consultation and project quote.',
+        text: 'Starting is easy. Fill out our contact form or call us directly (+254 707 615 535 / +44 20 7946 0912 / +254 707 615 535) for a free architecture consultation and project quote.',
       },
     },
   ],

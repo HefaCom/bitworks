@@ -236,17 +236,15 @@ export default function IndustryPageClient({ industry, region }: IndustryPageCli
                   <button
                     key={trans.id}
                     onClick={() => setActiveTransformationTab(idx)}
-                    className={`w-full text-left p-4 sm:p-5 rounded-xl transition-all flex items-center justify-between group ${
-                      isActive
+                    className={`w-full text-left p-4 sm:p-5 rounded-xl transition-all flex items-center justify-between group ${isActive
                         ? 'bg-[#E5A83B] text-[#081836] font-extrabold shadow-lg'
                         : 'bg-white/[0.05] hover:bg-white/[0.08] text-white border border-white/10'
-                    }`}
+                      }`}
                   >
                     <span className="text-sm sm:text-base font-bold pr-2">{trans.tabTitle}</span>
                     <ChevronRight
-                      className={`w-5 h-5 flex-shrink-0 transition-transform ${
-                        isActive ? 'rotate-90 text-[#081836]' : 'text-slate-400 group-hover:translate-x-1'
-                      }`}
+                      className={`w-5 h-5 flex-shrink-0 transition-transform ${isActive ? 'rotate-90 text-[#081836]' : 'text-slate-400 group-hover:translate-x-1'
+                        }`}
                     />
                   </button>
                 );
@@ -311,11 +309,10 @@ export default function IndustryPageClient({ industry, region }: IndustryPageCli
                 <button
                   key={idx}
                   onClick={() => setActiveTechCategory(idx)}
-                  className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-                    isActive
+                  className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${isActive
                       ? 'bg-[#081836] text-white shadow-md'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
+                    }`}
                 >
                   {cat.category}
                 </button>
@@ -641,7 +638,7 @@ export default function IndustryPageClient({ industry, region }: IndustryPageCli
               </label>
               <input
                 type="tel"
-                placeholder="+44 20 7946 0912 / +1 415 555 2671"
+                placeholder="+44 20 7946 0912 / +254 707 615 535"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-[#E5A83B]"

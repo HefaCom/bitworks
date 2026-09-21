@@ -35,6 +35,7 @@ import Navigation from '../Navigation';
 import GeoNavigation from '../geo/GeoNavigation';
 import Footer from '../Footer';
 import { COMPANY_STATS } from '../../../lib/company-stats';
+import { getTechHireHref } from '../../utils/techHireLinks';
 import {
   AwsPartnerLogo,
   GoogleCloudPartnerLogo,
@@ -109,17 +110,17 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
       region === 'uk'
         ? 'AI-NATIVE OFFSHORE SOFTWARE DEVELOPMENT COMPANY'
         : region === 'us'
-        ? 'AI-NATIVE OFFSHORE SOFTWARE DEVELOPMENT COMPANY'
-        : 'AI-NATIVE OFFSHORE SOFTWARE DEVELOPMENT COMPANY',
+          ? 'AI-NATIVE OFFSHORE SOFTWARE DEVELOPMENT COMPANY'
+          : 'AI-NATIVE OFFSHORE SOFTWARE DEVELOPMENT COMPANY',
     subtitle:
       region === 'uk'
         ? `Hire dedicated developers who ship ${COMPANY_STATS.deliveryVelocity} faster with AI. Certified AI-native software delivery by verified engineering squads with London timezone overlap and full GDPR compliance.`
         : region === 'us'
-        ? `Hire dedicated developers who ship ${COMPANY_STATS.deliveryVelocity} faster with AI. Certified AI-native software delivery by verified engineering squads with daily EST/PST co-working overlap and US-standard MSAs.`
-        : `Hire dedicated developers who ship ${COMPANY_STATS.deliveryVelocity} faster with AI. Certified AI-native software delivery by verified engineering squads with ${COMPANY_STATS.projectsDelivered} delivered systems.`,
+          ? `Hire dedicated developers who ship ${COMPANY_STATS.deliveryVelocity} faster with AI. Certified AI-native software delivery by verified engineering squads with daily EST/PST co-working overlap and US-standard MSAs.`
+          : `Hire dedicated developers who ship ${COMPANY_STATS.deliveryVelocity} faster with AI. Certified AI-native software delivery by verified engineering squads with ${COMPANY_STATS.projectsDelivered} delivered systems.`,
     secondarySubtitle:
       'Accelerate time-to-market with specialized, top-tier engineering talent.',
-    phone: region === 'uk' ? '+44 20 7946 0912' : region === 'us' ? '+1 415 555 2671' : '+254 707 615 535',
+    phone: region === 'uk' ? '+44 20 7946 0912' : region === 'us' ? '+254 707 615 535' : '+254 707 615 535',
     ctaBtn: 'SCHEDULE A CALL WITH AN EXPERT',
   };
 
@@ -291,93 +292,99 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   const techCategories = [
     {
       name: 'Front-end',
+      categorySlug: 'hire-web-developers',
       description:
         'We build intuitive, lightning-fast user interfaces using modern reactive frameworks and component systems. Optimized for core web vitals, accessibility, and dynamic performance across all form factors.',
       frameworks: 'Next.js, React, Vue, Angular, TypeScript, Tailwind CSS, HTML5, GraphQL, WebAssembly',
       techs: [
-        { name: 'React', role: 'Component Framework' },
-        { name: 'Angular', role: 'Enterprise UI Engine' },
-        { name: 'Vue.js', role: 'Progressive Framework' },
-        { name: 'Next.js', role: 'Full-Stack SSR / SSG' },
-        { name: 'TypeScript', role: 'Static Type Safety' },
-        { name: 'HTML5 / CSS3', role: 'Modern Semantic Web' },
-        { name: 'Tailwind CSS', role: 'Design Systems' },
-        { name: 'GraphQL', role: 'Efficient API Querying' },
-        { name: 'WebAssembly', role: 'High-Performance Engine' },
+        { name: 'React', role: 'Component Framework', slug: 'hire-react-developers' },
+        { name: 'Angular', role: 'Enterprise UI Engine', slug: 'hire-web-developers' },
+        { name: 'Vue.js', role: 'Progressive Framework', slug: 'hire-vue-js-developer' },
+        { name: 'Next.js', role: 'Full-Stack SSR / SSG', slug: 'hire-next-js-developers' },
+        { name: 'TypeScript', role: 'Static Type Safety', slug: 'hire-web-developers' },
+        { name: 'HTML5 / CSS3', role: 'Modern Semantic Web', slug: 'hire-web-developers' },
+        { name: 'Tailwind CSS', role: 'Design Systems', slug: 'hire-web-developers' },
+        { name: 'GraphQL', role: 'Efficient API Querying', slug: 'hire-api-developers' },
+        { name: 'WebAssembly', role: 'High-Performance Engine', slug: 'hire-rust-developers' },
       ],
     },
     {
       name: 'Back-end',
+      categorySlug: 'hire-api-developers',
       description:
         'Robust microservices architectures, asynchronous event loops, and high-throughput transactional APIs engineered in Node.js, Go, Python, and Java for maximum scalability and zero downtime.',
       frameworks: 'Node.js, Go, Python, Java Spring, Express, FastAPI, NestJS, gRPC, Kafka',
       techs: [
-        { name: 'Node.js', role: 'Event-Driven Runtime' },
-        { name: 'Go (Golang)', role: 'High-Concurrency Services' },
-        { name: 'Python', role: 'AI & Data Processing' },
-        { name: 'Java Spring', role: 'Enterprise Core Systems' },
-        { name: 'FastAPI', role: 'Asynchronous APIs' },
-        { name: 'gRPC / Protobuf', role: 'Low-Latency RPCs' },
-        { name: 'Kafka', role: 'Distributed Event Streaming' },
-        { name: 'Redis', role: 'In-Memory Caching' },
+        { name: 'Node.js', role: 'Event-Driven Runtime', slug: 'hire-mern-stack-developers' },
+        { name: 'Go (Golang)', role: 'High-Concurrency Services', slug: 'hire-golang-developers' },
+        { name: 'Python', role: 'AI & Data Processing', slug: 'hire-python-developers' },
+        { name: 'Java Spring', role: 'Enterprise Core Systems', slug: 'hire-spring-boot-developers' },
+        { name: 'FastAPI', role: 'Asynchronous APIs', slug: 'hire-python-developers' },
+        { name: 'gRPC / Protobuf', role: 'Low-Latency RPCs', slug: 'hire-api-developers' },
+        { name: 'Kafka', role: 'Distributed Event Streaming', slug: 'hire-big-data-developers' },
+        { name: 'Redis', role: 'In-Memory Caching', slug: 'hire-cloud-application-developers' },
       ],
     },
     {
       name: 'Mobile',
+      categorySlug: 'hire-mobile-app-developers',
       description:
         'Native and hybrid mobile applications built for optimal battery efficiency, fluid 120Hz gesture navigation, offline-first SQLite sync, and secure biometric authentication.',
       frameworks: 'Flutter, React Native, Swift (iOS), Kotlin (Android), SQLite, Firebase',
       techs: [
-        { name: 'Flutter', role: 'Multi-Platform Native UI' },
-        { name: 'React Native', role: 'Cross-Platform Engine' },
-        { name: 'Swift (iOS)', role: 'Native Apple Ecosystem' },
-        { name: 'Kotlin', role: 'Modern Android Core' },
-        { name: 'SQLite / Realm', role: 'Offline-First Storage' },
-        { name: 'Firebase', role: 'Push Notifications & Auth' },
+        { name: 'Flutter', role: 'Multi-Platform Native UI', slug: 'hire-cross-platform-mobile-app-developers' },
+        { name: 'React Native', role: 'Cross-Platform Engine', slug: 'hire-cross-platform-mobile-app-developers' },
+        { name: 'Swift (iOS)', role: 'Native Apple Ecosystem', slug: 'hire-swift-developers' },
+        { name: 'Kotlin', role: 'Modern Android Core', slug: 'hire-kotlin-programmer' },
+        { name: 'SQLite / Realm', role: 'Offline-First Storage', slug: 'hire-mobile-app-developers' },
+        { name: 'Firebase', role: 'Push Notifications & Auth', slug: 'hire-mobile-app-developers' },
       ],
     },
     {
       name: 'Cloud & DevOps',
+      categorySlug: 'hire-aws-devops-engineers',
       description:
         'Cloud-native infrastructure orchestrated through Terraform and Kubernetes. Automated zero-downtime CI/CD pipelines with comprehensive Prometheus and Datadog monitoring.',
       frameworks: 'AWS, Google Cloud, Docker, Kubernetes, Terraform, GitHub Actions, Datadog',
       techs: [
-        { name: 'Amazon AWS', role: 'Cloud Infrastructure' },
-        { name: 'Google Cloud', role: 'Big Data & AI Cloud' },
-        { name: 'Docker', role: 'Containerization' },
-        { name: 'Kubernetes', role: 'Container Orchestration' },
-        { name: 'Terraform', role: 'Infrastructure as Code' },
-        { name: 'GitHub Actions', role: 'Automated CI/CD' },
-        { name: 'Cloudflare', role: 'DDoS & Global CDN' },
-        { name: 'Datadog / APM', role: '24/7 Observability' },
+        { name: 'Amazon AWS', role: 'Cloud Infrastructure', slug: 'hire-aws-developers' },
+        { name: 'Google Cloud', role: 'Big Data & AI Cloud', slug: 'hire-google-cloud-developers' },
+        { name: 'Docker', role: 'Containerization', slug: 'hire-devops-engineers' },
+        { name: 'Kubernetes', role: 'Container Orchestration', slug: 'hire-devops-engineers' },
+        { name: 'Terraform', role: 'Infrastructure as Code', slug: 'hire-devops-engineers' },
+        { name: 'GitHub Actions', role: 'Automated CI/CD', slug: 'hire-devops-engineers' },
+        { name: 'Cloudflare', role: 'DDoS & Global CDN', slug: 'hire-cloud-application-developers' },
+        { name: 'Datadog / APM', role: '24/7 Observability', slug: 'hire-devops-engineers' },
       ],
     },
     {
       name: 'AI & Big Data',
+      categorySlug: 'hire-ai-developers',
       description:
         'Autonomous agentic pipelines, RAG frameworks, vector databases, and predictive machine learning models integrated with enterprise ERP and CRM systems.',
       frameworks: 'PyTorch, LangChain, LlamaIndex, OpenAI, Anthropic Claude, Pinecone, BigQuery',
       techs: [
-        { name: 'OpenAI / Claude', role: 'Foundation LLM APIs' },
-        { name: 'LangChain', role: 'Agentic Workflows' },
-        { name: 'Pinecone / Qdrant', role: 'Vector Search Indexes' },
-        { name: 'PyTorch', role: 'Deep Learning Models' },
-        { name: 'BigQuery / Snowflake', role: 'Cloud Data Lakes' },
-        { name: 'Apache Spark', role: 'Large-Scale ETL' },
+        { name: 'OpenAI / Claude', role: 'Foundation LLM APIs', slug: 'hire-ai-prompt-experts' },
+        { name: 'LangChain', role: 'Agentic Workflows', slug: 'hire-ai-developers' },
+        { name: 'Pinecone / Qdrant', role: 'Vector Search Indexes', slug: 'hire-ai-ml-consulting-experts' },
+        { name: 'PyTorch', role: 'Deep Learning Models', slug: 'hire-machine-learning-developers' },
+        { name: 'BigQuery / Snowflake', role: 'Cloud Data Lakes', slug: 'hire-big-data-developers' },
+        { name: 'Apache Spark', role: 'Large-Scale ETL', slug: 'hire-big-data-architects' },
       ],
     },
     {
       name: 'Databases',
+      categorySlug: 'hire-mongodb-developers',
       description:
         'ACID-compliant relational databases, ultra-fast distributed NoSQL stores, and memory caches engineered for high write throughput and zero balance drift.',
       frameworks: 'PostgreSQL, MySQL, MongoDB, Redis, Cassandra, DynamoDB, ClickHouse',
       techs: [
-        { name: 'PostgreSQL', role: 'ACID Relational Core' },
-        { name: 'Redis', role: 'In-Memory Sub-ms Cache' },
-        { name: 'MongoDB', role: 'Document Datastore' },
-        { name: 'ClickHouse', role: 'Real-Time Analytics DB' },
-        { name: 'DynamoDB', role: 'Serverless Key-Value' },
-        { name: 'Elasticsearch', role: 'Full-Text Search' },
+        { name: 'PostgreSQL', role: 'ACID Relational Core', slug: 'hire-api-developers' },
+        { name: 'Redis', role: 'In-Memory Sub-ms Cache', slug: 'hire-cloud-application-developers' },
+        { name: 'MongoDB', role: 'Document Datastore', slug: 'hire-mongodb-developers' },
+        { name: 'ClickHouse', role: 'Real-Time Analytics DB', slug: 'hire-big-data-developers' },
+        { name: 'DynamoDB', role: 'Serverless Key-Value', slug: 'hire-aws-developers' },
+        { name: 'Elasticsearch', role: 'Full-Text Search', slug: 'hire-big-data-developers' },
       ],
     },
   ];
@@ -617,26 +624,23 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                   <button
                     key={srv.id}
                     onClick={() => setActiveServiceTab(idx)}
-                    className={`w-full text-left p-4 sm:p-4.5 rounded-xl transition-all flex items-center justify-between group ${
-                      isActive
-                        ? 'bg-[#081836] text-white font-extrabold shadow-lg border-l-4 border-l-[#E5A83B]'
-                        : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#081836] border border-slate-200/80 font-bold'
-                    }`}
+                    className={`w-full text-left p-4 sm:p-4.5 rounded-xl transition-all flex items-center justify-between group ${isActive
+                      ? 'bg-[#081836] text-white font-extrabold shadow-lg border-l-4 border-l-[#E5A83B]'
+                      : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#081836] border border-slate-200/80 font-bold'
+                      }`}
                   >
                     <div className="flex items-center space-x-3">
                       <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                          isActive ? 'bg-white/10 text-[#E5A83B]' : 'bg-slate-200/70 text-slate-700'
-                        }`}
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center ${isActive ? 'bg-white/10 text-[#E5A83B]' : 'bg-slate-200/70 text-slate-700'
+                          }`}
                       >
                         <SrvIcon className="w-4 h-4" />
                       </div>
                       <span className="text-sm sm:text-base">{srv.title}</span>
                     </div>
                     <ChevronRight
-                      className={`w-5 h-5 flex-shrink-0 transition-transform ${
-                        isActive ? 'rotate-90 text-[#E5A83B]' : 'text-slate-400 group-hover:translate-x-1'
-                      }`}
+                      className={`w-5 h-5 flex-shrink-0 transition-transform ${isActive ? 'rotate-90 text-[#E5A83B]' : 'text-slate-400 group-hover:translate-x-1'
+                        }`}
                     />
                   </button>
                 );
@@ -786,7 +790,7 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
               {/* Real Project Image inside Browser Mockup */}
               <div className="relative w-full h-[280px] sm:h-[400px] lg:h-[480px] bg-slate-900 overflow-hidden group">
                 <Image
-                  src="/images/dashboard.png"
+                  src="/images/penta-o sacco mobile app.svg"
                   alt="Penta-O SACCO Management & Core Banking Platform"
                   fill
                   className="object-cover object-top group-hover:scale-[1.01] transition-transform duration-700"
@@ -1147,11 +1151,10 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                 <button
                   key={idx}
                   onClick={() => setActiveTechCategory(idx)}
-                  className={`px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
-                    isActive
-                      ? 'bg-[#081836] text-white shadow-md'
-                      : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
-                  }`}
+                  className={`px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${isActive
+                    ? 'bg-[#081836] text-white shadow-md'
+                    : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                    }`}
                 >
                   {cat.name}
                 </button>
@@ -1171,32 +1174,68 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                   {activeTech.description}
                 </p>
                 <div className="mb-6 pt-4 border-t border-slate-100">
-                  <span className="text-[11px] font-bold uppercase text-slate-400 block mb-1">
+                  <span className="text-[11px] font-bold uppercase text-slate-400 block mb-2">
                     FRAMEWORKS & LIBS
                   </span>
-                  <p className="text-xs font-mono text-slate-700">{activeTech.frameworks}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeTech.frameworks.split(',').map((fw, fwIdx) => {
+                      const fwClean = fw.trim();
+                      const fwHref = getTechHireHref(fwClean, region);
+                      if (fwHref) {
+                        return (
+                          <Link
+                            key={fwIdx}
+                            href={fwHref}
+                            title={`Hire ${fwClean} Developers`}
+                            className="inline-block px-2.5 py-1 rounded bg-slate-100 hover:bg-[#0047AB] hover:text-white text-slate-700 text-[11px] font-mono transition-colors"
+                          >
+                            {fwClean}
+                          </Link>
+                        );
+                      }
+                      return (
+                        <span key={fwIdx} className="inline-block px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-[11px] font-mono">
+                          {fwClean}
+                        </span>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
-              <a
-                href="#contact-form"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-bold text-xs uppercase tracking-wider"
+              <Link
+                href={regionPrefix ? `${regionPrefix}/${activeTech.categorySlug}` : `/${activeTech.categorySlug}`}
+                title={`Hire Dedicated ${activeTech.name} Developers`}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-bold text-xs uppercase tracking-wider transition-all hover:shadow-md"
               >
-                <span>Learn More</span>
+                <span>Hire {activeTech.name} Team</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+              </Link>
             </div>
 
             <div className="lg:col-span-8">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {activeTech.techs.map((t, tIdx) => (
-                  <div
-                    key={tIdx}
-                    className="p-5 bg-white rounded-xl border border-slate-200 shadow-sm hover:border-[#0047AB] transition-colors flex flex-col justify-between"
-                  >
-                    <div className="font-black text-[#081836] text-base mb-1">{t.name}</div>
-                    <div className="text-[11px] text-slate-500 font-medium">{t.role}</div>
-                  </div>
-                ))}
+                {activeTech.techs.map((t, tIdx) => {
+                  const href = regionPrefix ? `${regionPrefix}/${t.slug}` : `/${t.slug}`;
+                  return (
+                    <Link
+                      key={tIdx}
+                      href={href}
+                      title={`Hire ${t.name} Developers`}
+                      className="p-5 bg-white rounded-xl border border-slate-200 shadow-sm hover:border-[#0047AB] hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer"
+                    >
+                      <div>
+                        <div className="font-black text-[#081836] group-hover:text-[#0047AB] text-base mb-1 transition-colors flex items-center justify-between">
+                          <span>{t.name}</span>
+                          <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#0047AB] group-hover:translate-x-1 transition-transform" />
+                        </div>
+                        <div className="text-[11px] text-slate-500 font-medium">{t.role}</div>
+                      </div>
+                      <div className="mt-4 pt-2.5 border-t border-slate-100 flex items-center text-[10px] font-bold text-[#0047AB] uppercase tracking-wider group-hover:underline">
+                        <span>Hire {t.name} Talent →</span>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           </div>

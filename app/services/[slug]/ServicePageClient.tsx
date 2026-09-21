@@ -32,6 +32,7 @@ import type { Service } from '../../data/services';
 import { COMPANY_STATS } from '../../../lib/company-stats';
 import { projects } from '../../data/projects';
 import { titleToIndustrySlugMap } from '@/app/data/industryDetails';
+import { getTechHireHref } from '../../utils/techHireLinks';
 
 interface ServicePageClientProps {
   service: Service;
@@ -948,14 +949,29 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-lg font-bold text-[#1C1C1C] mb-6">TECH STACK</h2>
           <div className="flex flex-wrap gap-3">
-            {service.technologies.map((tech, index) => (
-              <span
-                key={index}
-                className="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:border-[#0047AB] hover:text-[#0047AB] transition-colors"
-              >
-                {tech}
-              </span>
-            ))}
+            {service.technologies.map((tech, index) => {
+              const hireHref = getTechHireHref(tech);
+              if (hireHref) {
+                return (
+                  <Link
+                    key={index}
+                    href={hireHref}
+                    title={`Hire Dedicated ${tech} Developers`}
+                    className="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:border-[#0047AB] hover:text-[#0047AB] hover:shadow-sm transition-all"
+                  >
+                    {tech} →
+                  </Link>
+                );
+              }
+              return (
+                <span
+                  key={index}
+                  className="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:border-[#0047AB] hover:text-[#0047AB] transition-colors"
+                >
+                  {tech}
+                </span>
+              );
+            })}
           </div>
         </div>
       </section>
