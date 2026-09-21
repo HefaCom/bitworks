@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Send, MessageSquare, Phone, CheckCircle2, ShieldCheck, Clock, ArrowRight, Loader2 } from 'lucide-react';
+import { X, Send, MessageSquare, Phone, CheckCircle2, ShieldCheck, Clock, ArrowRight, Loader2, Lock } from 'lucide-react';
 
 export interface HireModalContext {
   title: string;
@@ -15,20 +15,26 @@ interface HireModalProps {
   isOpen: boolean;
   onClose: () => void;
   context?: HireModalContext;
+  region?: 'us' | 'uk';
 }
 
-export default function HireModal({ isOpen, onClose, context }: HireModalProps) {
+export default function HireModal({ isOpen, onClose, context, region }: HireModalProps) {
+  const defaultBudget =
+    region === 'us'
+      ? '$5,000 - $15,000'
+      : region === 'uk'
+      ? '£4,000 - £12,000'
+      : 'KES 100,000 - 300,000';
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     company: '',
-    service: context?.defaultService || context?.category || 'Custom Engineering & Integration',
+    service: context?.defaultService || context?.category || 'Custom Software Development',
     timeline: 'Within 2 Weeks',
-    budget: 'KES 100,000 - 300,000',
-    message: context?.suggestedScope
-      ? `We need engineering assistance for: ${context.title}.\n\nScope details: ${context.suggestedScope}`
-      : `We need engineering assistance regarding: ${context?.title || 'Custom Development'}.`,
+    budget: defaultBudget,
+    message: '',
     website_url: '', // honeypot
   });
 
@@ -36,15 +42,13 @@ export default function HireModal({ isOpen, onClose, context }: HireModalProps) 
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Update form message whenever context changes
+  // Update service context cleanly when modal opens
   useEffect(() => {
     if (context) {
       setFormData((prev) => ({
         ...prev,
         service: context.defaultService || context.category || prev.service,
-        message: context.suggestedScope
-          ? `We need engineering assistance for: ${context.title}.\n\nScope details: ${context.suggestedScope}`
-          : `We need engineering assistance regarding: ${context.title}.`,
+        message: prev.message || (context.suggestedScope ? context.suggestedScope : ''),
       }));
     }
   }, [context]);
@@ -66,8 +70,13 @@ export default function HireModal({ isOpen, onClose, context }: HireModalProps) 
 
   if (!isOpen) return null;
 
+  const phoneDisplay = '+254 707 615 535';
+  const phoneTel = '+254707615535';
+
+  const regionTag = region ? region.toUpperCase() : 'GLOBAL';
+  const cleanTechTitle = context?.title || 'Dedicated Software Engineering';
   const whatsappMessage = encodeURIComponent(
-    `Hi BitWorks! I'm reviewing "${context?.title || 'your engineering services'}" on bitworkske.com and would like to hire your team for implementation.`
+    `Hello BitWorks! [${regionTag}] I would like to hire your engineers to help with our project: ${cleanTechTitle}.`
   );
   const whatsappUrl = `https://wa.me/254707615535?text=${whatsappMessage}`;
 
@@ -80,12 +89,15 @@ export default function HireModal({ isOpen, onClose, context }: HireModalProps) 
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          message: `[${regionTag} Lead - Modal: ${cleanTechTitle}]\nCompany: ${formData.company}\nTimeline: ${formData.timeline}\nBudget: ${formData.budget}\nDetails: ${formData.message || 'No additional details provided'}`,
+        }),
       });
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Failed to send inquiry.');
+        throw new Error(data.error || 'Failed to submit inquiry.');
       }
 
       setSubmitted(true);
@@ -97,63 +109,60 @@ export default function HireModal({ isOpen, onClose, context }: HireModalProps) 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-8 bg-gray-900/75 backdrop-blur-sm transition-all duration-300">
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/70 backdrop-blur-sm transition-all duration-200"
+      onClick={onClose}
+    >
       <div
-        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200"
+        className="relative w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh] animate-in slide-in-from-bottom sm:zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="bg-gradient-to-r from-[#0047AB] to-blue-900 px-6 py-5 text-white flex items-center justify-between flex-shrink-0">
+        {/* Header - Clean, Human, Agency Caliber */}
+        <div className="px-5 py-4 sm:px-7 sm:py-5 border-b border-slate-100 flex items-start justify-between bg-white shrink-0">
           <div>
-            <div className="flex items-center space-x-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider">
-                Direct Engineering Lead
-              </span>
-              <span className="flex items-center space-x-1 text-emerald-300 text-xs font-semibold">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Available Today</span>
-              </span>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF9900] mb-0.5">
+              Free Technical Consultation
             </div>
-            <h3 className="text-xl font-extrabold tracking-tight">
-              Hire BitWorks Engineers
+            <h3 className="text-lg sm:text-xl font-black uppercase text-[#061838] tracking-tight">
+              {cleanTechTitle}
             </h3>
-            <p className="text-xs text-blue-100 line-clamp-1 mt-0.5">
-              {context?.title ? `Subject: ${context.title}` : 'Direct Senior Engineer Consultation & Fixed-Price Delivery'}
+            <p className="text-xs text-slate-500 mt-0.5">
+              Tell us about your project. A senior solutions architect will respond within 2 hours.
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition-colors shrink-0 ml-3"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+        <div className="p-5 sm:p-7 overflow-y-auto space-y-4">
           {submitted ? (
-            <div className="text-center py-10 space-y-4">
-              <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2">
-                <CheckCircle2 className="w-10 h-10" />
+            <div className="text-center py-8 sm:py-10 space-y-4">
+              <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-1">
+                <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h4 className="text-2xl font-extrabold text-gray-900">Inquiry Received!</h4>
-              <p className="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
-                A senior solutions architect from BitWorks has been notified and will review your technical specifications. We typically respond in under 2 hours during business hours.
+              <h4 className="text-xl font-black uppercase text-[#061838]">Request Received!</h4>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                Thank you! Our engineering team has received your inquiry. We typically review requirements and respond in under 2 hours during active business hours.
               </p>
               <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-bold text-sm flex items-center justify-center space-x-2 transition-all shadow-md"
+                  className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition-all shadow"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Chat on WhatsApp Now</span>
                 </a>
                 <button
                   onClick={onClose}
-                  className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-full font-bold text-sm transition-all"
+                  className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-bold text-xs uppercase tracking-wider transition-all"
                 >
                   Close
                 </button>
@@ -161,31 +170,34 @@ export default function HireModal({ isOpen, onClose, context }: HireModalProps) 
             </div>
           ) : (
             <>
-              {/* Quick Actions Bar */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-2 border-b border-gray-100">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center space-x-2 px-4 py-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-2xl text-xs font-bold transition-all shadow-sm group"
-                >
-                  <MessageSquare className="w-4 h-4 text-emerald-600 group-hover:scale-110 transition-transform" />
-                  <span>Instant WhatsApp Chat</span>
-                </a>
-
-                <a
-                  href="tel:+254707615535"
-                  className="flex items-center justify-center space-x-2 px-4 py-3 bg-blue-50 hover:bg-blue-100 text-[#0047AB] border border-blue-200 rounded-2xl text-xs font-bold transition-all shadow-sm group"
-                >
-                  <Phone className="w-4 h-4 text-[#0047AB] group-hover:scale-110 transition-transform" />
-                  <span>Call +254 707 615 535</span>
-                </a>
+              {/* Direct Reach Alternative (Clean & Non-Intrusive) */}
+              <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#f0f5ff] border border-blue-100 rounded-lg text-xs text-slate-700">
+                <span className="font-medium text-[11px] sm:text-xs">Need immediate support?</span>
+                <div className="flex items-center space-x-3 text-[11px] sm:text-xs">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-700 hover:text-emerald-800 font-bold flex items-center space-x-1"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <span className="text-blue-200">|</span>
+                  <a
+                    href={`tel:${phoneTel}`}
+                    className="text-blue-700 hover:text-blue-900 font-bold flex items-center space-x-1"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                    <span>Call Us</span>
+                  </a>
+                </div>
               </div>
 
               {/* Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-3.5">
                 {errorMessage && (
-                  <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs leading-relaxed">
+                  <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs leading-relaxed">
                     {errorMessage}
                   </div>
                 )}
@@ -201,146 +213,155 @@ export default function HireModal({ isOpen, onClose, context }: HireModalProps) 
                   className="hidden"
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Your Name *
+                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Full Name *
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. David Mwangi"
+                      placeholder="e.g. David Miller"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0047AB] transition-all"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                       Work Email *
                     </label>
                     <input
                       type="email"
                       required
-                      placeholder="e.g. david@company.co.ke"
+                      placeholder="e.g. david@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0047AB] transition-all"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      WhatsApp / Phone Number *
+                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Phone / WhatsApp *
                     </label>
                     <input
                       type="tel"
                       required
-                      placeholder="e.g. +254 712 345 678"
+                      placeholder="e.g. +1 415 555 0192"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0047AB] transition-all"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                      Company / Organization
+                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Company Name (Optional)
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. Safi Pay Ltd"
+                      placeholder="e.g. Acme Tech Inc"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0047AB] transition-all"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                       Estimated Timeline
                     </label>
                     <select
                       value={formData.timeline}
                       onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0047AB] transition-all"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
                     >
                       <option value="Immediate (This Week)">Immediate (This Week)</option>
                       <option value="Within 2 Weeks">Within 2 Weeks</option>
                       <option value="1 Month">1 Month</option>
-                      <option value="Planning / Exploring">Planning / Exploring</option>
+                      <option value="Exploring Options">Exploring Options</option>
                     </select>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                       Target Budget Range
                     </label>
                     <select
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0047AB] transition-all"
+                      className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
                     >
-                      <option value="Under KES 100,000">Under KES 100,000 ($800)</option>
-                      <option value="KES 100,000 - 300,000">KES 100,000 - 300,000 ($1k - $2.5k)</option>
-                      <option value="KES 300,000 - 750,000">KES 300,000 - 750,000 ($2.5k - $6k)</option>
-                      <option value="KES 750,000 - 2,000,000+">KES 750,000 - 2,000,000+ ($6k - $15k+)</option>
-                      <option value="Enterprise Scope">Enterprise Custom Contract</option>
+                      {region === 'us' ? (
+                        <>
+                          <option value="$2,000 - $5,000">$2,000 - $5,000 (Starter)</option>
+                          <option value="$5,000 - $15,000">$5,000 - $15,000 (Growth)</option>
+                          <option value="$15,000 - $35,000">$15,000 - $35,000 (Scale)</option>
+                          <option value="$35,000+">$35,000+ (Enterprise Contract)</option>
+                        </>
+                      ) : region === 'uk' ? (
+                        <>
+                          <option value="£1,500 - £4,000">£1,500 - £4,000 (Starter)</option>
+                          <option value="£4,000 - £12,000">£4,000 - £12,000 (Growth)</option>
+                          <option value="£12,000 - £25,000">£12,000 - £25,000 (Scale)</option>
+                          <option value="£25,000+">£25,000+ (Enterprise Contract)</option>
+                        </>
+                      ) : (
+                        <>
+                          <option value="Under KES 100,000">Under KES 100,000 ($800)</option>
+                          <option value="KES 100,000 - 300,000">KES 100,000 - 300,000 ($1k - $2.5k)</option>
+                          <option value="KES 300,000 - 750,000">KES 300,000 - 750,000 ($2.5k - $6k)</option>
+                          <option value="KES 750,000 - 2,000,000+">KES 750,000 - 2,000,000+ ($6k - $15k+)</option>
+                          <option value="Enterprise Scope">Enterprise Custom Contract</option>
+                        </>
+                      )}
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                    Project Scope / Specific Requirements *
+                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    Project Scope & Technical Objectives (Optional)
                   </label>
                   <textarea
                     rows={3}
-                    required
+                    placeholder="Briefly describe what you are building, team size needed, or current technical bottlenecks..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0047AB] transition-all font-mono text-xs leading-relaxed"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all font-sans leading-relaxed"
                   />
                 </div>
 
-                {/* Trust Badges */}
-                <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] text-gray-500 text-center border-t border-gray-100">
-                  <div className="flex items-center justify-center space-x-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#0047AB]" />
-                    <span>Strict NDA Protected</span>
-                  </div>
-                  <div className="flex items-center justify-center space-x-1">
-                    <Clock className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>2-Hour Response SLA</span>
-                  </div>
-                  <div className="flex items-center justify-center space-x-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-purple-600" />
-                    <span>Fixed-Price Milestone</span>
-                  </div>
-                </div>
-
+                {/* Submit Action */}
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 px-6 bg-[#0047AB] hover:bg-blue-800 disabled:opacity-50 text-white rounded-full font-extrabold text-sm tracking-wide shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2 mt-4 cursor-pointer"
+                  className="w-full py-3.5 px-6 bg-[#FF9900] hover:bg-[#ea8800] disabled:opacity-50 text-white rounded-lg font-black uppercase tracking-wider text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center space-x-2 mt-2 cursor-pointer"
                 >
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Submitting Technical Dossier...</span>
+                      <span>Sending Your Request...</span>
                     </>
                   ) : (
                     <>
-                      <span>Submit Inquiry & Request Proposal</span>
+                      <span>Request Free Consultation</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
                 </button>
+
+                {/* Trust Footer */}
+                <div className="pt-2 text-center text-[11px] text-slate-500 flex items-center justify-center space-x-2">
+                  <Lock className="w-3 h-3 text-slate-400" />
+                  <span>Strict NDA Protected • 14-Day Risk-Free Trial • 2-Hour Response SLA</span>
+                </div>
               </form>
             </>
           )}

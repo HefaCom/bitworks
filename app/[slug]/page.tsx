@@ -5,6 +5,8 @@ import SEOLandingPageClient from '../components/landing/SEOLandingPageClient';
 import ServiceSchema from '../components/landing/ServiceSchema';
 import { getServiceById, getServiceSlugs } from '../data/services';
 import { getSeoLandingData, getSeoLandingSlugs } from '../data/seo-landings/_data/registry';
+import { getHireDeveloperData, getHireDeveloperSlugs } from '../data/hire-developers/registry';
+import HireDeveloperTemplate from '../components/landing/HireDeveloperTemplate';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
@@ -86,14 +88,93 @@ export default async function LandingPage({ params }: LandingPageProps) {
         );
     }
 
-    // 3. Nothing matched
+    // 3. Check hire-developer pages
+    const hireData = getHireDeveloperData(slug);
+    if (hireData) {
+        const productSchema = {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: hireData.headline,
+            description: hireData.metaDescription,
+            brand: {
+                '@type': 'Brand',
+                name: 'BitWorks',
+            },
+            aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: hireData.schemaRating,
+                reviewCount: hireData.schemaReviewCount,
+                bestRating: '5',
+            },
+            offers: {
+                '@type': 'AggregateOffer',
+                priceCurrency: 'USD',
+                lowPrice: '2000',
+                highPrice: '15000',
+                priceSpecification: {
+                    '@type': 'UnitPriceSpecification',
+                    billingDuration: 'P1M',
+                },
+            },
+        };
+
+        const faqSchema = {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: hireData.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: faq.answer,
+                },
+            })),
+        };
+
+        const orgSchema = {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'BitWorks',
+            url: 'https://www.bitworkske.com',
+            logo: 'https://www.bitworkske.com/logo.png',
+            contactPoint: {
+                '@type': 'ContactPoint',
+                telephone: '+254707615535',
+                contactType: 'sales',
+                areaServed: 'KE',
+            },
+        };
+
+        return (
+            <div className="min-h-screen">
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+                />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+                />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+                />
+                <Navigation />
+                <HireDeveloperTemplate data={hireData} />
+                <Footer />
+            </div>
+        );
+    }
+
+    // 4. Nothing matched
     notFound();
 }
 
 export async function generateStaticParams() {
     const serviceSlugs = getServiceSlugs().map((slug) => ({ slug }));
     const seoSlugs = getSeoLandingSlugs().map((slug) => ({ slug }));
-    return [...serviceSlugs, ...seoSlugs];
+    const hireSlugs = getHireDeveloperSlugs().map((slug) => ({ slug }));
+    return [...serviceSlugs, ...seoSlugs, ...hireSlugs];
 }
 
 export async function generateMetadata({ params }: LandingPageProps): Promise<Metadata> {
@@ -145,6 +226,32 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
             },
             alternates: {
                 canonical: seoData.canonicalUrl,
+            },
+        };
+    }
+
+    // Hire Developer metadata
+    const hireData = getHireDeveloperData(slug);
+    if (hireData) {
+        return {
+            title: hireData.metaTitle,
+            description: hireData.metaDescription,
+            keywords: hireData.keywords,
+            openGraph: {
+                title: hireData.metaTitle,
+                description: hireData.metaDescription,
+                type: 'website',
+                locale: 'en_KE',
+                siteName: 'BitWorks',
+                url: `https://www.bitworkske.com/${hireData.slug}`,
+            },
+            twitter: {
+                card: 'summary_large_image',
+                title: hireData.metaTitle,
+                description: hireData.metaDescription,
+            },
+            alternates: {
+                canonical: `https://www.bitworkske.com/${hireData.slug}`,
             },
         };
     }

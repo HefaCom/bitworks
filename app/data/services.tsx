@@ -1479,6 +1479,23 @@ export function getServiceById(id: string): Service | undefined {
         'web-design': 'web-applications',
         'ai-automation': 'data-analytics-ai',
         'seo-marketing': 'seo-optimization',
+        // Mega menu sub-item links:
+        'business-intelligence-dashboards': 'data-analytics-ai',
+        'predictive-analytics': 'data-analytics-ai',
+        'machine-learning-solutions': 'data-analytics-ai',
+        'data-pipeline-engineering': 'data-analytics-ai',
+        'campaign-management-platform': 'influencer-campaign-systems',
+        'influencer-discovery': 'influencer-campaign-systems',
+        'performance-analytics': 'influencer-campaign-systems',
+        'payment-automation': 'influencer-campaign-systems',
+        'workflow-automation': 'automation-integration',
+        'crm-erp-integration': 'automation-integration',
+        'custom-api-development': 'automation-integration',
+        'ai-powered-automation': 'automation-integration',
+        'technical-seo': 'seo-optimization',
+        'local-seo': 'seo-optimization',
+        'content-marketing': 'seo-optimization',
+        'paid-advertising': 'seo-optimization',
     };
     const mappedId = aliases[id];
     if (mappedId) {
@@ -1501,6 +1518,22 @@ export function getServiceSlugs(): string[] {
         'web-design',
         'ai-automation',
         'seo-marketing',
+        'business-intelligence-dashboards',
+        'predictive-analytics',
+        'machine-learning-solutions',
+        'data-pipeline-engineering',
+        'campaign-management-platform',
+        'influencer-discovery',
+        'performance-analytics',
+        'payment-automation',
+        'workflow-automation',
+        'crm-erp-integration',
+        'custom-api-development',
+        'ai-powered-automation',
+        'technical-seo',
+        'local-seo',
+        'content-marketing',
+        'paid-advertising',
     ];
 }
 

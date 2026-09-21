@@ -2018,5 +2018,6 @@ export function getIndustryDetail(slug: string): IndustryDetail | null {
 export function getAllIndustrySlugs(): string[] {
   const flagshipSlugs = Object.keys(flagshipIndustries);
   const programmaticSlugs = getValidatedIndustrySolutions().map((i) => i.slug);
-  return Array.from(new Set([...flagshipSlugs, ...programmaticSlugs]));
+  const aliasSlugs = Object.keys(slugAliases);
+  return Array.from(new Set([...flagshipSlugs, ...programmaticSlugs, ...aliasSlugs]));
 }

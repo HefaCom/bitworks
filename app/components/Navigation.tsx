@@ -30,12 +30,25 @@ export default function Navigation() {
   const isHydrated = useHydration();
   const pathname = usePathname();
 
+  const isUs = pathname?.startsWith('/us');
+  const isUk = pathname?.startsWith('/uk');
+  const geoPrefix = isUs ? '/us' : isUk ? '/uk' : '';
+
+  const getGeoHref = (href: string) => {
+    if (!geoPrefix) return href;
+    if (href === '/') return geoPrefix;
+    if (href.startsWith('/us') || href.startsWith('/uk')) return href;
+    if (href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('http')) return href;
+    return `${geoPrefix}${href.startsWith('/') ? href : `/${href}`}`;
+  };
+
   const isActive = (href: string) => {
     if (!pathname) return false;
-    if (href === '/') {
-      return pathname === '/';
+    const geoHref = getGeoHref(href);
+    if (geoHref === '/' || geoHref === '/us' || geoHref === '/uk') {
+      return pathname === geoHref;
     }
-    return pathname.startsWith(href);
+    return pathname.startsWith(geoHref) || pathname.startsWith(href);
   };
 
   const handleMouseEnterServices = () => {
@@ -88,13 +101,13 @@ export default function Navigation() {
     { id: 'media-entertainment', title: 'Media & Entertainment', icon: <Film className="w-4 h-4" /> },
     { id: 'fintech-payments', title: 'FinTech & Payments', icon: <Building2 className="w-4 h-4" /> },
     { id: 'healthtech-telehealth', title: 'HealthTech & Telehealth', icon: <Heart className="w-4 h-4" /> },
-    { id: 'ecommerce-retail', title: 'E-Commerce & Retail', icon: <ShoppingCart className="w-4 h-4" /> },
+    { id: 'e-commerce-retail', title: 'E-Commerce & Retail', icon: <ShoppingCart className="w-4 h-4" /> },
   ];
 
   const navItems = [
-    { name: 'Home', href: '/' },
-    { name: 'Services', href: '/services', hasDropdown: true },
-    { name: 'Industries', href: '/industries', hasIndustriesDropdown: true },
+    { name: 'Home', href: getGeoHref('/') },
+    { name: 'Services', href: getGeoHref('/services'), hasDropdown: true },
+    { name: 'Industries', href: getGeoHref('/industries'), hasIndustriesDropdown: true },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },
@@ -115,7 +128,7 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex justify-between items-center h-16 sm:h-18">
           {/* Logo — Bold, High Visibility (Cropped & Proportioned Correctly) */}
-          <Link href="/" className="flex items-center">
+          <Link href={getGeoHref('/')} className="flex items-center">
             <div className="relative w-44 sm:w-52 h-10 flex items-center">
               <Image
                 src="/images/branding/logo-navbar.png"
@@ -240,7 +253,7 @@ export default function Navigation() {
                 </p>
               </div>
               <Link
-                href="/services"
+                href={getGeoHref('/services')}
                 className="text-sm font-semibold text-[#0047AB] hover:text-[#003A8A] flex items-center space-x-1 group"
               >
                 <span>View All Services</span>
@@ -253,7 +266,7 @@ export default function Navigation() {
               {megaMenuCategories.map((category) => (
                 <div key={category.id} className="p-6 hover:bg-gray-50/50 transition-colors">
                   {/* Category Header */}
-                  <Link href={`/services/${category.id}`} className="group block mb-4">
+                  <Link href={getGeoHref(`/services/${category.id}`)} className="group block mb-4">
                     <div className="flex items-center space-x-2 mb-1.5">
                       <div
                         className={`w-8 h-8 rounded-lg bg-gradient-to-r ${category.color} flex items-center justify-center text-white flex-shrink-0`}
@@ -274,7 +287,7 @@ export default function Navigation() {
                     {category.subItems.map((sub) => (
                       <Link
                         key={sub.id}
-                        href={`/services/${sub.id}`}
+                        href={getGeoHref(`/services/${sub.id}`)}
                         className="flex items-center text-xs text-gray-600 hover:text-[#0047AB] transition-colors py-1.5 group/sub"
                       >
                         <ChevronRight className="w-3 h-3 mr-1 text-gray-300 group-hover/sub:text-[#0047AB] transition-colors" />
@@ -334,7 +347,7 @@ export default function Navigation() {
                 </p>
               </div>
               <Link
-                href="/industries"
+                href={getGeoHref('/industries')}
                 className="text-sm font-semibold text-[#0047AB] hover:text-[#003A8A] flex items-center space-x-1"
               >
                 <span>View All Industries</span>
@@ -346,7 +359,7 @@ export default function Navigation() {
               {industryItems.map((ind) => (
                 <Link
                   key={ind.id}
-                  href={`/industries/${ind.id}`}
+                  href={getGeoHref(`/industries/${ind.id}`)}
                   className="p-4 rounded-xl border border-gray-100 hover:border-[#0047AB] hover:bg-blue-50/30 transition-all flex items-center space-x-3 group"
                 >
                   <div className="w-9 h-9 rounded-lg bg-blue-100 text-[#0047AB] flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
@@ -372,10 +385,12 @@ export default function Navigation() {
             <div className="px-3 pt-3 pb-4 space-y-1">
               {/* Home */}
               <Link
-                href="/"
+                href={getGeoHref('/')}
                 onClick={() => setIsOpen(false)}
                 className={`block px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
-                  pathname === '/' ? 'text-[#0047AB] bg-[#0047AB]/10' : 'text-[#1C1C1C] hover:bg-gray-50'
+                  pathname === '/' || pathname === '/us' || pathname === '/uk'
+                    ? 'text-[#0047AB] bg-[#0047AB]/10'
+                    : 'text-[#1C1C1C] hover:bg-gray-50'
                 }`}
               >
                 Home
@@ -385,9 +400,9 @@ export default function Navigation() {
               <div>
                 <div className="flex items-center justify-between">
                   <Link
-                    href="/services"
+                    href={getGeoHref('/services')}
                     className={`flex-1 px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
-                      pathname.startsWith('/services')
+                      pathname.includes('/services')
                         ? 'text-[#0047AB] bg-[#0047AB]/10'
                         : 'text-[#1C1C1C] hover:bg-gray-50'
                     }`}
@@ -440,7 +455,7 @@ export default function Navigation() {
                         {expandedMobileCategory === category.id && (
                           <div className="ml-8 mt-2 space-y-1.5 border-t border-gray-200/60 pt-2">
                             <Link
-                              href={`/services/${category.id}`}
+                              href={getGeoHref(`/services/${category.id}`)}
                               className="block text-xs font-bold text-[#0047AB] py-1"
                               onClick={() => setIsOpen(false)}
                             >
@@ -449,7 +464,7 @@ export default function Navigation() {
                             {category.subItems.map((sub) => (
                               <Link
                                 key={sub.id}
-                                href={`/services/${sub.id}`}
+                                href={getGeoHref(`/services/${sub.id}`)}
                                 className="block text-xs text-gray-600 hover:text-[#0047AB] py-1"
                                 onClick={() => setIsOpen(false)}
                               >
@@ -468,10 +483,10 @@ export default function Navigation() {
               <div>
                 <div className="flex items-center justify-between">
                   <Link
-                    href="/industries"
+                    href={getGeoHref('/industries')}
                     onClick={() => setIsOpen(false)}
                     className={`flex-1 px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
-                      pathname.startsWith('/industries')
+                      pathname.includes('/industries')
                         ? 'text-[#0047AB] bg-[#0047AB]/10'
                         : 'text-[#1C1C1C] hover:bg-gray-50'
                     }`}
@@ -500,7 +515,7 @@ export default function Navigation() {
                     {industryItems.map((ind) => (
                       <Link
                         key={ind.id}
-                        href={`/industries/${ind.id}`}
+                        href={getGeoHref(`/industries/${ind.id}`)}
                         onClick={() => setIsOpen(false)}
                         className="flex items-center space-x-2 px-3 py-2 text-xs font-semibold text-gray-700 hover:text-[#0047AB] rounded-lg hover:bg-gray-50"
                       >
@@ -509,7 +524,7 @@ export default function Navigation() {
                       </Link>
                     ))}
                     <Link
-                      href="/industries"
+                      href={getGeoHref('/industries')}
                       onClick={() => setIsOpen(false)}
                       className="block px-3 py-2 text-xs font-bold text-[#0047AB]"
                     >
