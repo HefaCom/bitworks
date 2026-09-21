@@ -11,6 +11,7 @@ import {
   getValidatedGlossaryTerms,
   getValidatedIndustrySolutions,
 } from '../lib/programmatic/loader';
+import { getHireDeveloperSlugs } from './data/hire-developers/registry';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.bitworkske.com';
@@ -127,6 +128,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
+  // 13. Hire Developer & Programmatic Service Pages (Global, US, UK)
+  const hireSlugs = getHireDeveloperSlugs();
+  const hireDeveloperPages: MetadataRoute.Sitemap = [];
+  for (const slug of hireSlugs) {
+    // Global
+    hireDeveloperPages.push({
+      url: `${baseUrl}/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    });
+    // US
+    hireDeveloperPages.push({
+      url: `${baseUrl}/us/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    });
+    // UK
+    hireDeveloperPages.push({
+      url: `${baseUrl}/uk/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    });
+  }
+
   return [
     ...staticPages,
     ...servicePages,
@@ -140,6 +168,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...glossaryTermPages,
     ...industryPages,
     ...blogPages,
+    ...hireDeveloperPages,
   ];
 }
 

@@ -5,6 +5,7 @@ import { ArrowRight, Play, CheckCircle, Star, Users, Zap, Phone, MessageCircle, 
 import Link from 'next/link';
 import { useHydration } from '../hooks/useHydration';
 import { useState, useEffect } from 'react';
+import { COMPANY_STATS } from '../../lib/company-stats';
 
 export default function Hero() {
   const isHydrated = useHydration();
@@ -105,7 +106,7 @@ export default function Hero() {
                   </div>
                 ))}
               </div>
-              <span className="text-white/60 text-xs font-medium tracking-wide">Trusted by 50+ Innovators</span>
+              <span className="text-white/60 text-xs font-medium tracking-wide">Trusted by {COMPANY_STATS.businessesServed} Innovators</span>
             </motion.div>
 
             {/* Main Headline */}

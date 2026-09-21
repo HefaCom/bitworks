@@ -99,8 +99,9 @@ function benefitsForContext(ctx: PageContext) {
 
 export default function SEODeepDive() {
   const pathname = usePathname();
-  const ctx = useMemo(() => inferContext(pathname), [pathname]);
-  const service = useMemo(() => getServiceTemplate(pathname), [pathname]);
+  const path = pathname || '';
+  const ctx = useMemo(() => inferContext(path), [path]);
+  const service = useMemo(() => getServiceTemplate(path), [path]);
 
   return (
     <section className="bg-white border-t border-gray-100">

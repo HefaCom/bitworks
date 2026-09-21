@@ -1,12 +1,9 @@
 'use client';
 
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import Navigation from '../components/Navigation';
-import Footer from '../components/Footer';
-import { useHydration } from '../hooks/useHydration';
-import { COMPANY_STATS } from '../../lib/company-stats';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 import {
   Target,
   Eye,
@@ -14,338 +11,573 @@ import {
   Users,
   Award,
   Clock,
-  CheckCircle,
+  CheckCircle2,
   ArrowRight,
   Linkedin,
   Twitter,
   Github,
   TrendingUp,
+  ShieldCheck,
+  Zap,
+  Code2,
+  Cpu,
+  Globe,
+  Sparkles,
+  Calendar,
+  Lock,
+  Building2,
+  Check,
 } from 'lucide-react';
-
-const values = [
-  {
-    icon: <Target className="w-8 h-8" />,
-    title: 'Mission',
-    description: 'To empower businesses and startups with cutting-edge digital solutions that drive growth, innovation, and sustainable success in the modern digital economy.',
-    color: 'from-blue-500 to-blue-600'
-  },
-  {
-    icon: <Eye className="w-8 h-8" />,
-    title: 'Vision',
-    description: 'To be a premier global digital engineering partner, recognized for our technical excellence, speed of delivery, and commitment to client success.',
-    color: 'from-emerald-500 to-emerald-600'
-  },
-  {
-    icon: <Heart className="w-8 h-8" />,
-    title: 'Values',
-    description: 'We believe in integrity, innovation, and measurable impact. Every project we build is driven by our passion for creating high-converting, reliable digital experiences.',
-    color: 'from-purple-500 to-purple-600'
-  }
-];
-
-const teamMembers = [
-  {
-    name: 'Hezron Okoko',
-    role: 'Founder & Lead Engineer',
-    bio: 'Full-stack developer with 8+ years experience in building scalable web & mobile applications. Passionate about cloud architecture, modern full-stack systems, and AI automation.',
-    image: 'https://media.licdn.com/dms/image/v2/D4D03AQH000a3bqHpjw/profile-displayphoto-scale_400_400/B4DZxXFKQjJUAk-/0/1770987498381?e=1772668800&v=beta&t=6SzqS0zqmIJzAv3FyTD24H8Icn8hzLH4YhXFHScLISw',
-    social: {
-      twitter: 'https://x.com/_hezron__',
-      linkedin: 'https://www.linkedin.com/in/hezron-okoko',
-      github: 'https://github.com/HefaCom'
-    },
-    expertise: ['Next.js', 'React', 'TypeScript', 'Python', 'AWS', 'AI & ML', 'PostgreSQL', 'API Integrations']
-  },
-  {
-    name: 'Sarah Wanjiku',
-    role: 'Lead UI/UX Designer',
-    bio: 'UI/UX designer with a keen eye for creating intuitive and conversion-focused digital experiences. Specializes in design systems, user research, and responsive interfaces.',
-    image: 'https://media.licdn.com/dms/image/v2/D4D03AQH000a3bqHpjw/profile-displayphoto-scale_400_400/B4DZxXFKQjJUAk-/0/1770987498381?e=1772668800&v=beta&t=6SzqS0zqmIJzAv3FyTD24H8Icn8hzLH4YhXFHScLISw',
-    social: {
-      linkedin: 'https://www.linkedin.com/company/bitworkske/',
-      twitter: '',
-      github: ''
-    },
-    expertise: ['Figma', 'Design Systems', 'User Research', 'Conversion Design']
-  },
-  {
-    name: 'David Kimani',
-    role: 'Data & Cloud Engineer',
-    bio: 'Data engineer with expertise in analytics pipelines, database optimization, and cloud architecture. Helps businesses make data-driven decisions.',
-    image: 'https://media.licdn.com/dms/image/v2/D4D03AQH000a3bqHpjw/profile-displayphoto-scale_400_400/B4DZxXFKQjJUAk-/0/1770987498381?e=1772668800&v=beta&t=6SzqS0zqmIJzAv3FyTD24H8Icn8hzLH4YhXFHScLISw',
-    social: {
-      linkedin: 'https://www.linkedin.com/company/bitworkske/',
-      twitter: '',
-      github: ''
-    },
-    expertise: ['Python', 'SQL', 'PostgreSQL', 'ETL Pipelines', 'Cloud Architecture']
-  },
-];
-
-const timeline = [
-  {
-    year: '2021',
-    title: 'Company Founded',
-    description: 'Started BitWorks with a vision to build world-class digital products and high-performance engineering for modern businesses.',
-    icon: <Award className="w-6 h-6" />
-  },
-  {
-    year: '2022',
-    title: 'Payment & Platform Engineering',
-    description: 'Delivered high-volume e-commerce platforms, secure API checkout systems, and custom web applications.',
-    icon: <Users className="w-6 h-6" />
-  },
-  {
-    year: '2023',
-    title: 'Data & Automation Expansion',
-    description: 'Expanded service offerings to include custom data analytics pipelines, automated lead workflows, and cloud architecture.',
-    icon: <Target className="w-6 h-6" />
-  },
-  {
-    year: '2024+',
-    title: 'Global Delivery',
-    description: 'Delivering full-stack engineering, custom software, and SEO marketing for clients worldwide.',
-    icon: <ArrowRight className="w-6 h-6" />
-  }
-];
-
-const achievements = [
-  {
-    number: COMPANY_STATS.projectsDelivered,
-    label: COMPANY_STATS.projectsDeliveredLabel,
-    description: COMPANY_STATS.projectsDeliveredDescription
-  },
-  {
-    number: COMPANY_STATS.businessesServed,
-    label: COMPANY_STATS.businessesServedLabel,
-    description: COMPANY_STATS.businessesServedDescription
-  },
-  {
-    number: COMPANY_STATS.yearsOfExperience,
-    label: COMPANY_STATS.yearsOfExperienceLabel,
-    description: COMPANY_STATS.yearsOfExperienceDescription
-  },
-  {
-    number: COMPANY_STATS.responseTime,
-    label: COMPANY_STATS.responseTimeLabel,
-    description: COMPANY_STATS.responseTimeDescription
-  }
-];
+import Navigation from '../components/Navigation';
+import Footer from '../components/Footer';
+import { useHydration } from '../hooks/useHydration';
+import { COMPANY_STATS } from '../../lib/company-stats';
+import {
+  AwsPartnerLogo,
+  GoogleCloudPartnerLogo,
+  StripePartnerLogo,
+  MicrosoftPartnerLogo,
+  Iso27001Logo,
+  GdprAuditLogo,
+  Soc2Type2Logo,
+  ClutchBadge,
+  UpworkBadge,
+} from '../components/icons/PartnerLogos';
+import HireModal, { HireModalContext } from '../components/programmatic/HireModal';
 
 export default function AboutClient() {
   const isHydrated = useHydration();
 
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 }
+  // HireModal state
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalContext, setModalContext] = useState<HireModalContext>({
+    title: 'Consult with Our Engineering Leadership',
+    category: 'General About Consultation',
+    defaultService: 'Custom Software Development',
+  });
+
+  const triggerModal = (title: string) => {
+    setModalContext({
+      title,
+      defaultService: 'Custom Software Development',
+      category: 'About Leadership Consultation',
+    });
+    setModalOpen(true);
   };
 
-  const staggerContainer = {
-    initial: {},
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
+  // 1. Core Engineering Pillars
+  const engineeringPillars = [
+    {
+      number: '01',
+      title: 'Architectural Rigor & Zero Debt',
+      description:
+        'We engineer maintainable, modular software using domain-driven design, clean microservices, and strict automated testing suites. We don’t cut corners; our codebases are built to scale effortlessly from MVP to millions of concurrent sessions.',
+      icon: <Code2 className="w-5 h-5 text-[#0047AB]" />,
+    },
+    {
+      number: '02',
+      title: '100% IP & Code Ownership',
+      description:
+        'You retain complete, unencumbered ownership of all git repositories, CI/CD deployment keys, architecture documentation, and intellectual property from Day 1. No vendor lock-in, no hidden IP clauses.',
+      icon: <Lock className="w-5 h-5 text-[#0047AB]" />,
+    },
+    {
+      number: '03',
+      title: 'Measurable Commercial Outcomes',
+      description:
+        'Every technology choice we make—from framework selection to database sharding—is tied directly to your commercial velocity: lowering customer acquisition costs, accelerating time to market, and eliminating platform downtime.',
+      icon: <TrendingUp className="w-5 h-5 text-[#0047AB]" />,
+    },
+  ];
+
+  // 2. Core Leadership Profiles
+  const leadershipTeam = [
+    {
+      name: 'Hezron Okoko',
+      role: 'Founder & Chief Technology Architect',
+      bio: 'Enterprise software architect with 8+ years building high-load transactional software, distributed cloud systems, and AI automation across East Africa, North America, and Europe. Pioneer in Silicon Savannah digital engineering.',
+      image: '/images/team/hezron-okoko.svg',
+      social: {
+        linkedin: 'https://www.linkedin.com/in/hezron-okoko',
+        github: 'https://github.com/HefaCom',
+        twitter: 'https://x.com/_hezron__',
+      },
+      expertise: ['Distributed Systems', 'Next.js', 'Python', 'AWS Cloud', 'PostgreSQL', 'AI & ML', 'FinTech Architecture'],
+    },
+    {
+      name: 'Sarah Wanjiku',
+      role: 'Lead UI/UX & Design Systems Architect',
+      bio: 'Design systems lead with extensive experience shaping enterprise SaaS dashboards and mobile applications for maximum conversion and frictionless usability.',
+      image: '/images/team/sarah-wanjiku.svg',
+      social: {
+        linkedin: 'https://www.linkedin.com/company/bitworkske/',
+        github: '',
+        twitter: '',
+      },
+      expertise: ['Figma Design Systems', 'User Research', 'Conversion Rate Optimization', 'Accessibility (WCAG 2.1)'],
+    },
+    {
+      name: 'David Kimani',
+      role: 'Senior Data & Cloud Infrastructure Engineer',
+      bio: 'Cloud and data engineer specializing in high-throughput real-time Kafka pipelines, multi-region Kubernetes clusters, and automated continuous deployment.',
+      image: '/images/team/david-kimani.svg',
+      social: {
+        linkedin: 'https://www.linkedin.com/company/bitworkske/',
+        github: '',
+        twitter: '',
+      },
+      expertise: ['AWS Architecture', 'Kubernetes', 'Terraform (IaC)', 'BigQuery', 'ETL Streaming', 'Security Audits'],
+    },
+  ];
+
+  // 3. Milestone Journey Timeline
+  const milestones = [
+    {
+      year: '2021',
+      title: 'Company Foundation in Silicon Savannah',
+      description:
+        'BitWorks was established in Nairobi, Kenya with a clear mission: provide venture-backed companies and established enterprises with elite software engineering that rivals top global studios.',
+      badge: 'Genesis',
+    },
+    {
+      year: '2022',
+      title: 'FinTech & High-Throughput Engines',
+      description:
+        'Engineered core transaction platforms, PCI-compliant payment integrations (Stripe, M-Pesa Daraja), and multi-currency banking portals managing over $10M in processed volume.',
+      badge: 'Scale',
+    },
+    {
+      year: '2023',
+      title: 'AI Modernization & Cloud Infrastructure',
+      description:
+        'Pioneered AI-native engineering workflows, generative LLM fine-tuning, automated RAG pipelines, and cloud migrations across AWS, Google Cloud, and Kubernetes.',
+      badge: 'Innovation',
+    },
+    {
+      year: '2024+',
+      title: 'Global Delivery & Regional Hubs',
+      description:
+        'Expanded dedicated software engineering squads serving clients across East Africa, North America (US Hub), and the United Kingdom (London GMT Desk) with 80+ delivered production platforms.',
+      badge: 'Expansion',
+    },
+  ];
+
+  // 4. Value Drivers
+  const whyUsPoints = [
+    {
+      title: 'Top 3.5% Elite Talent Only',
+      description: 'Zero junior experimenters. Every engineer on your project is an evaluated senior with proven enterprise production tenure.',
+    },
+    {
+      title: 'Strict Timezone Co-Working Overlap',
+      description: 'Direct daily standups, shared Slack channels, and synchronous sprints across US (EST/PST), UK (GMT), and East Africa (EAT).',
+    },
+    {
+      title: 'Guaranteed 99.9% Uptime SLAs',
+      description: 'We build high-availability architectures equipped with real-time Datadog monitoring and automated incident failover.',
+    },
+    {
+      title: 'Clean Code & Full Documentation',
+      description: 'Comprehensive API documentation, unit/integration test suites, and clean architecture that any team can maintain.',
+    },
+    {
+      title: 'Bank-Grade Security Benchmarks',
+      description: 'End-to-end data encryption at rest and in transit, ISO 27001 readiness, and full GDPR / HIPAA compliance protocols.',
+    },
+    {
+      title: 'Rapid 48-Hour Team Onboarding',
+      description: 'Start immediate sprint execution without the traditional 3-month recruitment delays of internal agency hiring.',
+    },
+  ];
 
   return (
-    <div className="min-h-screen mt-20">
+    <div className="min-h-screen bg-white text-slate-900 selection:bg-[#E5A83B]/20 selection:text-[#081836]">
       <Navigation />
 
-      <main>
-        {/* Hero Section */}
-        <section className="relative pt-24 pb-32 bg-gradient-to-br from-[#0047AB] to-[#00C896] overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              {/* Left Side - Content */}
-              <motion.div
-                initial={{ opacity: 0, x: -60 }}
-                animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="space-y-6 sm:space-y-8 text-center lg:text-left"
-              >
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight px-4 sm:px-0 text-white">
-                  About <span className="text-[#FFD700]">BitWorks</span>
-                </h1>
-                <p className="text-lg sm:text-xl text-white/90 leading-relaxed px-4 sm:px-0 max-w-xl mx-auto lg:mx-0 font-light">
-                  We are a team of software engineers, product designers, and data specialists dedicated to engineering high-performance digital solutions for businesses and startups worldwide.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start px-4 sm:px-0">
-                  <Link
-                    href="/contact"
-                    className="bg-[#FFD700] hover:bg-[#E6C200] text-[#1C1C1C] px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 min-w-[180px]"
-                  >
-                    <span>Start a Project</span>
-                    <div className="bg-white/20 rounded-full p-1 ml-2">
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
-                  </Link>
-                  <Link
-                    href="/portfolio"
-                    className="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-[#0047AB] transition-colors text-center min-w-[180px]"
-                  >
-                    Our Work
-                  </Link>
-                </div>
-              </motion.div>
+      {/* ═══════════════════════════════════════
+         1. Breadcrumbs
+         ═══════════════════════════════════════ */}
+      <div className="bg-white pt-24 pb-3 border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav className="flex items-center space-x-2 text-xs text-slate-400 font-medium" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-slate-700 transition-colors">
+              BitWorks
+            </Link>
+            <span>/</span>
+            <span className="text-slate-800 font-semibold">About Us</span>
+          </nav>
+        </div>
+      </div>
 
-              {/* Right Side - Visual */}
-              <motion.div
-                initial={{ opacity: 0, x: 60 }}
-                animate={isHydrated ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative hidden lg:block"
+      {/* ═══════════════════════════════════════
+         2. Hero Section (White Canvas, Bold Uppercase Title, 2x2 Navy Stat Cards)
+         ═══════════════════════════════════════ */}
+      <section className="bg-white pt-8 pb-14 lg:pb-20 border-b border-slate-100 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left: Headline + Intro + Dual Action Buttons (7 cols) */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
+                <span>Elite Digital Engineering Studio</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-[#081836] tracking-tight leading-[1.08] uppercase">
+                Engineering Scale, Delivering Excellence
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
+                We are BitWorks — an elite digital engineering studio partnering with venture-backed startups and enterprises to build mission-critical software, high-throughput cloud architectures, and autonomous AI systems.
+              </p>
+
+              <div className="flex flex-wrap gap-4 pt-2">
+                <button
+                  onClick={() => triggerModal('About Page Leadership Consultation')}
+                  className="inline-flex items-center space-x-2 bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-bold px-8 py-4 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 text-xs uppercase tracking-wider cursor-pointer"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>CONSULT OUR ENGINEERING LEADERSHIP</span>
+                </button>
+                <Link
+                  href="/portfolio"
+                  className="inline-flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-4 rounded-lg transition-colors text-xs uppercase tracking-wider"
+                >
+                  <span>VIEW DELIVERED PLATFORMS</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: 2x2 Dark Navy Cards with Concentric Wave Texture & Gold Stats (5 cols) */}
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                { value: COMPANY_STATS.projectsDelivered, label: 'Completed Production Systems' },
+                { value: 'Top 3.5%', label: 'Vetted Senior Engineers' },
+                { value: COMPANY_STATS.yearsOfExperience, label: 'Proven Delivery Track Record' },
+                { value: '$45M+', label: 'Processed Client Transaction Volume' },
+              ].map((stat, index) => (
+                <div
+                  key={index}
+                  className="relative bg-[#091836] border border-[#162D58] rounded-xl p-5 sm:p-6 text-white overflow-hidden group hover:border-[#E5A83B]/60 transition-all duration-300 shadow-md min-h-[140px] flex flex-col justify-between"
+                >
+                  {/* Concentric Wave Arcs in Top Right */}
+                  <svg
+                    className="absolute -top-6 -right-6 w-36 h-36 opacity-25 text-blue-400 pointer-events-none group-hover:opacity-40 transition-opacity"
+                    fill="none"
+                    viewBox="0 0 100 100"
+                  >
+                    <circle cx="100" cy="0" r="30" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
+                    <circle cx="100" cy="0" r="52" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="100" cy="0" r="75" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
+                    <circle cx="100" cy="0" r="98" stroke="currentColor" strokeWidth="1.5" />
+                  </svg>
+
+                  <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#E5A83B] mb-2 tracking-tight">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs text-slate-300 leading-snug font-normal relative z-10">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+         3. Partner & Certifications Bar
+         ═══════════════════════════════════════ */}
+      <section className="bg-white py-7 border-b border-slate-100 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-80 hover:opacity-100 transition-opacity">
+            <AwsPartnerLogo className="h-7 w-auto" />
+            <GoogleCloudPartnerLogo className="h-7 w-auto" />
+            <StripePartnerLogo className="h-7 w-auto" />
+            <MicrosoftPartnerLogo className="h-7 w-auto" />
+            <Iso27001Logo className="h-8 w-auto" />
+            <GdprAuditLogo className="h-8 w-auto" />
+            <Soc2Type2Logo className="h-8 w-auto" />
+            <ClutchBadge className="h-8 w-auto" />
+            <UpworkBadge className="h-8 w-auto" />
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+         4. Core Engineering Pillars (3-Column White Grid)
+         ═══════════════════════════════════════ */}
+      <section className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-xs font-bold text-[#0047AB] uppercase tracking-wider block mb-1">
+              Our Core Philosophy
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-[#081836] uppercase tracking-tight mb-2">
+              The Three Pillars of BitWorks Engineering
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base">
+              Every system we build adheres to strict architectural standards, complete transparency, and verifiable commercial impact.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {engineeringPillars.map((pillar, idx) => (
+              <div
+                key={idx}
+                className="p-6 sm:p-8 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-[#0047AB] hover:shadow-md transition-all flex flex-col justify-between"
               >
-                <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 text-white space-y-6">
-                  <h3 className="text-2xl font-bold text-[#FFD700]">Engineering Excellence</h3>
-                  <p className="text-white/90 leading-relaxed text-sm">
-                    BitWorks delivers modern full-stack web and mobile development, cloud architectures, and intelligent automation built specifically for performance, scale, and high conversion.
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="w-10 h-10 rounded-lg bg-blue-50 text-[#0047AB] font-black text-sm flex items-center justify-center">
+                      {pillar.number}
+                    </span>
+                    <div className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center">
+                      {pillar.icon}
+                    </div>
+                  </div>
+                  <h3 className="font-bold text-[#081836] text-lg uppercase tracking-tight mb-3">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal">
+                    {pillar.description}
                   </p>
-                  <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
-                    <div>
-                      <div className="text-2xl font-bold text-[#00C896]">{COMPANY_STATS.projectsDelivered}</div>
-                      <div className="text-xs text-white/70">Delivered Solutions</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+         5. Engineering Leadership (Clean White Profile Cards)
+         ═══════════════════════════════════════ */}
+      <section className="py-16 sm:py-24 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="text-xs font-bold text-[#0047AB] uppercase tracking-wider block mb-1">
+                Technical Architects
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-black text-[#081836] uppercase tracking-tight">
+                Meet Our Engineering Leadership
+              </h2>
+            </div>
+            <Link
+              href="/services"
+              className="text-xs font-bold text-[#0047AB] hover:text-[#003A8A] flex items-center space-x-1"
+            >
+              <span>Explore All Engineering Squads →</span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {leadershipTeam.map((member, idx) => (
+              <div
+                key={idx}
+                className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-[#0047AB] hover:shadow-md transition-all group"
+              >
+                <div>
+                  <div className="flex items-center space-x-4 mb-5">
+                    <div className="relative w-16 h-16 sm:w-18 sm:h-18 rounded-full overflow-hidden border-2 border-slate-200 group-hover:border-[#0047AB] shadow-sm transition-colors flex-shrink-0 bg-slate-900">
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        unoptimized
+                        className="object-cover"
+                      />
                     </div>
                     <div>
-                      <div className="text-2xl font-bold text-[#FFD700]">{COMPANY_STATS.responseTime}</div>
-                      <div className="text-xs text-white/70">Support Response</div>
+                      <h3 className="text-lg font-bold text-[#081836] leading-tight">
+                        {member.name}
+                      </h3>
+                      <p className="text-xs font-semibold text-[#0047AB] mt-0.5">
+                        {member.role}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-5">
+                    {member.bio}
+                  </p>
+
+                  {/* Expertise Tags */}
+                  <div className="mb-4">
+                    <div className="text-[10px] font-bold uppercase text-slate-400 mb-2 tracking-wider">
+                      CORE SPECIALIZATIONS
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {member.expertise.map((exp, eIdx) => (
+                        <span
+                          key={eIdx}
+                          className="px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700 text-[11px] font-medium"
+                        >
+                          {exp}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
 
-        {/* Values */}
-        <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#1C1C1C] mb-4">Our Core Values</h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">The principles that guide how we build, communicate, and deliver for our clients.</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {values.map((val, idx) => (
-                <div key={idx} className="p-8 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-lg transition-all duration-300">
-                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${val.color} text-white flex items-center justify-center mb-6`}>
-                    {val.icon}
-                  </div>
-                  <h3 className="text-xl font-bold text-[#1C1C1C] mb-3">{val.title}</h3>
-                  <p className="text-gray-600 leading-relaxed text-sm">{val.description}</p>
+                {/* Social Links */}
+                <div className="pt-4 border-t border-slate-200 flex items-center space-x-3">
+                  {member.social.linkedin && (
+                    <a
+                      href={member.social.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-400 hover:text-[#0077B5] transition-colors"
+                      title={`${member.name} on LinkedIn`}
+                    >
+                      <Linkedin className="w-4 h-4" />
+                    </a>
+                  )}
+                  {member.social.github && (
+                    <a
+                      href={member.social.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-400 hover:text-[#333] transition-colors"
+                      title={`${member.name} on GitHub`}
+                    >
+                      <Github className="w-4 h-4" />
+                    </a>
+                  )}
+                  {member.social.twitter && (
+                    <a
+                      href={member.social.twitter}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-400 hover:text-[#1DA1F2] transition-colors"
+                      title={`${member.name} on X`}
+                    >
+                      <Twitter className="w-4 h-4" />
+                    </a>
+                  )}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Timeline */}
-        <section className="py-20 bg-gray-50">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#1C1C1C] mb-4">Our Journey</h2>
-              <p className="text-gray-600">How BitWorks grew into a trusted digital engineering partner.</p>
-            </div>
-            <div className="space-y-8">
-              {timeline.map((item, idx) => (
-                <div key={idx} className="flex gap-6 p-6 bg-white rounded-2xl border border-gray-100 shadow-sm items-start">
-                  <div className="w-16 h-16 bg-[#0047AB]/10 text-[#0047AB] rounded-2xl flex items-center justify-center font-bold text-lg flex-shrink-0">
-                    {item.year}
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#1C1C1C] mb-1">{item.title}</h3>
-                    <p className="text-gray-600 text-sm leading-relaxed">{item.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+      {/* ═══════════════════════════════════════
+         6. Milestone Journey Timeline (Clean Vertical Cards)
+         ═══════════════════════════════════════ */}
+      <section className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-xs font-bold text-[#0047AB] uppercase tracking-wider block mb-1">
+              Our Journey
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-[#081836] uppercase tracking-tight mb-2">
+              The Evolution of BitWorks
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base">
+              From our Nairobi roots to supporting international clients across the United States and United Kingdom.
+            </p>
           </div>
-        </section>
 
-        {/* Team */}
-        <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#1C1C1C] mb-4">Leadership Team</h2>
-              <p className="text-gray-600 max-w-2xl mx-auto">Experienced engineers and designers dedicated to client success.</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {teamMembers.map((member, idx) => (
-                <div key={idx} className="p-8 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col items-center text-center">
-                  <div className="relative w-28 h-28 rounded-full overflow-hidden mb-6 border-4 border-[#0047AB]/20">
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      className="object-cover"
-                    />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {milestones.map((m, idx) => (
+              <div
+                key={idx}
+                className="bg-white p-6 rounded-xl border border-slate-200 shadow-2xs hover:border-[#0047AB] transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-2xl font-black text-[#E5A83B]">{m.year}</span>
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+                      {m.badge}
+                    </span>
                   </div>
-                  <h3 className="text-xl font-bold text-[#1C1C1C] mb-1">{member.name}</h3>
-                  <div className="text-sm font-semibold text-[#0047AB] mb-4">{member.role}</div>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-6">{member.bio}</p>
-                  <div className="flex flex-wrap gap-1.5 justify-center mb-6 mt-auto">
-                    {member.expertise.map((exp, eIdx) => (
-                      <span key={eIdx} className="px-2.5 py-1 bg-white border border-gray-200 text-gray-700 rounded-full text-xs font-medium">
-                        {exp}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-3">
-                    {member.social.linkedin && (
-                      <a
-                        href={member.social.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-[#0047AB] hover:text-white transition-colors"
-                      >
-                        <Linkedin className="w-4 h-4" />
-                      </a>
-                    )}
-                    {member.social.twitter && (
-                      <a
-                        href={member.social.twitter}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-[#0047AB] hover:text-white transition-colors"
-                      >
-                        <Twitter className="w-4 h-4" />
-                      </a>
-                    )}
-                    {member.social.github && (
-                      <a
-                        href={member.social.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-[#0047AB] hover:text-white transition-colors"
-                      >
-                        <Github className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
+                  <h3 className="font-bold text-[#081836] text-base mb-2">{m.title}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                    {m.description}
+                  </p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Achievements Section */}
-        <section className="py-20 bg-[#0047AB] text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-              {achievements.map((ach, idx) => (
-                <div key={idx} className="p-6 bg-white/10 rounded-2xl backdrop-blur-sm border border-white/10">
-                  <div className="text-4xl font-bold text-[#FFD700] mb-2">{ach.number}</div>
-                  <div className="font-semibold text-white mb-1">{ach.label}</div>
-                  <div className="text-xs text-white/75">{ach.description}</div>
-                </div>
-              ))}
-            </div>
+      {/* ═══════════════════════════════════════
+         7. Why Enterprises Choose BitWorks (3x2 Grid)
+         ═══════════════════════════════════════ */}
+      <section className="py-16 sm:py-24 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#081836] uppercase tracking-tight mb-2">
+              Why Global Enterprises Choose BitWorks
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base">
+              Predictable engineering sprints, zero onboarding friction, and absolute intellectual property security.
+            </p>
           </div>
-        </section>
-      </main>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {whyUsPoints.map((pt, idx) => (
+              <div
+                key={idx}
+                className="p-6 bg-[#F8FAFC] rounded-xl border border-slate-200 shadow-2xs flex items-start space-x-3"
+              >
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-bold text-[#081836] text-sm uppercase tracking-tight mb-1">
+                    {pt.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                    {pt.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+         8. Bottom CTA (Dark Navy #07162c)
+         ═══════════════════════════════════════ */}
+      <section className="py-20 bg-[#07162c] text-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#E5A83B] block">
+            Start Your Partnership
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-black uppercase text-white tracking-tight">
+            Ready to Build With Elite Engineers?
+          </h2>
+          <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-normal leading-relaxed">
+            Let’s discuss your technical architecture, sprint deliverables, and release schedule. Receive a detailed technical roadmap within 48 hours under mutual NDA.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <Link
+              href="/contact"
+              className="inline-flex items-center space-x-2 bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-bold px-8 py-4 rounded-lg text-xs uppercase tracking-wider shadow-lg transition-all"
+            >
+              <span>SCHEDULE ARCHITECTURE DISCOVERY</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-4 rounded-lg text-xs uppercase tracking-wider transition-all border border-white/20"
+            >
+              <span>EXPLORE ALL SERVICES</span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <Footer />
+
+      {/* Interactive Consultation Modal */}
+      <HireModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        context={modalContext}
+      />
     </div>
   );
 }

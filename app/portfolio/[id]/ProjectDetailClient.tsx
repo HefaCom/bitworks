@@ -23,7 +23,8 @@ import {
 import { motion } from 'framer-motion';
 
 export default function ProjectDetailClient() {
-    const { id } = useParams();
+    const params = useParams();
+    const id = params?.id as string | undefined;
     const project = projects.find((p) => p.id === id);
     const [backUrl, setBackUrl] = useState('/portfolio');
 

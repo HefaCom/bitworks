@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Globe, Search, Zap, BarChart3, CheckCircle, ArrowRight } from 'lucide-react';
+import { Globe, Search, Zap, BarChart3, CheckCircle, ArrowRight, Code } from 'lucide-react';
 import Link from 'next/link';
 
 interface GeoServicesProps {
@@ -9,6 +9,34 @@ interface GeoServicesProps {
 }
 
 const services = [
+  {
+    id: 'custom-software-development',
+    title: 'Custom Software Development',
+    icon: <Code className="w-7 h-7" />,
+    color: 'from-blue-600 to-indigo-600',
+    bgLight: 'bg-blue-50',
+    borderHover: 'hover:border-blue-200',
+    us: {
+      description: 'Bespoke web applications, robust microservice APIs, and enterprise cloud architectures engineered by senior developers aligned with US business hours.',
+      benefits: [
+        '100% intellectual property & source code ownership',
+        'Scalable Next.js, React, Node & Python backends',
+        'Stripe, CRM & enterprise database integrations',
+        'Bi-weekly agile sprint demos & continuous CI/CD',
+        'SOC2, HIPAA & ADA compliance readiness',
+      ],
+    },
+    uk: {
+      description: 'Bespoke web applications, robust microservice APIs, and enterprise cloud architectures engineered by senior developers aligned with UK business hours.',
+      benefits: [
+        '100% intellectual property & source code ownership',
+        'Scalable Next.js, React, Node & Python backends',
+        'Stripe, Open Banking & CRM integrations',
+        'Bi-weekly agile sprint demos & continuous CI/CD',
+        'UK GDPR & Cyber Essentials compliance readiness',
+      ],
+    },
+  },
   {
     id: 'web-design',
     title: 'Web Design & Development',

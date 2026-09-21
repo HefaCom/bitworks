@@ -2,48 +2,148 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import GeoNavigation from '../../components/geo/GeoNavigation';
 import GeoServicePageClient from '../../components/geo/GeoServicePageClient';
+import HireDeveloperTemplate from '../../components/landing/HireDeveloperTemplate';
 import Footer from '../../components/Footer';
 import { getGeoService, getAllGeoServiceSlugs } from '../../data/geoServices';
+import { getHireDeveloperData, getHireDeveloperSlugs } from '../../data/hire-developers/registry';
 
 interface Props {
   params: Promise<{ service: string }>;
 }
 
 export async function generateStaticParams() {
-  return getAllGeoServiceSlugs().map((service) => ({ service }));
+  const geoSlugs = getAllGeoServiceSlugs().map((service) => ({ service }));
+  const hireSlugs = getHireDeveloperSlugs().map((service) => ({ service }));
+  return [...geoSlugs, ...hireSlugs];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { service: slug } = await params;
   const service = getGeoService('us', slug);
-  if (!service) return { title: 'Service Not Found | BitWorks' };
+  if (service) {
+    return {
+      title: service.metaTitle,
+      description: service.metaDescription,
+      openGraph: {
+        title: service.metaTitle,
+        description: service.metaDescription,
+        type: 'website',
+        locale: 'en_US',
+        siteName: 'BitWorks',
+        url: `https://www.bitworkske.com/us/${service.slug}`,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: service.metaTitle,
+        description: service.metaDescription,
+      },
+      alternates: {
+        canonical: `https://www.bitworkske.com/us/${service.slug}`,
+      },
+    };
+  }
 
-  return {
-    title: service.metaTitle,
-    description: service.metaDescription,
-    openGraph: {
-      title: service.metaTitle,
-      description: service.metaDescription,
-      type: 'website',
-      locale: 'en_US',
-      siteName: 'BitWorks',
-      url: `https://www.bitworkske.com/us/${service.slug}`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: service.metaTitle,
-      description: service.metaDescription,
-    },
-    alternates: {
-      canonical: `https://www.bitworkske.com/us/${service.slug}`,
-    },
-  };
+  const hireData = getHireDeveloperData(slug);
+  if (hireData) {
+    return {
+      title: `${hireData.headline} (US Dedicated) | BitWorks`,
+      description: `${hireData.metaDescription} Full US business hours overlap, Silicon Savannah senior talent, and US-standard MSAs.`,
+      keywords: [...hireData.keywords, 'hire developers usa', 'us timezone developers'],
+      openGraph: {
+        title: `${hireData.headline} (US Dedicated) | BitWorks`,
+        description: hireData.metaDescription,
+        type: 'website',
+        locale: 'en_US',
+        siteName: 'BitWorks',
+        url: `https://www.bitworkske.com/us/${hireData.slug}`,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: `${hireData.headline} (US Dedicated) | BitWorks`,
+        description: hireData.metaDescription,
+      },
+      alternates: {
+        canonical: `https://www.bitworkske.com/us/${hireData.slug}`,
+      },
+    };
+  }
+
+  return { title: 'Service Not Found | BitWorks' };
 }
 
 export default async function USServicePage({ params }: Props) {
   const { service: slug } = await params;
   const service = getGeoService('us', slug);
-  if (!service) notFound();
+
+  if (!service) {
+    const hireData = getHireDeveloperData(slug);
+    if (hireData) {
+      return (
+        <div className="min-h-screen">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@graph': [
+                  {
+                    '@type': 'Product',
+                    name: `${hireData.headline} | BitWorks US`,
+                    description: hireData.metaDescription,
+                    brand: { '@type': 'Brand', name: 'BitWorks' },
+                    aggregateRating: {
+                      '@type': 'AggregateRating',
+                      ratingValue: hireData.schemaRating,
+                      reviewCount: hireData.schemaReviewCount,
+                      bestRating: '5',
+                    },
+                    offers: {
+                      '@type': 'AggregateOffer',
+                      priceCurrency: 'USD',
+                      lowPrice: '2000',
+                      highPrice: '15000',
+                      priceSpecification: {
+                        '@type': 'UnitPriceSpecification',
+                        billingDuration: 'P1M',
+                      },
+                    },
+                    areaServed: { '@type': 'Country', name: 'United States' },
+                    url: `https://www.bitworkske.com/us/${hireData.slug}`,
+                  },
+                  {
+                    '@type': 'FAQPage',
+                    mainEntity: hireData.faqs.map((faq) => ({
+                      '@type': 'Question',
+                      name: faq.question,
+                      acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: faq.answer,
+                      },
+                    })),
+                  },
+                  {
+                    '@type': 'Organization',
+                    name: 'BitWorks',
+                    url: 'https://www.bitworkske.com',
+                    contactPoint: {
+                      '@type': 'ContactPoint',
+                      telephone: '+14155552671',
+                      contactType: 'sales',
+                      areaServed: 'US',
+                    },
+                  },
+                ],
+              }),
+            }}
+          />
+          <GeoNavigation region="us" />
+          <HireDeveloperTemplate data={hireData} region="us" />
+          <Footer />
+        </div>
+      );
+    }
+    notFound();
+  }
 
   return (
     <div className="min-h-screen">
@@ -52,26 +152,41 @@ export default async function USServicePage({ params }: Props) {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Service',
-            name: service.title,
-            description: service.metaDescription,
-            provider: {
-              '@type': 'Organization',
-              name: 'BitWorks',
-              url: 'https://www.bitworkske.com',
-            },
-            areaServed: { '@type': 'Country', name: 'United States' },
-            url: `https://www.bitworkske.com/us/${service.slug}`,
-            offers: {
-              '@type': 'AggregateOffer',
-              priceCurrency: 'USD',
-              lowPrice: '249',
-              highPrice: '749',
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                billingDuration: 'P1M',
+            '@graph': [
+              {
+                '@type': 'Service',
+                name: service.title,
+                description: service.metaDescription,
+                provider: {
+                  '@type': 'Organization',
+                  name: 'BitWorks',
+                  url: 'https://www.bitworkske.com',
+                },
+                areaServed: { '@type': 'Country', name: 'United States' },
+                url: `https://www.bitworkske.com/us/${service.slug}`,
+                offers: {
+                  '@type': 'AggregateOffer',
+                  priceCurrency: 'USD',
+                  lowPrice: typeof service.pricing.starter.price === 'number' ? service.pricing.starter.price : 249,
+                  highPrice: typeof service.pricing.business.price === 'number' ? service.pricing.business.price : 749,
+                  priceSpecification: {
+                    '@type': 'UnitPriceSpecification',
+                    billingDuration: 'P1M',
+                  },
+                },
               },
-            },
+              {
+                '@type': 'FAQPage',
+                mainEntity: service.faqs.map((faq) => ({
+                  '@type': 'Question',
+                  name: faq.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: faq.answer,
+                  },
+                })),
+              },
+            ],
           }),
         }}
       />

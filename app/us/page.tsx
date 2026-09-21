@@ -1,23 +1,17 @@
 import type { Metadata } from 'next';
-import GeoNavigation from '../components/geo/GeoNavigation';
-import GeoHero from '../components/geo/GeoHero';
-import GeoServices from '../components/geo/GeoServices';
-import GeoPricing from '../components/geo/GeoPricing';
-import GeoFAQ from '../components/geo/GeoFAQ';
-import GeoCTA from '../components/geo/GeoCTA';
-import Footer from '../components/Footer';
+import DigisLandingPage from '../components/landing/DigisLandingPage';
 
 export const metadata: Metadata = {
-  title: 'Web Design & Digital Marketing Services USA | BitWorks',
+  title: 'Custom Software Development & Cloud Engineering USA | BitWorks',
   description:
-    'Professional web design, SEO, and digital marketing services for US businesses. Custom websites from $249/mo. No contracts. Start growing today.',
+    'Premier custom software development, mobile apps, and cloud engineering for US enterprises. Top 3.5% vetted developers, daily EST/PST co-working overlap, and US-standard MSAs.',
   openGraph: {
-    title: 'Web Design & Digital Marketing Services USA | BitWorks',
+    title: 'Custom Software Development & Cloud Engineering USA | BitWorks',
     description:
-      'Professional web design, SEO, and digital marketing for US businesses. Plans from $249/mo. No contracts.',
+      'Premier custom software development, mobile apps, and cloud engineering for US enterprises. Top 3.5% vetted developers, daily EST/PST co-working overlap, and US-standard MSAs.',
     type: 'website',
     locale: 'en_US',
-    siteName: 'BitWorks',
+    siteName: 'BitWorks US',
     url: 'https://www.bitworkske.com/us',
     images: [
       {
@@ -30,8 +24,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Web Design & Digital Marketing Services USA | BitWorks',
-    description: 'Professional web design and SEO for US businesses. From $249/mo. No contracts.',
+    title: 'Custom Software Development & Cloud Engineering USA | BitWorks',
+    description: 'Premier custom software development and cloud engineering for US enterprises. EST/PST timezone overlap.',
     images: ['https://www.bitworkske.com/images/og-image.png'],
   },
   alternates: {
@@ -39,6 +33,7 @@ export const metadata: Metadata = {
     languages: {
       'en-KE': 'https://www.bitworkske.com',
       'en-US': 'https://www.bitworkske.com/us',
+      'en-GB': 'https://www.bitworkske.com/uk',
       'x-default': 'https://www.bitworkske.com',
     },
   },
@@ -46,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function USPage() {
   return (
-    <div className="min-h-screen">
+    <>
       {/* Geo-aware structured data */}
       <script
         type="application/ld+json"
@@ -54,9 +49,9 @@ export default function USPage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'ProfessionalService',
-            name: 'BitWorks – Web Design & Digital Marketing USA',
+            name: 'BitWorks – Software Engineering & Cloud Solutions USA',
             description:
-              'Professional web design, SEO, and digital marketing services for US businesses. Custom websites from $249/mo.',
+              'Professional custom software engineering, mobile apps, and cloud infrastructure for US enterprises.',
             url: 'https://www.bitworkske.com/us',
             areaServed: {
               '@type': 'Country',
@@ -64,44 +59,29 @@ export default function USPage() {
             },
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
-              name: 'US Service Plans',
+              name: 'US Engineering Services',
               itemListElement: [
                 {
                   '@type': 'Offer',
-                  name: 'Starter Plan',
-                  price: '249',
+                  name: 'Custom Software Development',
                   priceCurrency: 'USD',
-                  priceSpecification: { '@type': 'UnitPriceSpecification', billingDuration: 'P1M' },
                 },
                 {
                   '@type': 'Offer',
-                  name: 'Professional Plan',
-                  price: '449',
+                  name: 'Mobile App Engineering',
                   priceCurrency: 'USD',
-                  priceSpecification: { '@type': 'UnitPriceSpecification', billingDuration: 'P1M' },
                 },
                 {
                   '@type': 'Offer',
-                  name: 'Business Plan',
-                  price: '749',
+                  name: 'Cloud Infrastructure & DevOps',
                   priceCurrency: 'USD',
-                  priceSpecification: { '@type': 'UnitPriceSpecification', billingDuration: 'P1M' },
                 },
               ],
             },
           }),
         }}
       />
-
-      <GeoNavigation region="us" />
-      <main>
-        <GeoHero region="us" />
-        <GeoServices region="us" />
-        <GeoPricing region="us" />
-        <GeoFAQ region="us" />
-        <GeoCTA region="us" />
-      </main>
-      <Footer />
-    </div>
+      <DigisLandingPage region="us" />
+    </>
   );
 }

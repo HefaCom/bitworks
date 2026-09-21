@@ -1,155 +1,201 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Menu, X, Phone, Mail, Globe, BarChart3, Users, Zap, Search, ArrowRight, CheckCircle } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Phone,
+  ArrowRight,
+  ChevronDown,
+  ChevronRight,
+  Film,
+  Building2,
+  Heart,
+  ShoppingCart,
+} from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useHydration } from '../hooks/useHydration';
 import Image from 'next/image';
+import { megaMenuCategories } from '../../app/data/services';
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isServicesHovered, setIsServicesHovered] = useState(false);
+  const [isIndustriesHovered, setIsIndustriesHovered] = useState(false);
+  const [expandedMobileSection, setExpandedMobileSection] = useState<'services' | 'industries' | null>(null);
+  const [expandedMobileCategory, setExpandedMobileCategory] = useState<string | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isHydrated = useHydration();
   const pathname = usePathname();
 
-  // Helper function to check if a nav item is active
-  const isActive = (href: string) => {
-    if (href === '/') {
-      return pathname === '/';
-    }
-    return pathname.startsWith(href);
+  const isUs = pathname?.startsWith('/us');
+  const isUk = pathname?.startsWith('/uk');
+  const geoPrefix = isUs ? '/us' : isUk ? '/uk' : '';
+
+  const getGeoHref = (href: string) => {
+    if (!geoPrefix) return href;
+    if (href === '/') return geoPrefix;
+    if (href.startsWith('/us') || href.startsWith('/uk')) return href;
+    if (href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('http')) return href;
+    return `${geoPrefix}${href.startsWith('/') ? href : `/${href}`}`;
   };
 
-  const handleMouseEnter = () => {
+  const isActive = (href: string) => {
+    if (!pathname) return false;
+    const geoHref = getGeoHref(href);
+    if (geoHref === '/' || geoHref === '/us' || geoHref === '/uk') {
+      return pathname === geoHref;
+    }
+    return pathname.startsWith(geoHref) || pathname.startsWith(href);
+  };
+
+  const handleMouseEnterServices = () => {
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
+    setIsIndustriesHovered(false);
     setIsServicesHovered(true);
   };
 
-  const handleMouseLeave = () => {
+  const handleMouseLeaveServices = () => {
     timeoutRef.current = setTimeout(() => {
       setIsServicesHovered(false);
-    }, 150);
+    }, 200);
   };
 
-  // Services data for mega menu
-  const services = [
-    {
-      id: 'web-mobile-development',
-      title: 'Web & Mobile Development',
-      description: 'Build modern, high-performance websites and mobile apps',
-      icon: <Globe className="w-6 h-6" />,
-      color: 'from-blue-500 to-blue-600'
-    },
-    {
-      id: 'data-analytics-ai',
-      title: 'Data Analytics & AI',
-      description: 'Turn raw business data into actionable insights',
-      icon: <BarChart3 className="w-6 h-6" />,
-      color: 'from-emerald-500 to-emerald-600'
-    },
-    {
-      id: 'influencer-campaign-systems',
-      title: 'Influencer Campaign Systems',
-      description: 'Simplify influencer campaign management',
-      icon: <Users className="w-6 h-6" />,
-      color: 'from-purple-500 to-purple-600'
-    },
-    {
-      id: 'automation-integration',
-      title: 'Automation & Integration',
-      description: 'Connect your tools, automate your workflows',
-      icon: <Zap className="w-6 h-6" />,
-      color: 'from-orange-500 to-orange-600'
-    },
-    {
-      id: 'seo-optimization',
-      title: 'SEO & Digital Marketing',
-      description: 'Boost your online visibility and drive traffic',
-      icon: <Search className="w-6 h-6" />,
-      color: 'from-red-500 to-red-600'
+  const handleMouseEnterIndustries = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
     }
-  ];
+    setIsServicesHovered(false);
+    setIsIndustriesHovered(true);
+  };
+
+  const handleMouseLeaveIndustries = () => {
+    timeoutRef.current = setTimeout(() => {
+      setIsIndustriesHovered(false);
+    }, 200);
+  };
 
   useEffect(() => {
     if (!isHydrated) return;
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 40);
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isHydrated]);
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsOpen(false);
+    setExpandedMobileSection(null);
+    setExpandedMobileCategory(null);
+  }, [pathname]);
+
+  const industryItems = [
+    { id: 'media-entertainment', title: 'Media & Entertainment', icon: <Film className="w-4 h-4" /> },
+    { id: 'fintech-payments', title: 'FinTech & Payments', icon: <Building2 className="w-4 h-4" /> },
+    { id: 'healthtech-telehealth', title: 'HealthTech & Telehealth', icon: <Heart className="w-4 h-4" /> },
+    { id: 'e-commerce-retail', title: 'E-Commerce & Retail', icon: <ShoppingCart className="w-4 h-4" /> },
+  ];
 
   const navItems = [
-    { name: 'Home', href: '/' },
-    { name: 'Services', href: '/services' },
+    { name: 'Home', href: getGeoHref('/') },
+    { name: 'Services', href: getGeoHref('/services'), hasDropdown: true },
+    { name: 'Industries', href: getGeoHref('/industries'), hasIndustriesDropdown: true },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'About', href: '/about' },
-    // { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
   ];
 
+  const toggleMobileCategory = (categoryId: string) => {
+    setExpandedMobileCategory(expandedMobileCategory === categoryId ? null : categoryId);
+  };
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isHydrated && isScrolled
-      ? 'bg-white/95 backdrop-blur-md shadow-lg'
-      : 'bg-gray-50'
-      }`}>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        (isHydrated && isScrolled) || isServicesHovered || isIndustriesHovered
+          ? 'bg-white shadow-md border-b border-gray-100'
+          : 'bg-white/95 backdrop-blur-md'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="relative w-80 h-60 flex items-center">
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-16 h-16 bg-[#00C896]/30 rounded-full animate-ping"></div>
+        <div className="flex justify-between items-center h-16 sm:h-18">
+          {/* Logo — Bold, High Visibility (Cropped & Proportioned Correctly) */}
+          <Link href={getGeoHref('/')} className="flex items-center">
+            <div className="relative w-44 sm:w-52 h-10 flex items-center">
               <Image
-                src="/images/branding/logo-full-transparent.png"
+                src="/images/branding/logo-navbar.png"
                 alt="BitWorks"
                 fill
-                className="object-contain object-left animate-pulse"
+                className="object-contain object-left"
                 priority
-
               />
-              {/* <span className="text-xl font-bold text-[#1C1C1C]">BitWorks</span> */}
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-7">
             {navItems.map((item) => (
               <div key={item.name} className="relative">
-                {item.name === 'Services' ? (
+                {item.hasDropdown ? (
                   <div
-                    className={`transition-colors duration-200 font-medium relative cursor-pointer ${isActive(item.href) || isServicesHovered
-                      ? 'text-[#0047AB]'
-                      : 'text-[#1C1C1C] hover:text-[#0047AB]'
-                      }`}
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
+                    className={`transition-colors duration-200 font-medium relative cursor-pointer flex items-center space-x-1 py-4 ${
+                      isActive(item.href) || isServicesHovered
+                        ? 'text-[#0047AB]'
+                        : 'text-[#1C1C1C] hover:text-[#0047AB]'
+                    }`}
+                    onMouseEnter={handleMouseEnterServices}
+                    onMouseLeave={handleMouseLeaveServices}
                   >
-                    <Link href={item.href} className="py-4">
-                      {item.name}
-                    </Link>
+                    <Link href={item.href}>{item.name}</Link>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        isServicesHovered ? 'rotate-180' : ''
+                      }`}
+                    />
                     {(isActive(item.href) || isServicesHovered) && (
-                      <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#0047AB] rounded-full"></div>
+                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0047AB] rounded-full" />
+                    )}
+                  </div>
+                ) : item.hasIndustriesDropdown ? (
+                  <div
+                    className={`transition-colors duration-200 font-medium relative cursor-pointer flex items-center space-x-1 py-4 ${
+                      isActive(item.href) || isIndustriesHovered
+                        ? 'text-[#0047AB]'
+                        : 'text-[#1C1C1C] hover:text-[#0047AB]'
+                    }`}
+                    onMouseEnter={handleMouseEnterIndustries}
+                    onMouseLeave={handleMouseLeaveIndustries}
+                  >
+                    <Link href={item.href}>{item.name}</Link>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        isIndustriesHovered ? 'rotate-180' : ''
+                      }`}
+                    />
+                    {(isActive(item.href) || isIndustriesHovered) && (
+                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0047AB] rounded-full" />
                     )}
                   </div>
                 ) : (
                   <Link
                     href={item.href}
-                    className={`transition-colors duration-200 font-medium relative ${isActive(item.href)
-                      ? 'text-[#0047AB]'
-                      : 'text-[#1C1C1C] hover:text-[#0047AB]'
-                      }`}
+                    className={`transition-colors duration-200 font-medium py-4 ${
+                      isActive(item.href)
+                        ? 'text-[#0047AB]'
+                        : 'text-[#1C1C1C] hover:text-[#0047AB]'
+                    }`}
                   >
                     {item.name}
                     {isActive(item.href) && (
-                      <div className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#0047AB] rounded-full"></div>
+                      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0047AB] rounded-full" />
                     )}
                   </Link>
                 )}
@@ -157,184 +203,385 @@ export default function Navigation() {
             ))}
           </div>
 
-          {/* CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
+          {/* Desktop Right CTA Buttons */}
+          <div className="hidden md:flex items-center space-x-5">
             <a
               href="tel:+254707615535"
-              className="flex items-center space-x-1 text-[#1C1C1C] hover:text-[#0047AB] transition-colors"
+              className="flex items-center space-x-1.5 text-xs font-semibold text-[#1C1C1C] hover:text-[#0047AB] transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              <span className="text-sm">+254 707 615 535</span>
+              <Phone className="w-3.5 h-3.5 text-[#0047AB]" />
+              <span>+254 707 615 535</span>
             </a>
             <Link
               href="/contact"
-              className="bg-[#0047AB] text-white px-6 py-2 rounded-full hover:bg-[#003A8A] transition-colors font-medium"
+              className="bg-[#0047AB] text-white px-6 py-2.5 rounded-xl hover:bg-[#003A8A] transition-all font-bold text-sm shadow-sm hover:shadow-md"
             >
-              Get Quote
+              Get a Quote
             </Link>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile Menu Hamburger Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle mobile menu"
             aria-expanded={isOpen}
-            className="md:hidden p-2 rounded-md text-[#1C1C1C] hover:bg-gray-100"
+            className="md:hidden p-2 rounded-lg text-[#1C1C1C] hover:bg-gray-100 transition-colors"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
-        {/* Mega Menu - Decoupled and Full Width */}
+        {/* ═══════════════════════════════════════
+           Services Mega Menu — Desktop
+           ═══════════════════════════════════════ */}
         <div
-          className={`absolute top-16 left-4 right-4 bg-white rounded-b-xl shadow-xl border-t border-gray-100 overflow-hidden transition-all duration-300 origin-top z-40 transform ${isServicesHovered
-            ? 'opacity-100 translate-y-0 visible'
-            : 'opacity-0 -translate-y-2 invisible'
-            }`}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
+          className={`absolute top-full left-0 right-0 bg-white rounded-b-2xl shadow-2xl border-t border-gray-100 overflow-hidden transition-all duration-300 origin-top z-40 transform ${
+            isServicesHovered
+              ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+              : 'opacity-0 -translate-y-2 invisible pointer-events-none'
+          }`}
+          onMouseEnter={handleMouseEnterServices}
+          onMouseLeave={handleMouseLeaveServices}
         >
-          <div className="flex">
-            {/* Left Side - Image */}
-            <div className="w-1/4 relative bg-gray-50">
-              <div className="h-full bg-gradient-to-br from-[#0047AB] to-[#00C896] p-8 flex flex-col justify-center">
-                <div className="text-center text-white">
-                  <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
-                    <Globe className="w-10 h-10" />
-                  </div>
-                  <h3 className="text-2xl font-bold mb-3">Digital Solutions</h3>
-                  <p className="text-white/90 leading-relaxed">
-                    Transform your business with our comprehensive suite of digital services. From code to strategy.
-                  </p>
-                </div>
+          <div className="max-w-7xl mx-auto">
+            {/* Top bar */}
+            <div className="flex items-center justify-between px-8 pt-6 pb-4 border-b border-gray-100">
+              <div>
+                <h3 className="text-lg font-bold text-[#1C1C1C]">Our Services</h3>
+                <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                  End-to-end digital engineering & AI solutions
+                </p>
               </div>
+              <Link
+                href={getGeoHref('/services')}
+                className="text-sm font-semibold text-[#0047AB] hover:text-[#003A8A] flex items-center space-x-1 group"
+              >
+                <span>View All Services</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
 
-            {/* Right Side - Services */}
-            <div className="w-3/4 p-8">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h3 className="text-xl font-bold text-[#1C1C1C]">Our Services</h3>
-                  <p className="text-sm text-gray-500 mt-1">Select a category to learn more</p>
-                </div>
-                <Link
-                  href="/services"
-                  className="text-sm font-semibold text-[#0047AB] hover:text-[#003A8A] flex items-center space-x-1 group"
-                >
-                  <span>View All Services</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
-                {services.map((service) => (
-                  <Link
-                    key={service.id}
-                    href={`/services/${service.id}`}
-                    className="flex items-start space-x-3 p-3 -mx-3 rounded-xl hover:bg-gray-50 transition-colors group"
-                  >
-                    <div className={`w-10 h-10 rounded-lg bg-gradient-to-r ${service.color} flex items-center justify-center text-white flex-shrink-0 group-hover:scale-110 transition-transform shadow-sm`}>
-                      {service.icon}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-semibold text-sm text-[#1C1C1C] group-hover:text-[#0047AB] transition-colors">
-                        {service.title}
+            {/* Service Categories Grid */}
+            <div className="grid grid-cols-5 gap-0 divide-x divide-gray-100">
+              {megaMenuCategories.map((category) => (
+                <div key={category.id} className="p-6 hover:bg-gray-50/50 transition-colors">
+                  {/* Category Header */}
+                  <Link href={getGeoHref(`/services/${category.id}`)} className="group block mb-4">
+                    <div className="flex items-center space-x-2 mb-1.5">
+                      <div
+                        className={`w-8 h-8 rounded-lg bg-gradient-to-r ${category.color} flex items-center justify-center text-white flex-shrink-0`}
+                      >
+                        {category.icon}
+                      </div>
+                      <h4 className="font-semibold text-sm text-[#1C1C1C] group-hover:text-[#0047AB] transition-colors leading-tight">
+                        {category.title}
                       </h4>
-                      <p className="text-xs text-gray-500 mt-1 line-clamp-2">
-                        {service.description}
-                      </p>
                     </div>
+                    <p className="text-xs text-gray-400 leading-snug pl-10">
+                      {category.description}
+                    </p>
                   </Link>
-                ))}
-              </div>
 
-              <div className="mt-8 pt-6 border-t border-gray-100 flex items-center justify-between">
-                <div className="text-sm text-gray-500">
-                  Need a custom solution?
+                  {/* Sub-service Links */}
+                  <div className="space-y-1 pl-10">
+                    {category.subItems.map((sub) => (
+                      <Link
+                        key={sub.id}
+                        href={getGeoHref(`/services/${sub.id}`)}
+                        className="flex items-center text-xs text-gray-600 hover:text-[#0047AB] transition-colors py-1.5 group/sub"
+                      >
+                        <ChevronRight className="w-3 h-3 mr-1 text-gray-300 group-hover/sub:text-[#0047AB] transition-colors" />
+                        <span>{sub.title}</span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-                <Link
-                  href="/contact"
-                  className="bg-[#1C1C1C] text-white px-6 py-2.5 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center space-x-2 text-sm shadow-md hover:shadow-lg hover:-translate-y-0.5 transform duration-200"
-                >
-                  <span>Get Free Consultation</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+              ))}
+            </div>
+
+            {/* Bottom CTA Bar */}
+            <div className="bg-gray-50 px-8 py-4 flex items-center justify-between border-t border-gray-100">
+              <div className="flex items-center space-x-6">
+                <div className="flex items-center space-x-2 text-sm text-gray-500">
+                  <div className="w-2 h-2 bg-[#00C896] rounded-full"></div>
+                  <span>50+ businesses served</span>
+                </div>
+                <div className="flex items-center space-x-2 text-sm text-gray-500">
+                  <div className="w-2 h-2 bg-[#0047AB] rounded-full"></div>
+                  <span>80+ projects delivered</span>
+                </div>
+                <div className="flex items-center space-x-2 text-sm text-gray-500">
+                  <div className="w-2 h-2 bg-[#FFD700] rounded-full"></div>
+                  <span>4+ years experience</span>
+                </div>
               </div>
+              <Link
+                href="/contact"
+                className="bg-[#1C1C1C] text-white px-5 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center space-x-2 text-sm"
+              >
+                <span>Get Free Consultation</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-gray-200">
-              {navItems.map((item) => (
-                <div key={item.name}>
-                  {item.name === 'Services' ? (
-                    <div>
-                      <div className={`px-3 py-2 transition-colors font-medium rounded-md ${isActive(item.href)
-                        ? 'text-[#0047AB] bg-[#0047AB]/10'
-                        : 'text-[#1C1C1C] hover:text-[#0047AB] hover:bg-gray-50'
-                        }`}>
-                        <Link href={item.href} onClick={() => setIsOpen(false)}>
-                          {item.name}
-                        </Link>
-                      </div>
+        {/* ═══════════════════════════════════════
+           Industries Mega Menu — Desktop
+           ═══════════════════════════════════════ */}
+        <div
+          className={`absolute top-full left-0 right-0 bg-white rounded-b-2xl shadow-2xl border-t border-gray-100 overflow-hidden transition-all duration-300 origin-top z-40 transform ${
+            isIndustriesHovered
+              ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+              : 'opacity-0 -translate-y-2 invisible pointer-events-none'
+          }`}
+          onMouseEnter={handleMouseEnterIndustries}
+          onMouseLeave={handleMouseLeaveIndustries}
+        >
+          <div className="max-w-7xl mx-auto p-8">
+            <div className="flex items-center justify-between pb-4 border-b border-gray-100 mb-6">
+              <div>
+                <h3 className="text-lg font-bold text-[#1C1C1C]">Industries We Specialize In</h3>
+                <p className="text-xs sm:text-sm text-gray-500">
+                  Tailored enterprise architectures engineered for sector compliance and scale
+                </p>
+              </div>
+              <Link
+                href={getGeoHref('/industries')}
+                className="text-sm font-semibold text-[#0047AB] hover:text-[#003A8A] flex items-center space-x-1"
+              >
+                <span>View All Industries</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
 
-                      {/* Mobile Services Submenu */}
-                      <div className="ml-4 mt-2 space-y-2">
-                        {services.map((service) => (
-                          <Link
-                            key={service.id}
-                            href={`/services/${service.id}`}
-                            className="flex items-center space-x-3 px-3 py-2 text-sm text-gray-600 hover:text-[#0047AB] hover:bg-gray-50 rounded-md transition-colors"
-                            onClick={() => setIsOpen(false)}
-                          >
-                            <div className={`w-6 h-6 rounded bg-gradient-to-r ${service.color} flex items-center justify-center text-white flex-shrink-0`}>
-                              {service.icon}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="font-medium text-[#1C1C1C]">{service.title}</div>
-                              <div className="text-xs text-gray-500 truncate">{service.description}</div>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
+            <div className="grid grid-cols-4 gap-4">
+              {industryItems.map((ind) => (
+                <Link
+                  key={ind.id}
+                  href={getGeoHref(`/industries/${ind.id}`)}
+                  className="p-4 rounded-xl border border-gray-100 hover:border-[#0047AB] hover:bg-blue-50/30 transition-all flex items-center space-x-3 group"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-blue-100 text-[#0047AB] flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                    {ind.icon}
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-[#1C1C1C] group-hover:text-[#0047AB] transition-colors">
+                      {ind.title}
                     </div>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className={`block px-3 py-2 transition-colors font-medium rounded-md ${isActive(item.href)
-                        ? 'text-[#0047AB] bg-[#0047AB]/10'
-                        : 'text-[#1C1C1C] hover:text-[#0047AB] hover:bg-gray-50'
-                        }`}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  )}
-                </div>
+                    <div className="text-[11px] text-gray-400">View Solutions →</div>
+                  </div>
+                </Link>
               ))}
-              <div className="pt-4 border-t border-gray-200">
+            </div>
+          </div>
+        </div>
+
+        {/* ═══════════════════════════════════════
+           Mobile Navigation & Mega Menu Accordion
+           ═══════════════════════════════════════ */}
+        {isOpen && (
+          <div className="md:hidden bg-white border-t border-gray-200 max-h-[85vh] overflow-y-auto pb-8 shadow-2xl">
+            <div className="px-3 pt-3 pb-4 space-y-1">
+              {/* Home */}
+              <Link
+                href={getGeoHref('/')}
+                onClick={() => setIsOpen(false)}
+                className={`block px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
+                  pathname === '/' || pathname === '/us' || pathname === '/uk'
+                    ? 'text-[#0047AB] bg-[#0047AB]/10'
+                    : 'text-[#1C1C1C] hover:bg-gray-50'
+                }`}
+              >
+                Home
+              </Link>
+
+              {/* Services Mega Menu Mobile Accordion */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <Link
+                    href={getGeoHref('/services')}
+                    className={`flex-1 px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
+                      pathname.includes('/services')
+                        ? 'text-[#0047AB] bg-[#0047AB]/10'
+                        : 'text-[#1C1C1C] hover:bg-gray-50'
+                    }`}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Services
+                  </Link>
+                  <button
+                    onClick={() =>
+                      setExpandedMobileSection(
+                        expandedMobileSection === 'services' ? null : 'services'
+                      )
+                    }
+                    className="p-3 text-gray-500 hover:text-[#0047AB]"
+                    aria-label="Toggle mobile services submenu"
+                  >
+                    <ChevronDown
+                      className={`w-5 h-5 transition-transform ${
+                        expandedMobileSection === 'services' ? 'rotate-180 text-[#0047AB]' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {/* Mobile Service Categories Accordion */}
+                {expandedMobileSection === 'services' && (
+                  <div className="ml-2 mt-1 space-y-2 border-l-2 border-blue-100 pl-3 py-1">
+                    {megaMenuCategories.map((category) => (
+                      <div key={category.id} className="rounded-lg bg-gray-50/70 p-2.5">
+                        <button
+                          onClick={() => toggleMobileCategory(category.id)}
+                          className="flex items-center justify-between w-full text-xs font-bold text-[#1C1C1C] hover:text-[#0047AB]"
+                        >
+                          <div className="flex items-center space-x-2">
+                            <div
+                              className={`w-6 h-6 rounded bg-gradient-to-r ${category.color} flex items-center justify-center text-white flex-shrink-0`}
+                            >
+                              {category.icon}
+                            </div>
+                            <span>{category.title}</span>
+                          </div>
+                          <ChevronDown
+                            className={`w-4 h-4 text-gray-400 transition-transform ${
+                              expandedMobileCategory === category.id ? 'rotate-180 text-[#0047AB]' : ''
+                            }`}
+                          />
+                        </button>
+
+                        {/* Sub-services */}
+                        {expandedMobileCategory === category.id && (
+                          <div className="ml-8 mt-2 space-y-1.5 border-t border-gray-200/60 pt-2">
+                            <Link
+                              href={getGeoHref(`/services/${category.id}`)}
+                              className="block text-xs font-bold text-[#0047AB] py-1"
+                              onClick={() => setIsOpen(false)}
+                            >
+                              View Overview →
+                            </Link>
+                            {category.subItems.map((sub) => (
+                              <Link
+                                key={sub.id}
+                                href={getGeoHref(`/services/${sub.id}`)}
+                                className="block text-xs text-gray-600 hover:text-[#0047AB] py-1"
+                                onClick={() => setIsOpen(false)}
+                              >
+                                • {sub.title}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Industries Mobile Accordion */}
+              <div>
+                <div className="flex items-center justify-between">
+                  <Link
+                    href={getGeoHref('/industries')}
+                    onClick={() => setIsOpen(false)}
+                    className={`flex-1 px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
+                      pathname.includes('/industries')
+                        ? 'text-[#0047AB] bg-[#0047AB]/10'
+                        : 'text-[#1C1C1C] hover:bg-gray-50'
+                    }`}
+                  >
+                    Industries
+                  </Link>
+                  <button
+                    onClick={() =>
+                      setExpandedMobileSection(
+                        expandedMobileSection === 'industries' ? null : 'industries'
+                      )
+                    }
+                    className="p-3 text-gray-500 hover:text-[#0047AB]"
+                    aria-label="Toggle mobile industries submenu"
+                  >
+                    <ChevronDown
+                      className={`w-5 h-5 transition-transform ${
+                        expandedMobileSection === 'industries' ? 'rotate-180 text-[#0047AB]' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {expandedMobileSection === 'industries' && (
+                  <div className="ml-2 mt-1 space-y-1 border-l-2 border-blue-100 pl-3 py-1">
+                    {industryItems.map((ind) => (
+                      <Link
+                        key={ind.id}
+                        href={getGeoHref(`/industries/${ind.id}`)}
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center space-x-2 px-3 py-2 text-xs font-semibold text-gray-700 hover:text-[#0047AB] rounded-lg hover:bg-gray-50"
+                      >
+                        <span className="text-[#0047AB]">{ind.icon}</span>
+                        <span>{ind.title}</span>
+                      </Link>
+                    ))}
+                    <Link
+                      href={getGeoHref('/industries')}
+                      onClick={() => setIsOpen(false)}
+                      className="block px-3 py-2 text-xs font-bold text-[#0047AB]"
+                    >
+                      Browse All Industries →
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* Portfolio */}
+              <Link
+                href="/portfolio"
+                onClick={() => setIsOpen(false)}
+                className="block px-4 py-3 text-sm font-bold text-[#1C1C1C] hover:bg-gray-50 rounded-xl"
+              >
+                Portfolio
+              </Link>
+
+              {/* About */}
+              <Link
+                href="/about"
+                onClick={() => setIsOpen(false)}
+                className="block px-4 py-3 text-sm font-bold text-[#1C1C1C] hover:bg-gray-50 rounded-xl"
+              >
+                About
+              </Link>
+
+              {/* Contact */}
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                className="block px-4 py-3 text-sm font-bold text-[#1C1C1C] hover:bg-gray-50 rounded-xl"
+              >
+                Contact
+              </Link>
+
+              {/* Direct Phone & Quote Buttons */}
+              <div className="pt-4 mt-2 border-t border-gray-200">
                 <a
                   href="tel:+254707615535"
-                  className="flex items-center space-x-2 px-3 py-2 text-[#1C1C1C] hover:text-[#0047AB] transition-colors"
+                  className="flex items-center justify-center space-x-2 px-4 py-3 text-sm font-bold text-[#0047AB] bg-blue-50 rounded-xl mb-2"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>+254 707 615 535</span>
+                  <span>Call +254 707 615 535</span>
                 </a>
                 <Link
                   href="/contact"
-                  className="block mt-2 mx-3 bg-[#0047AB] text-white px-4 py-2 rounded-full text-center hover:bg-[#003A8A] transition-colors font-medium"
+                  className="block w-full bg-[#0047AB] hover:bg-[#003A8A] text-white py-3.5 rounded-xl text-center font-bold text-sm shadow-md"
                   onClick={() => setIsOpen(false)}
                 >
-                  Get Quote
+                  Get a Quote
                 </Link>
               </div>
             </div>
           </div>
         )}
       </div>
-    </nav >
+    </nav>
   );
 }

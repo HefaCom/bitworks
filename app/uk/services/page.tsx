@@ -1,21 +1,24 @@
 import type { Metadata } from 'next';
-import GeoNavigation from '../../components/geo/GeoNavigation';
-import GeoServices from '../../components/geo/GeoServices';
-import GeoPricing from '../../components/geo/GeoPricing';
-import GeoCTA from '../../components/geo/GeoCTA';
-import Footer from '../../components/Footer';
+import ServicesDirectoryClient from '../../components/services/ServicesDirectoryClient';
 
 export const metadata: Metadata = {
-  title: 'Web Design & Digital Marketing Services for UK Businesses | BitWorks',
+  title: 'Consulting & Technology Services for UK Businesses | BitWorks UK',
   description:
-    'Explore all BitWorks services for UK businesses — web design, SEO, mobile apps, and AI automation. Monthly plans from £199. No contracts. GDPR compliant.',
+    'Explore BitWorks technology and software engineering services for UK enterprises: custom web applications, cloud DevOps, AI automation, and dedicated engineering squads with full London GMT overlap and GDPR compliance.',
   openGraph: {
-    title: 'Web Design & Digital Marketing Services for UK Businesses | BitWorks',
-    description: 'All BitWorks services for UK businesses. Monthly plans from £199. No contracts. GDPR compliant.',
+    title: 'Consulting & Technology Services for UK Businesses | BitWorks UK',
+    description:
+      'Explore BitWorks technology and software engineering services for UK enterprises: custom web applications, cloud DevOps, AI automation, and dedicated engineering squads with full London GMT overlap and GDPR compliance.',
     type: 'website',
     locale: 'en_GB',
-    siteName: 'BitWorks',
+    siteName: 'BitWorks UK',
     url: 'https://www.bitworkske.com/uk/services',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Consulting & Technology Services for UK Businesses | BitWorks UK',
+    description:
+      'Custom web applications, cloud DevOps, AI automation, and dedicated engineering squads with London GMT overlap and GDPR compliance.',
   },
   alternates: {
     canonical: 'https://www.bitworkske.com/uk/services',
@@ -23,39 +26,57 @@ export const metadata: Metadata = {
 };
 
 export default function UKServicesPage() {
-  return (
-    <div className="min-h-screen">
-      <GeoNavigation region="uk" />
-      <main className="pt-16">
-        {/* Page Hero */}
-        <section className="py-20 bg-[#0A0F1C] relative overflow-hidden">
-          <div className="absolute inset-0">
-            <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#0047AB]/20 rounded-full blur-[120px]" />
-            <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[#CF122D]/10 rounded-full blur-[100px]" />
-          </div>
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-8">
-              <span>🇬🇧</span>
-              <span className="text-sm font-semibold text-white/80">Services for UK Businesses</span>
-            </div>
-            <h1 className="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight">
-              Every Digital Service
-              <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0047AB] to-[#CF122D]">
-                Your Business Needs
-              </span>
-            </h1>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
-              From a stunning custom website to full-stack SEO and AI automation — one team handles everything, month by month, no lock-in. Fully GDPR compliant.
-            </p>
-          </div>
-        </section>
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        name: 'Consulting & Technology Services for UK Businesses | BitWorks UK',
+        url: 'https://www.bitworkske.com/uk/services',
+        description:
+          'Software engineering, cloud infrastructure, and AI solutions tailored for UK enterprises with full London GMT overlap and GDPR compliance.',
+        provider: {
+          '@type': 'Organization',
+          name: 'BitWorks UK',
+          url: 'https://www.bitworkske.com',
+          telephone: '+442079460991',
+        },
+        areaServed: {
+          '@type': 'Country',
+          name: 'United Kingdom',
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What timezones do your engineering squads support for UK companies?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Our engineering teams provide near-100% synchronous working day overlap with London (GMT/BST) working hours, allowing effortless collaboration via Slack and daily video standups.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Are all systems compliant with UK GDPR and Data Protection regulations?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. All data pipelines, cloud deployments, and storage architectures strictly comply with UK GDPR and Data Protection Act standards, featuring encrypted databases and zero-trust IAM boundaries.',
+            },
+          },
+        ],
+      },
+    ],
+  };
 
-        <GeoServices region="uk" />
-        <GeoPricing region="uk" />
-        <GeoCTA region="uk" />
-      </main>
-      <Footer />
-    </div>
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ServicesDirectoryClient region="uk" />
+    </>
   );
 }

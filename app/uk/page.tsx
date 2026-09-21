@@ -1,38 +1,38 @@
 import type { Metadata } from 'next';
-import GeoNavigation from '../components/geo/GeoNavigation';
-import GeoHero from '../components/geo/GeoHero';
-import GeoServices from '../components/geo/GeoServices';
-import GeoPricing from '../components/geo/GeoPricing';
-import GeoFAQ from '../components/geo/GeoFAQ';
-import GeoCTA from '../components/geo/GeoCTA';
-import Footer from '../components/Footer';
+import DigisLandingPage from '../components/landing/DigisLandingPage';
 
 export const metadata: Metadata = {
-  title: 'Web Design & Digital Marketing Services UK | BitWorks',
+  title: 'Custom Software Development & Cloud Engineering UK | BitWorks',
   description:
-    'Professional web design, SEO, and digital marketing services for UK businesses. Custom websites from £199/mo. No contracts. GDPR compliant.',
+    'Premier custom software development, mobile apps, and cloud engineering for UK enterprises. Top 3.5% vetted developers, London timezone overlap, and GDPR/FCA compliance.',
   openGraph: {
-    title: 'Web Design & Digital Marketing Services UK | BitWorks',
+    title: 'Custom Software Development & Cloud Engineering UK | BitWorks',
     description:
-      'Professional web design, SEO, and digital marketing for UK businesses. Plans from £199/mo. No contracts. GDPR compliant.',
+      'Premier custom software development, mobile apps, and cloud engineering for UK enterprises. Top 3.5% vetted developers, London timezone overlap, and GDPR/FCA compliance.',
     type: 'website',
     locale: 'en_GB',
-    siteName: 'BitWorks',
+    siteName: 'BitWorks UK',
     url: 'https://www.bitworkske.com/uk',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Web Design & Digital Marketing Services UK | BitWorks',
-    description: 'Professional web design and SEO for UK businesses. From £199/mo. No contracts.',
+    title: 'Custom Software Development & Cloud Engineering UK | BitWorks',
+    description: 'Premier custom software development and cloud engineering for UK enterprises. GDPR compliant.',
   },
   alternates: {
     canonical: 'https://www.bitworkske.com/uk',
+    languages: {
+      'en-KE': 'https://www.bitworkske.com',
+      'en-US': 'https://www.bitworkske.com/us',
+      'en-GB': 'https://www.bitworkske.com/uk',
+      'x-default': 'https://www.bitworkske.com',
+    },
   },
 };
 
 export default function UKPage() {
   return (
-    <div className="min-h-screen">
+    <>
       {/* UK-specific structured data */}
       <script
         type="application/ld+json"
@@ -40,9 +40,9 @@ export default function UKPage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'ProfessionalService',
-            name: 'BitWorks – Web Design & Digital Marketing UK',
+            name: 'BitWorks – Software Engineering & Cloud Solutions UK',
             description:
-              'Professional web design, SEO, and digital marketing services for UK businesses. Custom websites from £199/mo. GDPR compliant.',
+              'Professional custom software engineering, mobile apps, and cloud infrastructure for UK businesses. GDPR compliant.',
             url: 'https://www.bitworkske.com/uk',
             areaServed: {
               '@type': 'Country',
@@ -50,44 +50,29 @@ export default function UKPage() {
             },
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
-              name: 'UK Service Plans',
+              name: 'UK Engineering Services',
               itemListElement: [
                 {
                   '@type': 'Offer',
-                  name: 'Starter Plan',
-                  price: '199',
+                  name: 'Custom Software Development',
                   priceCurrency: 'GBP',
-                  priceSpecification: { '@type': 'UnitPriceSpecification', billingDuration: 'P1M' },
                 },
                 {
                   '@type': 'Offer',
-                  name: 'Professional Plan',
-                  price: '349',
+                  name: 'Mobile App Engineering',
                   priceCurrency: 'GBP',
-                  priceSpecification: { '@type': 'UnitPriceSpecification', billingDuration: 'P1M' },
                 },
                 {
                   '@type': 'Offer',
-                  name: 'Business Plan',
-                  price: '599',
+                  name: 'Cloud Infrastructure & DevOps',
                   priceCurrency: 'GBP',
-                  priceSpecification: { '@type': 'UnitPriceSpecification', billingDuration: 'P1M' },
                 },
               ],
             },
           }),
         }}
       />
-
-      <GeoNavigation region="uk" />
-      <main>
-        <GeoHero region="uk" />
-        <GeoServices region="uk" />
-        <GeoPricing region="uk" />
-        <GeoFAQ region="uk" />
-        <GeoCTA region="uk" />
-      </main>
-      <Footer />
-    </div>
+      <DigisLandingPage region="uk" />
+    </>
   );
 }

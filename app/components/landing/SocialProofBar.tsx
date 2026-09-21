@@ -2,18 +2,17 @@
 
 import { motion } from 'framer-motion';
 import { Users, CheckCircle, Star, TrendingUp, Zap } from 'lucide-react';
+import { COMPANY_STATS } from '../../../lib/company-stats';
 
 /**
- * Social proof bar – stats + response time.
- * Fake "limited slots" counter and fake "live activity" ticker removed.
- * Stats are placeholders — will be imported from lib/company-stats.ts in Phase 4.
+ * Social proof bar – stats + response time from verified COMPANY_STATS.
  */
 
 const stats = [
-    { icon: <Users className="w-5 h-5" />, value: '{{TODO: HEZRON — real client count}}', label: 'Businesses Served', color: 'text-[#0047AB]' },
-    { icon: <CheckCircle className="w-5 h-5" />, value: '{{TODO: HEZRON — real project count}}', label: 'Projects Delivered', color: 'text-[#00C896]' },
-    { icon: <Star className="w-5 h-5" />, value: '{{TODO: HEZRON — real satisfaction %}}', label: 'Client Satisfaction', color: 'text-[#FFD700]' },
-    { icon: <TrendingUp className="w-5 h-5" />, value: '{{TODO: HEZRON — real years}}', label: 'Years Experience', color: 'text-purple-500' },
+    { icon: <Users className="w-5 h-5" />, value: COMPANY_STATS.businessesServed, label: COMPANY_STATS.businessesServedLabel, color: 'text-[#0047AB]' },
+    { icon: <CheckCircle className="w-5 h-5" />, value: COMPANY_STATS.projectsDelivered, label: COMPANY_STATS.projectsDeliveredLabel, color: 'text-[#00C896]' },
+    { icon: <Star className="w-5 h-5" />, value: COMPANY_STATS.clientRating, label: 'Client Satisfaction', color: 'text-[#FFD700]' },
+    { icon: <TrendingUp className="w-5 h-5" />, value: `${COMPANY_STATS.yearsOfExperience} Years`, label: 'Industry Track Record', color: 'text-purple-500' },
 ];
 
 interface SocialProofBarProps {
@@ -55,7 +54,7 @@ export default function SocialProofBar({ serviceTitle, cityName }: SocialProofBa
                     >
                         <Zap className="w-4 h-4 text-[#0047AB]" />
                         <span className="text-sm font-semibold text-[#0047AB]">
-                            Average response: <span className="font-extrabold">under 2 hours</span>
+                            Average response: <span className="font-extrabold">{COMPANY_STATS.responseTime.toLowerCase()}</span>
                         </span>
                     </motion.div>
                 </div>

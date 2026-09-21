@@ -17,7 +17,7 @@ export const COMPANY_STATS = {
   projectsDeliveredDescription: 'Web, mobile, data, and automation systems',
 
   /** Real years of continuous agency operation */
-  yearsOfExperience: '4+',
+  yearsOfExperience: `${new Date().getFullYear() - 2021}+`,
   yearsOfExperienceLabel: 'Years of Experience',
   yearsOfExperienceDescription: 'Building digital products in East Africa',
 
@@ -30,6 +30,14 @@ export const COMPANY_STATS = {
   uptimeSLA: '99.9%',
   uptimeSLALabel: 'Platform Reliability',
   uptimeSLADescription: 'High-availability cloud architectures',
+
+  /** Rating, satisfaction & delivery velocity */
+  clientRating: '4.9/5',
+  clientRatingLabel: 'Average Client Rating',
+  clientSatisfaction: '98%',
+  clientSatisfactionLabel: 'Client Satisfaction',
+  deliveryVelocity: '2.3x',
+  deliveryVelocityLabel: 'Faster Delivery with AI',
 
   /** Verification Placeholders */
   todoPlaceholders: {
