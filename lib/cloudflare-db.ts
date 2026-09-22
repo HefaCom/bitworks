@@ -14,68 +14,12 @@ const DB_FILE = path.join(process.cwd(), 'local_db.json');
 
 function readDb(): any {
   if (!fs.existsSync(DB_FILE)) {
-    // Initial Seed Data matching D1 structure
     const initialDb = {
-      posts: [
-        {
-          id: 1,
-          slug: 'future-ecommerce-kenya-trends-opportunities',
-          title: 'The Future of E-commerce: Emerging Trends to Watch',
-          excerpt: 'Technological advancements, data analytics, and industry disruptions navigating the evolving landscape...',
-          content: '<h2>Tracking Emerging Digital Trends</h2><p>The pace of technological advancement is accelerating rapidly. For businesses to thrive in the modern era, understanding these shifts is no longer optional—it\'s imperative.</p>',
-          author_name: 'John Mwangi',
-          date: 'October 18, 2026',
-          read_time: '7 min read',
-          category: 'Insights',
-          image: 'https://placehold.co/400x250.png',
-          featured: 1,
-          created_at: '2026-07-16T10:00:00Z'
-        }
-      ],
-      leads: [
-        {
-          id: 1,
-          name: 'Karanja Njoroge',
-          email: 'karanja@njorogeholdings.co.ke',
-          phone: '+254712345678',
-          message: 'I would like a custom e-commerce website with Lipa na M-Pesa integrated.',
-          status: 'new',
-          created_at: '2026-07-16T12:00:00Z'
-        }
-      ],
+      posts: [],
+      case_studies: [],
+      leads: [],
       orders: [],
-      products: [
-        {
-          id: 1,
-          name: 'M-Pesa API Integration Boilerplate',
-          slug: 'mpesa-boilerplate',
-          price: 6400,
-          description: 'Clean, production-ready Next.js & React Native code to trigger STK Push payments, verify signatures, and receive webhooks.',
-          file_url: 'https://bitworkske.com/downloads/mpesa-boilerplate.zip',
-          category: 'Developer Kits',
-          created_at: '2026-07-16T10:00:00Z'
-        },
-        {
-          id: 2,
-          name: 'Kenyan SME Growth OS (Notion Template)',
-          slug: 'sme-notion-os',
-          price: 2500,
-          description: 'All-in-one Notion workspace tailored for local businesses, featuring Sales Ledger, KRA Tax Estimator, Invoicing, and Cashflow planner.',
-          file_url: 'https://notion.so/templates/sme-growth-os',
-          category: 'Business Templates',
-          created_at: '2026-07-16T10:00:00Z'
-        },
-        {
-          id: 3,
-          name: 'Local SEO & Google Business Profile Blueprint',
-          slug: 'local-seo-blueprint',
-          price: 1200,
-          description: 'Step-by-step PDF playbook showing how to optimize your Nairobi/Kenyan local business for Google Map packs and ranking.',
-          file_url: 'https://bitworkske.com/downloads/local-seo-blueprint.pdf',
-          category: 'E-Books',
-          created_at: '2026-07-16T10:00:00Z'
-        }
-      ],
+      products: [],
       comments: []
     };
     fs.writeFileSync(DB_FILE, JSON.stringify(initialDb, null, 2), 'utf8');
@@ -83,10 +27,15 @@ function readDb(): any {
   }
   try {
     const db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    if (!db.posts) db.posts = [];
+    if (!db.case_studies) db.case_studies = [];
+    if (!db.leads) db.leads = [];
+    if (!db.orders) db.orders = [];
+    if (!db.products) db.products = [];
     if (!db.comments) db.comments = [];
     return db;
   } catch (err) {
-    return { posts: [], leads: [], orders: [], products: [], comments: [] };
+    return { posts: [], case_studies: [], leads: [], orders: [], products: [], comments: [] };
   }
 }
 
@@ -98,87 +47,97 @@ function writeDb(data: any) {
 function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
   const normalizedSql = sql.trim().replace(/\s+/g, ' ').toLowerCase();
 
+  let tableName: 'posts' | 'case_studies' | 'leads' | 'orders' | 'products' | 'comments' | '' = '';
+  if (normalizedSql.includes('posts')) tableName = 'posts';
+  else if (normalizedSql.includes('case_studies')) tableName = 'case_studies';
+  else if (normalizedSql.includes('leads')) tableName = 'leads';
+  else if (normalizedSql.includes('orders')) tableName = 'orders';
+  else if (normalizedSql.includes('products')) tableName = 'products';
+  else if (normalizedSql.includes('comments')) tableName = 'comments';
+
+  if (!tableName) {
+    return { results: [], success: true };
+  }
+
+  const dbData = readDb();
+  if (!dbData[tableName]) {
+    dbData[tableName] = [];
+  }
+
   if (normalizedSql.startsWith('select')) {
-    let tableName: 'posts' | 'leads' | 'orders' | 'products' | 'comments' | '' = '';
-    if (normalizedSql.includes('from posts')) tableName = 'posts';
-    else if (normalizedSql.includes('from leads')) tableName = 'leads';
-    else if (normalizedSql.includes('from orders')) tableName = 'orders';
-    else if (normalizedSql.includes('from products')) tableName = 'products';
-    else if (normalizedSql.includes('from comments')) tableName = 'comments';
+    // Handle count(*) queries
+    if (normalizedSql.includes('count(*) as count') || normalizedSql.includes('count(*)')) {
+      const count = dbData[tableName].length;
+      return { results: [{ count }] as any, success: true };
+    }
 
-    if (!tableName) throw new Error('Unsupported table query in local JSON mock');
-
-    const dbData = readDb();
     let results = [...dbData[tableName]];
 
-    // Simple filtering: WHERE id = ? or WHERE slug = ? or WHERE reference = ? or WHERE post_id = ?
-    if (
-      normalizedSql.includes('where id =') || normalizedSql.includes('where id=?') ||
-      normalizedSql.includes('where slug =') || normalizedSql.includes('where slug=?') ||
-      normalizedSql.includes('where reference =') || normalizedSql.includes('where reference=?') ||
-      normalizedSql.includes('where post_id =') || normalizedSql.includes('where post_id=?')
-    ) {
-      const val = params[0];
-      if (normalizedSql.includes('where id')) {
-        results = results.filter((item: any) => item.id === Number(val));
-      } else if (normalizedSql.includes('where slug')) {
-        results = results.filter((item: any) => item.slug === val);
-      } else if (normalizedSql.includes('where reference')) {
-        results = results.filter((item: any) => item.reference === val);
-      } else if (normalizedSql.includes('where post_id')) {
-        results = results.filter((item: any) => item.post_id === Number(val));
+    // Filtering logic
+    if (normalizedSql.includes('where')) {
+      if (normalizedSql.includes('where id =') || normalizedSql.includes('where id=?')) {
+        const idVal = params[0];
+        results = results.filter((item: any) => String(item.id) === String(idVal));
+      } else if (normalizedSql.includes('where slug =') || normalizedSql.includes('where slug=?')) {
+        const slugVal = params[0];
+        results = results.filter((item: any) => item.slug === slugVal);
+      } else if (normalizedSql.includes('where status =') || normalizedSql.includes('where status=?')) {
+        const statusVal = params[0];
+        results = results.filter((item: any) => !item.status || item.status === statusVal);
+      } else if (normalizedSql.includes('where reference =') || normalizedSql.includes('where reference=?')) {
+        const refVal = params[0];
+        results = results.filter((item: any) => item.reference === refVal);
+      } else if (normalizedSql.includes('where post_id =') || normalizedSql.includes('where post_id=?')) {
+        const pIdVal = params[0];
+        results = results.filter((item: any) => Number(item.post_id) === Number(pIdVal));
       }
     }
 
-    // Handle desc sorting
+    // Sorting
     if (normalizedSql.includes('order by created_at desc') || normalizedSql.includes('order by id desc')) {
-      results.sort((a: any, b: any) => b.id - a.id);
+      results.sort((a: any, b: any) => {
+        const aVal = a.created_at || a.id || 0;
+        const bVal = b.created_at || b.id || 0;
+        return aVal > bVal ? -1 : 1;
+      });
     }
 
-    return { results: results as T[], success: true };
+    // Limit
+    const limitMatch = normalizedSql.match(/limit\s+(\d+)/);
+    if (limitMatch) {
+      const limit = parseInt(limitMatch[1], 10);
+      results = results.slice(0, limit);
+    }
+
+    return { results: JSON.parse(JSON.stringify(results)) as T[], success: true };
   }
 
   if (normalizedSql.startsWith('insert into')) {
-    let tableName: 'posts' | 'leads' | 'orders' | 'products' | 'comments' | '' = '';
-    if (normalizedSql.includes('into posts')) tableName = 'posts';
-    else if (normalizedSql.includes('into leads')) tableName = 'leads';
-    else if (normalizedSql.includes('into orders')) tableName = 'orders';
-    else if (normalizedSql.includes('into products')) tableName = 'products';
-    else if (normalizedSql.includes('into comments')) tableName = 'comments';
-
-    if (!tableName) throw new Error('Unsupported insert table in local JSON mock');
-
     const fieldsMatch = sql.match(/\(([^)]+)\)/);
     if (!fieldsMatch) throw new Error('Could not parse insert fields');
     
     const fields = fieldsMatch[1].split(',').map(f => f.trim());
-    const newRow: any = { id: Date.now() };
+    const newRow: any = { id: Date.now(), created_at: new Date().toISOString() };
 
     fields.forEach((field, index) => {
       newRow[field] = params[index];
     });
 
-    const dbData = readDb();
-    dbData[tableName].push(newRow);
+    // Check if ID already exists (e.g. for case study string IDs)
+    const existingIndex = dbData[tableName].findIndex((item: any) => String(item.id) === String(newRow.id));
+    if (existingIndex !== -1) {
+      dbData[tableName][existingIndex] = { ...dbData[tableName][existingIndex], ...newRow };
+    } else {
+      dbData[tableName].push(newRow);
+    }
     writeDb(dbData);
 
-    return { results: [newRow] as T[], success: true };
+    return { results: [JSON.parse(JSON.stringify(newRow))] as T[], success: true };
   }
 
   if (normalizedSql.startsWith('update')) {
-    let tableName: 'posts' | 'leads' | 'orders' | 'products' | 'comments' | '' = '';
-    if (normalizedSql.includes('update posts')) tableName = 'posts';
-    else if (normalizedSql.includes('update leads')) tableName = 'leads';
-    else if (normalizedSql.includes('update orders')) tableName = 'orders';
-    else if (normalizedSql.includes('update products')) tableName = 'products';
-    else if (normalizedSql.includes('update comments')) tableName = 'comments';
-
-    if (!tableName) throw new Error('Unsupported update table in local JSON mock');
-
     const idVal = params[params.length - 1];
-    
-    const dbData = readDb();
-    const index = dbData[tableName].findIndex((item: any) => item.id === Number(idVal));
+    const index = dbData[tableName].findIndex((item: any) => String(item.id) === String(idVal));
 
     if (index !== -1) {
       const currentData = dbData[tableName][index];
@@ -195,28 +154,17 @@ function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
         const merged = { ...currentData, ...updatedData };
         dbData[tableName][index] = merged;
         writeDb(dbData);
-        return { results: [merged] as T[], success: true };
+        return { results: [JSON.parse(JSON.stringify(merged))] as T[], success: true };
       }
     }
     
-    return { results: [], success: false, error: 'Record not found in local JSON database' };
+    return { results: [], success: false, error: 'Record not found in local database' };
   }
 
   if (normalizedSql.startsWith('delete')) {
-    let tableName: 'posts' | 'leads' | 'orders' | 'products' | 'comments' | '' = '';
-    if (normalizedSql.includes('from posts')) tableName = 'posts';
-    else if (normalizedSql.includes('from leads')) tableName = 'leads';
-    else if (normalizedSql.includes('from orders')) tableName = 'orders';
-    else if (normalizedSql.includes('from products')) tableName = 'products';
-    else if (normalizedSql.includes('from comments')) tableName = 'comments';
-
-    if (!tableName) throw new Error('Unsupported delete table in local JSON mock');
-
     const idVal = params[0];
-    
-    const dbData = readDb();
     const initialLen = dbData[tableName].length;
-    dbData[tableName] = dbData[tableName].filter((item: any) => item.id !== Number(idVal));
+    dbData[tableName] = dbData[tableName].filter((item: any) => String(item.id) !== String(idVal));
     
     if (dbData[tableName].length !== initialLen) {
       writeDb(dbData);
@@ -238,7 +186,7 @@ export async function runQuery<T>(sql: string, params: any[] = []): Promise<DbRe
   if (isSelect) {
     const cached = queryCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
-      return cached.data as DbResult<T>;
+      return JSON.parse(JSON.stringify(cached.data)) as DbResult<T>;
     }
   } else {
     queryCache.clear();

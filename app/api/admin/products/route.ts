@@ -8,6 +8,7 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const id = url.searchParams.get('id');
     const slug = url.searchParams.get('slug');
+    const status = url.searchParams.get('status');
 
     if (id) {
       const res = await runQuery('SELECT * FROM products WHERE id = ?', [id]);
@@ -19,7 +20,16 @@ export async function GET(request: Request) {
       return NextResponse.json({ success: true, data: res.results[0] || null });
     }
 
-    const res = await runQuery('SELECT * FROM products ORDER BY id DESC');
+    let query = 'SELECT * FROM products';
+    const params: any[] = [];
+
+    if (status && status !== 'all') {
+      query += ' WHERE status = ?';
+      params.push(status);
+    }
+    query += ' ORDER BY id DESC';
+
+    const res = await runQuery(query, params);
     return NextResponse.json({ success: true, data: res.results });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
@@ -30,24 +40,57 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category } = body;
+    const {
+      name,
+      slug: customSlug,
+      price,
+      description,
+      short_description,
+      meta_title,
+      meta_description,
+      images,
+      file_url,
+      category,
+      status,
+      featured
+    } = body;
 
-    if (!name || !slug || price === undefined) {
-      return NextResponse.json({ success: false, error: 'Name, slug, and price are required' }, { status: 400 });
+    if (!name || price === undefined) {
+      return NextResponse.json({ success: false, error: 'Name and price are required' }, { status: 400 });
     }
 
+    const slug = customSlug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     const created_at = new Date().toISOString();
+    const itemStatus = status || 'published';
+    const isFeatured = featured ? 1 : 0;
 
     const res = await runQuery(`
-      INSERT INTO products (name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `, [name, slug, Number(price), description || '', short_description || '', meta_title || '', meta_description || '', images || '', file_url || '', category || 'Other', created_at]);
+      INSERT INTO products (
+        name, slug, price, description, short_description, meta_title,
+        meta_description, images, file_url, category, status, featured, created_at
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `, [
+      name,
+      slug,
+      Number(price),
+      description || '',
+      short_description || '',
+      meta_title || name,
+      meta_description || short_description || '',
+      typeof images === 'string' ? images : JSON.stringify(images || []),
+      file_url || '',
+      category || 'Developer Kits',
+      itemStatus,
+      isFeatured,
+      created_at
+    ]);
 
     if (!res.success) {
       return NextResponse.json({ success: false, error: res.error || 'Failed to create product' }, { status: 500 });
     }
 
-    return NextResponse.json({ success: true, message: 'Product created successfully' }, { status: 201 });
+    return NextResponse.json({ success: true, message: 'Product created successfully', slug }, { status: 201 });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
   }
@@ -57,17 +100,59 @@ export async function POST(request: Request) {
 export async function PUT(request: Request) {
   try {
     const body = await request.json();
-    const { id, name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category } = body;
+    const {
+      id,
+      name,
+      slug,
+      price,
+      description,
+      short_description,
+      meta_title,
+      meta_description,
+      images,
+      file_url,
+      category,
+      status,
+      featured
+    } = body;
 
-    if (!id || !name || !slug || price === undefined) {
-      return NextResponse.json({ success: false, error: 'ID, name, slug, and price are required' }, { status: 400 });
+    if (!id) {
+      return NextResponse.json({ success: false, error: 'ID is required' }, { status: 400 });
     }
+
+    // Quick status toggle support
+    if (status && Object.keys(body).length <= 3) {
+      const res = await runQuery('UPDATE products SET status = ? WHERE id = ?', [status, id]);
+      return NextResponse.json({ success: res.success, message: 'Status updated' });
+    }
+
+    if (!name || price === undefined) {
+      return NextResponse.json({ success: false, error: 'Name and price are required' }, { status: 400 });
+    }
+
+    const isFeatured = featured ? 1 : 0;
 
     const res = await runQuery(`
       UPDATE products 
-      SET name = ?, slug = ?, price = ?, description = ?, short_description = ?, meta_title = ?, meta_description = ?, images = ?, file_url = ?, category = ?
+      SET name = ?, slug = ?, price = ?, description = ?, short_description = ?,
+          meta_title = ?, meta_description = ?, images = ?, file_url = ?,
+          category = ?, status = ?, featured = ?
       WHERE id = ?
-    `, [name, slug, Number(price), description || '', short_description || '', meta_title || '', meta_description || '', images || '', file_url || '', category || '', id]);
+    `, [
+      name,
+      slug,
+      Number(price),
+      description || '',
+      short_description || '',
+      meta_title || name,
+      meta_description || short_description || '',
+      typeof images === 'string' ? images : JSON.stringify(images || []),
+      file_url || '',
+      category || '',
+      status || 'published',
+      isFeatured,
+      id
+    ]);
 
     if (!res.success) {
       return NextResponse.json({ success: false, error: res.error || 'Failed to update product' }, { status: 500 });

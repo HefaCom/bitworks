@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useHydration } from '../../hooks/useHydration';
 import {
@@ -24,23 +24,28 @@ import {
   MessageSquare,
   ThumbsUp,
   Reply,
-  CornerDownRight
+  CornerDownRight,
+  ShieldCheck,
+  Code2,
+  Cpu
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { fetchFromApi } from '@/lib/api-client';
+import HireModal, { HireModalContext } from '../../components/programmatic/HireModal';
+import { getTechHireHref } from '../../utils/techHireLinks';
 
 const parseMarkdownContent = (htmlContent: string): string => {
   if (!htmlContent) return '';
   // Replace ![alt](url) with <img src="url" alt="alt" />
   let parsed = htmlContent.replace(
     /!\[([^\]]*)\]\(([^)]+)\)/g,
-    '<img src="$2" alt="$1" class="rounded-3xl border border-gray-100 my-8 w-full object-cover max-h-[500px]" />'
+    '<img src="$2" alt="$1" class="rounded-3xl border border-slate-200 my-8 w-full object-cover max-h-[500px] shadow-sm" loading="lazy" />'
   );
-  // Also parse markdown links: [text](url) -> <a href="url">text</a>
+  // Parse markdown links: [text](url) -> <a href="url">text</a>
   parsed = parsed.replace(
     /\[([^\]]+)\]\(([^)]+)\)/g,
-    '<a href="$2" class="text-[#0047AB] hover:underline hover:text-[#FF6B6B]" target="_blank" rel="noopener noreferrer">$1</a>'
+    '<a href="$2" class="text-[#0047AB] font-semibold underline underline-offset-4 decoration-blue-300 hover:text-blue-800 transition-colors" target="_blank" rel="noopener noreferrer">$1</a>'
   );
 
   // Inject ids into H2 headings for Table of Contents smooth scrolling
@@ -49,25 +54,34 @@ const parseMarkdownContent = (htmlContent: string): string => {
     (match, text) => {
       const cleanText = text.replace(/<[^>]*>/g, '').trim();
       const id = cleanText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      return `<h2 id="${id}">${text}</h2>`;
+      return `<h2 id="${id}" class="scroll-mt-28">${text}</h2>`;
     }
   );
 
-  // Inject in-article sponsored ad banner before the second H2 heading
+  // Inject authoritative engineering advisory callout before the second H2 heading
   let h2Count = 0;
   parsed = parsed.replace(
-    /<h2 id="([^"]+)">/g,
+    /<h2 id="([^"]+)"/g,
     (match, id) => {
       h2Count++;
       if (h2Count === 2) {
         const adHtml = `
-          <div class="my-10 p-6 sm:p-8 bg-gradient-to-br from-blue-50/70 via-indigo-50/40 to-transparent border border-blue-100 rounded-3xl flex flex-col md:flex-row items-center gap-6 justify-between shadow-sm hover:shadow-md transition-all duration-300">
+          <div class="my-12 p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-[#0A1628] to-blue-950 text-white border border-blue-900/60 rounded-3xl flex flex-col md:flex-row items-center gap-6 justify-between shadow-xl not-prose">
             <div class="space-y-2 text-left">
-              <span class="text-[9px] font-black uppercase tracking-widest text-[#0047AB] bg-blue-100/60 px-2 py-0.5 rounded-md">Featured Placement</span>
-              <h4 class="text-base font-extrabold text-gray-900 leading-tight">Kenyan SME Growth OS (Notion Workspace)</h4>
-              <p class="text-xs text-gray-600 max-w-lg leading-relaxed">Complete sales tracking ledger, KRA tax estimator, cashflow planner, and invoice templates custom built for Kenyan SMEs.</p>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 tracking-wide uppercase">
+                  Architecture Review
+                </span>
+                <span class="text-xs text-slate-400">BitWorks Principal Advisory</span>
+              </div>
+              <h4 class="text-lg font-bold text-white leading-snug">Need technical leadership or system audit for your build?</h4>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
+                Avoid costly technical debt, timeout bottlenecks, and unscalable cloud configurations. Our senior architects review production codebases and design resilient enterprise architectures.
+              </p>
             </div>
-            <a href="/shop/sme-notion-os" class="px-5 py-3 bg-[#0047AB] hover:bg-[#0047AB]/90 text-white rounded-full font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap shadow-md shadow-blue-500/10">Get OS Template</a>
+            <button type="button" data-hire-trigger="true" class="hire-trigger-btn px-6 py-3.5 bg-[#0047AB] hover:bg-blue-600 text-white rounded-full font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap shadow-lg shadow-blue-900/50 cursor-pointer flex-shrink-0">
+              Request Technical Consultation
+            </button>
           </div>
         `;
         return adHtml + match;
@@ -83,11 +97,11 @@ const getReadTime = (content: string, configuredReadTime?: string): string => {
   if (configuredReadTime && configuredReadTime !== '5 min read' && configuredReadTime.trim() !== '') {
     return configuredReadTime;
   }
-  if (!content) return '1 min read';
+  if (!content) return '4 min read';
   const textOnly = content.replace(/<[^>]*>/g, '').trim();
-  if (!textOnly) return '1 min read';
+  if (!textOnly) return '4 min read';
   const words = textOnly.split(/\s+/).filter(Boolean).length;
-  const time = Math.max(1, Math.ceil(words / 225)); // 225 words per min avg
+  const time = Math.max(1, Math.ceil(words / 220));
   return `${time} min read`;
 };
 
@@ -99,12 +113,13 @@ interface BlogPost {
   content: string;
   author?: {
     name: string;
+    role?: string;
     bio: string;
     avatar: string;
     social: {
       twitter: string;
       linkedin: string;
-      github: string;
+      github?: string;
     };
   };
   author_name?: string;
@@ -134,6 +149,26 @@ interface BlogPostClientProps {
 export default function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
   const isHydrated = useHydration();
 
+  // HireModal state
+  const [isHireModalOpen, setIsHireModalOpen] = useState(false);
+  const [modalContext, setModalContext] = useState<HireModalContext>({
+    title: 'Principal Systems Architect Consultation',
+    category: post.category || 'Custom Software Development',
+    suggestedScope: `Technical advisory on ${post.title}`,
+  });
+
+  const openHireModal = (customScope?: string) => {
+    setModalContext({
+      title: 'Principal Systems Architect Consultation',
+      category: post.category || 'Custom Software Development',
+      suggestedScope: customScope || `Consultation on: ${post.title}`,
+    });
+    setIsHireModalOpen(true);
+  };
+
+  const articleContentRef = useRef<HTMLDivElement>(null);
+
+  // Comments & stats state
   const [comments, setComments] = useState<any[]>([]);
   const [views, setViews] = useState(post.views || 0);
   const [loadingComments, setLoadingComments] = useState(true);
@@ -145,6 +180,30 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
   const [scrollProgress, setScrollProgress] = useState(0);
   const [headings, setHeadings] = useState<{ id: string; text: string }[]>([]);
   const [backUrl, setBackUrl] = useState('/blog');
+
+  // Form states
+  const [cmtName, setCmtName] = useState('');
+  const [cmtEmail, setCmtEmail] = useState('');
+  const [cmtContent, setCmtContent] = useState('');
+  const [submittingCmt, setSubmittingCmt] = useState(false);
+  const [cmtMessage, setCmtMessage] = useState('');
+
+  // Event listener for in-article CTAs
+  useEffect(() => {
+    const el = articleContentRef.current;
+    if (!el) return;
+
+    const handleArticleClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('[data-hire-trigger="true"]') || target.classList.contains('hire-trigger-btn')) {
+        e.preventDefault();
+        openHireModal('Article In-Line Advisory Request');
+      }
+    };
+
+    el.addEventListener('click', handleArticleClick);
+    return () => el.removeEventListener('click', handleArticleClick);
+  }, [post.title]);
 
   // Referrer tracking for breadcrumbs back url
   useEffect(() => {
@@ -190,7 +249,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
     setHeadings(matches);
   }, [post.content]);
 
-  // Track scroll progress for scroll indicator bar
+  // Track scroll progress for reading indicator
   useEffect(() => {
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -198,7 +257,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         setScrollProgress((window.scrollY / totalScroll) * 100);
       }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -215,7 +274,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         if (Array.isArray(liked)) {
           setLikedComments(liked);
         }
-      } catch (e) { }
+      } catch (e) {}
     }
   }, []);
 
@@ -239,13 +298,8 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
       console.error('Failed to register comment like:', e);
     }
   };
-  const [cmtName, setCmtName] = useState('');
-  const [cmtEmail, setCmtEmail] = useState('');
-  const [cmtContent, setCmtContent] = useState('');
-  const [submittingCmt, setSubmittingCmt] = useState(false);
-  const [cmtMessage, setCmtMessage] = useState('');
 
-  // 1. Increment page views on mount
+  // 1. Increment page views
   useEffect(() => {
     fetchFromApi<any>('/api/blog/view', {
       method: 'POST',
@@ -315,7 +369,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         setCmtContent('');
         setReplyToCommentId(null);
         setReplyToAuthorName('');
-        setCmtMessage('Thank you! Your comment has been submitted and is awaiting approval.');
+        setCmtMessage('Thank you! Your comment has been submitted and is awaiting engineering review.');
       } else {
         setCmtMessage(`Failed to submit comment: ${data.error}`);
       }
@@ -333,100 +387,109 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
       ? post.tags
       : [];
 
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 }
-  };
+  const authorAvatar = post.author?.avatar;
+  const isImageAvatar = authorAvatar && (authorAvatar.startsWith('/') || authorAvatar.startsWith('http'));
 
-  const staggerContainer = {
-    initial: {},
-    animate: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : `https://www.bitworkske.com/blog/${post.slug}`;
 
   return (
     <>
-      {/* Scroll Progress Bar */}
+      {/* Top Reading Progress Bar */}
       <div
-        className="fixed top-0 left-0 h-[3.5px] bg-gradient-to-r from-blue-500 via-[#00C896] to-[#0047AB] z-50 transition-all duration-75"
+        className="fixed top-0 left-0 h-[3.5px] bg-gradient-to-r from-[#0047AB] via-[#00C896] to-blue-400 z-50 transition-all duration-75"
         style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
       />
 
-      {/* Blog Detail Header */}
-      <section className="relative pt-32 pb-32 overflow-hidden min-h-[70vh] flex flex-col justify-end">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={post.categoryImage || post.image || 'https://placehold.co/1200x500.png'}
-            alt={post.category || 'Insights'}
-            fill
-            className="object-cover object-center"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-gray-900/40" />
-        </div>
+      {/* Hero / Header Section */}
+      <section className="relative pt-32 pb-20 bg-slate-950 text-white overflow-hidden">
+        {/* Subtle architectural grid pattern */}
+        <div 
+          className="absolute inset-0 opacity-[0.07] pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)`,
+            backgroundSize: '32px 32px'
+          }}
+        />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
             className="space-y-6"
           >
-            {/* Breadcrumb */}
-            <nav className="mb-8">
-              <Link href={backUrl} className="text-white/80 hover:text-white transition-colors flex items-center space-x-2 inline-flex bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+            {/* Top Navigation Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <Link
+                href={backUrl}
+                className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-1.5 rounded-full border border-slate-700 transition-all"
+              >
                 <ChevronLeft className="w-4 h-4" />
-                <span className="text-sm font-medium">Back to Blog</span>
+                <span>Back to Engineering Blog</span>
               </Link>
-            </nav>
 
-            <div className="flex items-center space-x-3 mb-4">
-              <Link href={`/blog/category/${encodeURIComponent(post.category.toLowerCase())}`} className="px-4 py-1.5 bg-[#00C896] text-white text-sm font-bold rounded-full hover:opacity-80 transition-opacity cursor-pointer">
-                {post.category}
-              </Link>
-              {post.featured && (
-                <span className="px-4 py-1.5 bg-[#FFD700] text-gray-900 text-sm font-bold rounded-full flex items-center">
-                  <Star className="w-4 h-4 mr-1 fill-current" />
-                  Featured
+              <div className="flex items-center gap-2">
+                <span className="px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold rounded-full uppercase tracking-wider">
+                  {post.category}
                 </span>
-              )}
+                {post.featured && (
+                  <span className="px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold rounded-full flex items-center gap-1">
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                    Featured
+                  </span>
+                )}
+              </div>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+            {/* Article Title */}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight tracking-tight">
               {post.title}
             </h1>
 
-            <p className="text-lg sm:text-xl text-gray-300 leading-relaxed font-light max-w-3xl">
+            {/* Article Excerpt */}
+            <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-normal max-w-4xl">
               {post.excerpt}
             </p>
 
-            {/* Meta Information */}
-            <div className="flex flex-wrap items-center gap-6 pt-6 mt-6 border-t border-white/20">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white font-bold text-sm">
-                  {post.author?.avatar || (post.author_name || 'BitWorks')[0].toUpperCase()}
-                </div>
+            {/* Author & Meta Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-800">
+              <div className="flex items-center gap-3.5">
+                {isImageAvatar ? (
+                  <Image
+                    src={authorAvatar}
+                    alt={post.author?.name || 'Author'}
+                    width={44}
+                    height={44}
+                    className="w-11 h-11 rounded-full object-cover border-2 border-blue-500/40"
+                    unoptimized
+                  />
+                ) : (
+                  <div className="w-11 h-11 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white font-bold text-sm shadow-md">
+                    {(post.author?.name || post.author_name || 'BW')[0].toUpperCase()}
+                  </div>
+                )}
                 <div>
-                  <p className="text-white font-medium text-sm">{post.author?.name || post.author_name || 'BitWorks'}</p>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-white font-semibold text-sm">{post.author?.name || post.author_name || 'Hezron Okoko'}</p>
+                    <ShieldCheck className="w-4 h-4 text-[#00C896]" />
+                  </div>
+                  <p className="text-xs text-slate-400">{post.author?.role || 'Principal Systems Architect'}</p>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-6 text-gray-300 text-sm">
-                <div className="flex items-center space-x-2">
-                  <Calendar className="w-4 h-4" />
+              <div className="flex flex-wrap items-center gap-5 text-slate-400 text-xs sm:text-sm font-medium">
+                <div className="flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4 text-slate-500" />
                   <span>{post.date}</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Clock className="w-4 h-4" />
+                <div className="flex items-center gap-1.5">
+                  <Clock className="w-4 h-4 text-slate-500" />
                   <span>{getReadTime(post.content, post.readTime || post.read_time)}</span>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <Eye className="w-4 h-4" />
+                <div className="flex items-center gap-1.5">
+                  <Eye className="w-4 h-4 text-slate-500" />
                   <span>{views.toLocaleString()} views</span>
                 </div>
               </div>
@@ -435,91 +498,110 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
         </div>
       </section>
 
+      {/* Main Content & Sidebar Grid */}
       <article className="py-16 bg-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            {/* Left Sticky Share Bar (Desktop Only) */}
+            {/* Left Sticky Share Bar (Desktop) */}
             <div className="hidden lg:block lg:col-span-1">
-              <div className="sticky top-28 flex flex-col items-center gap-4">
-                <span className="text-[9px] font-black uppercase text-gray-400 tracking-widest [writing-mode:vertical-lr] rotate-180 mb-2">Share</span>
+              <div className="sticky top-28 flex flex-col items-center gap-3.5">
+                <span className="text-[10px] font-bold uppercase text-slate-400 tracking-widest [writing-mode:vertical-lr] rotate-180 mb-2">Share</span>
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=https://www.bitworkske.com/blog/${post.slug}`}
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white border border-gray-100 text-gray-400 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm cursor-pointer"
-                  title="Share on Facebook"
-                >
-                  <Facebook className="w-4 h-4" />
-                </a>
-                <a
-                  href={`https://twitter.com/intent/tweet?url=https://www.bitworkske.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white border border-gray-100 text-gray-400 rounded-full flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all shadow-sm cursor-pointer"
-                  title="Share on Twitter"
-                >
-                  <Twitter className="w-4 h-4" />
-                </a>
-                <a
-                  href={`https://www.linkedin.com/sharing/share-offsite/?url=https://www.bitworkske.com/blog/${post.slug}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 bg-white border border-gray-100 text-gray-400 rounded-full flex items-center justify-center hover:bg-blue-700 hover:text-white hover:border-blue-700 transition-all shadow-sm cursor-pointer"
+                  className="w-10 h-10 bg-slate-50 border border-slate-200 text-slate-600 rounded-full flex items-center justify-center hover:bg-blue-700 hover:text-white hover:border-blue-700 transition-all shadow-sm"
                   title="Share on LinkedIn"
+                  aria-label="Share on LinkedIn"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
                 <a
-                  href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`Check out this article: https://www.bitworkske.com/blog/${post.slug}`)}`}
-                  className="w-10 h-10 bg-white border border-gray-100 text-gray-400 rounded-full flex items-center justify-center hover:bg-[#00C896] hover:text-white hover:border-[#00C896] transition-all shadow-sm cursor-pointer"
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(post.title)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 bg-slate-50 border border-slate-200 text-slate-600 rounded-full flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all shadow-sm"
+                  title="Share on X / Twitter"
+                  aria-label="Share on X"
+                >
+                  <Twitter className="w-4 h-4" />
+                </a>
+                <a
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 bg-slate-50 border border-slate-200 text-slate-600 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all shadow-sm"
+                  title="Share on Facebook"
+                  aria-label="Share on Facebook"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+                <a
+                  href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`Check out this engineering article from BitWorks: ${shareUrl}`)}`}
+                  className="w-10 h-10 bg-slate-50 border border-slate-200 text-slate-600 rounded-full flex items-center justify-center hover:bg-[#00C896] hover:text-white hover:border-[#00C896] transition-all shadow-sm"
                   title="Share via Email"
+                  aria-label="Share via Email"
                 >
                   <Mail className="w-4 h-4" />
                 </a>
               </div>
             </div>
 
-            {/* Main Content */}
+            {/* Center Content Column */}
             <div className="lg:col-span-7">
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="prose prose-lg max-w-none w-full prose-headings:text-gray-900 prose-a:text-[#0047AB] hover:prose-a:text-[#FF6B6B]"
+              {/* Rendered HTML Content */}
+              <div
+                ref={articleContentRef}
+                className="prose prose-slate prose-lg max-w-none w-full 
+                  prose-headings:font-bold prose-headings:text-slate-900 prose-headings:tracking-tight
+                  prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-h2:pb-3 prose-h2:border-b prose-h2:border-slate-100
+                  prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4
+                  prose-p:text-slate-700 prose-p:leading-relaxed prose-p:text-base sm:prose-p:text-lg
+                  prose-li:text-slate-700 prose-li:leading-relaxed
+                  prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-800 prose-pre:rounded-2xl prose-pre:p-5 prose-pre:shadow-lg
+                  prose-code:text-blue-600 prose-code:font-mono prose-code:text-sm prose-code:bg-slate-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
+                  prose-table:w-full prose-table:my-8 prose-table:text-sm prose-table:border-collapse
+                  prose-th:bg-slate-100 prose-th:p-3.5 prose-th:text-slate-900 prose-th:font-bold prose-th:text-left prose-th:border prose-th:border-slate-200
+                  prose-td:p-3.5 prose-td:border prose-td:border-slate-200 prose-td:text-slate-700
+                  prose-blockquote:border-l-4 prose-blockquote:border-[#0047AB] prose-blockquote:bg-blue-50/40 prose-blockquote:py-2 prose-blockquote:px-5 prose-blockquote:rounded-r-2xl prose-blockquote:italic"
                 dangerouslySetInnerHTML={{ __html: parseMarkdownContent(post.content) }}
               />
 
               {/* Mobile Share Bar */}
-              <div className="lg:hidden mt-8 py-6 border-t border-b border-gray-100 flex items-center justify-between">
-                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Share this article:</span>
-                <div className="flex space-x-3">
+              <div className="lg:hidden mt-10 py-6 border-t border-b border-slate-100 flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Share this article:</span>
+                <div className="flex space-x-2.5">
                   <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=https://www.bitworkske.com/blog/${post.slug}`}
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 bg-gray-50 text-gray-500 border border-gray-100 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all cursor-pointer"
-                  >
-                    <Facebook className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={`https://twitter.com/intent/tweet?url=https://www.bitworkske.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 bg-gray-50 text-gray-500 border border-gray-100 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-all cursor-pointer"
-                  >
-                    <Twitter className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={`https://www.linkedin.com/sharing/share-offsite/?url=https://www.bitworkske.com/blog/${post.slug}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 bg-gray-50 text-gray-500 border border-gray-100 rounded-full flex items-center justify-center hover:bg-blue-700 hover:text-white transition-all cursor-pointer"
+                    className="w-9 h-9 bg-slate-50 text-slate-600 border border-slate-200 rounded-full flex items-center justify-center hover:bg-blue-700 hover:text-white transition-all"
+                    aria-label="Share on LinkedIn"
                   >
                     <Linkedin className="w-4 h-4" />
                   </a>
                   <a
-                    href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(`Check out this article: https://www.bitworkske.com/blog/${post.slug}`)}`}
-                    className="w-9 h-9 bg-gray-50 text-gray-500 border border-gray-100 rounded-full flex items-center justify-center hover:bg-[#00C896] hover:text-white transition-all cursor-pointer"
+                    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(post.title)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 bg-slate-50 text-slate-600 border border-slate-200 rounded-full flex items-center justify-center hover:bg-black hover:text-white transition-all"
+                    aria-label="Share on X"
+                  >
+                    <Twitter className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 bg-slate-50 text-slate-600 border border-slate-200 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all"
+                    aria-label="Share on Facebook"
+                  >
+                    <Facebook className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(shareUrl)}`}
+                    className="w-9 h-9 bg-slate-50 text-slate-600 border border-slate-200 rounded-full flex items-center justify-center hover:bg-[#00C896] hover:text-white transition-all"
+                    aria-label="Share via Email"
                   >
                     <Mail className="w-4 h-4" />
                   </a>
@@ -527,20 +609,23 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               </div>
 
               {/* Comments Section */}
-              <div className="mt-16 pt-12 border-t border-gray-100 space-y-10">
-                <h3 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-                  <MessageSquare className="w-6 h-6 text-[#0047AB]" />
-                  Comments ({comments.length})
-                </h3>
+              <div className="mt-16 pt-12 border-t border-slate-200 space-y-10">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <MessageSquare className="w-6 h-6 text-[#0047AB]" />
+                    Engineering Discussion ({comments.length})
+                  </h3>
+                  <span className="text-xs text-slate-400 font-medium">Peer-reviewed technical forum</span>
+                </div>
 
-                {/* Submit Form */}
-                <form id="comment-form" onSubmit={handleCommentSubmit} className="bg-gray-50 p-6 sm:p-8 rounded-3xl border border-gray-100 space-y-4">
+                {/* Comment Form */}
+                <form id="comment-form" onSubmit={handleCommentSubmit} className="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <span className="text-sm font-bold text-gray-900 block">
-                        {replyToCommentId ? 'Post a Reply' : 'Leave a comment'}
+                      <span className="text-sm font-bold text-slate-900 block">
+                        {replyToCommentId ? `Replying to ${replyToAuthorName}` : 'Add your technical insight or question'}
                       </span>
-                      <p className="text-xs text-gray-500 mt-0.5">Your email address will not be published. Required fields are marked *</p>
+                      <p className="text-xs text-slate-500 mt-0.5">Your email address will not be published. Moderated for quality.</p>
                     </div>
                     {replyToCommentId && (
                       <button
@@ -549,7 +634,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                           setReplyToCommentId(null);
                           setReplyToAuthorName('');
                         }}
-                        className="px-3 py-1 bg-red-50 border border-red-200 text-red-500 rounded-xl text-[10px] font-black uppercase tracking-wider hover:bg-red-100 cursor-pointer self-start sm:self-auto"
+                        className="px-3 py-1 bg-red-50 border border-red-200 text-red-600 rounded-xl text-[10px] font-bold uppercase tracking-wider hover:bg-red-100 cursor-pointer self-start sm:self-auto"
                       >
                         ✕ Cancel Reply
                       </button>
@@ -558,43 +643,43 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-700 block">Name *</label>
+                      <label className="text-xs font-bold text-slate-700 block">Full Name *</label>
                       <input
                         type="text"
                         required
                         value={cmtName}
                         onChange={(e) => setCmtName(e.target.value)}
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0047AB] transition-all"
-                        placeholder="John Doe"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0047AB] focus:border-transparent transition-all"
+                        placeholder="e.g. Dennis Mutua"
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-700 block">Email *</label>
+                      <label className="text-xs font-bold text-slate-700 block">Work Email *</label>
                       <input
                         type="email"
                         required
                         value={cmtEmail}
                         onChange={(e) => setCmtEmail(e.target.value)}
-                        className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0047AB] transition-all"
-                        placeholder="john@example.com"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0047AB] focus:border-transparent transition-all"
+                        placeholder="dennis@company.co.ke"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-700 block">Comment *</label>
+                    <label className="text-xs font-bold text-slate-700 block">Technical Comment *</label>
                     <textarea
                       required
                       value={cmtContent}
                       onChange={(e) => setCmtContent(e.target.value)}
                       rows={4}
-                      className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0047AB] transition-all resize-none"
-                      placeholder="Type your comment here..."
+                      className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0047AB] focus:border-transparent transition-all resize-none"
+                      placeholder="Share your architecture perspective, benchmarks, or question..."
                     />
                   </div>
 
                   {cmtMessage && (
-                    <div className={`text-xs font-bold ${cmtMessage.includes('Failed') ? 'text-red-500 bg-red-50 px-4 py-2 rounded-xl border border-red-100' : 'text-emerald-500 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-100'}`}>
+                    <div className={`text-xs font-semibold ${cmtMessage.includes('Failed') ? 'text-red-600 bg-red-50 px-4 py-2.5 rounded-xl border border-red-200' : 'text-emerald-700 bg-emerald-50 px-4 py-2.5 rounded-xl border border-emerald-200'}`}>
                       {cmtMessage}
                     </div>
                   )}
@@ -602,7 +687,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                   <button
                     type="submit"
                     disabled={submittingCmt}
-                    className="px-6 py-3 rounded-full bg-[#0047AB] hover:bg-[#0047AB]/90 text-white font-bold text-xs tracking-wider uppercase transition-all shadow-md shadow-blue-500/10 cursor-pointer disabled:opacity-50"
+                    className="px-6 py-3 rounded-full bg-[#0047AB] hover:bg-blue-700 text-white font-bold text-xs tracking-wider uppercase transition-all shadow-md shadow-blue-900/10 cursor-pointer disabled:opacity-50"
                   >
                     {submittingCmt ? 'Submitting...' : 'Post Comment'}
                   </button>
@@ -611,10 +696,12 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 {/* Comments List */}
                 {loadingComments ? (
                   <div className="flex items-center justify-center py-8">
-                    <div className="w-6 h-6 rounded-full border-2 border-[#0047AB]/20 border-t-2 border-t-[#0047AB] animate-spin"></div>
+                    <div className="w-6 h-6 rounded-full border-2 border-[#0047AB]/20 border-t-2 border-t-[#0047AB] animate-spin" />
                   </div>
                 ) : comments.length === 0 ? (
-                  <p className="text-sm text-gray-500 italic">No comments yet. Be the first to share your thoughts!</p>
+                  <div className="text-center py-8 bg-slate-50 rounded-2xl border border-slate-200">
+                    <p className="text-sm text-slate-500 italic">No comments yet. Be the first engineer to share your perspectives!</p>
+                  </div>
                 ) : (
                   <div className="space-y-6">
                     {(() => {
@@ -637,29 +724,30 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
                             return (
                               <div key={cmt.id} className="space-y-4">
-                                {/* Top Level Comment Card */}
-                                <div className="bg-white border border-gray-100 p-6 rounded-2xl flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
+                                <div className="bg-white border border-slate-200 p-6 rounded-2xl flex flex-col gap-3 shadow-sm hover:shadow-md transition-shadow">
                                   <div className="flex items-center justify-between">
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-sm font-bold text-gray-900">{cmt.author_name}</span>
-                                      <span className="text-[10px] text-gray-400 font-mono">
+                                    <div className="flex items-center gap-2.5">
+                                      <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center border border-slate-200">
+                                        {cmt.author_name[0]?.toUpperCase()}
+                                      </div>
+                                      <span className="text-sm font-bold text-slate-900">{cmt.author_name}</span>
+                                      <span className="text-[11px] text-slate-400 font-mono">
                                         {new Date(cmt.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                       </span>
                                     </div>
                                   </div>
-                                  <p className="text-sm text-gray-700 leading-relaxed font-sans">{cmt.content}</p>
+                                  <p className="text-sm text-slate-700 leading-relaxed">{cmt.content}</p>
 
-                                  {/* Actions Footer */}
-                                  <div className="flex items-center gap-3 pt-2 border-t border-gray-50 mt-1">
+                                  <div className="flex items-center gap-3 pt-3 border-t border-slate-100 mt-1">
                                     <button
                                       onClick={() => handleLikeComment(cmt.id)}
-                                      className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border transition-all cursor-pointer focus:outline-none
+                                      className={`flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border transition-all cursor-pointer focus:outline-none
                                         ${likedComments.includes(cmt.id)
                                           ? 'bg-blue-50 border-blue-200 text-[#0047AB]'
-                                          : 'bg-slate-50 border-slate-100 text-slate-400 hover:text-slate-700 hover:bg-slate-100'}`}
+                                          : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-100'}`}
                                     >
                                       <ThumbsUp className="w-3.5 h-3.5" />
-                                      <span>{(cmt.likes || 0).toLocaleString()} Likes</span>
+                                      <span>{(cmt.likes || 0).toLocaleString()}</span>
                                     </button>
 
                                     <button
@@ -668,7 +756,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                                         setReplyToAuthorName(cmt.author_name);
                                         document.getElementById('comment-form')?.scrollIntoView({ behavior: 'smooth' });
                                       }}
-                                      className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border border-slate-100 bg-slate-50 text-slate-400 hover:text-slate-755 hover:bg-slate-100 transition-all cursor-pointer focus:outline-none"
+                                      className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-all cursor-pointer focus:outline-none"
                                     >
                                       <Reply className="w-3.5 h-3.5" />
                                       <span>Reply</span>
@@ -677,7 +765,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                                     {replies.length > 0 && (
                                       <button
                                         onClick={() => toggleReplies(cmt.id)}
-                                        className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border border-slate-100 bg-slate-50 text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-all cursor-pointer focus:outline-none ml-auto"
+                                        className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer focus:outline-none ml-auto"
                                       >
                                         <span>{isExpanded ? 'Hide Replies' : `Show Replies (${replies.length})`}</span>
                                       </button>
@@ -687,32 +775,29 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
                                 {/* Nested Replies */}
                                 {isExpanded && replies.map((reply: any) => (
-                                  <div key={reply.id} className="ml-8 border-l-2 border-slate-100 pl-6 space-y-3 relative animate-fade-in">
-                                    <div className="absolute -left-[25px] top-6 w-5 h-px bg-slate-200"></div>
-                                    <div className="bg-slate-50/50 border border-slate-100 p-5 rounded-2xl flex flex-col gap-2 shadow-sm">
+                                  <div key={reply.id} className="ml-6 sm:ml-8 border-l-2 border-slate-200 pl-4 sm:pl-6 space-y-3 relative">
+                                    <div className="bg-slate-50 border border-slate-200 p-5 rounded-2xl flex flex-col gap-2 shadow-sm">
                                       <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
-                                          <span className="text-sm font-bold text-gray-900 flex items-center gap-1.5">
-                                            <CornerDownRight className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                                            {reply.author_name}
-                                          </span>
-                                          <span className="text-[10px] text-gray-400 font-mono">
+                                          <CornerDownRight className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                                          <span className="text-sm font-bold text-slate-900">{reply.author_name}</span>
+                                          <span className="text-[10px] text-slate-400 font-mono">
                                             {new Date(reply.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                           </span>
                                         </div>
                                       </div>
-                                      <p className="text-sm text-gray-700 leading-relaxed font-sans">{reply.content}</p>
+                                      <p className="text-sm text-slate-700 leading-relaxed">{reply.content}</p>
 
-                                      <div className="flex items-center justify-between pt-2 border-t border-gray-100 mt-1">
+                                      <div className="flex items-center justify-between pt-2 border-t border-slate-200 mt-1">
                                         <button
                                           onClick={() => handleLikeComment(reply.id)}
                                           className={`flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl border transition-all cursor-pointer focus:outline-none
                                             ${likedComments.includes(reply.id)
                                               ? 'bg-blue-50 border-blue-200 text-[#0047AB]'
-                                              : 'bg-slate-50 border-slate-100 text-slate-400 hover:text-slate-700 hover:bg-slate-100'}`}
+                                              : 'bg-white border-slate-200 text-slate-500 hover:text-slate-800'}`}
                                         >
                                           <ThumbsUp className="w-3.5 h-3.5" />
-                                          <span>{(reply.likes || 0).toLocaleString()} Likes</span>
+                                          <span>{(reply.likes || 0).toLocaleString()}</span>
                                         </button>
                                       </div>
                                     </div>
@@ -723,10 +808,10 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                           })}
 
                           {topLevelComments.length > visibleCommentsCount && (
-                            <div className="flex justify-center pt-6 border-t border-slate-50">
+                            <div className="flex justify-center pt-4">
                               <button
                                 onClick={() => setVisibleCommentsCount(prev => prev + 5)}
-                                className="px-6 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-800 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer focus:outline-none shadow-sm"
+                                className="px-6 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-sm"
                               >
                                 Load More Comments
                               </button>
@@ -740,20 +825,17 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               </div>
             </div>
 
-            {/* Sidebar */}
-            <div className="lg:col-span-4">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="sticky top-24 space-y-8"
-              >
-
+            {/* Right Sidebar */}
+            <div className="lg:col-span-4 space-y-8">
+              <div className="sticky top-24 space-y-8">
                 {/* Table of Contents */}
                 {headings.length > 0 && (
-                  <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 shadow-sm space-y-4">
-                    <h3 className="font-bold text-gray-900">Table of Contents</h3>
-                    <ul className="space-y-2.5">
+                  <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+                      <BookOpen className="w-4 h-4 text-[#0047AB]" />
+                      Table of Contents
+                    </h3>
+                    <ul className="space-y-2">
                       {headings.map((heading) => (
                         <li key={heading.id}>
                           <a
@@ -762,7 +844,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                               e.preventDefault();
                               document.getElementById(heading.id)?.scrollIntoView({ behavior: 'smooth' });
                             }}
-                            className="text-sm text-gray-600 hover:text-[#0047AB] transition-colors leading-relaxed block border-l-2 border-transparent hover:border-blue-500 pl-3 -ml-0.5 font-medium"
+                            className="text-xs text-slate-600 hover:text-[#0047AB] transition-colors leading-relaxed block border-l-2 border-transparent hover:border-blue-500 pl-3 -ml-0.5 font-medium"
                           >
                             {heading.text}
                           </a>
@@ -772,213 +854,221 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                   </div>
                 )}
 
-                {/* Custom Native Sidebar Banner Ad */}
-                <div className="bg-gradient-to-br from-[#0047AB] to-[#002D62] text-white p-6 rounded-3xl shadow-lg relative overflow-hidden flex flex-col gap-4">
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl -mr-6 -mt-6"></div>
-                  <div className="space-y-1">
-                    <span className="text-[8px] font-bold tracking-widest bg-white/20 px-2 py-0.5 rounded uppercase">Sponsored Promotion</span>
-                    <h4 className="text-base font-extrabold leading-tight">Need a High-Converting Web Solution?</h4>
+                {/* Engineering Discovery CTA Box */}
+                <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-7 rounded-3xl border border-blue-900/50 shadow-xl relative overflow-hidden flex flex-col gap-4">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 rounded-full blur-2xl pointer-events-none" />
+                  <div className="space-y-1.5">
+                    <span className="text-[9px] font-bold tracking-widest bg-blue-500/20 text-blue-300 border border-blue-500/30 px-2.5 py-0.5 rounded-full uppercase">
+                      Enterprise Engineering
+                    </span>
+                    <h4 className="text-lg font-extrabold text-white leading-snug">
+                      Building Mission-Critical Systems in East Africa?
+                    </h4>
                   </div>
-                  <p className="text-xs text-blue-100 leading-relaxed">
-                    Get custom e-commerce stores, automated billing systems, and Lipa na M-Pesa integrations built by BitWorks engineers.
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    From high-throughput Daraja M-Pesa webhooks to multi-tenant cloud platforms, our senior engineers deliver resilient, scalable code on time.
                   </p>
-                  <Link
-                    href="/#contact"
-                    className="mt-2 w-full py-2.5 bg-white text-[#0047AB] rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-blue-50 transition-all text-center"
+                  <button
+                    type="button"
+                    onClick={() => openHireModal('Production Architecture Consultation')}
+                    className="mt-2 w-full py-3 bg-[#0047AB] hover:bg-blue-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-all text-center shadow-lg shadow-blue-900/40 cursor-pointer"
                   >
-                    Get Free Consultation
+                    Schedule Discovery Call
+                  </button>
+                  <Link
+                    href="/services"
+                    className="text-center text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+                  >
+                    Explore BitWorks Engineering Services →
                   </Link>
                 </div>
 
-                {/* Tags */}
-                <div className="bg-gray-50 rounded-2xl p-6 border border-gray-100 shadow-sm">
-                  <h3 className="font-bold text-gray-900 mb-4">Tags</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {postTagsList.map((tag: string, index: number) => (
-                      <Link
-                        key={index}
-                        href={`/blog/tag/${encodeURIComponent(tag.toLowerCase())}`}
-                        className="px-3 py-1.5 bg-white text-gray-600 border border-gray-200 rounded-full text-sm hover:border-[#0047AB] hover:text-[#0047AB] transition-colors cursor-pointer"
+                {/* About Author Card */}
+                <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                  <h3 className="font-bold text-slate-900 text-xs uppercase tracking-wider text-slate-400 mb-5">
+                    About the Author
+                  </h3>
+                  <div className="flex flex-col items-center text-center">
+                    {isImageAvatar ? (
+                      <Image
+                        src={authorAvatar}
+                        alt={post.author?.name || 'Author'}
+                        width={72}
+                        height={72}
+                        className="w-18 h-18 rounded-full object-cover border-2 border-blue-500/30 mb-3 shadow-md"
+                        unoptimized
+                      />
+                    ) : (
+                      <div className="w-18 h-18 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white text-xl font-bold shadow-md mb-3">
+                        {(post.author?.name || post.author_name || 'BW')[0].toUpperCase()}
+                      </div>
+                    )}
+                    <h4 className="font-bold text-slate-900 text-base">{post.author?.name || post.author_name || 'Hezron Okoko'}</h4>
+                    <p className="text-xs font-medium text-[#0047AB] mb-3">{post.author?.role || 'Principal Systems Architect'}</p>
+                    <p className="text-slate-600 text-xs leading-relaxed mb-5">
+                      {post.author?.bio || 'Lead Systems Architect & Principal Consultant at BitWorks, specializing in distributed systems, fintech payment rails, and enterprise cloud architecture.'}
+                    </p>
+                    <div className="flex items-center space-x-3">
+                      <a
+                        href={post.author?.social?.twitter || 'https://x.com/hezronokoko'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-black hover:bg-slate-200 transition-colors"
+                        title="Author on Twitter"
+                        aria-label="Author Twitter profile"
                       >
-                        {tag}
-                      </Link>
-                    ))}
+                        <Twitter className="w-4 h-4" />
+                      </a>
+                      <a
+                        href={post.author?.social?.linkedin || 'https://linkedin.com/in/hezronokoko'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-blue-700 hover:bg-slate-200 transition-colors"
+                        title="Author on LinkedIn"
+                        aria-label="Author LinkedIn profile"
+                      >
+                        <Linkedin className="w-4 h-4" />
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                {/* Author Info */}
-                <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200 shadow-sm">
-                  <h3 className="font-bold text-gray-900 mb-6 text-center">About the Author</h3>
-                  <div className="flex flex-col items-center text-center">
-                    <div className="w-20 h-20 bg-gradient-to-br from-[#0047AB] to-[#00C896] rounded-full flex items-center justify-center text-white text-2xl font-bold shadow-lg mb-4 ring-4 ring-white">
-                      {post.author?.avatar || (post.author_name || 'Admin')[0].toUpperCase()}
-                    </div>
-                    <h4 className="font-bold text-gray-900 text-lg">{post.author?.name || post.author_name || 'Admin'}</h4>
-                    <p className="text-gray-600 text-sm mt-3 mb-6 leading-relaxed">
-                      {post.author?.bio || 'Experienced software developer, author, and technical writer sharing insights on modern tech systems.'}
-                    </p>
-                    <div className="flex space-x-4">
-                      <a
-                        href={post.author?.social?.twitter || '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-black transition-colors"
-                      >
-                        <Twitter className="w-5 h-5" />
-                      </a>
-                      <a
-                        href={post.author?.social?.linkedin || '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-blue-600 transition-colors"
-                      >
-                        <Linkedin className="w-5 h-5" />
-                      </a>
+                {/* Article Tags & Internal Hire Links */}
+                {postTagsList.length > 0 && (
+                  <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+                      <Tag className="w-4 h-4 text-[#0047AB]" />
+                      Related Technologies & Skills
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {postTagsList.map((tag: string, index: number) => {
+                        const hireHref = getTechHireHref(tag);
+                        return (
+                          <Link
+                            key={index}
+                            href={hireHref}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white text-slate-700 border border-slate-200 rounded-lg text-xs font-medium hover:border-[#0047AB] hover:text-[#0047AB] hover:bg-blue-50/50 transition-all shadow-2xs"
+                          >
+                            <span>{tag}</span>
+                            <ArrowRight className="w-3 h-3 text-slate-400" />
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
-                </div>
-              </motion.div>
+                )}
+              </div>
             </div>
           </div>
         </div>
       </article>
-      {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-[#0047AB] to-blue-900 text-white relative overflow-hidden">
-        {/* Abstract background shapes */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-          <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[150%] bg-gradient-to-br from-[#00C896]/20 to-transparent -rotate-12 blur-3xl"></div>
-          <div className="absolute top-[20%] -right-[10%] w-[40%] h-[100%] bg-gradient-to-bl from-[#FF6B6B]/20 to-transparent rotate-12 blur-3xl"></div>
-        </div>
 
+      {/* Consultative Bottom CTA Section */}
+      <section className="py-20 bg-gradient-to-br from-[#0047AB] to-blue-950 text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: `radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)`, backgroundSize: '24px 24px' }} />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
+            className="space-y-6"
           >
-            <h2 className="text-3xl md:text-5xl font-extrabold mb-6">
-              Ready to Transform Your Business?
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-white border border-white/20 backdrop-blur-sm">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#00C896]" />
+              Direct Engineering Consultation
+            </span>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+              Ready to Architect Your Next Production System?
             </h2>
-            <p className="text-xl text-white/80 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-              Let's discuss how we can help you implement the strategies discussed in this article to scale your operations.
+            <p className="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto leading-relaxed">
+              Schedule a 30-minute discovery call directly with a senior BitWorks engineer to assess your stack, validate architecture, or scale your development team.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/contact"
-                className="bg-[#FFD700] text-gray-900 px-8 py-4 rounded-full font-bold text-lg hover:bg-white transition-colors flex items-center justify-center space-x-2 shadow-xl hover:shadow-[#FFD700]/20"
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <button
+                type="button"
+                onClick={() => openHireModal('Bottom Article Consultation Request')}
+                className="bg-white text-[#0047AB] px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-blue-50 transition-all flex items-center justify-center space-x-2 shadow-xl cursor-pointer"
               >
-                <span>Get Free Consultation</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
+                <span>Book Technical Discovery Call</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
               <Link
-                href="/services"
-                className="border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-colors backdrop-blur-sm"
+                href="/portfolio"
+                className="border border-white/30 text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-white/10 transition-colors backdrop-blur-sm flex items-center justify-center"
               >
-                View Our Services
+                Explore Production Case Studies
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
-      {/* Related Posts */}
-      {relatedPosts.length > 0 && (
-        <section className="py-24 bg-gray-50 border-t border-gray-100">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Related Articles</h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-[#0047AB] to-[#00C896] mx-auto rounded-full"></div>
-            </motion.div>
 
-            <motion.div
-              variants={staggerContainer}
-              initial="initial"
-              whileInView={isHydrated ? "animate" : "initial"}
-              viewport={{ once: true }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-            >
+      {/* Related Engineering Insights */}
+      {relatedPosts.length > 0 && (
+        <section className="py-20 bg-slate-50 border-t border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0047AB]">Continue Reading</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Related Engineering Articles</h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {relatedPosts.map((relatedPost) => (
-                <motion.article
+                <article
                   key={relatedPost.id}
-                  variants={fadeInUp}
-                  className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group flex flex-col h-full border border-gray-100"
+                  className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col group"
                 >
                   <Link href={`/blog/${relatedPost.slug}`} className="flex flex-col h-full">
-                    <div className="relative h-56 overflow-hidden">
-                      {/* Using the static placeholder image like main blog page */}
+                    <div className="relative h-48 bg-slate-100 overflow-hidden">
                       <Image
-                        src={relatedPost.image || 'https://placehold.co/400x250.png'}
+                        src={relatedPost.image || 'https://placehold.co/600x350.png'}
                         alt={relatedPost.title}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-
-                      {/* Decorative Shapes based on accent colors */}
-                      <div
-                        className="absolute top-0 right-0 w-32 h-32 opacity-80"
-                        style={{
-                          background: `radial-gradient(circle at top right, ${relatedPost.accentColors?.top || '#0047AB'}, transparent 70%)`
-                        }}
-                      />
-                      <div
-                        className="absolute bottom-0 left-0 w-40 h-40 opacity-80"
-                        style={{
-                          background: `radial-gradient(circle at bottom left, ${relatedPost.accentColors?.bottom || '#00C896'}, transparent 70%)`
-                        }}
-                      />
-
-                      <div className="absolute top-4 left-4">
-                        <span className="px-4 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-xs font-bold text-gray-900 uppercase tracking-wider shadow-sm">
+                      <div className="absolute top-3 left-3">
+                        <span className="px-3 py-1 bg-white/90 backdrop-blur-sm rounded-md text-[11px] font-bold text-slate-900 uppercase tracking-wide">
                           {relatedPost.category}
                         </span>
                       </div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
 
-                    <div className="p-8 flex flex-col flex-grow">
-                      <div className="flex items-center space-x-4 text-xs font-medium text-gray-500 mb-4 uppercase tracking-wide">
-                        <span className="flex items-center">
-                          <Calendar className="w-4 h-4 mr-1.5 text-[#0047AB]" />
-                          {relatedPost.date}
-                        </span>
+                    <div className="p-6 flex flex-col flex-grow">
+                      <div className="flex items-center gap-3 text-xs text-slate-500 mb-3">
+                        <span>{relatedPost.date}</span>
                         <span>•</span>
-                        <span className="flex items-center">
-                          <Clock className="w-4 h-4 mr-1.5 text-[#00C896]" />
-                          {relatedPost.readTime || relatedPost.read_time || '5 min read'}
-                        </span>
+                        <span>{relatedPost.readTime || relatedPost.read_time || '5 min read'}</span>
                       </div>
 
-                      <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#0047AB] transition-colors line-clamp-2">
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#0047AB] transition-colors line-clamp-2 mb-2">
                         {relatedPost.title}
                       </h3>
 
-                      <p className="text-gray-600 mb-6 leading-relaxed line-clamp-3 text-sm flex-grow">
+                      <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 mb-4 leading-relaxed">
                         {relatedPost.excerpt}
                       </p>
 
-                      <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
-                        <div className="font-bold text-[#0047AB] flex items-center group-hover:text-[#FF6B6B] transition-colors">
-                          Read Case Study
-                          <ArrowRight className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" />
-                        </div>
+                      <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0047AB]">
+                        <span>Read Technical Article</span>
+                        <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
                   </Link>
-                </motion.article>
+                </article>
               ))}
-            </motion.div>
+            </div>
           </div>
         </section>
       )}
 
-
+      {/* Interactive HireModal for consultative engagement */}
+      <HireModal
+        isOpen={isHireModalOpen}
+        onClose={() => setIsHireModalOpen(false)}
+        context={modalContext}
+      />
     </>
   );
 }

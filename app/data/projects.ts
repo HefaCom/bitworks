@@ -90,7 +90,7 @@ export const projects: Project[] = [
         category: 'FinTech',
         description: 'Comprehensive mobile banking and management solution for SACCOs',
         longDescription: 'A modern, full-featured mobile application designed to digitize operations for Startup SACCOs. The platform streamlines member onboarding, loan management, savings tracking, and administrative workflows, replacing manual paper-based processes with a secure, automated digital system.',
-        images: ['/images/penta-o-sacco-mobile.webp'],
+        images: ['/images/penta-o sacco mobile app.svg'],
         technologies: ['React Native', 'Expo SDK 54', 'Firebase', 'NativeWind (Tailwind CSS)', 'TypeScript', 'Zustand'],
         features: [
             'Role-Based Access Control (Super Admin, Admin, Member, Staff)',

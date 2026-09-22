@@ -22,6 +22,7 @@ import {
 import Link from 'next/link';
 import { projects, Project } from '../data/projects';
 import HireModal, { HireModalContext } from '../components/programmatic/HireModal';
+import { getTechHireHref } from '../utils/techHireLinks';
 
 // Group categories logically into primary sectors
 const SECTOR_GROUPS: Record<string, string[]> = {
@@ -33,8 +34,14 @@ const SECTOR_GROUPS: Record<string, string[]> = {
   'Enterprise & Cloud': ['Education', 'Hospitality', 'Media', 'Nonprofit', 'Government', 'Energy'],
 };
 
-export default function PortfolioClient() {
+interface PortfolioClientProps {
+  initialProjects?: Project[];
+}
+
+export default function PortfolioClient({ initialProjects }: PortfolioClientProps = {}) {
   const isHydrated = useHydration();
+  const activeProjects = initialProjects && initialProjects.length > 0 ? initialProjects : projects;
+
   const [selectedGroup, setSelectedGroup] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [modalOpen, setModalOpen] = useState(false);
@@ -56,18 +63,18 @@ export default function PortfolioClient() {
   // Compute category counts
   const categoryTabs = useMemo(() => {
     const tabs = [
-      { name: 'All', count: projects.length },
+      { name: 'All', count: activeProjects.length },
       ...Object.entries(SECTOR_GROUPS).map(([groupName, categories]) => {
-        const count = projects.filter((p) => categories.includes(p.category)).length;
+        const count = activeProjects.filter((p) => categories.includes(p.category)).length;
         return { name: groupName, count };
       }),
     ];
     return tabs.filter((t) => t.count > 0);
-  }, []);
+  }, [activeProjects]);
 
   // Filter projects by group and search query
   const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
+    return activeProjects.filter((project) => {
       // Group match
       let matchesGroup = true;
       if (selectedGroup !== 'All') {
@@ -327,9 +334,9 @@ export default function PortfolioClient() {
                         layout="position"
                         className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
                       >
-                        <Link href={`/portfolio/${project.id}`} className="flex flex-col flex-1">
+                        <div className="flex flex-col flex-1">
                           {/* Card Media Header */}
-                          <div className="relative h-56 w-full bg-slate-900 overflow-hidden">
+                          <Link href={`/portfolio/${project.id}`} className="block relative h-56 w-full bg-slate-900 overflow-hidden">
                             <Image
                               src={displayImage}
                               alt={project.title}
@@ -351,14 +358,16 @@ export default function PortfolioClient() {
                                 {project.client}
                               </div>
                             )}
-                          </div>
+                          </Link>
 
                           {/* Card Content */}
                           <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                             <div>
-                              <h3 className="text-base font-black uppercase text-[#061838] tracking-tight group-hover:text-blue-600 transition-colors line-clamp-2">
-                                {project.title}
-                              </h3>
+                              <Link href={`/portfolio/${project.id}`} className="block">
+                                <h3 className="text-base font-black uppercase text-[#061838] tracking-tight group-hover:text-blue-600 transition-colors line-clamp-2">
+                                  {project.title}
+                                </h3>
+                              </Link>
                               <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed mt-2 font-normal">
                                 {project.description}
                               </p>
@@ -382,16 +391,21 @@ export default function PortfolioClient() {
                               </div>
                             )}
 
-                            {/* Tech Stack Pills */}
+                            {/* Tech Stack Pills with hire- links */}
                             <div className="flex flex-wrap gap-1.5 pt-2">
-                              {project.technologies.slice(0, 4).map((tech, tIdx) => (
-                                <span
-                                  key={tIdx}
-                                  className="px-2 py-0.5 bg-[#f0f5ff] text-slate-700 rounded text-[10px] font-bold border border-blue-100"
-                                >
-                                  {tech}
-                                </span>
-                              ))}
+                              {project.technologies.slice(0, 4).map((tech, tIdx) => {
+                                const hireHref = getTechHireHref(tech);
+                                return (
+                                  <Link
+                                    key={tIdx}
+                                    href={hireHref}
+                                    title={`Hire ${tech} Developers - BitWorks`}
+                                    className="px-2 py-0.5 bg-[#f0f5ff] hover:bg-blue-100 text-slate-700 hover:text-[#0047AB] rounded text-[10px] font-bold border border-blue-100 hover:border-blue-300 transition-colors"
+                                  >
+                                    {tech}
+                                  </Link>
+                                );
+                              })}
                               {project.technologies.length > 4 && (
                                 <span className="px-1.5 py-0.5 bg-slate-100 text-slate-500 rounded text-[10px] font-bold">
                                   +{project.technologies.length - 4}
@@ -399,7 +413,7 @@ export default function PortfolioClient() {
                               )}
                             </div>
                           </div>
-                        </Link>
+                        </div>
 
                         {/* Card Bottom Link */}
                         <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between">

@@ -11,15 +11,23 @@ import {
   CreditCard,
   Cpu,
   ArrowRight,
+  ArrowLeft,
   Sparkles,
-  ChevronLeft,
+  ChevronRight,
   Info,
   Layers,
   HelpCircle,
   Package,
   ShieldCheck,
   Zap,
-  Lock
+  Lock,
+  Download,
+  Terminal,
+  FileCode,
+  Check,
+  Star,
+  ExternalLink,
+  MessageSquare
 } from 'lucide-react';
 import { initializePayment } from '../../actions/paystack';
 import Link from 'next/link';
@@ -67,11 +75,19 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
   
   if (!product) {
     return (
-      <div className="text-center py-20 space-y-4 max-w-md mx-auto">
-        <h2 className="text-2xl font-bold text-gray-900">Product Node Not Found</h2>
-        <p className="text-gray-500">The product you are looking for does not exist or has been archived.</p>
-        <Link href={backUrl} className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-500 font-bold text-sm">
-          <ChevronLeft className="w-4 h-4" /> Back to Shop
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-24 space-y-4 max-w-md mx-auto">
+        <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500">
+          <ShoppingBag className="w-7 h-7 text-[#0047AB]" />
+        </div>
+        <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Product Not Found</h2>
+        <p className="text-xs text-slate-500 leading-relaxed font-normal">
+          The requested product does not exist or has been archived from public catalog.
+        </p>
+        <Link 
+          href={backUrl} 
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0047AB] hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" /> Back to Catalog
         </Link>
       </div>
     );
@@ -79,7 +95,9 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
 
   // Parse images list and fallback to standard placeholders
   const imagesList = parseProductImages(product.images || product.image_url);
-  const defaultImages = imagesList.length > 0 ? imagesList : ['https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80'];
+  const defaultImages = imagesList.length > 0 
+    ? imagesList 
+    : ['https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80'];
   
   const [activeImage, setActiveImage] = useState(defaultImages[0]);
   const [email, setEmail] = useState('');
@@ -87,10 +105,10 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
   const [error, setError] = useState('');
   
   // Details tabs
-  const [activeTab, setActiveTab] = useState<'overview' | 'deliverables' | 'delivery'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'deliverables' | 'architecture' | 'faq'>('overview');
   
   // FAQ accordion open status
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   
   // Related products
   const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
@@ -132,7 +150,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
       window.location.href = res.authorizationUrl!;
     } catch (err: any) {
       console.error(err);
-      setError(err.message || 'Decryption channel error: Paystack handshake failed.');
+      setError(err.message || 'Payment initialization failed. Please try again.');
       setCheckoutLoading(false);
     }
   };
@@ -149,99 +167,269 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
   const getFormat = (url: string) => {
     if (!url) return 'Source Repository';
     const ext = url.split('.').pop()?.toLowerCase();
-    if (ext === 'zip') return 'Compressed ZIP File';
-    if (ext === 'pdf') return 'PDF Document E-Book';
-    if (ext === 'json') return 'JSON Database Dump';
+    if (ext === 'zip') return 'Complete Source Archive (ZIP)';
+    if (ext === 'pdf') return 'PDF Engineering Blueprint';
+    if (ext === 'json') return 'JSON Schema & Data Export';
     return 'Digital Asset Package';
   };
 
   const faqs = [
     {
-      q: 'How do I receive my purchase?',
-      a: 'Immediately after checkout completes on Paystack, an automated delivery protocol triggers. You will receive an invoice and direct download links to the delivery payload (ZIP, PDF, or repo link) in the email address you specified at checkout.'
+      q: 'How does automated digital fulfillment work?',
+      a: 'Immediately upon Paystack payment authorization (via M-Pesa STK push or Card), our Cloudflare backend verifies transaction signatures and dispatches signed tokenized download URLs directly to your delivery email.'
     },
     {
-      q: 'Can I get invoices for corporate billing?',
-      a: 'Yes. An automated PDF invoice detailing the transaction price, timestamp, and product reference is attached to the delivery confirmation email dispatched to your inbox.'
+      q: 'What license is included with this purchase?',
+      a: 'Every purchase grants an unencumbered commercial license. You may use this source code and these templates across unlimited personal, client, or startup production systems.'
     },
     {
-      q: 'Do you offer installation or customization support?',
-      a: 'Absolutely. All kits are documented, but you can reach out directly via our contact page or at info@bitworkske.com to hire our leads for custom setups, billing overrides, and consulting.'
+      q: 'Are future framework updates included?',
+      a: 'Yes. Whenever we update our boilerplates for newer versions of Next.js, React Native, or Safaricom Daraja API changes, you will receive lifetime notification and download access at no extra cost.'
+    },
+    {
+      q: 'Do you provide direct engineering assistance?',
+      a: 'Yes. BitWorks offers a 7-day implementation warranty. If you encounter environment setup issues, reach out directly to our Nairobi development team for guidance.'
     }
   ];
 
   return (
-    <div className="bg-slate-50 font-sans text-gray-900 pb-24">
-      {/* Immersive Mesh Hero Header */}
-      <section className="relative pt-16 pb-16 overflow-hidden bg-white border-b border-slate-100">
-        {/* Dynamic Abstract Shapes & mesh gradients */}
-        <div className="absolute top-0 right-1/4 w-[350px] h-[350px] bg-gradient-to-br from-blue-500/10 to-teal-500/5 rounded-full blur-3xl pointer-events-none z-0"></div>
-        <div className="absolute -bottom-10 left-1/3 w-[250px] h-[250px] bg-indigo-500/5 rounded-full blur-3xl pointer-events-none z-0"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_-10%,rgba(99,102,241,0.08),rgba(255,255,255,0))]"></div>
-        <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03] bg-center"></div>
-
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          {/* Back button */}
-          <Link href={backUrl} className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-blue-600 font-black uppercase tracking-widest transition-colors mb-8 group cursor-pointer">
-            <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            Back to Resource Hub
-          </Link>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-4 max-w-4xl"
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#E5A83B] selection:text-white">
+      
+      {/* ═══════════════════════════════════════
+         1. HERO SECTION (Consistent with BitWorks Portfolio & Blog)
+         ═══════════════════════════════════════ */}
+      <section className="relative pt-8 pb-14 sm:pb-20 bg-white border-b border-slate-100 overflow-hidden">
+        {/* Subtle architectural background wave */}
+        <div className="absolute inset-0 pointer-events-none opacity-40">
+          <svg
+            className="w-full h-full text-slate-200"
+            viewBox="0 0 1000 600"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[9px] font-black uppercase tracking-widest text-blue-600 border border-blue-100 shadow-sm">
-              <Icon className="w-3 h-3 text-blue-500" />
-              {product.category || 'Digital Asset'}
-            </span>
-            
-            <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 leading-[1.12]">
-              {product.name}
-            </h1>
-            
-            {product.short_description && (
-              <p className="text-base sm:text-lg text-slate-500 font-light leading-relaxed max-w-3xl">
-                {product.short_description}
-              </p>
-            )}
-          </motion.div>
+            <path
+              d="M-50 200 C 150 100, 350 300, 600 180 S 900 120, 1100 220"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeDasharray="4 4"
+            />
+            <path
+              d="M-50 260 C 200 150, 450 360, 750 220 S 1000 180, 1150 280"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+          </svg>
         </div>
-      </section>
 
-      {/* Main Content Grid */}
-      <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          {/* Left Column (8 Columns) - Product Details & Gallery */}
-          <div className="lg:col-span-8 space-y-12">
+          {/* Breadcrumb Navigation */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <nav className="flex items-center space-x-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <Link href="/" className="hover:text-[#0047AB] transition-colors">
+                Home
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              <Link href={backUrl} className="hover:text-[#0047AB] transition-colors">
+                Shop
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+              <span className="text-[#0047AB] font-bold truncate max-w-[200px] sm:max-w-md">
+                {product.name}
+              </span>
+            </nav>
+
+            <Link
+              href={backUrl}
+              className="inline-flex items-center text-xs font-bold text-slate-600 hover:text-[#0047AB] transition-colors group"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 mr-1.5 group-hover:-translate-x-1 transition-transform" />
+              Back to All Products
+            </Link>
+          </div>
+
+          {/* Main Hero Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
-            {/* Gallery Showcase */}
-            <div className="space-y-6">
-              <div className="aspect-video w-full rounded-[2.5rem] overflow-hidden border border-slate-100 bg-white relative shadow-[0_20px_50px_rgba(8,112,184,0.04)] hover:shadow-[0_20px_50px_rgba(8,112,184,0.08)] transition-all duration-700 group">
-                <img 
-                  src={activeImage} 
-                  alt={`${product.name} Main View`} 
-                  className="w-full h-full object-cover group-hover:scale-[1.005] transition-transform duration-700" 
-                />
-                <div className="absolute top-5 left-5 bg-slate-950/85 backdrop-blur-md text-[9px] font-black text-white px-3 py-1.5 rounded-full uppercase tracking-widest shadow-md">
-                  Full Showcase View
+            {/* Left Column (7 cols): Title & Description */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-[#0047AB] uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-[#E5A83B] animate-pulse" />
+                <span>Verified Asset • {product.category || 'Digital Product'}</span>
+              </div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="text-3xl sm:text-4xl lg:text-[44px] font-black text-[#0B1B3D] tracking-tight leading-[1.1] uppercase"
+              >
+                {product.name}
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal"
+              >
+                {product.short_description || product.description}
+              </motion.p>
+
+              {/* Primary Action Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#checkout-section"
+                  className="inline-flex items-center space-x-2 bg-[#E5A83B] hover:bg-[#D4972A] text-white font-bold px-7 py-3.5 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 text-sm uppercase tracking-wider"
+                >
+                  <span>BUY NOW • KSH {Number(product.price).toLocaleString()}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
+                <a
+                  href="#specifications-tabs"
+                  className="inline-flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3.5 rounded-lg transition-colors text-sm uppercase tracking-wider"
+                >
+                  <span>VIEW SPECIFICATIONS</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right Column (5 cols): 2x2 Dark Navy Proof Cards with Concentric Textures */}
+            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="relative bg-[#091836] border border-[#162D58] rounded-xl p-5 sm:p-6 text-white overflow-hidden shadow-md flex flex-col justify-between min-h-[140px]">
+                {/* Concentric Wave Texture */}
+                <svg
+                  className="absolute -top-6 -right-6 w-36 h-36 opacity-25 text-blue-400 pointer-events-none"
+                  fill="none"
+                  viewBox="0 0 100 100"
+                >
+                  <circle cx="100" cy="0" r="30" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
+                  <circle cx="100" cy="0" r="52" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="100" cy="0" r="75" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
+                </svg>
+
+                <div className="text-3xl sm:text-4xl font-black text-[#E5A83B] mb-2 tracking-tight">
+                  100%
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+                    Full Codebase
+                  </div>
+                  <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+                    Uncompressed production source code included.
+                  </p>
                 </div>
               </div>
 
-              {/* Thumbnail Selector (up to 6 images) */}
+              <div className="relative bg-[#091836] border border-[#162D58] rounded-xl p-5 sm:p-6 text-white overflow-hidden shadow-md flex flex-col justify-between min-h-[140px]">
+                <svg
+                  className="absolute -top-6 -right-6 w-36 h-36 opacity-25 text-blue-400 pointer-events-none"
+                  fill="none"
+                  viewBox="0 0 100 100"
+                >
+                  <circle cx="100" cy="0" r="30" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
+                  <circle cx="100" cy="0" r="52" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="100" cy="0" r="75" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
+                </svg>
+
+                <div className="text-3xl sm:text-4xl font-black text-[#E5A83B] mb-2 tracking-tight">
+                  &lt; 5s
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+                    Instant Delivery
+                  </div>
+                  <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+                    Automated token link dispatched to your inbox.
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative bg-[#091836] border border-[#162D58] rounded-xl p-5 sm:p-6 text-white overflow-hidden shadow-md flex flex-col justify-between min-h-[140px]">
+                <svg
+                  className="absolute -top-6 -right-6 w-36 h-36 opacity-25 text-blue-400 pointer-events-none"
+                  fill="none"
+                  viewBox="0 0 100 100"
+                >
+                  <circle cx="100" cy="0" r="30" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
+                  <circle cx="100" cy="0" r="52" stroke="currentColor" strokeWidth="2" />
+                </svg>
+
+                <div className="text-3xl sm:text-4xl font-black text-[#E5A83B] mb-2 tracking-tight">
+                  M-Pesa
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+                    Instant STK Push
+                  </div>
+                  <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+                    Prompt on phone &amp; card via Paystack.
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative bg-[#091836] border border-[#162D58] rounded-xl p-5 sm:p-6 text-white overflow-hidden shadow-md flex flex-col justify-between min-h-[140px]">
+                <svg
+                  className="absolute -top-6 -right-6 w-36 h-36 opacity-25 text-blue-400 pointer-events-none"
+                  fill="none"
+                  viewBox="0 0 100 100"
+                >
+                  <circle cx="100" cy="0" r="30" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
+                  <circle cx="100" cy="0" r="52" stroke="currentColor" strokeWidth="2" />
+                </svg>
+
+                <div className="text-3xl sm:text-4xl font-black text-[#E5A83B] mb-2 tracking-tight">
+                  7-Day
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+                    Engineer Support
+                  </div>
+                  <p className="text-[11px] text-slate-400 mt-1 leading-snug">
+                    Setup consultation with BitWorks leads.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+         2. MAIN CONTENT GRID (Gallery & Tabs + Checkout Sidebar)
+         ═══════════════════════════════════════ */}
+      <div id="specifications-tabs" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          {/* Left Column (8 cols): Showcase, Tabs, FAQs */}
+          <div className="lg:col-span-8 space-y-10">
+            
+            {/* Gallery Preview Box */}
+            <div className="space-y-4">
+              <div className="aspect-video w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 relative shadow-sm">
+                <img 
+                  src={activeImage} 
+                  alt={`${product.name} Preview`} 
+                  className="w-full h-full object-cover" 
+                />
+                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[10px] font-bold text-[#0047AB] border border-slate-200 px-3 py-1 rounded-md uppercase tracking-wider shadow-sm">
+                  Product Preview
+                </div>
+              </div>
+
+              {/* Thumbnails */}
               {defaultImages.length > 1 && (
-                <div className="flex items-center gap-4 overflow-x-auto py-2 hide-scrollbar">
+                <div className="flex items-center gap-3 overflow-x-auto py-1 scrollbar-none">
                   {defaultImages.map((imgUrl, i) => (
                     <button
                       key={i}
                       onClick={() => setActiveImage(imgUrl)}
-                      className={`aspect-video w-28 rounded-2xl overflow-hidden border-2 relative flex-shrink-0 transition-all focus:outline-none bg-black/5 cursor-pointer
+                      className={`aspect-video w-24 rounded-xl overflow-hidden border-2 relative shrink-0 transition-all cursor-pointer
                         ${activeImage === imgUrl 
-                          ? 'border-blue-600 ring-4 ring-blue-500/10 scale-[0.96] opacity-100 shadow-md' 
-                          : 'border-white/50 opacity-60 hover:opacity-100 hover:scale-[1.02]'}`}
+                          ? 'border-[#0047AB] ring-2 ring-blue-500/20 scale-[0.98]' 
+                          : 'border-slate-200 opacity-70 hover:opacity-100 hover:scale-[1.02]'}`}
                     >
                       <img src={imgUrl} alt={`Thumbnail ${i + 1}`} className="w-full h-full object-cover" />
                     </button>
@@ -250,270 +438,288 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
               )}
             </div>
 
-            {/* Spec Details Bento Card */}
-            <div className="bg-white/80 backdrop-blur-md rounded-[2.5rem] border border-slate-100 p-8 sm:p-10 space-y-8 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.02)]">
-              {/* Tab navigation pills */}
-              <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-5">
-                <button
-                  onClick={() => setActiveTab('overview')}
-                  className={`rounded-full px-5 py-2.5 text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border
-                    ${activeTab === 'overview' 
-                      ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/10' 
-                      : 'bg-slate-50 text-slate-405 hover:text-slate-650 border-slate-100'}`}
-                >
-                  Overview
-                </button>
-                <button
-                  onClick={() => setActiveTab('deliverables')}
-                  className={`rounded-full px-5 py-2.5 text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border
-                    ${activeTab === 'deliverables' 
-                      ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/10' 
-                      : 'bg-slate-50 text-slate-405 hover:text-slate-650 border-slate-100'}`}
-                >
-                  What's Inside
-                </button>
-                <button
-                  onClick={() => setActiveTab('delivery')}
-                  className={`rounded-full px-5 py-2.5 text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer border
-                    ${activeTab === 'delivery' 
-                      ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/10' 
-                      : 'bg-slate-50 text-slate-405 hover:text-slate-650 border-slate-100'}`}
-                >
-                  Delivery & Terms
-                </button>
+            {/* Specifications Tabs Bento */}
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-sm">
+              
+              {/* Tabs Navigation */}
+              <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 pb-4">
+                {[
+                  { id: 'overview', label: 'Overview & Scope', icon: FileCode },
+                  { id: 'deliverables', label: "What's Included", icon: Package },
+                  { id: 'architecture', label: 'Architecture & Tech', icon: Terminal },
+                  { id: 'faq', label: 'Delivery & FAQs', icon: HelpCircle },
+                ].map((tab) => {
+                  const TabIcon = tab.icon;
+                  const isActive = activeTab === tab.id;
+
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id as any)}
+                      className={`rounded-xl px-4 py-2.5 text-xs font-bold transition-all cursor-pointer flex items-center gap-2
+                        ${isActive 
+                          ? 'bg-[#0047AB] text-white shadow-sm' 
+                          : 'bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200'}`}
+                    >
+                      <TabIcon className="w-3.5 h-3.5" />
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Tab Contents */}
-              <div className="min-h-48">
+              <div className="min-h-48 pt-2">
                 {/* Tab 1: Overview */}
                 {activeTab === 'overview' && (
-                  <div className="space-y-6 animate-fade-in">
-                    <div className="text-slate-600 text-sm leading-relaxed whitespace-pre-line space-y-4 font-light">
-                      {product.description || 'No detailed specifications listed for this product yet.'}
+                  <div className="space-y-6 text-slate-600 text-sm leading-relaxed font-normal">
+                    <div className="space-y-4 whitespace-pre-line">
+                      {product.description || 'Full engineering specifications for this deliverable.'}
+                    </div>
+
+                    <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <div>
+                          <h4 className="text-xs font-bold text-slate-900">Commercial Source License</h4>
+                          <p className="text-[11px] text-slate-500 mt-0.5">Use across unlimited personal, startup, or client projects.</p>
+                        </div>
+                      </div>
+
+                      <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start gap-3">
+                        <Zap className="w-4 h-4 text-[#E5A83B] shrink-0 mt-0.5" />
+                        <div>
+                          <h4 className="text-xs font-bold text-slate-900">Tested in Production</h4>
+                          <p className="text-[11px] text-slate-500 mt-0.5">Tested and verified in real production environments.</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}
 
-                {/* Tab 2: What's Inside */}
+                {/* Tab 2: What's Included */}
                 {activeTab === 'deliverables' && (
-                  <div className="space-y-6 animate-fade-in">
-                    <p className="text-xs text-slate-400 leading-relaxed font-light">
-                      Purchasing this digital asset secures all of the following deliverables in your download vault:
+                  <div className="space-y-6">
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      Purchasing this digital asset secures all of the following in your package:
                     </p>
                     
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                      <div className="flex items-start gap-4 p-5 bg-slate-50/50 border border-slate-100/50 rounded-2xl hover:scale-[1.01] transition-transform duration-300">
-                        <Package className="w-6 h-6 text-blue-600 shrink-0 mt-0.5" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
+                        <Package className="w-5 h-5 text-[#0047AB] shrink-0 mt-0.5" />
                         <div>
-                          <h4 className="text-xs font-bold text-slate-800">Source Delivery Bundle</h4>
-                          <p className="text-[10px] text-slate-450 mt-1 leading-relaxed">Fully uncompressed ZIP containing core scripts, repo packages, or PDF blueprints.</p>
+                          <h4 className="text-xs font-bold text-slate-900">Clean Modular Repository</h4>
+                          <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                            Organized directory structure with sample environment configs, TypeScript types, and unit tests.
+                          </p>
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-4 p-5 bg-slate-50/50 border border-slate-100/50 rounded-2xl hover:scale-[1.01] transition-transform duration-300">
-                        <ShieldCheck className="w-6 h-6 text-blue-600 shrink-0 mt-0.5" />
+                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
+                        <FileCode className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                         <div>
-                          <h4 className="text-xs font-bold text-slate-800">Security Certificate</h4>
-                          <p className="text-[10px] text-slate-450 mt-1 leading-relaxed">Vetted by BitWorks leads to be secure, clean, and free of malicious backdoors.</p>
+                          <h4 className="text-xs font-bold text-slate-900">Step-by-Step Readme Guide</h4>
+                          <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                            Detailed setup instructions from environment variable configuration to production Docker/Vercel deployment.
+                          </p>
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-4 p-5 bg-slate-50/50 border border-slate-100/50 rounded-2xl hover:scale-[1.01] transition-transform duration-300">
-                        <Zap className="w-6 h-6 text-blue-600 shrink-0 mt-0.5" />
+                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
+                        <ShieldCheck className="w-5 h-5 text-[#E5A83B] shrink-0 mt-0.5" />
                         <div>
-                          <h4 className="text-xs font-bold text-slate-800">Instant Activation E-mail</h4>
-                          <p className="text-[10px] text-slate-450 mt-1 leading-relaxed">Zero waiting times. Auto-billing callbacks dispatch download links in seconds.</p>
+                          <h4 className="text-xs font-bold text-slate-900">Automated Signed Delivery</h4>
+                          <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                            Download links are tokenized and sent directly to your email, preserving access indefinitely.
+                          </p>
                         </div>
                       </div>
 
-                      <div className="flex items-start gap-4 p-5 bg-slate-50/50 border border-slate-100/50 rounded-2xl hover:scale-[1.01] transition-transform duration-300">
-                        <Sparkles className="w-6 h-6 text-blue-600 shrink-0 mt-0.5" />
+                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
+                        <Sparkles className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
                         <div>
-                          <h4 className="text-xs font-bold text-slate-800">Future Version Updates</h4>
-                          <p className="text-[10px] text-slate-450 mt-1 leading-relaxed">Log in to redownload updated releases, documentation additions, and bugfixes.</p>
+                          <h4 className="text-xs font-bold text-slate-900">Future Version Additions</h4>
+                          <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                            Receive notifications and free downloadable patches whenever newer framework features release.
+                          </p>
                         </div>
                       </div>
                     </div>
                   </div>
                 )}
 
-                {/* Tab 3: Delivery & Terms */}
-                {activeTab === 'delivery' && (
-                  <div className="space-y-8 animate-fade-in text-slate-600 text-sm font-light leading-relaxed">
-                    <div className="space-y-3">
-                      <h4 className="text-xs font-bold text-slate-800 uppercase tracking-widest flex items-center gap-2">
-                        <Info className="w-4 h-4 text-blue-500" />
-                        How Delivery Works
-                      </h4>
-                      <p className="text-xs leading-relaxed text-slate-450">
-                        When your Paystack charge is validated, your browser is redirected to a secured download page, and an email containing a signed token link is immediately dispatched. This ensures access is preserved even if you close the payment tab.
-                      </p>
+                {/* Tab 3: Architecture & Tech */}
+                {activeTab === 'architecture' && (
+                  <div className="space-y-5 text-slate-700 text-xs leading-relaxed">
+                    <p className="text-slate-500">
+                      Engineered following strict modern web development standards and idiomatic best practices:
+                    </p>
+
+                    <div className="bg-slate-900 rounded-xl p-4 font-mono text-[11px] text-slate-300 space-y-1.5 overflow-x-auto">
+                      <div className="text-blue-400 font-bold">// Package File Structure Overview</div>
+                      <div>├── src/</div>
+                      <div>│   ├── app/api/mpesa/webhook/route.ts  <span className="text-slate-500"># Idempotent webhook receiver</span></div>
+                      <div>│   ├── lib/daraja/client.ts            <span className="text-slate-500"># Authenticated Safaricom SDK</span></div>
+                      <div>│   ├── hooks/useMpesaPayment.ts        <span className="text-slate-500"># Client-side polling hook</span></div>
+                      <div>│   └── types/daraja.d.ts               <span className="text-slate-500"># Strict TypeScript definitions</span></div>
+                      <div>├── .env.example                        <span className="text-slate-500"># Production vault secrets</span></div>
+                      <div>└── README.md                           <span className="text-slate-500"># Production deployment guide</span></div>
                     </div>
 
-                    <div className="space-y-3 pt-6 border-t border-slate-100">
-                      <h4 className="text-xs font-bold text-slate-800 uppercase tracking-widest flex items-center gap-2">
-                        <ShieldCheck className="w-4 h-4 text-blue-500" />
-                        Refunds Policy
-                      </h4>
-                      <p className="text-xs leading-relaxed text-slate-450">
-                        Due to the open-source nature of digital assets, all sales are final once download URLs are sent. However, if you find code syntax issues or integration challenges, email support within 7 days, and our leads will review or replace the files.
-                      </p>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                      <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
+                        <span className="text-[10px] text-slate-500 block font-mono">Framework</span>
+                        <span className="font-bold text-slate-900 text-xs">Next.js 15 App Router</span>
+                      </div>
+                      <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
+                        <span className="text-[10px] text-slate-500 block font-mono">Language</span>
+                        <span className="font-bold text-slate-900 text-xs">TypeScript 5.x</span>
+                      </div>
+                      <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
+                        <span className="text-[10px] text-slate-500 block font-mono">Styling</span>
+                        <span className="font-bold text-slate-900 text-xs">Tailwind CSS</span>
+                      </div>
                     </div>
                   </div>
                 )}
-              </div>
 
-              {/* Support Guarantee Checkmarks */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8 border-t border-slate-100">
-                <div className="flex gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-850">Clean Integration Code</h4>
-                    <p className="text-[10px] text-slate-400 leading-normal">Tested and optimized by BitWorks engineering guidelines.</p>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-850">Immediate File Delivery</h4>
-                    <p className="text-[10px] text-slate-400 leading-normal">Automated payload dispatch straight to your inbox.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Premium Accordion FAQs */}
-            <div className="bg-white/80 backdrop-blur-md rounded-[2.5rem] border border-slate-100 p-8 sm:p-10 space-y-6 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.02)]">
-              <h3 className="text-lg font-black text-slate-900 uppercase tracking-widest border-b border-slate-100 pb-4 flex items-center gap-2">
-                <HelpCircle className="w-5 h-5 text-blue-600" />
-                Frequently Asked Questions
-              </h3>
-
-              <div className="space-y-4">
-                {faqs.map((faq, idx) => (
-                  <div key={idx} className="border border-slate-100 rounded-2xl overflow-hidden shadow-sm transition-all duration-300">
-                    <button
-                      onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                      className="w-full px-6 py-5 bg-slate-50/50 hover:bg-slate-50 flex items-center justify-between text-left transition-all cursor-pointer focus:outline-none"
-                    >
-                      <span className="text-xs font-bold text-slate-805">{faq.q}</span>
-                      <span className="text-slate-550 font-black text-sm">{openFaq === idx ? '−' : '+'}</span>
-                    </button>
-                    {openFaq === idx && (
-                      <div className="px-6 py-5 bg-white border-t border-slate-100 text-xs text-slate-500 leading-relaxed font-light animate-slide-down">
-                        {faq.a}
+                {/* Tab 4: Delivery & FAQs */}
+                {activeTab === 'faq' && (
+                  <div className="space-y-3">
+                    {faqs.map((faq, idx) => (
+                      <div key={idx} className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50/50">
+                        <button
+                          onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                          className="w-full px-5 py-3.5 flex items-center justify-between text-left transition-colors cursor-pointer focus:outline-none"
+                        >
+                          <span className="text-xs font-bold text-slate-900">{faq.q}</span>
+                          <span className="text-slate-500 font-bold text-sm">{openFaq === idx ? '−' : '+'}</span>
+                        </button>
+                        {openFaq === idx && (
+                          <div className="px-5 pb-4 text-xs text-slate-600 leading-relaxed font-normal border-t border-slate-200/60 pt-3 bg-white">
+                            {faq.a}
+                          </div>
+                        )}
                       </div>
-                    )}
+                    ))}
                   </div>
-                ))}
+                )}
               </div>
             </div>
 
           </div>
 
-          {/* Right Column (4 Columns) - Checkout Panel */}
-          <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          {/* Right Column (4 cols): Sticky Checkout & Purchasing Card */}
+          <div id="checkout-section" className="lg:col-span-4 lg:sticky lg:top-28 space-y-6">
             
             {/* Purchase Card */}
-            <div className="bg-white rounded-[2.5rem] border border-slate-150/60 p-8 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.055)] space-y-6 relative overflow-hidden">
-              {/* Card gradient mesh glow */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl -mr-8 -mt-8 pointer-events-none"></div>
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-5 relative">
               
+              {/* Pricing Display */}
               <div className="space-y-1">
-                <div className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Investment Value</div>
-                <div className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight flex items-baseline gap-1 mt-1">
-                  Ksh {product.price.toLocaleString()}
-                  <span className="text-xs font-bold text-slate-450 tracking-normal font-sans">KES</span>
-                </div>
-                <span className="inline-block px-3 py-1 bg-blue-50/70 border border-blue-100 text-blue-600 text-[8px] font-black uppercase tracking-widest rounded-full mt-2">
-                  One-time Purchase
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
+                  Investment Value
                 </span>
+                <div className="text-3xl sm:text-4xl font-black text-[#0B1B3D] tracking-tight">
+                  Ksh {Number(product.price).toLocaleString()}
+                </div>
+                <div className="pt-2 flex items-center gap-2">
+                  <span className="inline-block px-2.5 py-0.5 bg-blue-50 border border-blue-200 text-[#0047AB] text-[10px] font-bold uppercase tracking-wider rounded-md">
+                    One-Time Purchase
+                  </span>
+                  <span className="text-[10px] text-slate-500 font-mono">Full Commercial Rights</span>
+                </div>
               </div>
 
               <div className="h-px bg-slate-100"></div>
 
-              {/* Secure details */}
-              <div className="space-y-3">
-                <h4 className="text-[9px] font-black text-slate-850 uppercase tracking-widest block">Checkout secure details</h4>
-                
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Payload format</span>
-                    <span className="font-bold text-slate-650 bg-slate-50 px-2.5 py-0.5 rounded border border-slate-100 text-[10px]">{getFormat(product.file_url)}</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Delivery status</span>
-                    <span className="font-bold text-emerald-600 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-                      Instant email dispatch
-                    </span>
-                  </div>
+              {/* Package Specs */}
+              <div className="space-y-2.5 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-500">Payload Type</span>
+                  <span className="font-semibold text-slate-800 bg-slate-50 px-2 py-0.5 rounded border border-slate-200 text-[10px]">
+                    {getFormat(product.file_url)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-500">Delivery Status</span>
+                  <span className="font-bold text-emerald-600 flex items-center gap-1.5 text-[11px]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                    Instant Email Dispatch
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-500">License</span>
+                  <span className="font-semibold text-slate-800 text-[11px]">Unlimited Commercial Projects</span>
                 </div>
               </div>
 
-              {/* Error notifications */}
+              {/* Error Message */}
               {error && (
-                <p className="text-xs text-red-500 bg-red-50 border border-red-100 p-4 rounded-2xl font-semibold leading-relaxed animate-fade-in">
+                <div className="text-xs text-red-600 bg-red-50 border border-red-200 p-3 rounded-lg font-medium leading-relaxed">
                   {error}
-                </p>
+                </div>
               )}
 
-              {/* Form */}
-              <form onSubmit={handleCheckoutSubmit} className="space-y-4">
+              {/* Checkout Form */}
+              <form onSubmit={handleCheckoutSubmit} className="space-y-4 pt-1">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Your Delivery Email</label>
+                  <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block">
+                    Your Delivery Email Address
+                  </label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g. name@company.co.ke"
                     required
-                    className="w-full bg-slate-50/50 border border-slate-100 rounded-2xl px-4 py-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600/50 transition-all font-semibold"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:ring-1 focus:ring-[#0047AB] transition-all font-mono"
                   />
-                  <span className="text-[9px] text-slate-400 block leading-normal mt-1 font-light">
-                    Enter the address where we should dispatch your files and invoices.
+                  <span className="text-[10px] text-slate-500 block leading-normal mt-1">
+                    Your download token and invoice will be dispatched here immediately.
                   </span>
                 </div>
 
                 <button
                   type="submit"
                   disabled={checkoutLoading}
-                  className="w-full py-4 bg-gradient-to-r from-blue-600 to-[#0047AB] hover:from-blue-500 hover:to-blue-600 text-white font-black text-xs tracking-widest uppercase rounded-2xl transition-all shadow-[0_10px_20px_-10px_rgba(37,99,235,0.4)] hover:shadow-[0_15px_30px_-10px_rgba(37,99,235,0.6)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5 duration-300"
+                  className="w-full py-3.5 bg-[#E5A83B] hover:bg-[#D4972A] text-white font-bold text-xs tracking-wider uppercase rounded-lg shadow-sm transition-all duration-300 hover:shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {checkoutLoading ? (
                     <>
                       <div className="w-4 h-4 rounded-full border-2 border-white/20 border-t-2 border-t-white animate-spin"></div>
-                      Securing Channel...
+                      <span>Connecting Gateway...</span>
                     </>
                   ) : (
                     <>
                       <CreditCard className="w-4 h-4" />
-                      Pay Ksh {product.price.toLocaleString()}
+                      <span>Pay Ksh {Number(product.price).toLocaleString()}</span>
                     </>
                   )}
                 </button>
               </form>
 
-              <div className="text-center space-y-2.5 pt-2">
-                <p className="text-[9px] text-slate-400 font-mono flex items-center justify-center gap-1.5">
-                  <Cpu className="w-3.5 h-3.5 text-emerald-500" />
-                  M-Pesa / Cards processed securely by Paystack.
+              {/* Security Badges */}
+              <div className="text-center space-y-1.5 pt-2 border-t border-slate-100">
+                <p className="text-[10px] text-slate-500 flex items-center justify-center gap-1.5">
+                  <Cpu className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>Supports M-Pesa STK Push &amp; Cards via Paystack</span>
                 </p>
-                <div className="flex items-center justify-center gap-1.5 text-[9px] text-slate-400 font-mono">
-                  <Lock className="w-3.5 h-3.5 text-blue-500" />
-                  <span>SSL Secured Checkout / 256-bit encryption</span>
-                </div>
+                <p className="text-[10px] text-slate-400 flex items-center justify-center gap-1.5">
+                  <Lock className="w-3 h-3 text-[#0047AB]" />
+                  <span>256-Bit SSL Encrypted Checkout</span>
+                </p>
               </div>
-
             </div>
 
-            {/* Assurance Guarantee Card */}
-            <div className="bg-slate-900 text-white border border-slate-800 rounded-[2.5rem] p-8 text-center space-y-4 shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -mr-8 -mt-8 pointer-events-none"></div>
-              <Sparkles className="w-7 h-7 text-amber-400 mx-auto animate-pulse" />
-              <h4 className="text-xs font-black uppercase tracking-widest">BitWorks Assurance Guarantee</h4>
-              <p className="text-[10px] text-slate-400 leading-relaxed font-light">
-                All assets are checked for dependencies and security leaks. If you encounter setup queries, contact our engineers directly for support within 7 days.
+            {/* Engineer Support Guarantee Card (Navy #091836 matching ProjectDetailClient) */}
+            <div className="relative bg-[#091836] border border-[#162D58] rounded-xl p-5 text-white overflow-hidden shadow-md space-y-3">
+              <Sparkles className="w-6 h-6 text-[#E5A83B] animate-pulse" />
+              <h4 className="text-xs font-bold uppercase tracking-widest text-slate-100">
+                BitWorks Implementation Guarantee
+              </h4>
+              <p className="text-[11px] text-slate-300 leading-relaxed font-normal">
+                Need help deploying this codebase or configuring Safaricom M-Pesa API credentials? Email us at hello@bitworkske.com for direct setup assistance.
               </p>
             </div>
 
@@ -521,15 +727,29 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
 
         </div>
 
-        {/* Related Products Recommendation Grid */}
+        {/* ═══════════════════════════════════════
+           3. RELATED PRODUCTS RECOMMENDATION GRID
+           ═══════════════════════════════════════ */}
         {relatedProducts.length > 0 && (
-          <div className="pt-20 mt-20 border-t border-slate-200 space-y-8">
-            <h3 className="text-lg font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-              <ShoppingBag className="w-5 h-5 text-blue-600" />
-              Related Resources You Might Like
-            </h3>
+          <div className="pt-16 mt-16 border-t border-slate-200 space-y-8">
+            <div className="flex items-center justify-between">
+              <div>
+                <span className="text-xs font-bold text-[#0047AB] uppercase tracking-wider">
+                  Resource Catalog
+                </span>
+                <h3 className="text-xl sm:text-2xl font-black text-[#0B1B3D] tracking-tight uppercase mt-1">
+                  More Production Boilerplates &amp; Assets
+                </h3>
+              </div>
+              <Link 
+                href="/shop" 
+                className="text-xs font-bold text-[#0047AB] hover:text-blue-800 flex items-center gap-1 uppercase tracking-wider transition-colors"
+              >
+                Browse All <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedProducts.map((p) => {
                 const pImages = parseProductImages(p.images || p.image_url);
                 const pCover = pImages[0] || 'https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80';
@@ -537,25 +757,35 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
 
                 return (
                   <Link key={p.id} href={`/shop/${p.slug}`}>
-                    <div className="bg-white rounded-[2.5rem] border border-slate-100 hover:border-slate-200 overflow-hidden flex flex-col h-[360px] shadow-sm hover:shadow-md transition-all duration-500 group cursor-pointer">
+                    <div className="bg-white rounded-xl border border-slate-200 hover:border-slate-300 overflow-hidden flex flex-col h-[340px] shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 group cursor-pointer">
                       <div className="h-40 w-full overflow-hidden bg-slate-100 relative">
-                        <img src={pCover} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                        <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/95 backdrop-blur text-[8px] font-black uppercase tracking-widest text-blue-600 shadow-sm border border-slate-100">
-                          <PIcon className="w-3 h-3 text-blue-500" />
+                        <img 
+                          src={pCover} 
+                          alt={p.name} 
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                        />
+                        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur text-[9px] font-bold uppercase tracking-wider text-[#0047AB] border border-slate-200">
+                          <PIcon className="w-3 h-3 text-[#0047AB]" />
                           {p.category}
                         </span>
                       </div>
                       
-                      <div className="p-6 flex flex-col justify-between flex-1 bg-white">
-                        <div className="space-y-2">
-                          <h4 className="text-sm font-black text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">{p.name}</h4>
-                          <p className="text-[10px] text-slate-400 line-clamp-2 leading-relaxed font-light">{p.short_description || p.description}</p>
+                      <div className="p-5 flex flex-col justify-between flex-1 bg-white">
+                        <div className="space-y-1.5">
+                          <h4 className="text-sm font-bold text-[#0B1B3D] group-hover:text-[#0047AB] transition-colors line-clamp-1">
+                            {p.name}
+                          </h4>
+                          <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed font-normal">
+                            {p.short_description || p.description}
+                          </p>
                         </div>
                         
-                        <div className="flex items-center justify-between border-t border-slate-50 pt-4 mt-4">
-                          <span className="text-xs font-black text-slate-900">Ksh {p.price.toLocaleString()}</span>
-                          <span className="text-[9px] font-black uppercase tracking-widest text-blue-600 flex items-center gap-1 group-hover:translate-x-1.5 transition-transform duration-300">
-                            View Details <ArrowRight className="w-3 h-3" />
+                        <div className="flex items-center justify-between border-t border-slate-100 pt-3 mt-3">
+                          <span className="text-sm font-black text-[#0B1B3D]">
+                            KSh {Number(p.price).toLocaleString()}
+                          </span>
+                          <span className="text-[10px] font-bold text-[#0047AB] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            View Specs <ArrowRight className="w-3 h-3" />
                           </span>
                         </div>
                       </div>
@@ -566,7 +796,8 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
             </div>
           </div>
         )}
-      </main>
+
+      </div>
     </div>
   );
 }

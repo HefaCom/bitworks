@@ -791,7 +791,7 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
               {/* Real Project Image inside Browser Mockup */}
               <div className="relative w-full h-[280px] sm:h-[400px] lg:h-[480px] bg-slate-900 overflow-hidden group">
                 <Image
-                  src="/images/penta-o-sacco-mobile.webp"
+                  src="/images/penta-o sacco mobile app.svg"
                   alt="Penta-O SACCO Management & Core Banking Platform"
                   fill
                   className="object-cover object-top group-hover:scale-[1.01] transition-transform duration-700"
