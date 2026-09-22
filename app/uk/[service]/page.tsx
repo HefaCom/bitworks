@@ -122,6 +122,29 @@ export default async function UKServicePage({ params }: Props) {
                     })),
                   },
                   {
+                    '@type': 'BreadcrumbList',
+                    itemListElement: [
+                      {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Home',
+                        item: 'https://www.bitworkske.com/uk',
+                      },
+                      {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Hire Developers',
+                        item: 'https://www.bitworkske.com/uk/services',
+                      },
+                      {
+                        '@type': 'ListItem',
+                        position: 3,
+                        name: hireData.headline,
+                        item: `https://www.bitworkske.com/uk/${hireData.slug}`,
+                      },
+                    ],
+                  },
+                  {
                     '@type': 'Organization',
                     name: 'BitWorks',
                     url: 'https://www.bitworkske.com',
@@ -174,6 +197,29 @@ export default async function UKServicePage({ params }: Props) {
                     billingDuration: 'P1M',
                   },
                 },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  {
+                    '@type': 'ListItem',
+                    position: 1,
+                    name: 'Home',
+                    item: 'https://www.bitworkske.com/uk',
+                  },
+                  {
+                    '@type': 'ListItem',
+                    position: 2,
+                    name: 'Services',
+                    item: 'https://www.bitworkske.com/uk/services',
+                  },
+                  {
+                    '@type': 'ListItem',
+                    position: 3,
+                    name: service.title,
+                    item: `https://www.bitworkske.com/uk/${service.slug}`,
+                  },
+                ],
               },
               {
                 '@type': 'FAQPage',

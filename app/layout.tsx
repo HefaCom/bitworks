@@ -163,9 +163,9 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <div id="main-content">
+        <main id="main-content">
           {children}
-        </div>
+        </main>
       </body>
     </html>
   );

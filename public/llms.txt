@@ -1,0 +1,46 @@
+# BitWorks Digital Agency
+
+> Elite software engineering, mobile app development, distributed cloud systems, and AI automation studio based in Nairobi (Silicon Savannah) with regional delivery desks in the United States and the United Kingdom.
+
+BitWorks provides venture-backed startups, mid-market enterprises, and corporate innovators with dedicated software engineering squads, turnkey product development, and technical staff augmentation.
+
+## Core Capabilities & Services
+
+- [Custom Software Development](https://www.bitworkske.com/services/custom-software-development): End-to-end web, API, and cloud application engineering tailored to enterprise workflows.
+- [Mobile App Development](https://www.bitworkske.com/services/mobile-app-development): Production-grade iOS and Android applications built natively and with React Native / Expo SDK.
+- [Web & Cloud Engineering](https://www.bitworkske.com/services/web-mobile-development): High-throughput Next.js, React, Node.js, and TypeScript architectures deployed on AWS, GCP, and Kubernetes.
+- [AI & Data Automation](https://www.bitworkske.com/services/data-analytics-ai): Production RAG pipelines, LLM fine-tuning, computer vision, data engineering, and ETL systems.
+- [FinTech & Core Banking](https://www.bitworkske.com/portfolio/pentao-sacco): SACCO core banking platforms, PCI-compliant payment integrations (M-Pesa Daraja, Stripe, Flutterwave), and automated loan underwriting.
+- [Dedicated Engineering Squads](https://www.bitworkske.com/services): Embedded senior developers, technical architects, and UI/UX systems engineers.
+
+## Dynamic Hire Developer Talent Directory
+
+BitWorks maintains 150+ programmatic technology directories for dedicated engineer hiring. Clients can assemble dedicated teams across:
+
+- Frontend: Next.js, React, TypeScript, Vue.js, Angular, React Native, Flutter, Swift, Kotlin
+- Backend & Distributed: Python, Node.js, Go (Golang), Java, C# .NET, PHP/Laravel, Rust
+- Cloud, DevOps & Data: AWS, Google Cloud, Docker, Kubernetes, Terraform, PostgreSQL, MongoDB, Redis, Kafka, BigQuery
+- AI / ML: PyTorch, TensorFlow, LangChain, OpenAI APIs, Vector Databases, Computer Vision
+
+### Regional Access Points:
+- Global / Africa (Nairobi UTC+3): https://www.bitworkske.com
+- United States (EST/PST Business Hours): https://www.bitworkske.com/us
+- United Kingdom & Europe (GMT/BST Hours): https://www.bitworkske.com/uk
+
+## Commercial & Engagement Terms
+
+- **Sprint Kickoff**: Senior squads onboarded and coding within 48 to 72 hours.
+- **IP Ownership**: 100% intellectual property assignment upon milestone clearance.
+- **Security & Compliance**: SOC 2 Type II, ISO 27001, GDPR, and PCI-DSS aligned practices.
+- **Pricing Models**:
+  - Dedicated Engineering Squads: Monthly retainer per senior engineer with transparent hourly/monthly rates.
+  - Fixed-Scope Project Delivery: Milestone-based delivery with strict SLA guarantees.
+  - Staff Augmentation: Flexible sprint-to-sprint capacity expansion.
+
+## Client Communication & Discovery
+
+- **Technical Inquiries**: hello@bitworkske.com
+- **Direct Hotline**: +254 707 615 535
+- **Instant WhatsApp Desk**: https://wa.me/254707615535
+- **Book Discovery Call**: https://www.bitworkske.com/contact
+- **Full LLM Knowledgebase**: https://www.bitworkske.com/llms-full.txt

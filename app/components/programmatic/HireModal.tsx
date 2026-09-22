@@ -114,6 +114,9 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hire-modal-title"
         className="relative w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col max-h-[92dvh] sm:max-h-[90vh] animate-in slide-in-from-bottom sm:zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
@@ -123,7 +126,7 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF9900] mb-0.5">
               Free Technical Consultation
             </div>
-            <h3 className="text-lg sm:text-xl font-black uppercase text-[#061838] tracking-tight">
+            <h3 id="hire-modal-title" className="text-lg sm:text-xl font-black uppercase text-[#061838] tracking-tight">
               {cleanTechTitle}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -132,7 +135,7 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
           </div>
           <button
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label="Close modal dialog"
             className="p-1.5 text-slate-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition-colors shrink-0 ml-3"
           >
             <X className="w-5 h-5" />
@@ -215,10 +218,11 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label htmlFor="modal-name" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                       Full Name *
                     </label>
                     <input
+                      id="modal-name"
                       type="text"
                       required
                       placeholder="e.g. David Miller"
@@ -229,10 +233,11 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label htmlFor="modal-email" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                       Work Email *
                     </label>
                     <input
+                      id="modal-email"
                       type="email"
                       required
                       placeholder="e.g. david@company.com"
@@ -245,10 +250,11 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label htmlFor="modal-phone" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                       Phone / WhatsApp *
                     </label>
                     <input
+                      id="modal-phone"
                       type="tel"
                       required
                       placeholder="e.g. +1 415 555 0192"
@@ -259,10 +265,11 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label htmlFor="modal-company" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                       Company Name (Optional)
                     </label>
                     <input
+                      id="modal-company"
                       type="text"
                       placeholder="e.g. Acme Tech Inc"
                       value={formData.company}
@@ -274,10 +281,11 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label htmlFor="modal-timeline" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                       Estimated Timeline
                     </label>
                     <select
+                      id="modal-timeline"
                       value={formData.timeline}
                       onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
                       className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
@@ -290,10 +298,11 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label htmlFor="modal-budget" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                       Target Budget Range
                     </label>
                     <select
+                      id="modal-budget"
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
@@ -326,15 +335,16 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label htmlFor="modal-message" className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                     Project Scope & Technical Objectives (Optional)
                   </label>
                   <textarea
+                    id="modal-message"
                     rows={3}
-                    placeholder="Briefly describe what you are building, team size needed, or current technical bottlenecks..."
+                    placeholder="Tell us about the features, technical stacks, or deadlines you're targeting..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all font-sans leading-relaxed"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all resize-none"
                   />
                 </div>
 

@@ -1010,6 +1010,9 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                   src="/images/marketing-ui-spotlight.png"
                   alt="HaoSwipe Elite Real Estate"
                   fill
+                  loading="lazy"
+                  decoding="async"
+                  sizes="(min-width: 1024px) 60vw, 100vw"
                   className="object-cover object-center"
                 />
               </div>
@@ -1091,6 +1094,9 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                       src={caseItem.image}
                       alt={caseItem.title}
                       fill
+                      loading="lazy"
+                      decoding="async"
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
@@ -1234,15 +1240,22 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                 className="bg-white rounded-xl shadow-sm border border-gray-100"
               >
                 <button
+                  id={`service-faq-btn-${index}`}
                   className="flex justify-between items-center w-full p-5 text-left font-semibold text-[#1C1C1C] text-sm"
                   onClick={() => toggleFaq(index)}
                   aria-expanded={openFaq === index}
+                  aria-controls={`service-faq-answer-${index}`}
                 >
                   <span>{faq.question}</span>
                   <HelpCircle className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ml-4 ${openFaq === index ? 'rotate-180 text-[#0047AB]' : ''}`} />
                 </button>
                 {openFaq === index && (
-                  <div className="px-5 pb-5 text-gray-600 leading-relaxed text-sm border-t border-gray-50 pt-3">
+                  <div
+                    id={`service-faq-answer-${index}`}
+                    role="region"
+                    aria-labelledby={`service-faq-btn-${index}`}
+                    className="px-5 pb-5 text-gray-600 leading-relaxed text-sm border-t border-gray-50 pt-3"
+                  >
                     {faq.answer}
                   </div>
                 )}
