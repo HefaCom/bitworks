@@ -173,11 +173,9 @@ export function ClutchBadge({ className = 'h-12 w-auto' }: LogoProps) {
       <circle cx="22" cy="24" r="12" fill="#E45138" />
       <text x="22" y="29" textAnchor="middle" fill="#FFFFFF" fontSize="14" fontWeight="900" fontFamily="sans-serif">C</text>
       <text x="40" y="20" fill="#FFFFFF" fontSize="9.5" fontWeight="900" fontFamily="sans-serif">TOP DEVELOPER</text>
-      <div className="flex">
-        {/* Stars in gold */}
-        <text x="40" y="32" fill="#FF5A36" fontSize="10">★★★★★</text>
-        <text x="86" y="32" fill="#94A3B8" fontSize="8" fontWeight="700" fontFamily="sans-serif">4.9 RATING</text>
-      </div>
+      {/* Stars in gold */}
+      <text x="40" y="32" fill="#FF5A36" fontSize="10">★★★★★</text>
+      <text x="86" y="32" fill="#94A3B8" fontSize="8" fontWeight="700" fontFamily="sans-serif">4.9 RATING</text>
     </svg>
   );
 }

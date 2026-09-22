@@ -260,12 +260,16 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: Vertical Tabs */}
-            <div className="lg:col-span-5 space-y-2.5">
+            <div role="tablist" aria-label={`${data.techName} Services`} className="lg:col-span-5 space-y-2.5">
               {data.services.map((svc, idx) => {
                 const isActive = activeServiceTab === idx;
                 return (
                   <button
                     key={idx}
+                    role="tab"
+                    id={`service-tab-${idx}`}
+                    aria-selected={isActive}
+                    aria-controls={`service-panel-${idx}`}
                     onClick={() => setActiveServiceTab(idx)}
                     className={`w-full text-left px-6 py-4 rounded-lg font-bold text-xs sm:text-sm uppercase tracking-wide transition-all cursor-pointer flex items-center justify-between border ${isActive
                       ? 'bg-[#07162c] text-white border-[#07162c] shadow-md'
@@ -280,7 +284,12 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
             </div>
 
             {/* Right Column: Service Details & Orange Button */}
-            <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
+            <div
+              role="tabpanel"
+              id={`service-panel-${activeServiceTab}`}
+              aria-labelledby={`service-tab-${activeServiceTab}`}
+              className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-8 shadow-sm"
+            >
               <h3 className="text-xl sm:text-2xl font-black text-[#061838] uppercase mb-4">
                 {data.services[activeServiceTab]?.title}
               </h3>
@@ -450,10 +459,14 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
           </h2>
 
           {/* Top Category Tabs */}
-          <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-4 mb-10">
+          <div role="tablist" aria-label={`${data.techName} Tech Stack Categories`} className="flex flex-wrap gap-2 border-b border-slate-200 pb-4 mb-10">
             {data.techStack.map((cat, idx) => (
               <button
                 key={idx}
+                role="tab"
+                id={`tech-tab-${idx}`}
+                aria-selected={activeTechCategory === idx}
+                aria-controls={`tech-panel-${idx}`}
                 onClick={() => setActiveTechCategory(idx)}
                 className={`px-5 py-2.5 rounded-md text-xs sm:text-sm font-bold uppercase tracking-wide transition-all cursor-pointer ${activeTechCategory === idx
                   ? 'bg-[#07162c] text-white shadow-sm'
@@ -465,7 +478,12 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
             ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div
+            role="tabpanel"
+            id={`tech-panel-${activeTechCategory}`}
+            aria-labelledby={`tech-tab-${activeTechCategory}`}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+          >
             {/* Left: Description & Orange CTA */}
             <div className="lg:col-span-5 space-y-6">
               <h3 className="text-xl sm:text-2xl font-black uppercase text-[#061838]">
@@ -614,6 +632,8 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                       src={displayImage}
                       alt={project.title}
                       fill
+                      loading="lazy"
+                      decoding="async"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     />
@@ -721,6 +741,9 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                   className="rounded-lg overflow-hidden transition-all border border-slate-200/60"
                 >
                   <button
+                    id={`faq-btn-${idx}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${idx}`}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full text-left px-6 py-4 bg-[#f0f5ff] hover:bg-[#e4edfd] flex items-center justify-between cursor-pointer transition-colors"
                   >
@@ -732,7 +755,12 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-6 py-5 bg-white text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                    <div
+                      id={`faq-answer-${idx}`}
+                      role="region"
+                      aria-labelledby={`faq-btn-${idx}`}
+                      className="px-6 py-5 bg-white text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100"
+                    >
                       {faq.answer}
                     </div>
                   )}
@@ -818,10 +846,11 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label htmlFor="hire-first-name" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
                       First Name *
                     </label>
                     <input
+                      id="hire-first-name"
                       type="text"
                       required
                       placeholder="e.g. David"
@@ -832,10 +861,11 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label htmlFor="hire-last-name" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
                       Last Name *
                     </label>
                     <input
+                      id="hire-last-name"
                       type="text"
                       required
                       placeholder="e.g. Miller"
@@ -848,10 +878,11 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label htmlFor="hire-email" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
                       Work Email *
                     </label>
                     <input
+                      id="hire-email"
                       type="email"
                       required
                       placeholder="e.g. david@company.com"
@@ -862,10 +893,11 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label htmlFor="hire-phone" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
                       Phone / WhatsApp *
                     </label>
                     <input
+                      id="hire-phone"
                       type="tel"
                       required
                       placeholder="e.g. +1 415 555 0192"
@@ -878,10 +910,11 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label htmlFor="hire-company" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
                       Company Name
                     </label>
                     <input
+                      id="hire-company"
                       type="text"
                       placeholder="e.g. Acme Corp"
                       value={formState.company}
@@ -891,10 +924,11 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label htmlFor="hire-budget" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
                       Estimated Budget Range
                     </label>
                     <select
+                      id="hire-budget"
                       value={formState.budget}
                       onChange={(e) => setFormState({ ...formState, budget: e.target.value })}
                       className="w-full px-4 py-3 bg-[#0b1e38] border border-blue-900/60 rounded text-sm text-white focus:outline-none focus:border-[#FF9900] transition-colors"
@@ -927,10 +961,11 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
+                  <label htmlFor="hire-message" className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
                     Project Scope & Technical Goals *
                   </label>
                   <textarea
+                    id="hire-message"
                     rows={3}
                     required
                     placeholder={`e.g. We need BitWorks' senior ${data.techName} team to architect and build our platform...`}
@@ -941,8 +976,9 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3">
-                  <label className="flex items-center space-x-2 text-xs text-slate-400 cursor-pointer">
+                  <label htmlFor="hire-terms" className="flex items-center space-x-2 text-xs text-slate-400 cursor-pointer">
                     <input
+                      id="hire-terms"
                       type="checkbox"
                       checked={formState.agreeTerms}
                       onChange={(e) => setFormState({ ...formState, agreeTerms: e.target.checked })}

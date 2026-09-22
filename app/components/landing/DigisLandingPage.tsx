@@ -52,6 +52,7 @@ import {
   GoodFirmsBadge,
   UpworkBadge,
 } from '../icons/PartnerLogos';
+import { CompanyMarquee, CertificationsMarquee } from '../ui/CompanyMarquee';
 
 export interface DigisLandingPageProps {
   region?: 'uk' | 'us';
@@ -567,14 +568,14 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
             </div>
           </div>
 
-          {/* Logo Ticker / Marquee of Trusted Brands (Digiscorp Reference) */}
-          <div className="mt-12 pt-8 border-t border-slate-200 flex flex-wrap items-center justify-center gap-8 sm:gap-14 opacity-75 grayscale hover:grayscale-0 transition-all">
-            <HubSpotLogo className="h-6 sm:h-7 w-auto" />
-            <RoomsterLogo className="h-6 sm:h-7 w-auto" />
-            <BlaBlaCarLogo className="h-6 sm:h-7 w-auto" />
-            <StripePartnerLogo className="h-7 sm:h-8 w-auto" />
-            <AwsPartnerLogo className="h-7 sm:h-8 w-auto" />
-            <GoogleCloudPartnerLogo className="h-7 sm:h-8 w-auto" />
+          {/* Logo Ticker / Creative Marquee of Trusted Brands */}
+          <div className="mt-12 pt-8 border-t border-slate-200">
+            <div className="text-center mb-5">
+              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+                Trusted by Forward-Thinking Enterprises &amp; Fast-Scaling Startups
+              </span>
+            </div>
+            <CompanyMarquee speed="normal" />
           </div>
         </div>
       </section>
@@ -790,7 +791,7 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
               {/* Real Project Image inside Browser Mockup */}
               <div className="relative w-full h-[280px] sm:h-[400px] lg:h-[480px] bg-slate-900 overflow-hidden group">
                 <Image
-                  src="/images/penta-o sacco mobile app.svg"
+                  src="/images/penta-o-sacco-mobile.webp"
                   alt="Penta-O SACCO Management & Core Banking Platform"
                   fill
                   className="object-cover object-top group-hover:scale-[1.01] transition-transform duration-700"
@@ -1084,16 +1085,14 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
             </div>
           </div>
 
-          {/* Awards & Badges Row across Bottom of Dark Section (Digiscorp Reference) */}
-          <div className="mt-16 pt-10 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-            <ClutchBadge className="h-11 w-auto shadow-md hover:scale-105 transition-transform" />
-            <GoodFirmsBadge className="h-11 w-auto shadow-md hover:scale-105 transition-transform" />
-            <UpworkBadge className="h-11 w-auto shadow-md hover:scale-105 transition-transform" />
-            <Soc2Type2Logo className="h-11 w-auto shadow-md hover:scale-105 transition-transform" />
-            <Iso27001Logo className="h-11 w-auto shadow-md hover:scale-105 transition-transform" />
-            <div className="p-2 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shadow-md hover:scale-105 transition-transform">
-              <GoogleCloudPartnerLogo className="h-8 w-auto brightness-0 invert" />
+          {/* Awards & Badges Continuous Marquee across Bottom of Dark Section */}
+          <div className="mt-16 pt-10 border-t border-white/10">
+            <div className="text-center mb-6">
+              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                Enterprise Accreditations &amp; Global Certifications
+              </span>
             </div>
+            <CertificationsMarquee variant="dark" speed="normal" />
           </div>
         </div>
       </section>

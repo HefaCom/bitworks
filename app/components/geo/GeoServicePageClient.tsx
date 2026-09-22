@@ -1221,9 +1221,11 @@ export default function GeoServicePageClient({ region, service }: GeoServicePage
                 className="bg-white rounded-xl shadow-sm border border-gray-100"
               >
                 <button
+                  id={`geo-faq-btn-${index}`}
                   className="flex justify-between items-center w-full p-5 text-left font-semibold text-[#1C1C1C] text-sm"
                   onClick={() => toggleFaq(index)}
                   aria-expanded={openFaq === index}
+                  aria-controls={`geo-faq-answer-${index}`}
                 >
                   <span>{faq.question}</span>
                   <HelpCircle
@@ -1233,7 +1235,12 @@ export default function GeoServicePageClient({ region, service }: GeoServicePage
                   />
                 </button>
                 {openFaq === index && (
-                  <div className="px-5 pb-5 text-gray-600 leading-relaxed text-sm border-t border-gray-50 pt-3">
+                  <div
+                    id={`geo-faq-answer-${index}`}
+                    role="region"
+                    aria-labelledby={`geo-faq-btn-${index}`}
+                    className="px-5 pb-5 text-gray-600 leading-relaxed text-sm border-t border-gray-50 pt-3"
+                  >
                     {faq.answer}
                   </div>
                 )}

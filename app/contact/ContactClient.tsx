@@ -41,6 +41,7 @@ import {
   ClutchBadge,
   UpworkBadge,
 } from '../components/icons/PartnerLogos';
+import { CertificationsMarquee } from '../components/ui/CompanyMarquee';
 import HireModal, { HireModalContext } from '../components/programmatic/HireModal';
 
 export default function ContactClient() {
@@ -328,21 +329,11 @@ export default function ContactClient() {
       </section>
 
       {/* ═══════════════════════════════════════
-         3. Partner & Certifications Bar
+         3. Partner & Certifications Continuous Marquee
          ═══════════════════════════════════════ */}
-      <section className="bg-white py-7 border-b border-slate-100 relative overflow-hidden">
+      <section className="bg-white py-6 border-b border-slate-100 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 opacity-80 hover:opacity-100 transition-opacity">
-            <AwsPartnerLogo className="h-7 w-auto" />
-            <GoogleCloudPartnerLogo className="h-7 w-auto" />
-            <StripePartnerLogo className="h-7 w-auto" />
-            <MicrosoftPartnerLogo className="h-7 w-auto" />
-            <Iso27001Logo className="h-8 w-auto" />
-            <GdprAuditLogo className="h-8 w-auto" />
-            <Soc2Type2Logo className="h-8 w-auto" />
-            <ClutchBadge className="h-8 w-auto" />
-            <UpworkBadge className="h-8 w-auto" />
-          </div>
+          <CertificationsMarquee speed="normal" />
         </div>
       </section>
 
