@@ -61,6 +61,12 @@ export const TECH_TO_HIRE_SLUG: Record<string, string> = {
   // Mobile
   flutter: 'hire-cross-platform-mobile-app-developers',
   'react native': 'hire-cross-platform-mobile-app-developers',
+  'react native animated api': 'hire-cross-platform-mobile-app-developers',
+  expo: 'hire-cross-platform-mobile-app-developers',
+  'expo router': 'hire-cross-platform-mobile-app-developers',
+  'expo sdk 54': 'hire-cross-platform-mobile-app-developers',
+  nativewind: 'hire-cross-platform-mobile-app-developers',
+  'nativewind (tailwind css)': 'hire-cross-platform-mobile-app-developers',
   swift: 'hire-swift-developers',
   'swift (ios)': 'hire-swift-developers',
   ios: 'hire-swift-developers',
@@ -72,12 +78,16 @@ export const TECH_TO_HIRE_SLUG: Record<string, string> = {
   sqlite: 'hire-mobile-app-developers',
   'sqlite / realm': 'hire-mobile-app-developers',
   firebase: 'hire-mobile-app-developers',
+  'firebase auth': 'hire-mobile-app-developers',
+  zustand: 'hire-react-developers',
 
   // Cloud & DevOps
   aws: 'hire-aws-developers',
   'amazon aws': 'hire-aws-developers',
   'google cloud': 'hire-google-cloud-developers',
   gcp: 'hire-google-cloud-developers',
+  'cloud functions': 'hire-google-cloud-developers',
+  'cloud run': 'hire-google-cloud-developers',
   azure: 'hire-azure-developers',
   docker: 'hire-devops-engineers',
   kubernetes: 'hire-devops-engineers',
@@ -87,6 +97,8 @@ export const TECH_TO_HIRE_SLUG: Record<string, string> = {
   datadog: 'hire-devops-engineers',
   'datadog / apm': 'hire-devops-engineers',
   devops: 'hire-devops-engineers',
+  grafana: 'hire-devops-engineers',
+  vercel: 'hire-next-js-developers',
 
   // AI & Big Data
   openai: 'hire-ai-prompt-experts',
@@ -104,7 +116,7 @@ export const TECH_TO_HIRE_SLUG: Record<string, string> = {
   'apache spark': 'hire-big-data-architects',
   'power bi': 'hire-power-bi-developers',
 
-  // Databases
+  // Databases & Backend APIs
   postgresql: 'hire-api-developers',
   postgres: 'hire-api-developers',
   mysql: 'hire-api-developers',
@@ -113,6 +125,23 @@ export const TECH_TO_HIRE_SLUG: Record<string, string> = {
   dynamodb: 'hire-aws-developers',
   elasticsearch: 'hire-big-data-developers',
   hibernate: 'hire-hibernate-developers',
+  timescaledb: 'hire-big-data-developers',
+  algolia: 'hire-api-developers',
+  hasura: 'hire-api-developers',
+  keycloak: 'hire-api-developers',
+  twilio: 'hire-api-developers',
+  'twilio sms': 'hire-api-developers',
+  'social apis': 'hire-api-developers',
+  mqtt: 'hire-iot-developers',
+  nestjs: 'hire-mern-stack-developers',
+
+  // FinTech, Payments & Security
+  'm-pesa': 'hire-fintech-developers',
+  'm-pesa api': 'hire-fintech-developers',
+  stripe: 'hire-fintech-developers',
+  'biometric auth': 'hire-fintech-developers',
+  encryption: 'hire-fintech-developers',
+  fintech: 'hire-fintech-developers',
 
   // CMS / E-commerce / Other
   wordpress: 'hire-wordpress-specialists',
@@ -125,9 +154,9 @@ export const TECH_TO_HIRE_SLUG: Record<string, string> = {
   ethereum: 'hire-ethereum-developer',
   solidity: 'hire-ethereum-developer',
   blockchain: 'hire-crypto-wallet-developers',
-  fintech: 'hire-fintech-developers',
   saas: 'hire-saas-developers',
   gis: 'hire-gis-developers',
+  mapbox: 'hire-gis-developers',
   servicenow: 'hire-servicenow-consulting-experts',
   quickbooks: 'hire-quickbooks-experts',
   salesforce: 'hire-remote-salesforce-developers',
@@ -140,7 +169,18 @@ export const TECH_TO_HIRE_SLUG: Record<string, string> = {
 export function getTechHireSlug(techName: string): string | null {
   if (!techName) return null;
   const key = techName.trim().toLowerCase();
-  return TECH_TO_HIRE_SLUG[key] ?? null;
+  if (TECH_TO_HIRE_SLUG[key]) {
+    return TECH_TO_HIRE_SLUG[key];
+  }
+
+  // Check substring match
+  for (const [mappedKey, slug] of Object.entries(TECH_TO_HIRE_SLUG)) {
+    if (key.includes(mappedKey) || (mappedKey.length >= 4 && mappedKey.includes(key))) {
+      return slug;
+    }
+  }
+
+  return 'hire-web-developers';
 }
 
 /**
@@ -149,10 +189,8 @@ export function getTechHireSlug(techName: string): string | null {
  *   getTechHireHref('React', 'us') => '/us/hire-react-developers'
  *   getTechHireHref('React') => '/hire-react-developers'
  */
-export function getTechHireHref(techName: string, region?: 'us' | 'uk' | string): string | null {
-  const slug = getTechHireSlug(techName);
-  if (!slug) return null;
-
+export function getTechHireHref(techName: string, region?: 'us' | 'uk' | string): string {
+  const slug = getTechHireSlug(techName) || 'hire-web-developers';
   const prefix = region === 'us' ? '/us' : region === 'uk' ? '/uk' : '';
   return `${prefix}/${slug}`;
 }
