@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import { sendPasswordResetEmail } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { Lock, Mail, ShieldAlert, Cpu, ArrowLeft } from 'lucide-react';
+import { Mail, AlertCircle, ArrowLeft, CheckCircle2, KeyRound } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminForgotPasswordPage() {
@@ -21,79 +21,72 @@ export default function AdminForgotPasswordPage() {
 
     try {
       await sendPasswordResetEmail(auth, email);
-      setSuccess('Recovery transmission sent. Please check your inbox for instructions.');
+      setSuccess('Password reset link sent! Please check your inbox for instructions.');
       setEmail('');
     } catch (err: any) {
       console.error('Password reset failure:', err);
-      setError(err.message.includes('user-not-found') 
-        ? 'No registered administrator found with this email.' 
-        : 'Failed to initiate recovery transmission.');
+      setError(
+        err.message?.includes('user-not-found') 
+          ? 'No registered administrator found with this email address.' 
+          : 'Failed to send password reset email. Please try again.'
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#07080d] flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Dynamic particles & cyber background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#111520_1px,transparent_1px),linear-gradient(to_bottom,#111520_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-70"></div>
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,rgba(0,71,171,0.15),transparent_60%)] pointer-events-none"></div>
-
-      {/* Decorative Blur Spheres */}
-      <div className="absolute top-10 right-10 w-80 h-80 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
-      <div className="absolute -bottom-10 -left-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-[100px] pointer-events-none"></div>
-
-      {/* Reset Card */}
-      <div className="w-full max-w-md bg-[#0d0f14]/80 backdrop-blur-xl border border-[#1f2833]/50 rounded-3xl p-8 relative z-10 shadow-2xl shadow-blue-500/5">
-        
-        {/* Glow Line on top of card */}
-        <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-500 to-transparent"></div>
-
-        {/* Back Link */}
-        <Link href="/admin" className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-white transition-colors mb-6 group">
-          <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-          Back to Auth Login
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 font-sans text-slate-900">
+      <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 shadow-sm relative">
+        <Link 
+          href="/admin" 
+          className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-[#0047AB] transition-colors mb-6 font-semibold"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back to Sign In
         </Link>
 
         {/* Card Header */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-600 to-red-400 p-[1.5px] mx-auto mb-4 shadow-lg shadow-amber-500/20">
-            <div className="w-full h-full bg-[#0d0f14] rounded-2xl flex items-center justify-center">
-              <Lock className="w-8 h-8 text-amber-400" />
-            </div>
+          <div className="w-12 h-12 rounded-xl bg-[#0047AB] text-white font-bold flex items-center justify-center mx-auto mb-4 shadow-sm">
+            <KeyRound className="w-6 h-6" />
           </div>
-          <h2 className="text-2xl font-extrabold text-white tracking-wide">Key Recovery Node</h2>
-          <p className="text-xs text-gray-500 mt-2">Enter your email to receive decryption link</p>
+          <h1 className="text-2xl font-black text-[#0B1B3D] tracking-tight">Reset Password</h1>
+          <p className="text-xs text-slate-500 mt-1">
+            Enter your administrator email to receive a password reset link
+          </p>
         </div>
 
         {/* Status Messages */}
         {error && (
-          <div className="mb-6 p-4 rounded-2xl bg-red-950/20 border border-red-500/30 text-red-400 text-xs flex items-center gap-3 animate-shake">
-            <ShieldAlert className="w-5 h-5 flex-shrink-0" />
+          <div className="mb-6 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {success && (
-          <div className="mb-6 p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-3">
-            <Cpu className="w-5 h-5 flex-shrink-0 text-emerald-400" />
+          <div className="mb-6 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs flex items-start gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
             <span>{success}</span>
           </div>
         )}
 
         {/* Reset Form */}
-        <form onSubmit={handleReset} className="space-y-6">
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-gray-400 uppercase tracking-widest block">Administrator Email</label>
+        <form onSubmit={handleReset} className="space-y-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+              Administrator Email
+            </label>
             <div className="relative">
-              <Mail className="absolute left-4 top-3.5 w-5 h-5 text-gray-500" />
+              <Mail className="absolute left-3.5 top-3 w-4 h-4 text-slate-400 pointer-events-none" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@bitworkske.com"
                 required
-                className="w-full bg-[#151922] border border-[#1f2833]/80 rounded-2xl py-3 pl-12 pr-4 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all duration-200"
+                className="w-full bg-white border border-slate-200 rounded-lg py-2.5 pl-10 pr-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:ring-1 focus:ring-[#0047AB] transition-all"
               />
             </div>
           </div>
@@ -101,28 +94,15 @@ export default function AdminForgotPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-600 to-red-500 hover:from-amber-500 hover:to-red-400 text-white font-bold text-sm tracking-wide shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20 active:scale-[0.99] transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full mt-2 py-3 px-4 rounded-lg bg-[#0047AB] hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
           >
             {loading ? (
-              <>
-                <div className="w-5 h-5 rounded-full border-2 border-white/20 border-t-2 border-t-white animate-spin"></div>
-                Transmitting...
-              </>
+              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
             ) : (
-              'Initiate Key Recovery'
+              <span>Send Reset Link</span>
             )}
           </button>
         </form>
-
-        {/* Card Footer */}
-        <div className="text-center mt-6 border-t border-[#1f2833]/30 pt-6">
-          <p className="text-xs text-gray-500">
-            Remember access key?{' '}
-            <Link href="/admin" className="text-blue-400 hover:text-blue-300 font-bold hover:underline">
-              Sign In
-            </Link>
-          </p>
-        </div>
       </div>
     </div>
   );

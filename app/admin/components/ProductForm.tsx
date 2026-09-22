@@ -65,7 +65,7 @@ export default function ProductForm({ productId }: ProductFormProps) {
   // Fetch product data if editing
   useEffect(() => {
     if (productId) {
-      fetchFromApi<any>(`/api/products?id=${productId}`)
+      fetchFromApi<any>(`/api/admin/products?id=${productId}`)
         .then(resData => {
           if (resData.success && resData.data) {
             const p = resData.data;
@@ -232,7 +232,7 @@ export default function ProductForm({ productId }: ProductFormProps) {
 
     try {
       const method = productId ? 'PUT' : 'POST';
-      const data = await fetchFromApi('/api/products', {
+      const data = await fetchFromApi('/api/admin/products', {
         method,
         body: JSON.stringify(payload)
       });
@@ -277,16 +277,16 @@ export default function ProductForm({ productId }: ProductFormProps) {
             <ArrowLeft className="w-4 h-4 text-admin-text" />
           </button>
           <div>
-            <h1 className="text-2xl font-black text-admin-white tracking-wide">
-              {productId ? 'Modify Product Node' : 'Compose Product Node'}
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+              {productId ? 'Edit Product' : 'Add New Product'}
             </h1>
-            <p className="text-xs text-admin-muted mt-0.5">Authoring e-commerce inventory details to SQLite database.</p>
+            <p className="text-xs text-slate-500 mt-0.5">Configure product details, pricing, assets, and SEO settings.</p>
           </div>
         </div>
 
         <div className="flex items-center gap-3 self-end sm:self-auto">
           {message && (
-            <span className="text-[10px] font-black uppercase tracking-wider text-admin-accent animate-pulse bg-admin-input border border-admin-accent/20 px-4 py-2 rounded-xl">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0047AB] bg-blue-50 border border-blue-200 px-3.5 py-1.5 rounded-lg">
               {message}
             </span>
           )}
@@ -294,14 +294,14 @@ export default function ProductForm({ productId }: ProductFormProps) {
           <button
             onClick={handleSave}
             disabled={loading}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-admin-accent hover:opacity-90 text-white font-bold text-xs tracking-widest uppercase transition-all shadow-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0047AB] hover:bg-blue-700 text-white font-bold text-xs tracking-wider uppercase transition-colors shadow-xs cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <div className="w-4 h-4 rounded-full border-2 border-white/20 border-t-2 border-t-white animate-spin"></div>
             ) : (
               <Save className="w-4 h-4" />
             )}
-            Preserve Changes
+            Save Product
           </button>
         </div>
       </div>

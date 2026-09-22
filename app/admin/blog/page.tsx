@@ -10,11 +10,10 @@ import {
   Trash2, 
   Search, 
   Eye, 
-  Calendar,
-  AlertCircle,
-  MessageSquare
+  MessageSquare,
+  ExternalLink,
+  RefreshCw
 } from 'lucide-react';
-
 import { fetchFromApi } from '@/lib/api-client';
 
 export default function AdminBlogList() {
@@ -26,13 +25,13 @@ export default function AdminBlogList() {
   const fetchPosts = () => {
     setLoading(true);
     fetchFromApi<any[]>('/api/blog')
-      .then(res => {
+      .then((res) => {
         if (res.success && res.data) {
           setPosts(res.data);
         }
         setLoading(false);
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('Failed to load posts:', err);
         setLoading(false);
       });
@@ -45,10 +44,10 @@ export default function AdminBlogList() {
   const handleDelete = async (id: number) => {
     try {
       const data = await fetchFromApi(`/api/blog?id=${id}`, {
-        method: 'DELETE'
+        method: 'DELETE',
       });
       if (data.success) {
-        setPosts(prev => prev.filter(p => p.id !== id));
+        setPosts((prev) => prev.filter((p) => p.id !== id));
         setDeleteConfirmId(null);
       }
     } catch (err) {
@@ -56,176 +55,157 @@ export default function AdminBlogList() {
     }
   };
 
-  const filteredPosts = posts.filter(post => 
-    post.title.toLowerCase().includes(search.toLowerCase()) ||
-    post.category.toLowerCase().includes(search.toLowerCase())
+  const toggleStatus = async (post: any) => {
+    const nextStatus = post.status === 'draft' ? 'published' : 'draft';
+    try {
+      setPosts((prev) => prev.map((p) => (p.id === post.id ? { ...p, status: nextStatus } : p)));
+      await fetchFromApi('/api/blog', {
+        method: 'PUT',
+        body: JSON.stringify({ ...post, status: nextStatus }),
+      });
+    } catch (e) {
+      console.error('Failed to update status:', e);
+      fetchPosts();
+    }
+  };
+
+  const filteredPosts = posts.filter(
+    (post) =>
+      post.title.toLowerCase().includes(search.toLowerCase()) ||
+      post.category.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
-    <div className="space-y-8 animate-fade-in text-admin-text">
-      
+    <div className="space-y-6 font-sans">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
         <div>
-          <h1 className="text-3xl font-extrabold text-admin-white tracking-wide">Blog Content Manager</h1>
-          <p className="text-sm text-admin-muted mt-1">Publish, schedule, edit, or delete articles and publications.</p>
+          <h1 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] tracking-tight">Engineering Articles</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            Author and publish technical deep dives, case studies, and engineering publications.
+          </p>
         </div>
-        <div className="flex items-center gap-3 self-start md:self-auto">
+        <div className="flex items-center gap-2.5 self-start sm:self-auto">
           <Link 
             href="/admin/blog/comments"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-admin-border-solid hover:border-admin-accent text-admin-text font-bold text-xs tracking-wide transition-all bg-admin-input cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs bg-white transition-colors shadow-xs"
           >
-            <MessageSquare className="w-4 h-4 text-admin-accent" />
+            <MessageSquare className="w-3.5 h-3.5 text-[#0047AB]" />
             Comments Moderator
           </Link>
           <Link 
             href="/admin/blog/new"
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-admin-accent hover:opacity-90 text-white font-bold text-xs tracking-wide transition-all shadow-lg cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0047AB] hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-colors shadow-xs"
           >
-            <Plus className="w-4 h-4" />
-            Compose Publication
+            <Plus className="w-3.5 h-3.5" />
+            Compose Article
           </Link>
         </div>
       </div>
 
       {/* Search Bar */}
-      <div className="relative max-w-md">
-        <Search className="absolute left-4 top-3 w-4 h-4 text-admin-muted" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search articles by title or category..."
-          className="w-full bg-admin-input border border-admin-border rounded-2xl py-2.5 pl-11 pr-4 text-xs text-admin-text placeholder-admin-muted focus:outline-none focus:border-admin-accent transition-all duration-200"
-        />
+      <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs flex items-center justify-between">
+        <div className="relative w-full sm:w-80">
+          <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400 pointer-events-none" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search articles by title or category..."
+            className="w-full bg-slate-50 border border-slate-200 rounded-lg py-2 pl-9 pr-4 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:bg-white transition-all"
+          />
+        </div>
+
+        <button
+          onClick={fetchPosts}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-600 cursor-pointer"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          Refresh
+        </button>
       </div>
 
-      {/* Blog Cards Grid */}
-      {loading ? (
-        <div className="h-64 flex items-center justify-center">
-          <div className="w-8 h-8 rounded-full border-2 border-admin-accent/20 border-t-2 border-t-admin-accent animate-spin"></div>
-        </div>
-      ) : filteredPosts.length === 0 ? (
-        <div className="bg-admin-panel border border-admin-border rounded-3xl p-16 text-center text-admin-muted text-xs shadow-sm">
-          No articles created yet. Get started by composing a new post.
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredPosts.map((post) => (
-            <div 
-              key={post.id} 
-              className="bg-admin-panel border border-admin-border rounded-3xl overflow-hidden flex flex-col h-[420px] relative group hover:border-admin-border-solid transition-all duration-300 shadow-sm"
-            >
-              {/* Image Preview */}
-              <div className="h-44 w-full bg-admin-input relative overflow-hidden">
-                <img 
-                  src={post.image || 'https://placehold.co/400x250.png'} 
-                  alt={post.title}
-                  className="object-cover w-full h-full opacity-70 group-hover:scale-105 transition-transform duration-500"
-                />
-                
-                {/* Category tag overlay */}
-                <span className="absolute top-4 left-4 px-2.5 py-0.5 rounded-md bg-admin-bg/85 border border-admin-border text-[9px] font-black text-admin-accent uppercase tracking-widest">
-                  {post.category}
-                </span>
-
-                {/* Featured overlay */}
-                {post.featured === 1 && (
-                  <span className="absolute top-4 right-4 px-2.5 py-0.5 rounded-md bg-admin-accent text-[9px] font-black text-white uppercase tracking-widest shadow-lg">
-                    Featured
-                  </span>
-                )}
-              </div>
-
-              {/* Card Body */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between text-[10px] text-admin-muted font-mono">
-                    <div className="flex items-center gap-3">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5" />
-                        {post.date}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Eye className="w-3.5 h-3.5" />
-                        {post.views || 0} Views
-                      </span>
-                    </div>
-                    {post.status === 'published' ? (
-                      <span className="text-[9px] font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 uppercase tracking-widest">
-                        Published
-                      </span>
-                    ) : (
-                      <span className="text-[9px] font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20 uppercase tracking-widest">
-                        Draft
-                      </span>
-                    )}
-                  </div>
-                  
-                  <h3 className="text-md font-bold text-admin-white leading-snug line-clamp-2 group-hover:text-admin-accent transition-colors">
-                    {post.title}
-                  </h3>
-                  
-                  <p className="text-xs text-admin-muted line-clamp-3 leading-relaxed">
-                    {post.excerpt}
-                  </p>
-                </div>
-
-                {/* Card Actions Footer */}
-                <div className="border-t border-admin-border pt-4 flex items-center justify-between">
-                  <span className="text-[10px] text-admin-muted font-bold uppercase tracking-wider">
-                    Author: {post.author_name}
-                  </span>
-                  
-                  <div className="flex items-center gap-2">
-                    <Link 
-                      href={`/admin/blog/edit/${post.id}`}
-                      className="p-2 bg-admin-input border border-admin-border hover:border-admin-accent hover:text-admin-accent text-admin-muted rounded-xl transition-all cursor-pointer"
-                    >
-                      <Edit2 className="w-3.5 h-3.5" />
-                    </Link>
-                    <button
-                      onClick={() => setDeleteConfirmId(post.id)}
-                      className="p-2 bg-red-950/10 border border-red-500/20 hover:border-red-500/50 hover:text-red-400 text-red-500/60 rounded-xl transition-all cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Delete Overlay Confirmation */}
-              {deleteConfirmId === post.id && (
-                <div className="absolute inset-0 bg-admin-bg/95 backdrop-blur-sm p-6 flex flex-col justify-center items-center text-center space-y-4 z-20 animate-fade-in">
-                  <AlertCircle className="w-10 h-10 text-red-500 animate-bounce" />
-                  <div>
-                    <h4 className="text-sm font-bold text-admin-white">Irreversible Operation</h4>
-                    <p className="text-xs text-admin-muted mt-1 max-w-[200px] mx-auto leading-relaxed">
-                      Are you sure you want to permanently delete this article?
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <button
-                      onClick={() => setDeleteConfirmId(null)}
-                      className="px-4 py-2 border border-admin-border rounded-xl text-xs font-bold text-admin-muted hover:text-white transition-all cursor-pointer"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      onClick={() => handleDelete(post.id)}
-                      className="px-4 py-2 bg-red-600 hover:bg-red-500 rounded-xl text-xs font-bold text-white transition-all cursor-pointer"
-                    >
-                      Confirm Delete
-                    </button>
-                  </div>
-                </div>
-              )}
-
-            </div>
-          ))}
-        </div>
-      )}
-
+      {/* Articles Table */}
+      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+        {loading ? (
+          <div className="h-64 flex flex-col items-center justify-center space-y-3">
+            <div className="w-8 h-8 rounded-full border-3 border-slate-200 border-t-3 border-t-[#0047AB] animate-spin" />
+            <p className="text-xs text-slate-500 font-medium">Loading publications...</p>
+          </div>
+        ) : filteredPosts.length === 0 ? (
+          <div className="p-16 text-center text-slate-500 text-xs">
+            <BookOpen className="w-10 h-10 mx-auto mb-3 opacity-30 text-slate-400" />
+            <p className="text-sm font-medium text-slate-700">No blog articles found matching your search.</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                <tr>
+                  <th className="py-3 px-4">Article</th>
+                  <th className="py-3 px-4">Category</th>
+                  <th className="py-3 px-4">Author</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {filteredPosts.map((post) => (
+                  <tr key={post.id} className="hover:bg-slate-50/70 transition-colors">
+                    <td className="py-3 px-4">
+                      <div className="font-bold text-slate-900 text-sm">{post.title}</div>
+                      <div className="text-slate-400 text-xs font-mono mt-0.5">/blog/{post.slug}</div>
+                    </td>
+                    <td className="py-3 px-4 font-medium text-slate-700">
+                      {post.category}
+                    </td>
+                    <td className="py-3 px-4 text-slate-500">
+                      {post.author || 'BitWorks Architecture Team'}
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap">
+                      <button
+                        onClick={() => toggleStatus(post)}
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border cursor-pointer
+                          ${post.status !== 'draft'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                            : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}`}
+                      >
+                        {post.status || 'published'}
+                      </button>
+                    </td>
+                    <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center gap-2">
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          target="_blank"
+                          className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors"
+                          title="View on Live Blog"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                          href={`/admin/blog/${post.slug || post.id}`}
+                          className="p-1.5 rounded-md hover:bg-blue-50 text-slate-500 hover:text-[#0047AB] transition-colors"
+                          title="Edit Article"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" />
+                        </Link>
+                        <button
+                          onClick={() => handleDelete(post.id)}
+                          className="p-1.5 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
+                          title="Delete Article"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -34,8 +34,14 @@ const SECTOR_GROUPS: Record<string, string[]> = {
   'Enterprise & Cloud': ['Education', 'Hospitality', 'Media', 'Nonprofit', 'Government', 'Energy'],
 };
 
-export default function PortfolioClient() {
+interface PortfolioClientProps {
+  initialProjects?: Project[];
+}
+
+export default function PortfolioClient({ initialProjects }: PortfolioClientProps = {}) {
   const isHydrated = useHydration();
+  const activeProjects = initialProjects && initialProjects.length > 0 ? initialProjects : projects;
+
   const [selectedGroup, setSelectedGroup] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [modalOpen, setModalOpen] = useState(false);
@@ -57,18 +63,18 @@ export default function PortfolioClient() {
   // Compute category counts
   const categoryTabs = useMemo(() => {
     const tabs = [
-      { name: 'All', count: projects.length },
+      { name: 'All', count: activeProjects.length },
       ...Object.entries(SECTOR_GROUPS).map(([groupName, categories]) => {
-        const count = projects.filter((p) => categories.includes(p.category)).length;
+        const count = activeProjects.filter((p) => categories.includes(p.category)).length;
         return { name: groupName, count };
       }),
     ];
     return tabs.filter((t) => t.count > 0);
-  }, []);
+  }, [activeProjects]);
 
   // Filter projects by group and search query
   const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
+    return activeProjects.filter((project) => {
       // Group match
       let matchesGroup = true;
       if (selectedGroup !== 'All') {

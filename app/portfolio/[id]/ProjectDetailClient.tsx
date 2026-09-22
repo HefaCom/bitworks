@@ -43,16 +43,18 @@ import { getTechHireHref } from '../../utils/techHireLinks';
 
 interface ProjectDetailClientProps {
   initialId?: string;
+  initialProject?: Project | null;
 }
 
-export default function ProjectDetailClient({ initialId }: ProjectDetailClientProps) {
+export default function ProjectDetailClient({ initialId, initialProject }: ProjectDetailClientProps) {
   const params = useParams();
   const id = initialId || (params?.id as string | undefined);
   const isHydrated = useHydration();
 
-  const project = useMemo(() => {
-    return projects.find((p) => p.id === id);
-  }, [id]);
+  const project: Project | undefined = useMemo(() => {
+    if (initialProject && (initialProject.id === id || !id)) return initialProject;
+    return projects.find((p) => p.id === id) || initialProject || undefined;
+  }, [id, initialProject]);
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [backUrl, setBackUrl] = useState('/portfolio');
