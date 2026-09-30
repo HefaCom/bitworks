@@ -7,6 +7,7 @@ import ServiceSchema from '../components/landing/ServiceSchema';
 import { getServiceById, getServiceSlugs } from '../data/services';
 import { getSeoLandingData, getSeoLandingSlugs } from '../data/seo-landings/_data/registry';
 import { getHireDeveloperData, getHireDeveloperSlugs } from '../data/hire-developers/registry';
+import { getCustomLandingData, getCustomLandingSlugs } from '../data/custom-landings/registry';
 import HireDeveloperTemplate from '../components/landing/HireDeveloperTemplate';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -196,7 +197,19 @@ export default async function LandingPage({ params }: LandingPageProps) {
         );
     }
 
-    // 4. Nothing matched
+    // 4. Check custom landing pages (200 industry-specific pages)
+    const customData = getCustomLandingData(slug);
+    if (customData) {
+        return (
+            <div className="min-h-screen">
+                <Navigation />
+                <HireDeveloperTemplate data={customData} />
+                <Footer />
+            </div>
+        );
+    }
+
+    // 5. Nothing matched
     notFound();
 }
 
@@ -204,7 +217,8 @@ export async function generateStaticParams() {
     const serviceSlugs = getServiceSlugs().map((slug) => ({ slug }));
     const seoSlugs = getSeoLandingSlugs().map((slug) => ({ slug }));
     const hireSlugs = getHireDeveloperSlugs().map((slug) => ({ slug }));
-    return [...serviceSlugs, ...seoSlugs, ...hireSlugs];
+    const customSlugs = getCustomLandingSlugs().map((slug) => ({ slug }));
+    return [...serviceSlugs, ...seoSlugs, ...hireSlugs, ...customSlugs];
 }
 
 export async function generateMetadata({ params }: LandingPageProps): Promise<Metadata> {
@@ -282,6 +296,32 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
             },
             alternates: {
                 canonical: `https://www.bitworkske.com/${hireData.slug}`,
+            },
+        };
+    }
+
+    // Custom landing metadata
+    const customLanding = getCustomLandingData(slug);
+    if (customLanding) {
+        return {
+            title: customLanding.metaTitle,
+            description: customLanding.metaDescription,
+            keywords: customLanding.keywords,
+            openGraph: {
+                title: customLanding.metaTitle,
+                description: customLanding.metaDescription,
+                type: 'website',
+                locale: 'en_KE',
+                siteName: 'BitWorks',
+                url: `https://www.bitworkske.com/${customLanding.slug}`,
+            },
+            twitter: {
+                card: 'summary_large_image',
+                title: customLanding.metaTitle,
+                description: customLanding.metaDescription,
+            },
+            alternates: {
+                canonical: `https://www.bitworkske.com/${customLanding.slug}`,
             },
         };
     }

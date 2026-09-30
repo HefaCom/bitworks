@@ -72,7 +72,7 @@ export default function ContactClient() {
     phone: '',
     company: '',
     service: 'Custom Software Development',
-    budget: '$5,000 - $15,000',
+    budget: 'KSh 50,000 – 150,000 (Starter)',
     timeline: 'Within 2-4 Weeks',
     message: '',
     nda: false,
@@ -94,11 +94,11 @@ export default function ContactClient() {
   ];
 
   const budgetRanges = [
-    'Under $5,000 (KES 150k - 500k)',
-    '$5,000 - $15,000 (KES 500k - 1.5M)',
-    '$15,000 - $50,000 (Enterprise Phase)',
-    '$50,000+ (Full Product Build)',
-    'Flexible / Seeking Estimate',
+    'Under KSh 50,000',
+    'KSh 50,000 – 150,000 (Starter)',
+    'KSh 150,000 – 500,000 (Professional)',
+    'KSh 500,000+ (Enterprise Scope)',
+    'Not sure yet (Exploring Options)',
   ];
 
   const timelineOptions = [
