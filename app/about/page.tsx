@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: 'BitWorks',
     images: [
       {
-        url: 'https://www.bitworkske.com/images/og-image.png',
+        url: 'https://www.bitworkske.com/images/og/og-default.jpg',
         width: 1200,
         height: 630,
         alt: 'About BitWorks Digital Engineering Studio',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: 'About BitWorks | Elite Digital Engineering Studio',
     description:
       'Discover BitWorks, an elite digital engineering studio partnering with high-growth companies to build scalable software and AI systems.',
-    images: ['https://www.bitworkske.com/images/og-image.png'],
+    images: ['https://www.bitworkske.com/images/og/og-default.jpg'],
   },
   alternates: {
     canonical: 'https://www.bitworkske.com/about',

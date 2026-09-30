@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     siteName: 'BitWorks',
     images: [
       {
-        url: 'https://www.bitworkske.com/images/og-image.png',
+        url: 'https://www.bitworkske.com/images/og/og-default.jpg',
         width: 1200,
         height: 630,
         alt: 'Contact BitWorks Engineering Team',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: 'Contact Our Engineering Leadership | BitWorks',
     description:
       'Schedule a technical discovery call or submit your project specifications to BitWorks. Response within 2 hours under mutual NDA.',
-    images: ['https://www.bitworkske.com/images/og-image.png'],
+    images: ['https://www.bitworkske.com/images/og/og-default.jpg'],
   },
   alternates: {
     canonical: 'https://www.bitworkske.com/contact',

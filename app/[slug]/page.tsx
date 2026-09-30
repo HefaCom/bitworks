@@ -11,6 +11,7 @@ import { getCustomLandingData, getCustomLandingSlugs } from '../data/custom-land
 import HireDeveloperTemplate from '../components/landing/HireDeveloperTemplate';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { buildOgMetadata, getOgImageUrl, resolveCategoryFromLabel } from '../../lib/og-images';
 
 interface LandingPageProps {
     params: Promise<{ slug: string }>;
@@ -227,24 +228,17 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
     // Service metadata
     const service = getServiceById(slug);
     if (service) {
+        const ogUrl = `https://www.bitworkske.com/services/${service.id}`;
         return {
             title: service.seo.title,
             description: service.seo.description,
-            openGraph: {
+            ...buildOgMetadata({
                 title: service.seo.title,
                 description: service.seo.description,
-                type: 'website',
-                locale: 'en_KE',
-                siteName: 'BitWorks',
-                url: `https://www.bitworkske.com/services/${service.id}`,
-            },
-            twitter: {
-                card: 'summary_large_image',
-                title: service.seo.title,
-                description: service.seo.description,
-            },
+                url: ogUrl,
+            }),
             alternates: {
-                canonical: `https://www.bitworkske.com/services/${service.id}`,
+                canonical: ogUrl,
             },
         };
     }
@@ -255,19 +249,11 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
         return {
             title: seoData.metaTitle,
             description: seoData.metaDescription,
-            openGraph: {
+            ...buildOgMetadata({
                 title: seoData.metaTitle,
                 description: seoData.metaDescription,
-                type: 'website',
-                locale: 'en_KE',
-                siteName: 'BitWorks',
                 url: seoData.canonicalUrl,
-            },
-            twitter: {
-                card: 'summary_large_image',
-                title: seoData.metaTitle,
-                description: seoData.metaDescription,
-            },
+            }),
             alternates: {
                 canonical: seoData.canonicalUrl,
             },
@@ -277,51 +263,41 @@ export async function generateMetadata({ params }: LandingPageProps): Promise<Me
     // Hire Developer metadata
     const hireData = getHireDeveloperData(slug);
     if (hireData) {
+        const hireCategory = resolveCategoryFromLabel(hireData.techCategory);
+        const hireUrl = `https://www.bitworkske.com/${hireData.slug}`;
         return {
             title: hireData.metaTitle,
             description: hireData.metaDescription,
             keywords: hireData.keywords,
-            openGraph: {
+            ...buildOgMetadata({
                 title: hireData.metaTitle,
                 description: hireData.metaDescription,
-                type: 'website',
-                locale: 'en_KE',
-                siteName: 'BitWorks',
-                url: `https://www.bitworkske.com/${hireData.slug}`,
-            },
-            twitter: {
-                card: 'summary_large_image',
-                title: hireData.metaTitle,
-                description: hireData.metaDescription,
-            },
+                url: hireUrl,
+                category: hireCategory,
+            }),
             alternates: {
-                canonical: `https://www.bitworkske.com/${hireData.slug}`,
+                canonical: hireUrl,
             },
         };
     }
 
-    // Custom landing metadata
+    // Custom landing metadata — category-specific OG banners
     const customLanding = getCustomLandingData(slug);
     if (customLanding) {
+        const customCategory = resolveCategoryFromLabel(customLanding.techCategory);
+        const customUrl = `https://www.bitworkske.com/${customLanding.slug}`;
         return {
             title: customLanding.metaTitle,
             description: customLanding.metaDescription,
             keywords: customLanding.keywords,
-            openGraph: {
+            ...buildOgMetadata({
                 title: customLanding.metaTitle,
                 description: customLanding.metaDescription,
-                type: 'website',
-                locale: 'en_KE',
-                siteName: 'BitWorks',
-                url: `https://www.bitworkske.com/${customLanding.slug}`,
-            },
-            twitter: {
-                card: 'summary_large_image',
-                title: customLanding.metaTitle,
-                description: customLanding.metaDescription,
-            },
+                url: customUrl,
+                category: customCategory,
+            }),
             alternates: {
-                canonical: `https://www.bitworkske.com/${customLanding.slug}`,
+                canonical: customUrl,
             },
         };
     }

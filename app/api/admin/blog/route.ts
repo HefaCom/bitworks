@@ -11,12 +11,12 @@ export async function GET(request: Request) {
     const status = url.searchParams.get('status');
 
     if (id) {
-      const res = await runQuery('SELECT * FROM posts WHERE id = ?', [id]);
+      const res = await runQuery('SELECT * FROM posts WHERE id = ? OR slug = ?', [id, id]);
       return NextResponse.json({ success: true, data: res.results[0] || null });
     }
 
     if (slug) {
-      const res = await runQuery('SELECT * FROM posts WHERE slug = ?', [slug]);
+      const res = await runQuery('SELECT * FROM posts WHERE slug = ? OR id = ?', [slug, slug]);
       return NextResponse.json({ success: true, data: res.results[0] || null });
     }
 

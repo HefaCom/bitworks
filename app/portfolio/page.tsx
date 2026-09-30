@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: 'BitWorks',
     images: [
       {
-        url: 'https://www.bitworkske.com/images/og-image.png',
+        url: 'https://www.bitworkske.com/images/og/og-default.jpg',
         width: 1200,
         height: 630,
         alt: 'BitWorks Portfolio',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Our Portfolio | BitWorks - Case Studies & Delivered Work',
     description: 'Explore custom web applications, mobile apps, and data systems built for clients across East Africa.',
-    images: ['https://www.bitworkske.com/images/og-image.png'],
+    images: ['https://www.bitworkske.com/images/og/og-default.jpg'],
   },
   alternates: {
     canonical: 'https://www.bitworkske.com/portfolio',

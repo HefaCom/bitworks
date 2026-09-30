@@ -150,7 +150,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
       siteName: 'BitWorks',
       images: [
         {
-          url: 'https://www.bitworkske.com/images/og-image.png',
+          url: 'https://www.bitworkske.com/images/og/og-default.jpg',
           width: 1200,
           height: 630,
           alt: `${service.title} - BitWorks`,
@@ -161,7 +161,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
       card: 'summary_large_image' as const,
       title: service.seo.title,
       description: service.seo.description,
-      images: ['https://www.bitworkske.com/images/og-image.png'],
+      images: ['https://www.bitworkske.com/images/og/og-default.jpg'],
     },
     alternates: {
       canonical: `https://www.bitworkske.com/services/${service.id}`,

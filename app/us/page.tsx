@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: 'https://www.bitworkske.com/us',
     images: [
       {
-        url: 'https://www.bitworkske.com/images/og-image.png',
+        url: 'https://www.bitworkske.com/images/og/og-default.jpg',
         width: 1200,
         height: 630,
         alt: 'BitWorks US Services',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Custom Software Development & Cloud Engineering USA | BitWorks',
     description: 'Premier custom software development and cloud engineering for US enterprises. EST/PST timezone overlap.',
-    images: ['https://www.bitworkske.com/images/og-image.png'],
+    images: ['https://www.bitworkske.com/images/og/og-default.jpg'],
   },
   alternates: {
     canonical: 'https://www.bitworkske.com/us',

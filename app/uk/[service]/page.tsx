@@ -7,6 +7,7 @@ import Footer from '../../components/Footer';
 import { getGeoService, getAllGeoServiceSlugs } from '../../data/geoServices';
 import { getHireDeveloperData, getHireDeveloperSlugs } from '../../data/hire-developers/registry';
 import { getCustomLandingData, getUsUkEligibleSlugs } from '../../data/custom-landings/registry';
+import { buildOgMetadata, resolveCategoryFromLabel } from '../../../lib/og-images';
 
 interface Props {
   params: Promise<{ service: string }>;
@@ -26,19 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: service.metaTitle,
       description: service.metaDescription,
-      openGraph: {
+      ...buildOgMetadata({
         title: service.metaTitle,
         description: service.metaDescription,
-        type: 'website',
-        locale: 'en_GB',
-        siteName: 'BitWorks',
         url: `https://www.bitworkske.com/uk/${service.slug}`,
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: service.metaTitle,
-        description: service.metaDescription,
-      },
+        locale: 'en_GB',
+      }),
       alternates: {
         canonical: `https://www.bitworkske.com/uk/${service.slug}`,
       },
@@ -47,23 +41,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const hireData = getHireDeveloperData(slug);
   if (hireData) {
+    const hireCategory = resolveCategoryFromLabel(hireData.techCategory);
+    const hireTitle = `${hireData.headline} (UK & London Timezone) | BitWorks`;
+    const hireDesc = `${hireData.metaDescription} Full London business hours overlap, GDPR-compliant engineering, and verified senior developers.`;
     return {
-      title: `${hireData.headline} (UK & London Timezone) | BitWorks`,
-      description: `${hireData.metaDescription} Full London business hours overlap, GDPR-compliant engineering, and verified senior developers.`,
+      title: hireTitle,
+      description: hireDesc,
       keywords: [...hireData.keywords, 'hire developers uk', 'london timezone developers', 'uk software engineers'],
-      openGraph: {
-        title: `${hireData.headline} (UK & London Timezone) | BitWorks`,
+      ...buildOgMetadata({
+        title: hireTitle,
         description: hireData.metaDescription,
-        type: 'website',
-        locale: 'en_GB',
-        siteName: 'BitWorks',
         url: `https://www.bitworkske.com/uk/${hireData.slug}`,
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: `${hireData.headline} (UK & London Timezone) | BitWorks`,
-        description: hireData.metaDescription,
-      },
+        category: hireCategory,
+        locale: 'en_GB',
+      }),
       alternates: {
         canonical: `https://www.bitworkske.com/uk/${hireData.slug}`,
       },
@@ -73,23 +64,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Custom landing page metadata (UK variant)
   const customData = getCustomLandingData(slug);
   if (customData) {
+    const customCategory = resolveCategoryFromLabel(customData.techCategory);
+    const customTitle = `${customData.metaTitle.replace(' | BitWorks', '')} (UK & London Timezone) | BitWorks`;
+    const customDesc = `${customData.metaDescription} Available for UK businesses with verified senior engineers, full London business hours overlap, and competitive rates.`;
     return {
-      title: `${customData.metaTitle.replace(' | BitWorks', '')} (UK & London Timezone) | BitWorks`,
-      description: `${customData.metaDescription} Available for UK businesses with verified senior engineers, full London business hours overlap, and competitive rates.`,
+      title: customTitle,
+      description: customDesc,
       keywords: [...(customData.keywords || []), 'uk software development', 'nearshore developers london'],
-      openGraph: {
-        title: `${customData.metaTitle.replace(' | BitWorks', '')} (UK & London Timezone) | BitWorks`,
+      ...buildOgMetadata({
+        title: customTitle,
         description: customData.metaDescription,
-        type: 'website',
-        locale: 'en_GB',
-        siteName: 'BitWorks',
         url: `https://www.bitworkske.com/uk/${slug}`,
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: `${customData.metaTitle.replace(' | BitWorks', '')} (UK & London Timezone) | BitWorks`,
-        description: customData.metaDescription,
-      },
+        category: customCategory,
+        locale: 'en_GB',
+      }),
       alternates: {
         canonical: `https://www.bitworkske.com/uk/${slug}`,
       },

@@ -184,7 +184,7 @@ export default function AdminBlogList() {
                           <ExternalLink className="w-3.5 h-3.5" />
                         </Link>
                         <Link
-                          href={`/admin/blog/${post.slug || post.id}`}
+                          href={`/admin/blog/edit/${post.id}`}
                           className="p-1.5 rounded-md hover:bg-blue-50 text-slate-500 hover:text-[#0047AB] transition-colors"
                           title="Edit Article"
                         >

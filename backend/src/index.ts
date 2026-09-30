@@ -483,19 +483,25 @@ app.put('/api/crm', async (c) => {
 // List Files from Cloudflare R2
 app.get('/api/media', async (c) => {
   try {
-    const listResult = await c.env.ASSETS_BUCKET.list({ prefix: 'blog/' });
+    const folder = c.req.query('folder') || '';
+    const prefix = folder ? `${folder}/` : '';
+    const listResult = await c.env.ASSETS_BUCKET.list(prefix ? { prefix } : {});
     const requestUrl = new URL(c.req.url);
     const publicUrlBase = `${requestUrl.origin}/api/media/file`;
     
     const objects = (listResult.objects || []).map(obj => {
-      const filename = obj.key.replace(/^blog\//, '');
+      const parts = obj.key.split('/');
+      const filename = parts.length > 1 ? parts.slice(1).join('/') : parts[0];
+      const folderName = parts.length > 1 ? parts[0] : 'root';
       return {
         key: obj.key,
-        url: `${publicUrlBase}/${filename}`,
+        name: filename,
+        folder: folderName,
+        url: `${publicUrlBase}/${obj.key}`,
         size: obj.size,
         uploaded: obj.uploaded
       };
-    });
+    }).sort((a, b) => new Date(b.uploaded).getTime() - new Date(a.uploaded).getTime());
 
     return c.json({ success: true, media: objects });
   } catch (err: any) {
@@ -504,10 +510,22 @@ app.get('/api/media', async (c) => {
 });
 
 // Serve R2 Files directly from worker to bypass domain setup
-app.get('/api/media/file/:filename', async (c) => {
+app.get('/api/media/file/*', async (c) => {
   try {
-    const filename = c.req.param('filename');
-    const object = await c.env.ASSETS_BUCKET.get(`blog/${filename}`);
+    const rawPath = c.req.path.replace(/^\/api\/media\/file\//, '');
+    if (!rawPath) {
+      return c.text('File key required', 400);
+    }
+    
+    // Try exact key first, then fallback to blog/key, then og/key
+    let object = await c.env.ASSETS_BUCKET.get(rawPath);
+    if (!object && !rawPath.includes('/')) {
+      object = await c.env.ASSETS_BUCKET.get(`blog/${rawPath}`);
+      if (!object) {
+        object = await c.env.ASSETS_BUCKET.get(`og/${rawPath}`);
+      }
+    }
+    
     if (!object) {
       return c.text('File not found', 404);
     }
@@ -531,16 +549,50 @@ app.post('/api/media', async (c) => {
       return c.json({ success: false, error: 'No file uploaded' }, 400);
     }
 
-    const bytes = await file.arrayBuffer();
-    const filename = `img-${Date.now()}.${file.name.split('.').pop() || 'png'}`;
+    const folder = (formData.folder as string) || (file.name && file.name.startsWith('og-') ? 'og' : 'blog');
+    const customName = (formData.name as string) || (formData.filename as string);
+    const sanitizedOriginal = file.name ? file.name.replace(/[^a-zA-Z0-9._-]/g, '_') : '';
+    
+    const filename = customName 
+      ? customName.replace(/[^a-zA-Z0-9._-]/g, '_')
+      : (sanitizedOriginal && sanitizedOriginal.startsWith('og-') 
+          ? sanitizedOriginal 
+          : `img-${Date.now()}.${file.name.split('.').pop() || 'png'}`);
 
-    await c.env.ASSETS_BUCKET.put(`blog/${filename}`, bytes, {
-      httpMetadata: { contentType: file.type }
+    const key = `${folder}/${filename}`;
+    const bytes = await file.arrayBuffer();
+
+    await c.env.ASSETS_BUCKET.put(key, bytes, {
+      httpMetadata: { contentType: file.type || 'image/jpeg' }
     });
 
     const requestUrl = new URL(c.req.url);
-    const publicUrl = `${requestUrl.origin}/api/media/file/${filename}`;
-    return c.json({ success: true, url: publicUrl });
+    const publicUrl = `${requestUrl.origin}/api/media/file/${key}`;
+    return c.json({ success: true, url: publicUrl, key, name: filename, folder });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+// Delete media file from Cloudflare R2
+app.delete('/api/media', async (c) => {
+  try {
+    const body = await c.req.json().catch(() => ({}));
+    const queryKey = c.req.query('key') || c.req.query('filename');
+    const key = body.key || body.filename || queryKey;
+    
+    if (!key) {
+      return c.json({ success: false, error: 'File key or filename is required' }, 400);
+    }
+
+    // Try deleting the exact key, or prefix if needed
+    await c.env.ASSETS_BUCKET.delete(key);
+    if (!key.includes('/')) {
+      await c.env.ASSETS_BUCKET.delete(`blog/${key}`);
+      await c.env.ASSETS_BUCKET.delete(`og/${key}`);
+    }
+
+    return c.json({ success: true, message: `Deleted ${key}` });
   } catch (err: any) {
     return c.json({ success: false, error: err.message }, 500);
   }

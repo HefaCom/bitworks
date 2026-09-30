@@ -247,7 +247,7 @@ export default function AdminCaseStudiesList() {
                             <ExternalLink className="w-3.5 h-3.5" />
                           </Link>
                           <Link
-                            href={`/admin/case-studies/${cs.id}`}
+                            href={`/admin/case-studies/edit/${cs.id}`}
                             className="p-1.5 rounded-md hover:bg-blue-50 text-slate-500 hover:text-[#0047AB] transition-colors"
                             title="Edit Case Study"
                           >
