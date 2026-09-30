@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "tsx scripts/generate-sitemap-dates.ts",
     "build": "next build",
     "start": "next start",
+    "generate:sitemap-dates": "tsx scripts/generate-sitemap-dates.ts",
     "content:check": "tsx scripts/content-check.ts",
     "test:gates": "tsx scripts/test-gates.ts"
   },

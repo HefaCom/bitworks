@@ -6,6 +6,7 @@ import HireDeveloperTemplate from '../../components/landing/HireDeveloperTemplat
 import Footer from '../../components/Footer';
 import { getGeoService, getAllGeoServiceSlugs } from '../../data/geoServices';
 import { getHireDeveloperData, getHireDeveloperSlugs } from '../../data/hire-developers/registry';
+import { getCustomLandingData, getUsUkEligibleSlugs } from '../../data/custom-landings/registry';
 
 interface Props {
   params: Promise<{ service: string }>;
@@ -14,7 +15,8 @@ interface Props {
 export async function generateStaticParams() {
   const geoSlugs = getAllGeoServiceSlugs().map((service) => ({ service }));
   const hireSlugs = getHireDeveloperSlugs().map((service) => ({ service }));
-  return [...geoSlugs, ...hireSlugs];
+  const customSlugs = getUsUkEligibleSlugs().map((service) => ({ service }));
+  return [...geoSlugs, ...hireSlugs, ...customSlugs];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -64,6 +66,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
       alternates: {
         canonical: `https://www.bitworkske.com/us/${hireData.slug}`,
+      },
+    };
+  }
+
+  // Custom landing page metadata (US variant)
+  const customData = getCustomLandingData(slug);
+  if (customData) {
+    return {
+      title: `${customData.metaTitle.replace(' | BitWorks', '')} (US) | BitWorks`,
+      description: `${customData.metaDescription} Available for US businesses with Silicon Savannah talent at competitive rates.`,
+      keywords: [...(customData.keywords || []), 'us software development', 'nearshore developers'],
+      openGraph: {
+        title: `${customData.metaTitle.replace(' | BitWorks', '')} (US) | BitWorks`,
+        description: customData.metaDescription,
+        type: 'website',
+        locale: 'en_US',
+        siteName: 'BitWorks',
+        url: `https://www.bitworkske.com/us/${slug}`,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: `${customData.metaTitle.replace(' | BitWorks', '')} (US) | BitWorks`,
+        description: customData.metaDescription,
+      },
+      alternates: {
+        canonical: `https://www.bitworkske.com/us/${slug}`,
       },
     };
   }
@@ -165,6 +193,19 @@ export default async function USServicePage({ params }: Props) {
         </div>
       );
     }
+
+    // Check custom landing pages (US-eligible only)
+    const customData = getCustomLandingData(slug);
+    if (customData) {
+      return (
+        <div className="min-h-screen">
+          <GeoNavigation region="us" />
+          <HireDeveloperTemplate data={customData} region="us" />
+          <Footer />
+        </div>
+      );
+    }
+
     notFound();
   }
 

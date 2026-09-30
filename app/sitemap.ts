@@ -12,35 +12,44 @@ import {
   getValidatedIndustrySolutions,
 } from '../lib/programmatic/loader';
 import { getHireDeveloperSlugs } from './data/hire-developers/registry';
+import { getCustomLandingSlugs, getUsUkEligibleSlugs } from './data/custom-landings/registry';
+import sitemapDatesData from '../lib/sitemap-dates.json';
+
+const sitemapDates = sitemapDatesData as Record<string, string>;
+
+function getPathLastMod(pathName: string, fallback = '2026-09-21T12:00:00Z'): Date {
+  const d = sitemapDates[pathName] || fallback;
+  return new Date(d);
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.bitworkske.com';
 
   // 1. Core static pages & Programmatic Hubs
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/services`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/portfolio`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/tools`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${baseUrl}/tools/mpesa-fee-calculator`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/tools/payroll-calculator`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/tools/daraja-error-decoder`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${baseUrl}/build`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${baseUrl}/errors`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${baseUrl}/compare`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${baseUrl}/cost`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${baseUrl}/compliance`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${baseUrl}/glossary`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${baseUrl}/industries`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
+    { url: baseUrl, lastModified: getPathLastMod('/'), changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${baseUrl}/about`, lastModified: getPathLastMod('/about'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/services`, lastModified: getPathLastMod('/services'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/portfolio`, lastModified: getPathLastMod('/portfolio'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/blog`, lastModified: getPathLastMod('/blog'), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${baseUrl}/contact`, lastModified: getPathLastMod('/contact'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/tools`, lastModified: getPathLastMod('/tools'), changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/tools/mpesa-fee-calculator`, lastModified: getPathLastMod('/tools/mpesa-fee-calculator'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/tools/payroll-calculator`, lastModified: getPathLastMod('/tools/payroll-calculator'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/tools/daraja-error-decoder`, lastModified: getPathLastMod('/tools/daraja-error-decoder'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/build`, lastModified: getPathLastMod('/build'), changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/errors`, lastModified: getPathLastMod('/errors'), changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/compare`, lastModified: getPathLastMod('/compare'), changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/cost`, lastModified: getPathLastMod('/cost'), changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/compliance`, lastModified: getPathLastMod('/compliance'), changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/glossary`, lastModified: getPathLastMod('/glossary'), changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/industries`, lastModified: getPathLastMod('/industries'), changeFrequency: 'weekly', priority: 0.85 },
   ];
 
   // 2. Canonical service pages (under /services/<slug>)
   const servicePages: MetadataRoute.Sitemap = canonicalServices.map((service) => ({
     url: `${baseUrl}/services/${service.id}`,
-    lastModified: new Date(),
+    lastModified: getPathLastMod(`/services/${service.id}`),
     changeFrequency: 'weekly',
     priority: 0.9,
   }));
@@ -51,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const city of cities) {
       cityPages.push({
         url: `${baseUrl}/${service.id}/${city.slug}`,
-        lastModified: new Date(),
+        lastModified: getPathLastMod(`/${service.id}/${city.slug}`),
         changeFrequency: 'monthly',
         priority: 0.7,
       });
@@ -60,8 +69,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 4. Regional landing pages (/us, /uk)
   const geoPages: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/us`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${baseUrl}/uk`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/us`, lastModified: getPathLastMod('/us'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/uk`, lastModified: getPathLastMod('/uk'), changeFrequency: 'monthly', priority: 0.8 },
   ];
 
   // 5. Tier 3: Integration Playbooks
@@ -135,24 +144,53 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Global
     hireDeveloperPages.push({
       url: `${baseUrl}/${slug}`,
-      lastModified: new Date(),
+      lastModified: getPathLastMod(`/${slug}`),
       changeFrequency: 'weekly',
       priority: 0.9,
     });
     // US
     hireDeveloperPages.push({
       url: `${baseUrl}/us/${slug}`,
-      lastModified: new Date(),
+      lastModified: getPathLastMod(`/us/${slug}`),
       changeFrequency: 'weekly',
       priority: 0.9,
     });
     // UK
     hireDeveloperPages.push({
       url: `${baseUrl}/uk/${slug}`,
-      lastModified: new Date(),
+      lastModified: getPathLastMod(`/uk/${slug}`),
       changeFrequency: 'weekly',
       priority: 0.9,
     });
+  }
+
+  // 14. Custom Industry Landing Pages (Kenya/Global, US, UK)
+  const customSlugs = getCustomLandingSlugs();
+  const usUkEligible = new Set(getUsUkEligibleSlugs());
+  const customLandingPages: MetadataRoute.Sitemap = [];
+  for (const slug of customSlugs) {
+    // Global / Kenya canonical
+    customLandingPages.push({
+      url: `${baseUrl}/${slug}`,
+      lastModified: getPathLastMod(`/${slug}`),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    });
+    // US & UK regional if eligible
+    if (usUkEligible.has(slug)) {
+      customLandingPages.push({
+        url: `${baseUrl}/us/${slug}`,
+        lastModified: getPathLastMod(`/us/${slug}`),
+        changeFrequency: 'weekly',
+        priority: 0.85,
+      });
+      customLandingPages.push({
+        url: `${baseUrl}/uk/${slug}`,
+        lastModified: getPathLastMod(`/uk/${slug}`),
+        changeFrequency: 'weekly',
+        priority: 0.85,
+      });
+    }
   }
 
   return [
@@ -169,6 +207,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...industryPages,
     ...blogPages,
     ...hireDeveloperPages,
+    ...customLandingPages,
   ];
 }
 

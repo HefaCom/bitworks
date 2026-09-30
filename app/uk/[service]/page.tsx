@@ -6,6 +6,7 @@ import HireDeveloperTemplate from '../../components/landing/HireDeveloperTemplat
 import Footer from '../../components/Footer';
 import { getGeoService, getAllGeoServiceSlugs } from '../../data/geoServices';
 import { getHireDeveloperData, getHireDeveloperSlugs } from '../../data/hire-developers/registry';
+import { getCustomLandingData, getUsUkEligibleSlugs } from '../../data/custom-landings/registry';
 
 interface Props {
   params: Promise<{ service: string }>;
@@ -14,7 +15,8 @@ interface Props {
 export async function generateStaticParams() {
   const geoSlugs = getAllGeoServiceSlugs().map((service) => ({ service }));
   const hireSlugs = getHireDeveloperSlugs().map((service) => ({ service }));
-  return [...geoSlugs, ...hireSlugs];
+  const customSlugs = getUsUkEligibleSlugs().map((service) => ({ service }));
+  return [...geoSlugs, ...hireSlugs, ...customSlugs];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -64,6 +66,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
       alternates: {
         canonical: `https://www.bitworkske.com/uk/${hireData.slug}`,
+      },
+    };
+  }
+
+  // Custom landing page metadata (UK variant)
+  const customData = getCustomLandingData(slug);
+  if (customData) {
+    return {
+      title: `${customData.metaTitle.replace(' | BitWorks', '')} (UK & London Timezone) | BitWorks`,
+      description: `${customData.metaDescription} Available for UK businesses with verified senior engineers, full London business hours overlap, and competitive rates.`,
+      keywords: [...(customData.keywords || []), 'uk software development', 'nearshore developers london'],
+      openGraph: {
+        title: `${customData.metaTitle.replace(' | BitWorks', '')} (UK & London Timezone) | BitWorks`,
+        description: customData.metaDescription,
+        type: 'website',
+        locale: 'en_GB',
+        siteName: 'BitWorks',
+        url: `https://www.bitworkske.com/uk/${slug}`,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: `${customData.metaTitle.replace(' | BitWorks', '')} (UK & London Timezone) | BitWorks`,
+        description: customData.metaDescription,
+      },
+      alternates: {
+        canonical: `https://www.bitworkske.com/uk/${slug}`,
       },
     };
   }
@@ -165,6 +193,19 @@ export default async function UKServicePage({ params }: Props) {
         </div>
       );
     }
+
+    // Check custom landing pages (UK-eligible only)
+    const customData = getCustomLandingData(slug);
+    if (customData) {
+      return (
+        <div className="min-h-screen">
+          <GeoNavigation region="uk" />
+          <HireDeveloperTemplate data={customData} region="uk" />
+          <Footer />
+        </div>
+      );
+    }
+
     notFound();
   }
 

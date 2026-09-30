@@ -102,10 +102,10 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
   // Inline Contact Form State (Section 10)
   const defaultBudget =
     region === 'us'
-      ? '$5,000 - $15,000'
+      ? '$2,000 - $5,000'
       : region === 'uk'
-        ? '£4,000 - £12,000'
-        : 'KES 100,000 - 300,000';
+        ? '£1,500 - £4,000'
+        : 'KSh 50,000 – 150,000';
 
   const [formState, setFormState] = useState({
     firstName: '',
@@ -949,11 +949,11 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                         </>
                       ) : (
                         <>
-                          <option value="Under KES 100,000">Under KES 100,000 ($800)</option>
-                          <option value="KES 100,000 - 300,000">KES 100,000 - 300,000 ($1k - $2.5k)</option>
-                          <option value="KES 300,000 - 750,000">KES 300,000 - 750,000 ($2.5k - $6k)</option>
-                          <option value="KES 750,000 - 2,000,000+">KES 750,000 - 2,000,000+ ($6k - $15k+)</option>
-                          <option value="Enterprise Scope">Enterprise Custom Contract</option>
+                          <option value="Under KSh 50,000">Under KSh 50,000</option>
+                          <option value="KSh 50,000 – 150,000">KSh 50,000 – 150,000 (Starter)</option>
+                          <option value="KSh 150,000 – 500,000">KSh 150,000 – 500,000 (Professional)</option>
+                          <option value="KSh 500,000+">KSh 500,000+ (Enterprise Scope)</option>
+                          <option value="Not sure yet">Not sure yet (Exploring Options)</option>
                         </>
                       )}
                     </select>
