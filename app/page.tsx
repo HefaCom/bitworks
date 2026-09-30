@@ -13,10 +13,10 @@ export const metadata: Metadata = {
     siteName: 'BitWorks',
     images: [
       {
-        url: 'https://www.bitworkske.com/images/og-image.png',
+        url: 'https://www.bitworkske.com/images/og/og-default.jpg',
         width: 1200,
         height: 630,
-        alt: 'BitWorks Digital Engineering Agency Nairobi',
+        alt: 'BitWorks - Digital Engineering Agency Nairobi | Web, Apps & AI Solutions',
       },
     ],
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'BitWorks - Digital Engineering Agency Nairobi | Web, Apps & AI Solutions',
     description: 'Premier digital engineering agency building high-performance web applications, mobile apps, M-Pesa checkouts, and AI automation.',
-    images: ['https://www.bitworkske.com/images/og-image.png'],
+    images: ['https://www.bitworkske.com/images/og/og-default.jpg'],
   },
   alternates: {
     canonical: 'https://www.bitworkske.com',

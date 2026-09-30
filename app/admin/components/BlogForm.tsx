@@ -33,6 +33,7 @@ export default function BlogForm({ postId }: BlogFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(!!postId);
+  const [dbId, setDbId] = useState<number | string | null>(null);
 
   // Form states
   const [title, setTitle] = useState('');
@@ -71,14 +72,15 @@ export default function BlogForm({ postId }: BlogFormProps) {
   // Fetch post data if editing
   useEffect(() => {
     if (postId) {
-      fetchFromApi<any>(`/api/blog?id=${postId}`)
+      fetchFromApi<any>(`/api/blog?id=${encodeURIComponent(postId)}`)
         .then(resData => {
           if (resData.success && resData.data) {
             const p = resData.data;
-            setTitle(p.title);
-            setSlug(p.slug);
-            setExcerpt(p.excerpt);
-            setContent(p.content);
+            setDbId(p.id);
+            setTitle(p.title || '');
+            setSlug(p.slug || '');
+            setExcerpt(p.excerpt || '');
+            setContent(p.content || '');
             setAuthorName(p.author_name || 'Admin');
             setCategory(p.category || 'Insights');
             setImage(p.image || '');
@@ -162,8 +164,8 @@ export default function BlogForm({ postId }: BlogFormProps) {
     setLoadingGallery(true);
     try {
       const data = await fetchFromApi<any>('/api/media');
-      if (data.success && data.media) {
-        setGalleryImages(data.media);
+      if (data.success && (data.data || data.media)) {
+        setGalleryImages(data.data || data.media);
       }
     } catch (e) {
       console.error('Failed to fetch gallery:', e);
@@ -232,8 +234,12 @@ export default function BlogForm({ postId }: BlogFormProps) {
     const currentStatus = statusOverride || status;
 
     setLoading(true);
+    const targetId = dbId !== null && dbId !== undefined
+      ? dbId
+      : (postId && !isNaN(Number(postId)) ? Number(postId) : postId);
+
     const payload = {
-      id: postId ? Number(postId) : undefined,
+      id: targetId,
       title,
       slug,
       excerpt,
@@ -249,7 +255,7 @@ export default function BlogForm({ postId }: BlogFormProps) {
     };
 
     try {
-      const method = postId ? 'PUT' : 'POST';
+      const method = (postId || dbId) ? 'PUT' : 'POST';
       const data = await fetchFromApi('/api/blog', {
         method,
         body: JSON.stringify(payload)

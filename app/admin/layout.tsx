@@ -17,7 +17,8 @@ import {
   Briefcase, 
   ExternalLink,
   ShieldCheck,
-  ChevronRight
+  ChevronRight,
+  Image as ImageIcon
 } from 'lucide-react';
 import { fetchFromApi } from '@/lib/api-client';
 
@@ -91,6 +92,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { name: 'CRM & Pipeline Leads', href: '/admin/crm', icon: Users },
     { name: 'Portfolio Case Studies', href: '/admin/case-studies', icon: Briefcase },
     { name: 'Engineering Blog', href: '/admin/blog', icon: BookOpen },
+    { name: 'Media & Campaign Gallery', href: '/admin/media', icon: ImageIcon },
     { name: 'Digital Shop Products', href: '/admin/products', icon: ShoppingBag },
   ];
 

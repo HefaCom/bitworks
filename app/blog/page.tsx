@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://www.bitworkske.com/images/og-image.png',
+        url: 'https://www.bitworkske.com/images/og/og-default.jpg',
         width: 1200,
         height: 630,
         alt: 'BitWorks Engineering Blog',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: 'Engineering Blog & Architectural Guides | BitWorks',
     description:
       'Deep dives on custom software development, fintech architectures, and cloud engineering.',
-    images: ['https://www.bitworkske.com/images/og-image.png'],
+    images: ['https://www.bitworkske.com/images/og/og-default.jpg'],
   },
 };
 

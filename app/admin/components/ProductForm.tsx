@@ -37,6 +37,7 @@ export default function ProductForm({ productId }: ProductFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(!!productId);
+  const [dbId, setDbId] = useState<number | string | null>(null);
   
   // Form states
   const [name, setName] = useState('');
@@ -65,13 +66,14 @@ export default function ProductForm({ productId }: ProductFormProps) {
   // Fetch product data if editing
   useEffect(() => {
     if (productId) {
-      fetchFromApi<any>(`/api/admin/products?id=${productId}`)
+      fetchFromApi<any>(`/api/admin/products?id=${encodeURIComponent(productId)}`)
         .then(resData => {
           if (resData.success && resData.data) {
             const p = resData.data;
-            setName(p.name);
-            setSlug(p.slug);
-            setPrice(p.price.toString());
+            setDbId(p.id);
+            setName(p.name || '');
+            setSlug(p.slug || '');
+            setPrice(p.price !== undefined ? p.price.toString() : '');
             setDescription(p.description || '');
             setShortDescription(p.short_description || '');
             setMetaTitle(p.meta_title || '');
@@ -215,8 +217,12 @@ export default function ProductForm({ productId }: ProductFormProps) {
     }
 
     setLoading(true);
+    const targetId = dbId !== null && dbId !== undefined
+      ? dbId
+      : (productId && !isNaN(Number(productId)) ? Number(productId) : productId);
+
     const payload = {
-      id: productId ? Number(productId) : undefined,
+      id: targetId,
       name,
       slug,
       price: Number(price),
@@ -231,7 +237,7 @@ export default function ProductForm({ productId }: ProductFormProps) {
     };
 
     try {
-      const method = productId ? 'PUT' : 'POST';
+      const method = (productId || dbId) ? 'PUT' : 'POST';
       const data = await fetchFromApi('/api/admin/products', {
         method,
         body: JSON.stringify(payload)

@@ -7,6 +7,7 @@ import Footer from '../../components/Footer';
 import { getGeoService, getAllGeoServiceSlugs } from '../../data/geoServices';
 import { getHireDeveloperData, getHireDeveloperSlugs } from '../../data/hire-developers/registry';
 import { getCustomLandingData, getUsUkEligibleSlugs } from '../../data/custom-landings/registry';
+import { buildOgMetadata, resolveCategoryFromLabel } from '../../../lib/og-images';
 
 interface Props {
   params: Promise<{ service: string }>;
@@ -26,19 +27,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: service.metaTitle,
       description: service.metaDescription,
-      openGraph: {
+      ...buildOgMetadata({
         title: service.metaTitle,
         description: service.metaDescription,
-        type: 'website',
-        locale: 'en_US',
-        siteName: 'BitWorks',
         url: `https://www.bitworkske.com/us/${service.slug}`,
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: service.metaTitle,
-        description: service.metaDescription,
-      },
+        locale: 'en_US',
+      }),
       alternates: {
         canonical: `https://www.bitworkske.com/us/${service.slug}`,
       },
@@ -47,23 +41,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const hireData = getHireDeveloperData(slug);
   if (hireData) {
+    const hireCategory = resolveCategoryFromLabel(hireData.techCategory);
+    const hireTitle = `${hireData.headline} (US Dedicated) | BitWorks`;
+    const hireDesc = `${hireData.metaDescription} Full US business hours overlap, Silicon Savannah senior talent, and US-standard MSAs.`;
     return {
-      title: `${hireData.headline} (US Dedicated) | BitWorks`,
-      description: `${hireData.metaDescription} Full US business hours overlap, Silicon Savannah senior talent, and US-standard MSAs.`,
+      title: hireTitle,
+      description: hireDesc,
       keywords: [...hireData.keywords, 'hire developers usa', 'us timezone developers'],
-      openGraph: {
-        title: `${hireData.headline} (US Dedicated) | BitWorks`,
+      ...buildOgMetadata({
+        title: hireTitle,
         description: hireData.metaDescription,
-        type: 'website',
-        locale: 'en_US',
-        siteName: 'BitWorks',
         url: `https://www.bitworkske.com/us/${hireData.slug}`,
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: `${hireData.headline} (US Dedicated) | BitWorks`,
-        description: hireData.metaDescription,
-      },
+        category: hireCategory,
+        locale: 'en_US',
+      }),
       alternates: {
         canonical: `https://www.bitworkske.com/us/${hireData.slug}`,
       },
@@ -73,23 +64,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Custom landing page metadata (US variant)
   const customData = getCustomLandingData(slug);
   if (customData) {
+    const customCategory = resolveCategoryFromLabel(customData.techCategory);
+    const customTitle = `${customData.metaTitle.replace(' | BitWorks', '')} (US) | BitWorks`;
+    const customDesc = `${customData.metaDescription} Available for US businesses with Silicon Savannah talent at competitive rates.`;
     return {
-      title: `${customData.metaTitle.replace(' | BitWorks', '')} (US) | BitWorks`,
-      description: `${customData.metaDescription} Available for US businesses with Silicon Savannah talent at competitive rates.`,
+      title: customTitle,
+      description: customDesc,
       keywords: [...(customData.keywords || []), 'us software development', 'nearshore developers'],
-      openGraph: {
-        title: `${customData.metaTitle.replace(' | BitWorks', '')} (US) | BitWorks`,
+      ...buildOgMetadata({
+        title: customTitle,
         description: customData.metaDescription,
-        type: 'website',
-        locale: 'en_US',
-        siteName: 'BitWorks',
         url: `https://www.bitworkske.com/us/${slug}`,
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: `${customData.metaTitle.replace(' | BitWorks', '')} (US) | BitWorks`,
-        description: customData.metaDescription,
-      },
+        category: customCategory,
+        locale: 'en_US',
+      }),
       alternates: {
         canonical: `https://www.bitworkske.com/us/${slug}`,
       },

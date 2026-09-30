@@ -75,12 +75,24 @@ function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
 
     // Filtering logic
     if (normalizedSql.includes('where')) {
-      if (normalizedSql.includes('where id =') || normalizedSql.includes('where id=?')) {
+      if (normalizedSql.includes('where id =') && normalizedSql.includes('or slug =')) {
+        const val1 = params[0];
+        const val2 = params[1] || val1;
+        results = results.filter((item: any) => 
+          String(item.id) === String(val1) || item.slug === String(val2) || String(item.id) === String(val2) || item.slug === String(val1)
+        );
+      } else if (normalizedSql.includes('where slug =') && normalizedSql.includes('or id =')) {
+        const val1 = params[0];
+        const val2 = params[1] || val1;
+        results = results.filter((item: any) => 
+          item.slug === String(val1) || String(item.id) === String(val2) || item.slug === String(val2) || String(item.id) === String(val1)
+        );
+      } else if (normalizedSql.includes('where id =') || normalizedSql.includes('where id=?')) {
         const idVal = params[0];
-        results = results.filter((item: any) => String(item.id) === String(idVal));
+        results = results.filter((item: any) => String(item.id) === String(idVal) || item.slug === String(idVal));
       } else if (normalizedSql.includes('where slug =') || normalizedSql.includes('where slug=?')) {
         const slugVal = params[0];
-        results = results.filter((item: any) => item.slug === slugVal);
+        results = results.filter((item: any) => item.slug === slugVal || String(item.id) === String(slugVal));
       } else if (normalizedSql.includes('where status =') || normalizedSql.includes('where status=?')) {
         const statusVal = params[0];
         results = results.filter((item: any) => !item.status || item.status === statusVal);
@@ -137,18 +149,22 @@ function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
 
   if (normalizedSql.startsWith('update')) {
     const idVal = params[params.length - 1];
-    const index = dbData[tableName].findIndex((item: any) => String(item.id) === String(idVal));
+    const index = dbData[tableName].findIndex((item: any) => 
+      String(item.id) === String(idVal) || (item.slug && item.slug === String(idVal))
+    );
 
     if (index !== -1) {
       const currentData = dbData[tableName][index];
-      const fieldsMatch = sql.match(/set\s+([^where]+)/i);
+      const fieldsMatch = sql.match(/set\s+([\s\S]+?)\s+where/i);
       
       if (fieldsMatch) {
         const updates = fieldsMatch[1].split(',').map(f => f.split('=')[0].trim());
         const updatedData: any = {};
         
         updates.forEach((field, idx) => {
-          updatedData[field] = params[idx];
+          if (idx < params.length - 1) {
+            updatedData[field] = params[idx];
+          }
         });
 
         const merged = { ...currentData, ...updatedData };
@@ -164,7 +180,9 @@ function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
   if (normalizedSql.startsWith('delete')) {
     const idVal = params[0];
     const initialLen = dbData[tableName].length;
-    dbData[tableName] = dbData[tableName].filter((item: any) => String(item.id) !== String(idVal));
+    dbData[tableName] = dbData[tableName].filter((item: any) => 
+      String(item.id) !== String(idVal) && (!item.slug || item.slug !== String(idVal))
+    );
     
     if (dbData[tableName].length !== initialLen) {
       writeDb(dbData);
