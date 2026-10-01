@@ -67,9 +67,10 @@ export async function POST(request: Request) {
     const res = await runQuery(`
       INSERT INTO products (
         name, slug, price, description, short_description, meta_title,
-        meta_description, images, file_url, category, status, featured, created_at
+        meta_description, images, file_url, category, status, featured,
+        deliverables, tech_stack, file_structure, faqs, created_at
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       name,
       slug,
@@ -83,6 +84,10 @@ export async function POST(request: Request) {
       category || 'Developer Kits',
       itemStatus,
       isFeatured,
+      typeof body.deliverables === 'string' ? body.deliverables : JSON.stringify(body.deliverables || []),
+      typeof body.tech_stack === 'string' ? body.tech_stack : JSON.stringify(body.tech_stack || {}),
+      body.file_structure || '',
+      typeof body.faqs === 'string' ? body.faqs : JSON.stringify(body.faqs || []),
       created_at
     ]);
 
@@ -113,7 +118,11 @@ export async function PUT(request: Request) {
       file_url,
       category,
       status,
-      featured
+      featured,
+      deliverables,
+      tech_stack,
+      file_structure,
+      faqs
     } = body;
 
     if (!id) {
@@ -136,7 +145,8 @@ export async function PUT(request: Request) {
       UPDATE products 
       SET name = ?, slug = ?, price = ?, description = ?, short_description = ?,
           meta_title = ?, meta_description = ?, images = ?, file_url = ?,
-          category = ?, status = ?, featured = ?
+          category = ?, status = ?, featured = ?,
+          deliverables = ?, tech_stack = ?, file_structure = ?, faqs = ?
       WHERE id = ?
     `, [
       name,
@@ -151,6 +161,10 @@ export async function PUT(request: Request) {
       category || '',
       status || 'published',
       isFeatured,
+      typeof deliverables === 'string' ? deliverables : JSON.stringify(deliverables || []),
+      typeof tech_stack === 'string' ? tech_stack : JSON.stringify(tech_stack || {}),
+      file_structure || '',
+      typeof faqs === 'string' ? faqs : JSON.stringify(faqs || []),
       id
     ]);
 

@@ -318,11 +318,12 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
       });
   }, [post.slug]);
 
-  // 2. Fetch approved comments
+  // 2. Fetch approved comments for this specific post
   const fetchApprovedComments = () => {
-    if (!post.id) return;
+    const postIdentifier = post.id || post.slug;
+    if (!postIdentifier) return;
     setLoadingComments(true);
-    fetchFromApi<any[]>(`/api/comments?post_id=${post.id}&status=approved`)
+    fetchFromApi<any[]>(`/api/comments?post_id=${post.id || ''}&slug=${post.slug || ''}&status=approved`)
       .then(res => {
         if (res.success && res.data) {
           setComments(res.data);
@@ -337,7 +338,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
   useEffect(() => {
     fetchApprovedComments();
-  }, [post.id]);
+  }, [post.id, post.slug]);
 
   // 3. Handle comment submission
   const handleCommentSubmit = async (e: React.FormEvent) => {

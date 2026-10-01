@@ -7,22 +7,13 @@ import { runQuery } from '@/lib/cloudflare-db';
 import { blogPosts } from '../data';
 import type { Metadata } from 'next';
 
-// Static caching with 1-hour ISR revalidation for optimal TTFB and Edge CDN performance
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 interface BlogPostPageProps {
   params: Promise<{
     slug: string;
   }>;
-}
-
-/**
- * Pre-generate static paths for high-traffic engineering articles
- */
-export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
-    slug: post.slug,
-  }));
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -31,26 +22,26 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   let post: any = null;
   let relatedPosts: any[] = [];
 
-  // 1. Check local static blog data first (instant & reliable)
-  post = blogPosts.find((p) => p.slug === slug);
+  // 1. Query Cloudflare D1 database first for real-time live content
+  try {
+    const [postRes, relatedRes] = await Promise.all([
+      runQuery<any>('SELECT * FROM posts WHERE slug = ?', [slug]),
+      runQuery<any>('SELECT * FROM posts WHERE slug != ? AND status = ? LIMIT 3', [slug, 'published'])
+    ]);
 
-  // 2. Query Cloudflare D1 database if not found locally or for dynamic additions
-  if (!post) {
-    try {
-      const [postRes, relatedRes] = await Promise.all([
-        runQuery<any>('SELECT * FROM posts WHERE slug = ?', [slug]),
-        runQuery<any>('SELECT * FROM posts WHERE slug != ? AND status = ? LIMIT 3', [slug, 'published'])
-      ]);
-
-      if (postRes.success && postRes.results && postRes.results.length > 0) {
-        post = postRes.results[0];
-      }
-      if (relatedRes.success && relatedRes.results && relatedRes.results.length > 0) {
-        relatedPosts = relatedRes.results;
-      }
-    } catch (err) {
-      console.error('Failed to parallel load from D1:', err);
+    if (postRes.success && postRes.results && postRes.results.length > 0) {
+      post = postRes.results[0];
     }
+    if (relatedRes.success && relatedRes.results && relatedRes.results.length > 0) {
+      relatedPosts = relatedRes.results;
+    }
+  } catch (err) {
+    console.error('Failed to parallel load from D1:', err);
+  }
+
+  // 2. Fallback to local static blog data if not found in DB
+  if (!post) {
+    post = blogPosts.find((p) => p.slug === slug);
   }
 
   if (!post) {

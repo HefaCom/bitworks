@@ -46,16 +46,24 @@ export async function GET(request: Request) {
   // Local SQLite Fallback
   try {
     const postId = url.searchParams.get('post_id');
+    const slug = url.searchParams.get('slug');
     const status = url.searchParams.get('status');
     
-    let query = 'SELECT c.*, p.title as post_title, p.slug as post_slug FROM comments c JOIN posts p ON c.post_id = p.id';
+    let query = 'SELECT c.*, p.title as post_title, p.slug as post_slug FROM comments c LEFT JOIN posts p ON (c.post_id = p.id OR c.post_id = p.slug)';
     const params: any[] = [];
     const conditions: string[] = [];
     
-    if (postId) {
-      conditions.push('c.post_id = ?');
-      params.push(postId);
+    if (postId && slug) {
+      conditions.push('(c.post_id = ? OR c.post_id = ? OR p.slug = ?)');
+      params.push(postId, slug, slug);
+    } else if (postId) {
+      conditions.push('(c.post_id = ? OR p.slug = ?)');
+      params.push(postId, postId);
+    } else if (slug) {
+      conditions.push('(c.post_id = ? OR p.slug = ?)');
+      params.push(slug, slug);
     }
+
     if (status) {
       conditions.push('c.status = ?');
       params.push(status);
@@ -86,12 +94,20 @@ export async function POST(request: Request) {
     if (!post_id || !author_name || !author_email || !content) {
       return NextResponse.json({ success: false, error: 'All fields are required' }, { status: 400 });
     }
+
+    let finalPostId = post_id;
+    if (isNaN(Number(post_id))) {
+      const pRes = await runQuery<any>('SELECT id FROM posts WHERE slug = ?', [post_id]);
+      if (pRes.results && pRes.results[0]) {
+        finalPostId = pRes.results[0].id;
+      }
+    }
     
     const created_at = new Date().toISOString();
     const res = await runQuery(`
       INSERT INTO comments (post_id, author_name, author_email, content, status, parent_id, created_at)
       VALUES (?, ?, ?, ?, 'pending', ?, ?)
-    `, [post_id, author_name, author_email, content, parent_id || null, created_at]);
+    `, [finalPostId, author_name, author_email, content, parent_id || null, created_at]);
     
     if (!res.success) {
       return NextResponse.json({ success: false, error: res.error || 'Failed to submit comment' }, { status: 500 });
