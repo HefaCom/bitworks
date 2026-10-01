@@ -3,7 +3,8 @@ import BlogClient from './BlogClient';
 import { blogPosts, BlogPost } from './data';
 import { runQuery } from '@/lib/cloudflare-db';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Engineering Blog & Architectural Guides | BitWorks',
@@ -58,9 +59,16 @@ export default async function BlogPage() {
             github: 'https://github.com/hezronokoko',
           },
         },
-        date: p.date || new Date(p.created_at || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-        readTime: p.read_time || '5 min read',
-        views: p.views || 1200,
+        date: p.date && p.date.trim() ? p.date : new Date(p.created_at || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        readTime: (() => {
+          if (p.read_time && p.read_time.trim() && p.read_time !== '5 min read') {
+            return p.read_time;
+          }
+          const wordCount = (p.content || '').replace(/<[^>]*>/g, ' ').replace(/[#*`_\[\]]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+          const mins = Math.max(1, Math.ceil(wordCount / 200));
+          return `${mins} min read`;
+        })(),
+        views: typeof p.views === 'number' ? p.views : (p.views ? Number(p.views) : 0),
         category: p.category || 'Engineering',
         categoryImage: p.category_image || p.image || '/images/blog_hero/development.png',
         tags: typeof p.tags === 'string' ? p.tags.split(',').map((t: string) => t.trim()).filter(Boolean) : (p.tags || []),

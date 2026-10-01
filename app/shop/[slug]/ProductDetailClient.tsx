@@ -173,24 +173,155 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
     return 'Digital Asset Package';
   };
 
-  const faqs = [
-    {
-      q: 'How does automated digital fulfillment work?',
-      a: 'Immediately upon Paystack payment authorization (via M-Pesa STK push or Card), our Cloudflare backend verifies transaction signatures and dispatches signed tokenized download URLs directly to your delivery email.'
-    },
-    {
-      q: 'What license is included with this purchase?',
-      a: 'Every purchase grants an unencumbered commercial license. You may use this source code and these templates across unlimited personal, client, or startup production systems.'
-    },
-    {
-      q: 'Are future framework updates included?',
-      a: 'Yes. Whenever we update our boilerplates for newer versions of Next.js, React Native, or Safaricom Daraja API changes, you will receive lifetime notification and download access at no extra cost.'
-    },
-    {
-      q: 'Do you provide direct engineering assistance?',
-      a: 'Yes. BitWorks offers a 7-day implementation warranty. If you encounter environment setup issues, reach out directly to our Nairobi development team for guidance.'
+  // Helper to parse database JSON or string fields
+  const parseJsonField = (field: any, fallback: any) => {
+    if (!field) return fallback;
+    if (typeof field === 'object') return field;
+    try {
+      return JSON.parse(field);
+    } catch {
+      return fallback;
     }
-  ];
+  };
+
+  const deliverables: string[] = (() => {
+    const fromDb = parseJsonField(product.deliverables || product.features, null);
+    if (Array.isArray(fromDb) && fromDb.length > 0) return fromDb;
+    if (typeof product.deliverables === 'string' && product.deliverables.trim()) {
+      return product.deliverables.split('\n').map((s: string) => s.trim()).filter(Boolean);
+    }
+    if (product.category === 'E-Books') {
+      return [
+        'Comprehensive Actionable Strategy Playbook (PDF)',
+        'Local Kenyan Citations & High-Domain Authority Directory List',
+        'Step-by-Step Video Verification Checklist & Script',
+        'Automated Customer Review Generation Templates (WhatsApp/SMS)',
+        'Copy-Paste Schema.org JSON-LD Structured Data Templates',
+        'Quarterly Updates on Google Maps Algorithm Shifts'
+      ];
+    }
+    if (product.category === 'Business Templates') {
+      return [
+        '1-Click Notion Workspace Complete System Duplicate Link',
+        'Automated KRA Turnover Tax & VAT Estimator Database',
+        'Sales Ledger, Invoicing & M-Pesa Receipt Reconciliation Matrix',
+        'Client CRM & Lead Pipeline with Follow-Up Reminders',
+        'Monthly Cash Flow & Expense Burn-Rate Visualizer',
+        'Employee Task Management & Standard Operating Procedures (SOPs)'
+      ];
+    }
+    return [
+      'Next.js 15 App Router + React Native Production Codebase',
+      'Idempotent Webhook Handler with DB Transactions',
+      'Type-Safe Daraja 3.0 TypeScript SDK Client',
+      'Environment Secrets Template with Vault Security Guide',
+      'Dockerfile & Serverless Deployment Configs',
+      'Automated Query Polling Hook with Exponential Backoff'
+    ];
+  })();
+
+  const techStack: Record<string, string> = (() => {
+    const fromDb = parseJsonField(product.tech_stack || product.technologies, null);
+    if (typeof fromDb === 'object' && fromDb !== null && !Array.isArray(fromDb)) return fromDb;
+    if (product.category === 'E-Books') {
+      return {
+        'Document Format': 'Searchable High-Resolution PDF + Notion Pack',
+        'Target Market': 'Nairobi, Mombasa, Kisumu, Nakuru & East Africa',
+        'Audience': 'Local Businesses, Agencies, SME Consultants',
+        'Updates': 'Lifetime updates on Google ranking changes'
+      };
+    }
+    if (product.category === 'Business Templates') {
+      return {
+        'Platform': 'Notion (Compatible with Free & Paid Plans)',
+        'Currency': 'Kenyan Shillings (KES) formulas & tax rates',
+        'Security': '100% private to your Notion account',
+        'Access': 'Lifetime access with instant 1-click duplication'
+      };
+    }
+    return {
+      'Framework': 'Next.js 15 App Router / Node.js',
+      'Language': 'TypeScript 5.x',
+      'Styling': 'Tailwind CSS',
+      'APIs': 'Safaricom Daraja 3.0 REST API'
+    };
+  })();
+
+  const fileStructure: string = (() => {
+    if (product.file_structure && typeof product.file_structure === 'string' && product.file_structure.trim()) {
+      return product.file_structure;
+    }
+    if (product.category === 'E-Books') {
+      return `├── 01_Playbook/\n│   └── Local_SEO_Kenyan_Business_Blueprint_2026.pdf\n├── 02_Checklists/\n│   ├── Video_Verification_90Sec_Script.pdf\n│   └── NAP_Consistency_Audit_Sheet.xlsx\n├── 03_Citation_Directories/\n│   └── 50_Kenya_High_Domain_Authority_Directories.csv\n└── 04_Code_Templates/\n    └── LocalBusiness_Schema_JSON-LD.json`;
+    }
+    if (product.category === 'Business Templates') {
+      return `├── 🏢 BitWorks Kenyan SME Growth OS (Root)\n│   ├── 💰 Financials & KRA Tax Estimator\n│   │   ├── Sales Ledger & Invoices\n│   │   └── Monthly Cashflow Forecasting\n│   ├── 👥 Client CRM & Pipeline\n│   │   └── Deal Stages & Lead Capture\n│   ├── 📦 Inventory & Service Catalog\n│   └── 📋 Team Tasks & Operational SOPs`;
+    }
+    return `├── src/\n│   ├── app/api/mpesa/webhook/route.ts  # Idempotent webhook receiver\n│   ├── lib/daraja/client.ts            # Authenticated Safaricom SDK\n│   ├── hooks/useMpesaPayment.ts        # Client-side polling hook\n│   └── types/daraja.d.ts               # Strict TypeScript definitions\n├── .env.example                        # Production vault secrets\n└── README.md                           # Production deployment guide`;
+  })();
+
+  const faqs: { q: string; a: string }[] = (() => {
+    const fromDb = parseJsonField(product.faqs, null);
+    if (Array.isArray(fromDb) && fromDb.length > 0) return fromDb;
+    if (product.category === 'E-Books') {
+      return [
+        {
+          q: 'How is this local SEO guide delivered?',
+          a: 'Immediately after Paystack payment authorization (via M-Pesa STK Push or Card), a secure tokenized download link is emailed to you granting instant lifetime access.'
+        },
+        {
+          q: 'Does this cover Google Video Verification in Kenya?',
+          a: 'Yes! It provides the exact 90-second continuous video recording method that ensures first-attempt approval with Google verification teams in Kenya.'
+        },
+        {
+          q: 'Can digital agencies use this for client businesses?',
+          a: 'Yes, an unrestricted commercial license is included. You can use these templates and checklists for unlimited client profiles.'
+        },
+        {
+          q: 'Is technical coding required to use this?',
+          a: 'No coding is required for the core business optimization strategies. For web developers, copy-paste Schema.org JSON-LD structured data is included.'
+        }
+      ];
+    }
+    if (product.category === 'Business Templates') {
+      return [
+        {
+          q: 'Do I need a paid Notion subscription?',
+          a: 'No! This operating system is 100% compatible with Notion\'s free tier as well as Plus/Business plans.'
+        },
+        {
+          q: 'How do I duplicate this into my workspace?',
+          a: 'Click the private duplication link dispatched to your email, and Notion clones the entire workspace in under 5 seconds.'
+        },
+        {
+          q: 'Can I customize the formulas and currency?',
+          a: 'Yes! All databases, formula properties, and relation views are fully unlocked for complete customization.'
+        },
+        {
+          q: 'Can my entire team collaborate on this?',
+          a: 'Yes, you can share the workspace with your team members, accountants, or department managers with role permissions.'
+        }
+      ];
+    }
+    return [
+      {
+        q: 'How does automated digital fulfillment work?',
+        a: 'Immediately upon Paystack payment authorization (via M-Pesa STK push or Card), our Cloudflare backend verifies transaction signatures and dispatches signed tokenized download URLs directly to your delivery email.'
+      },
+      {
+        q: 'What license is included with this purchase?',
+        a: 'Every purchase grants an unencumbered commercial license. You may use this source code and these templates across unlimited personal, client, or startup production systems.'
+      },
+      {
+        q: 'Are future framework updates included?',
+        a: 'Yes. Whenever we update our boilerplates for newer versions of Next.js, React Native, or Safaricom Daraja API changes, you will receive lifetime notification and download access at no extra cost.'
+      },
+      {
+        q: 'Do you provide direct engineering assistance?',
+        a: 'Yes. BitWorks offers a 7-day implementation warranty. If you encounter environment setup issues, reach out directly to our Nairobi development team for guidance.'
+      }
+    ];
+  })();
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#E5A83B] selection:text-white">
@@ -500,49 +631,28 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                 {/* Tab 2: What's Included */}
                 {activeTab === 'deliverables' && (
                   <div className="space-y-6">
-                    <p className="text-xs text-slate-500 leading-relaxed">
-                      Purchasing this digital asset secures all of the following in your package:
+                    <p className="text-xs text-slate-500 leading-relaxed font-medium">
+                      Purchasing this digital asset secures all of the following verified deliverables in your package:
                     </p>
                     
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
-                        <Package className="w-5 h-5 text-[#0047AB] shrink-0 mt-0.5" />
-                        <div>
-                          <h4 className="text-xs font-bold text-slate-900">Clean Modular Repository</h4>
-                          <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                            Organized directory structure with sample environment configs, TypeScript types, and unit tests.
-                          </p>
+                      {deliverables.map((item, idx) => (
+                        <div key={idx} className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
+                          <CheckCircle2 className="w-4 h-4 text-[#0047AB] shrink-0 mt-0.5" />
+                          <div>
+                            <h4 className="text-xs font-bold text-slate-900">{item}</h4>
+                          </div>
                         </div>
-                      </div>
+                      ))}
+                    </div>
 
-                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
-                        <FileCode className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                        <div>
-                          <h4 className="text-xs font-bold text-slate-900">Step-by-Step Readme Guide</h4>
-                          <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                            Detailed setup instructions from environment variable configuration to production Docker/Vercel deployment.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
-                        <ShieldCheck className="w-5 h-5 text-[#E5A83B] shrink-0 mt-0.5" />
-                        <div>
-                          <h4 className="text-xs font-bold text-slate-900">Automated Signed Delivery</h4>
-                          <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                            Download links are tokenized and sent directly to your email, preserving access indefinitely.
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
-                        <Sparkles className="w-5 h-5 text-purple-600 shrink-0 mt-0.5" />
-                        <div>
-                          <h4 className="text-xs font-bold text-slate-900">Future Version Additions</h4>
-                          <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                            Receive notifications and free downloadable patches whenever newer framework features release.
-                          </p>
-                        </div>
+                    <div className="p-4 bg-blue-50/50 border border-blue-100 rounded-xl flex items-start gap-3">
+                      <ShieldCheck className="w-5 h-5 text-[#0047AB] shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="text-xs font-bold text-slate-900">Instant Signed Token Dispatch</h4>
+                        <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                          Your download tokens and receipt are generated directly by our Cloudflare D1/R2 backend and delivered to your inbox within seconds.
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -552,33 +662,21 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                 {activeTab === 'architecture' && (
                   <div className="space-y-5 text-slate-700 text-xs leading-relaxed">
                     <p className="text-slate-500">
-                      Engineered following strict modern web development standards and idiomatic best practices:
+                      Technical specifications and file hierarchy for this deliverable:
                     </p>
 
-                    <div className="bg-slate-900 rounded-xl p-4 font-mono text-[11px] text-slate-300 space-y-1.5 overflow-x-auto">
+                    <div className="bg-slate-900 rounded-xl p-4 font-mono text-[11px] text-slate-300 space-y-1.5 overflow-x-auto whitespace-pre">
                       <div className="text-blue-400 font-bold">// Package File Structure Overview</div>
-                      <div>├── src/</div>
-                      <div>│   ├── app/api/mpesa/webhook/route.ts  <span className="text-slate-500"># Idempotent webhook receiver</span></div>
-                      <div>│   ├── lib/daraja/client.ts            <span className="text-slate-500"># Authenticated Safaricom SDK</span></div>
-                      <div>│   ├── hooks/useMpesaPayment.ts        <span className="text-slate-500"># Client-side polling hook</span></div>
-                      <div>│   └── types/daraja.d.ts               <span className="text-slate-500"># Strict TypeScript definitions</span></div>
-                      <div>├── .env.example                        <span className="text-slate-500"># Production vault secrets</span></div>
-                      <div>└── README.md                           <span className="text-slate-500"># Production deployment guide</span></div>
+                      {fileStructure}
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-                      <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
-                        <span className="text-[10px] text-slate-500 block font-mono">Framework</span>
-                        <span className="font-bold text-slate-900 text-xs">Next.js 15 App Router</span>
-                      </div>
-                      <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
-                        <span className="text-[10px] text-slate-500 block font-mono">Language</span>
-                        <span className="font-bold text-slate-900 text-xs">TypeScript 5.x</span>
-                      </div>
-                      <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-center">
-                        <span className="text-[10px] text-slate-500 block font-mono">Styling</span>
-                        <span className="font-bold text-slate-900 text-xs">Tailwind CSS</span>
-                      </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+                      {Object.entries(techStack).map(([key, val], idx) => (
+                        <div key={idx} className="bg-slate-50 border border-slate-200 p-3.5 rounded-xl text-left">
+                          <span className="text-[10px] text-slate-400 block font-mono uppercase tracking-wider">{key}</span>
+                          <span className="font-bold text-slate-900 text-xs mt-0.5 block">{val}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 )}

@@ -241,12 +241,97 @@ export async function runQuery<T>(sql: string, params: any[] = []): Promise<DbRe
         throw new Error('NEXT_PUBLIC_BACKEND_URL not defined');
       }
 
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json'
+      };
+      if (secretKey) {
+        headers['Authorization'] = `Bearer ${secretKey}`;
+      }
+
+      // 1. Direct fetch from dedicated public endpoints for common reads
+      const normalized = sql.trim().toLowerCase();
+      if (normalized === 'select * from posts order by id desc' || normalized === 'select * from posts where status = ? order by id desc') {
+        const queryStatus = params[0] === 'published' ? 'published' : '';
+        const endpoint = queryStatus ? `${workerUrl}/api/blog?status=published` : `${workerUrl}/api/blog`;
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && Array.isArray(data.data)) {
+            const result = { results: data.data as T[], success: true };
+            if (isSelect) queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
+            return result;
+          }
+        }
+      }
+
+      if (normalized === 'select * from posts where slug = ?' && params[0]) {
+        const endpoint = `${workerUrl}/api/blog?slug=${encodeURIComponent(params[0])}`;
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.data) {
+            const result = { results: [data.data] as T[], success: true };
+            if (isSelect) queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
+            return result;
+          }
+        }
+      }
+
+      if (normalized === 'select * from products order by id desc' || normalized === 'select * from products where status = ? order by id desc' || normalized === 'select * from products') {
+        const endpoint = `${workerUrl}/api/products`;
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && Array.isArray(data.data)) {
+            let results = data.data;
+            if (params[0] && normalized.includes('where status =')) {
+              results = results.filter((p: any) => p.status === params[0]);
+            }
+            const result = { results: results as T[], success: true };
+            if (isSelect) queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
+            return result;
+          }
+        }
+      }
+
+      if (normalized === 'select * from products where slug = ?' && params[0]) {
+        const endpoint = `${workerUrl}/api/products?slug=${encodeURIComponent(params[0])}`;
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.data) {
+            const result = { results: [data.data] as T[], success: true };
+            if (isSelect) queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
+            return result;
+          }
+        }
+      }
+
+      if (normalized.includes('from case_studies')) {
+        const endpoint = `${workerUrl}/api/case-studies`;
+        try {
+          const res = await fetch(endpoint, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.success && Array.isArray(data.data)) {
+              let results = data.data;
+              if (params[0] && normalized.includes('where status =')) {
+                results = results.filter((cs: any) => cs.status === params[0]);
+              }
+              const result = { results: results as T[], success: true };
+              if (isSelect) queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
+              return result;
+            }
+          }
+        } catch (e) {
+          // Continue to generic query proxy or local fallback
+        }
+      }
+
+      // 2. Generic Query Proxy on Worker
       const res = await fetch(`${workerUrl}/api/query`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${secretKey}`
-        },
+        headers,
         body: JSON.stringify({ sql, params }),
       });
 

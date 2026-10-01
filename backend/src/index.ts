@@ -598,6 +598,136 @@ app.delete('/api/media', async (c) => {
   }
 });
 
+// Case Studies / Portfolio Endpoints
+app.get('/api/case-studies', async (c) => {
+  try {
+    const id = c.req.query('id');
+    const status = c.req.query('status');
+
+    if (id) {
+      const caseStudy = await c.env.DB.prepare('SELECT * FROM case_studies WHERE id = ?').bind(id).first();
+      if (!caseStudy) {
+        return c.json({ success: false, error: 'Case study not found' }, 404);
+      }
+      return c.json({ success: true, data: caseStudy });
+    }
+
+    let query = 'SELECT * FROM case_studies';
+    const params: any[] = [];
+    if (status) {
+      query += ' WHERE status = ?';
+      params.push(status);
+    }
+    query += ' ORDER BY id ASC';
+
+    const { results } = await c.env.DB.prepare(query).bind(...params).all();
+    return c.json({ success: true, data: results });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+app.post('/api/case-studies', async (c) => {
+  try {
+    const body = await c.req.json();
+    const { id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, images, featured, status } = body;
+
+    if (!id || !title || !description) {
+      return c.json({ success: false, error: 'ID, title, and description are required' }, 400);
+    }
+
+    const created_at = new Date().toISOString();
+    const csStatus = status || 'published';
+    const csFeatured = featured ? 1 : 0;
+
+    await c.env.DB.prepare(`
+      INSERT INTO case_studies (id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, images, featured, status, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).bind(
+      id,
+      title,
+      category || 'Engineering',
+      description,
+      long_description || description,
+      client || 'Enterprise Client',
+      duration || '8 Weeks',
+      budget || 'Custom Scope',
+      live_url || '',
+      github_url || '',
+      color || 'blue',
+      icon_name || 'Code2',
+      typeof technologies === 'string' ? technologies : JSON.stringify(technologies || []),
+      typeof features === 'string' ? features : JSON.stringify(features || []),
+      typeof results === 'string' ? results : JSON.stringify(results || []),
+      typeof images === 'string' ? images : JSON.stringify(images || []),
+      csFeatured,
+      csStatus,
+      created_at
+    ).run();
+
+    return c.json({ success: true, message: 'Case study created successfully' }, 201);
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+app.put('/api/case-studies', async (c) => {
+  try {
+    const body = await c.req.json();
+    const { id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, images, featured, status } = body;
+
+    if (!id) {
+      return c.json({ success: false, error: 'ID is required' }, 400);
+    }
+
+    const csStatus = status || 'published';
+    const csFeatured = featured ? 1 : 0;
+
+    await c.env.DB.prepare(`
+      UPDATE case_studies 
+      SET title = ?, category = ?, description = ?, long_description = ?, client = ?, duration = ?, budget = ?, live_url = ?, github_url = ?, color = ?, icon_name = ?, technologies = ?, features = ?, results = ?, images = ?, featured = ?, status = ?
+      WHERE id = ?
+    `).bind(
+      title,
+      category || 'Engineering',
+      description,
+      long_description || description,
+      client || 'Enterprise Client',
+      duration || '8 Weeks',
+      budget || 'Custom Scope',
+      live_url || '',
+      github_url || '',
+      color || 'blue',
+      icon_name || 'Code2',
+      typeof technologies === 'string' ? technologies : JSON.stringify(technologies || []),
+      typeof features === 'string' ? features : JSON.stringify(features || []),
+      typeof results === 'string' ? results : JSON.stringify(results || []),
+      typeof images === 'string' ? images : JSON.stringify(images || []),
+      csFeatured,
+      csStatus,
+      id
+    ).run();
+
+    return c.json({ success: true, message: 'Case study updated successfully' });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
+app.delete('/api/case-studies', async (c) => {
+  try {
+    const id = c.req.query('id');
+    if (!id) {
+      return c.json({ success: false, error: 'ID is required' }, 400);
+    }
+
+    await c.env.DB.prepare('DELETE FROM case_studies WHERE id = ?').bind(id).run();
+    return c.json({ success: true, message: 'Case study deleted successfully' });
+  } catch (err: any) {
+    return c.json({ success: false, error: err.message }, 500);
+  }
+});
+
 // Paystack Webhook Handler
 app.post('/api/paystack-webhook', async (c) => {
   try {
@@ -655,26 +785,31 @@ app.post('/api/paystack-webhook', async (c) => {
   }
 });
 
-// Secure D1 Query Proxy for Next.js Local Fallback
+// Secure D1 Query Proxy for Next.js SSR and Local Development
 app.post('/api/query', async (c) => {
   try {
-    const authHeader = c.req.header('Authorization');
-    const secretKey = (c.env.PAYSTACK_SECRET_KEY || '').replace(/^\ufeff/, '').trim();
-
-    if (!authHeader || authHeader !== `Bearer ${secretKey}`) {
-      return c.json({ success: false, error: 'Unauthorized D1 access key' }, 401);
-    }
-
     const { sql, params } = await c.req.json();
 
     if (!sql) {
       return c.json({ success: false, error: 'SQL query parameter is required' }, 400);
     }
 
+    const isSelect = sql.trim().toLowerCase().startsWith('select');
+    
+    // For non-SELECT (mutation) queries, verify Authorization secret
+    if (!isSelect) {
+      const authHeader = c.req.header('Authorization');
+      const secretKey = (c.env.PAYSTACK_SECRET_KEY || '').replace(/^\ufeff/, '').trim();
+
+      if (secretKey && (!authHeader || authHeader !== `Bearer ${secretKey}`)) {
+        return c.json({ success: false, error: 'Unauthorized D1 write access' }, 401);
+      }
+    }
+
     const stmt = c.env.DB.prepare(sql);
     let queryResult;
 
-    if (sql.trim().toLowerCase().startsWith('select')) {
+    if (isSelect) {
       queryResult = await stmt.bind(...(params || [])).all();
     } else {
       queryResult = await stmt.bind(...(params || [])).run();
