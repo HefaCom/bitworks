@@ -28,7 +28,7 @@ export const data: SEOLandingPageData = {
 
     breadcrumbs: [
         { label: 'Services', href: '/services' },
-        { label: 'Mobile Development', href: '/mobile-development' },
+        { label: 'Mobile Apps', href: '/services/mobile-app-development' },
         { label: 'Nairobi' },
     ],
 
@@ -141,7 +141,7 @@ export const data: SEOLandingPageData = {
         { href: '/professional-web-developers-in-nairobi', label: 'Web Developers in Nairobi' },
         { href: '/professional-data-analytics-ai-experts-in-nairobi', label: 'Data Analytics & AI in Nairobi' },
         { href: '/professional-business-automation-experts-in-nairobi', label: 'Business Automation in Nairobi' },
-        { href: '/mobile-development', label: 'Mobile Development Services' },
+        { href: '/services/mobile-app-development', label: 'Mobile App Development Services' },
         { href: '/portfolio', label: 'View Our Portfolio' },
         { href: '/contact', label: 'Contact Us' },
         { href: '/blog', label: 'Read Our Blog' },
