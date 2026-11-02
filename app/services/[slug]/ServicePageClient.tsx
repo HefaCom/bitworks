@@ -28,14 +28,11 @@ import { useHydration } from '../../hooks/useHydration';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
 import type { Service } from '../../data/services';
 import { COMPANY_STATS } from '../../../lib/company-stats';
 import { projects } from '../../data/projects';
 import { titleToIndustrySlugMap } from '@/app/data/industryDetails';
 import { getTechHireHref } from '../../utils/techHireLinks';
-import { formatPriceForPath } from '../../utils/currency';
-import ServicePricingModal from '../../components/services/ServicePricingModal';
 
 interface ServicePageClientProps {
   service: Service;
@@ -43,12 +40,9 @@ interface ServicePageClientProps {
 
 export default function ServicePageClient({ service }: ServicePageClientProps) {
   const isHydrated = useHydration();
-  const pathname = usePathname();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [activeExpertise, setActiveExpertise] = useState(0);
   const [showSubNav, setShowSubNav] = useState(false);
-  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
-  const [selectedModalPlan, setSelectedModalPlan] = useState<string>('');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -1147,7 +1141,7 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
       {/* ═══════════════════════════════════════
          15. Pricing
          ═══════════════════════════════════════ */}
-      <section id="pricing" className="py-20 bg-gradient-to-b from-white to-gray-50 border-t border-gray-100">
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -1156,154 +1150,62 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center space-x-2 bg-blue-50 border border-blue-200/60 rounded-full px-4 py-1.5 mb-4 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#0047AB] animate-pulse"></span>
-              <span className="text-xs font-bold text-[#0047AB] uppercase tracking-wider">
-                Transparent Investment • Milestone Delivery
-              </span>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-[#1C1C1C] mb-4">
-              Flexible, High-ROI Investment Tiers
+            <h2 className="text-2xl md:text-3xl font-bold text-[#1C1C1C] mb-3">
+              FLEXIBLE PRICING
             </h2>
-            <p className="text-gray-600 max-w-2xl mx-auto text-base">
-              Transparent scoping and milestone-based deliverables with full intellectual property ownership and zero hidden fees.
+            <p className="text-gray-600 max-w-xl mx-auto">
+              Transparent pricing that scales with your project scope and budget.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
-            {Object.entries(service.pricing).map(([key, plan], index) => {
-              const isPopular = 'popular' in plan && plan.popular;
-              const displayPrice = formatPriceForPath(plan.price, pathname);
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {Object.entries(service.pricing).map(([key, plan], index) => (
+              <motion.div
+                key={key}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className={`rounded-xl p-6 transition-all duration-300 ${
+                  'popular' in plan && plan.popular
+                    ? 'bg-[#0047AB] text-white ring-2 ring-[#0047AB] shadow-xl scale-[1.03]'
+                    : 'bg-white border border-gray-200 shadow-sm hover:shadow-md'
+                }`}
+              >
+                {'popular' in plan && plan.popular && (
+                  <div className="bg-[#FFD700] text-[#1C1C1C] text-center py-1.5 px-4 rounded-full text-xs font-bold mb-4 inline-block">
+                    Most Popular
+                  </div>
+                )}
 
-              return (
-                <motion.div
-                  key={key}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className={`relative rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 ${
-                    isPopular
-                      ? 'bg-[#0047AB] text-white ring-2 ring-[#0047AB] shadow-2xl md:-translate-y-2'
-                      : 'bg-white border border-gray-200/90 shadow-md hover:shadow-xl hover:border-gray-300'
+                <h3 className={`text-xl font-bold mb-2 ${'popular' in plan && plan.popular ? 'text-white' : 'text-[#1C1C1C]'}`}>
+                  {plan.name}
+                </h3>
+                <div className={`text-3xl font-bold mb-6 ${'popular' in plan && plan.popular ? 'text-[#FFD700]' : 'text-[#0047AB]'}`}>
+                  {plan.price}
+                </div>
+                <ul className="space-y-3 mb-8">
+                  {plan.features.map((feature: string, featureIndex: number) => (
+                    <li key={featureIndex} className="flex items-start space-x-2">
+                      <CheckCircle className={`w-4 h-4 mt-0.5 flex-shrink-0 ${'popular' in plan && plan.popular ? 'text-[#FFD700]' : 'text-[#00C896]'}`} />
+                      <span className={`text-sm ${'popular' in plan && plan.popular ? 'text-white/90' : 'text-gray-600'}`}>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href="/contact"
+                  className={`w-full py-3 px-6 rounded-lg font-bold text-sm text-center block transition-colors ${
+                    'popular' in plan && plan.popular
+                      ? 'bg-[#FFD700] text-[#1C1C1C] hover:bg-[#E6C200]'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
-                  {isPopular && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FFD700] text-[#1C1C1C] px-4 py-1 rounded-full text-xs font-black tracking-wide shadow-md uppercase">
-                      Most Popular
-                    </div>
-                  )}
-
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <h3 className={`text-xl font-bold ${isPopular ? 'text-white' : 'text-[#1C1C1C]'}`}>
-                        {plan.name}
-                      </h3>
-                    </div>
-
-                    <div className="mb-6">
-                      <div className={`text-3xl lg:text-4xl font-black tracking-tight ${isPopular ? 'text-[#FFD700]' : 'text-[#0047AB]'}`}>
-                        {displayPrice}
-                      </div>
-                      <p className={`text-xs mt-1.5 ${isPopular ? 'text-white/80' : 'text-gray-500'}`}>
-                        {plan.price.toLowerCase().includes('/mo')
-                          ? 'Monthly retainership • Cancel anytime'
-                          : plan.price.toLowerCase().includes('custom')
-                          ? 'Tailored enterprise scope & dedicated squad'
-                          : 'Milestone-based (50% kickoff / 50% upon sign-off)'}
-                      </p>
-                    </div>
-
-                    <div className={`h-px w-full mb-6 ${isPopular ? 'bg-white/15' : 'bg-gray-100'}`} />
-
-                    <ul className="space-y-3.5 mb-8">
-                      {plan.features.map((feature: string, featureIndex: number) => (
-                        <li key={featureIndex} className="flex items-start space-x-2.5">
-                          <CheckCircle className={`w-4 h-4 mt-0.5 flex-shrink-0 ${isPopular ? 'text-[#FFD700]' : 'text-[#00C896]'}`} />
-                          <span className={`text-sm leading-snug ${isPopular ? 'text-white/90 font-medium' : 'text-gray-700'}`}>
-                            {feature}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="pt-2">
-                    <Link
-                      href={`/contact?service=${service.id}&plan=${encodeURIComponent(plan.name)}`}
-                      className={`w-full py-3.5 px-6 rounded-xl font-bold text-sm text-center flex items-center justify-center space-x-2 transition-all duration-200 shadow-sm ${
-                        isPopular
-                          ? 'bg-[#FFD700] text-[#1C1C1C] hover:bg-[#E6C200] hover:shadow-lg'
-                          : 'bg-[#1C1C1C] text-white hover:bg-[#0047AB]'
-                      }`}
-                    >
-                      <span>Get Started with {plan.name}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </div>
-                </motion.div>
-              );
-            })}
+                  Get Started
+                </Link>
+              </motion.div>
+            ))}
           </div>
-
-          {/* Local Market Trust & Payment Pillars */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="mt-14 max-w-5xl mx-auto bg-white rounded-2xl p-6 md:p-8 border border-gray-200 shadow-sm"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="flex items-start space-x-3">
-                <div className="p-2.5 bg-emerald-50 rounded-lg text-emerald-600 flex-shrink-0">
-                  <Zap className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#1C1C1C] mb-1">Local Payment Rails</h4>
-                  <p className="text-xs text-gray-500 leading-relaxed">
-                    Lipa na M-Pesa (Buy Goods/STK Push), Airtel Money, Bank Wire (KES/USD), & Cards.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-3">
-                <div className="p-2.5 bg-blue-50 rounded-lg text-[#0047AB] flex-shrink-0">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#1C1C1C] mb-1">50/50 Milestone Terms</h4>
-                  <p className="text-xs text-gray-500 leading-relaxed">
-                    50% kick-off deposit, 50% only after staging testing, client sign-off, & live rollout.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-3">
-                <div className="p-2.5 bg-purple-50 rounded-lg text-purple-600 flex-shrink-0">
-                  <Lock className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#1C1C1C] mb-1">100% IP & Code Rights</h4>
-                  <p className="text-xs text-gray-500 leading-relaxed">
-                    Full intellectual property ownership and Git repository handover to your business.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-3">
-                <div className="p-2.5 bg-amber-50 rounded-lg text-amber-600 flex-shrink-0">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-[#1C1C1C] mb-1">Free Warranty & Support</h4>
-                  <p className="text-xs text-gray-500 leading-relaxed">
-                    60 to 180 days complimentary post-launch bug fixing, onboarding & staff training.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
@@ -1382,26 +1284,16 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedModalPlan('');
-                  setIsPricingModalOpen(true);
-                }}
-                className="bg-[#FFD700] text-[#1C1C1C] px-8 py-3.5 rounded-lg font-bold text-sm hover:bg-[#E6C200] transition-colors flex items-center justify-center space-x-2 shadow-lg cursor-pointer"
-              >
-                <span>Interactive Pricing & Scope Estimator</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
               <Link
                 href="/contact"
-                className="bg-white/10 text-white px-8 py-3.5 rounded-lg font-bold text-sm hover:bg-white/20 transition-colors flex items-center justify-center space-x-2"
+                className="bg-[#FFD700] text-[#1C1C1C] px-8 py-3.5 rounded-lg font-bold text-sm hover:bg-[#E6C200] transition-colors flex items-center justify-center space-x-2 shadow-lg"
               >
                 <span>Get a Free Quote</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/portfolio"
-                className="border border-white/20 text-white px-8 py-3.5 rounded-lg font-bold text-sm hover:bg-white/10 transition-colors flex items-center justify-center"
+                className="border border-white/20 text-white px-8 py-3.5 rounded-lg font-bold text-sm hover:bg-white/10 transition-colors"
               >
                 View Our Portfolio
               </Link>
@@ -1409,14 +1301,6 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
           </motion.div>
         </div>
       </section>
-
-      {/* Global Reusable Service Pricing Modal */}
-      <ServicePricingModal
-        isOpen={isPricingModalOpen}
-        onClose={() => setIsPricingModalOpen(false)}
-        initialServiceId={service.id}
-        initialPlan={selectedModalPlan}
-      />
     </main>
   );
 }

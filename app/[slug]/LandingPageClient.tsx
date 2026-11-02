@@ -21,7 +21,6 @@ import {
     Phone,
 } from 'lucide-react';
 import { useState } from 'react';
-import { usePathname } from 'next/navigation';
 import { useHydration } from '../hooks/useHydration';
 import type { Service } from '../data/services';
 import Breadcrumbs from '../components/landing/Breadcrumbs';
@@ -29,14 +28,12 @@ import PainPoints from '../components/landing/PainPoints';
 import LocalSEO from '../components/landing/LocalSEO';
 import RelatedServices from '../components/landing/RelatedServices';
 import SocialProofBar from '../components/landing/SocialProofBar';
-import { formatPriceForPath } from '../utils/currency';
 
 interface LandingPageClientProps {
     service: Service;
 }
 
 export default function LandingPageClient({ service }: LandingPageClientProps) {
-    const pathname = usePathname();
     const isHydrated = useHydration();
     const [activeSubService, setActiveSubService] = useState<string | null>(null);
     const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -301,11 +298,9 @@ export default function LandingPageClient({ service }: LandingPageClientProps) {
                                     </h3>
                                     <div className="mb-6">
                                         <span className={`text-3xl font-bold ${isProfessional ? 'text-white' : 'text-[#0047AB]'}`}>
-                                            {formatPriceForPath(plan.price, pathname)}
+                                            {plan.price}
                                         </span>
-                                        {!plan.price.toLowerCase().includes('custom') && !plan.price.toLowerCase().includes('/mo') && (
-                                            <span className={`text-sm font-normal ${isProfessional ? 'text-white/70' : 'text-gray-400'}`}>/project</span>
-                                        )}
+                                        {plan.price !== 'Custom' && <span className={`text-sm font-normal ${isProfessional ? 'text-white/70' : 'text-gray-400'}`}>/project</span>}
                                     </div>
                                     <ul className="space-y-3 mb-8">
                                         {plan.features.map((feature, fIndex) => (

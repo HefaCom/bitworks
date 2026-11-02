@@ -26,7 +26,7 @@ import type { City } from '../../data/cities';
 import Breadcrumbs from '../../components/landing/Breadcrumbs';
 import PainPoints from '../../components/landing/PainPoints';
 import RelatedServices from '../../components/landing/RelatedServices';
-import { isKenyanCountry, convertPriceToUSD, convertPriceToGBP } from '../../utils/currency';
+import { isKenyanCountry, convertPriceToUSD } from '../../utils/currency';
 import SocialProofBar from '../../components/landing/SocialProofBar';
 
 interface CityLandingClientProps {
@@ -267,15 +267,8 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         {[service.pricing.basic, service.pricing.professional, service.pricing.enterprise].map((plan, index) => {
                             const isProfessional = index === 1 && service.pricing.professional.popular;
-                            const countryLower = (city.country || '').toLowerCase();
                             const isKenya = isKenyanCountry(city.country);
-                            const fmt = (p: string) => {
-                                if (isKenya) return p;
-                                if (countryLower.includes('uk') || countryLower.includes('kingdom') || countryLower.includes('britain')) {
-                                    return convertPriceToGBP(p);
-                                }
-                                return convertPriceToUSD(p);
-                            };
+                            const fmt = (p: string) => isKenya ? p : convertPriceToUSD(p);
                             return (
                                 <motion.div
                                     key={index}

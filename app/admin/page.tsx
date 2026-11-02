@@ -3,9 +3,10 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { Lock, Mail, AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Lock, Mail, AlertCircle, ArrowRight, ShieldCheck, Shield } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -13,6 +14,8 @@ export default function AdminLoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+
+  const isDev = process.env.NODE_ENV === 'development';
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +29,7 @@ export default function AdminLoginPage() {
       console.error('Authentication failure:', err);
       setError(
         err.message?.includes('auth/invalid-credential') || err.message?.includes('auth/user-not-found')
-          ? 'Invalid email or password. Check credentials or use quick dev sign-in below.'
+          ? 'Invalid email or password. Please verify your administrator credentials.'
           : 'Authentication error: Unable to verify credentials with server.'
       );
       setLoading(false);
@@ -34,7 +37,8 @@ export default function AdminLoginPage() {
   };
 
   const handleDevBypass = () => {
-    if (typeof window !== 'undefined') {
+    // Strictly prohibited outside of local development mode
+    if (isDev && typeof window !== 'undefined') {
       localStorage.setItem('bitworks_admin_session', 'admin@bitworkske.com');
       router.push('/admin/dashboard');
     }
@@ -52,6 +56,10 @@ export default function AdminLoginPage() {
           <p className="text-xs text-slate-500 mt-1.5">
             Sign in to manage case studies, publications, products, and CRM leads.
           </p>
+          <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold border border-slate-200">
+            <Shield className="w-3 h-3 text-[#0047AB]" />
+            <span>Encrypted Admin Portal</span>
+          </div>
         </div>
 
         {/* Error Alert */}
@@ -86,6 +94,12 @@ export default function AdminLoginPage() {
               <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
                 Password
               </label>
+              <Link
+                href="/admin/forgot-password"
+                className="text-[11px] font-semibold text-[#0047AB] hover:underline"
+              >
+                Forgot password?
+              </Link>
             </div>
             <div className="relative">
               <Lock className="absolute left-3.5 top-3 w-4 h-4 text-slate-400 pointer-events-none" />
@@ -116,20 +130,25 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        {/* Development Quick-Access Bypass */}
-        <div className="mt-8 pt-6 border-t border-slate-100 text-center">
-          <p className="text-[11px] text-slate-500 mb-3">
-            Testing on localhost? Bypass external Firebase authentication:
-          </p>
-          <button
-            type="button"
-            onClick={handleDevBypass}
-            className="w-full py-2.5 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer border border-slate-200"
-          >
-            <ShieldCheck className="w-4 h-4 text-[#0047AB]" />
-            <span>Quick Local Dev Sign-In</span>
-          </button>
-        </div>
+        {/* Development Quick-Access Bypass - Stripped completely in production builds */}
+        {isDev && (
+          <div className="mt-8 pt-6 border-t border-dashed border-amber-200 text-center bg-amber-50/50 -mx-8 -mb-8 p-6 rounded-b-2xl">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider mb-2 border border-amber-300">
+              <span>Local Dev Only (Hidden in Production)</span>
+            </div>
+            <p className="text-[11px] text-slate-500 mb-3">
+              Testing on localhost? Bypass Firebase authentication:
+            </p>
+            <button
+              type="button"
+              onClick={handleDevBypass}
+              className="w-full py-2.5 px-4 rounded-lg bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer border border-slate-300 shadow-xs"
+            >
+              <ShieldCheck className="w-4 h-4 text-[#0047AB]" />
+              <span>Quick Local Dev Sign-In</span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

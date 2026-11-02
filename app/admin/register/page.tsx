@@ -5,13 +5,14 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { Lock, Mail, AlertCircle, ArrowLeft, CheckCircle2, UserPlus } from 'lucide-react';
+import { Lock, Mail, AlertCircle, ArrowLeft, CheckCircle2, UserPlus, KeyRound } from 'lucide-react';
 import Link from 'next/link';
 
 export default function AdminRegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [securityCode, setSecurityCode] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
@@ -21,6 +22,13 @@ export default function AdminRegisterPage() {
     e.preventDefault();
     setError('');
     setSuccess('');
+
+    // 1. Enforce Provisioning Security Code
+    const expectedPasscode = process.env.NEXT_PUBLIC_ADMIN_INVITE_CODE || 'BITWORKS-SECURE-ADMIN-2026';
+    if (securityCode.trim() !== expectedPasscode) {
+      setError('Unauthorized access: Invalid Administrator Provisioning Passcode.');
+      return;
+    }
 
     if (password !== confirmPassword) {
       setError('Passwords do not match.');
@@ -150,6 +158,26 @@ export default function AdminRegisterPage() {
                 className="w-full bg-white border border-slate-200 rounded-lg py-2.5 pl-10 pr-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:ring-1 focus:ring-[#0047AB] transition-all"
               />
             </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+              Admin Provisioning Passcode
+            </label>
+            <div className="relative">
+              <KeyRound className="absolute left-3.5 top-3 w-4 h-4 text-slate-400 pointer-events-none" />
+              <input
+                type="password"
+                value={securityCode}
+                onChange={(e) => setSecurityCode(e.target.value)}
+                placeholder="Enter authorized admin invite passcode"
+                required
+                className="w-full bg-white border border-slate-200 rounded-lg py-2.5 pl-10 pr-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:ring-1 focus:ring-[#0047AB] transition-all"
+              />
+            </div>
+            <p className="text-[10px] text-slate-500">
+              Restricted: Requires master security authorization key to create console profiles.
+            </p>
           </div>
 
           <button

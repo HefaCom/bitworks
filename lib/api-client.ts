@@ -1,4 +1,5 @@
 // lib/api-client.ts
+import { auth } from '@/lib/firebase';
 
 // Base backend URL for Cloudflare Worker. Falls back to Next.js local API route for local testing.
 const API_BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL || '';
@@ -27,6 +28,18 @@ export async function fetchFromApi<T>(path: string, options: RequestInit = {}): 
   const headers = new Headers(options.headers || {});
   if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
     headers.set('Content-Type', 'application/json');
+  }
+
+  // Attach Firebase authentication token if signed in on client
+  if (typeof window !== 'undefined' && auth?.currentUser && !headers.has('Authorization')) {
+    try {
+      const token = await auth.currentUser.getIdToken();
+      if (token) {
+        headers.set('Authorization', `Bearer ${token}`);
+      }
+    } catch {
+      // Ignore token fetch failure for unauthenticated or public requests
+    }
   }
 
   const targetUrl = API_BASE_URL ? primaryUrl : fallbackUrl;

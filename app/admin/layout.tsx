@@ -31,15 +31,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
 
   useEffect(() => {
-    // 1. Initialize Database Tables automatically
-    fetchFromApi('/api/admin/setup')
-      .catch((err) => console.error('DB Check failed:', err));
+    const isDev = process.env.NODE_ENV === 'development';
+
+    // 1. In production, always purge any stale or forged localStorage bypass sessions
+    if (!isDev && typeof window !== 'undefined') {
+      localStorage.removeItem('bitworks_admin_session');
+    }
 
     // 2. Track Auth state
-    const devSession = typeof window !== 'undefined' ? localStorage.getItem('bitworks_admin_session') : null;
+    const devSession = isDev && typeof window !== 'undefined' 
+      ? localStorage.getItem('bitworks_admin_session') 
+      : null;
+
     if (devSession) {
-      setUser({ email: devSession, displayName: 'Master Engineer' });
+      setUser({ email: devSession, displayName: 'Local Dev Admin' });
       setLoading(false);
+      // Run admin setup only when authenticated
+      fetchFromApi('/api/admin/setup').catch((err) => console.error('DB Check failed:', err));
       return;
     }
 
@@ -50,8 +58,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       const isAuthRoute = !pathname || pathname === '/admin' || pathname.startsWith('/admin/register') || pathname.startsWith('/admin/forgot-password');
       if (!currentUser && !isAuthRoute) {
         router.push('/admin');
-      } else if (currentUser && pathname === '/admin') {
-        router.push('/admin/dashboard');
+      } else if (currentUser) {
+        // Run admin setup only when authenticated
+        fetchFromApi('/api/admin/setup').catch((err) => console.error('DB Check failed:', err));
+        if (pathname === '/admin') {
+          router.push('/admin/dashboard');
+        }
       }
     });
 
@@ -67,7 +79,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     router.push('/admin');
   };
 
-  // Clean, professional loading screen
+  // Clean, professional loading screen during initial verification
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center font-sans text-slate-800">
@@ -82,9 +94,25 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
-  // If on login or auth pages, render children without sidebar
-  if (!user && (pathname === '/admin' || pathname === '/admin/register' || pathname === '/admin/forgot-password')) {
-    return <div className="min-h-screen bg-slate-50 font-sans text-slate-900">{children}</div>;
+  // If not authenticated:
+  if (!user) {
+    const isAuthRoute = !pathname || pathname === '/admin' || pathname.startsWith('/admin/register') || pathname.startsWith('/admin/forgot-password');
+    if (isAuthRoute) {
+      return <div className="min-h-screen bg-slate-50 font-sans text-slate-900">{children}</div>;
+    }
+
+    // Block protected dashboard content completely while redirecting to login
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center font-sans text-slate-800">
+        <div className="flex flex-col items-center space-y-4">
+          <div className="w-10 h-10 rounded-full border-3 border-slate-200 border-t-3 border-t-[#0047AB] animate-spin" />
+          <div className="text-center">
+            <h2 className="text-sm font-bold text-slate-800">Access Restricted</h2>
+            <p className="text-xs text-slate-500 mt-1">Redirecting to administrator sign in...</p>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   // Navigation Items

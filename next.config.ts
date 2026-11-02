@@ -20,46 +20,26 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Web development canonical routing
+      // Web development non-canonical variants to canonical service URL
       {
         source: '/web-development',
-        destination: '/services/web-applications',
+        destination: '/services/web-mobile-development',
         permanent: true,
       },
       {
         source: '/services/web-development',
-        destination: '/services/web-applications',
+        destination: '/services/web-mobile-development',
         permanent: true,
       },
-      // Mobile app development canonical routing
+      // Mobile app development non-canonical variants
       {
         source: '/mobile-app-development',
-        destination: '/services/mobile-app-development',
+        destination: '/services/web-mobile-development',
         permanent: true,
       },
       {
-        source: '/mobile-development',
-        destination: '/services/mobile-app-development',
-        permanent: true,
-      },
-      {
-        source: '/mobile-apps',
-        destination: '/services/mobile-app-development',
-        permanent: true,
-      },
-      {
-        source: '/services/mobile-apps',
-        destination: '/services/mobile-app-development',
-        permanent: true,
-      },
-      {
-        source: '/services/web-mobile-development',
-        destination: '/services/mobile-app-development',
-        permanent: true,
-      },
-      {
-        source: '/web-mobile-development',
-        destination: '/services/mobile-app-development',
+        source: '/services/mobile-app-development',
+        destination: '/services/web-mobile-development',
         permanent: true,
       },
       // Data Analytics & AI non-canonical root variant
@@ -78,17 +58,6 @@ const nextConfig: NextConfig = {
       {
         source: '/influencer-campaign-systems',
         destination: '/services/influencer-campaign-systems',
-        permanent: true,
-      },
-      // SEO Optimization non-canonical root variant
-      {
-        source: '/seo-optimization',
-        destination: '/services/seo-optimization',
-        permanent: true,
-      },
-      {
-        source: '/seo-digital-marketing',
-        destination: '/services/seo-optimization',
         permanent: true,
       },
     ];

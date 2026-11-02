@@ -25,11 +25,8 @@ import {
     Target
 } from 'lucide-react';
 import React from 'react';
-import { usePathname } from 'next/navigation';
 import SEODeepDive from '../components/SEODeepDive';
 import CTA from '../components/CTA';
-import ServicePricingModal from '../components/services/ServicePricingModal';
-import { formatPriceForPath } from '../utils/currency';
 
 const services = [
     {
@@ -53,8 +50,8 @@ const services = [
         mvpPackage: {
             name: 'The Market Dominator MVP',
             hook: 'Your competitors are already online. Don\'t get left behind.',
-            price: 'Starting at KSh 45,000',
-            includes: ['High-Converting Design', 'M-Pesa STK Integration', '3 Months Free Support']
+            price: 'Starting at KES 50,000',
+            includes: ['High-Converting Design', 'Payment Integration', '1 Month Free Support']
         }
     },
     {
@@ -78,7 +75,7 @@ const services = [
         mvpPackage: {
             name: 'The "Uber-for-X" Starter',
             hook: 'Turn your idea into a downloadable reality in weeks, not months.',
-            price: 'Starting at KSh 95,000',
+            price: 'Starting at KES 85,000',
             includes: ['iOS & Android Apps', 'User Authentication', 'Push Notifications']
         }
     },
@@ -103,8 +100,8 @@ const services = [
         mvpPackage: {
             name: 'The Profit Seeker Dashboard',
             hook: 'Stop guessing. Start knowing exactly where your money is.',
-            price: 'Starting at KSh 50,000',
-            includes: ['Real-time Sales Tracker', '3 Data Sources', 'Automated Reports']
+            price: 'Custom Quote',
+            includes: ['Real-time Sales Tracker', 'Churn Predictor', 'Auto-Reports']
         }
     },
     {
@@ -128,8 +125,8 @@ const services = [
         mvpPackage: {
             name: 'The Viral Command Center',
             hook: 'Manage 100s of influencers without hiring a single manager.',
-            price: 'Starting at KSh 65,000',
-            includes: ['Campaign Tracking', 'Automated M-Pesa Payouts', 'Performance Heatmap']
+            price: 'Custom Quote',
+            includes: ['Campaign Tracking', 'Automated Payouts', 'Performance Heatmap']
         }
     },
     {
@@ -159,8 +156,8 @@ const services = [
         mvpPackage: {
             name: 'The "Zero-Work" Workflow',
             hook: 'Save 20+ hours a week. Let robots do the boring stuff.',
-            price: 'Starting at KSh 38,000',
-            includes: ['Lead Capture Automation', 'CRM & M-Pesa Sync', 'Email Sequences']
+            price: 'Starting at KES 30,000',
+            includes: ['Lead Capture Automation', 'CRM Integration', 'Email Sequences']
         }
     },
     {
@@ -184,8 +181,8 @@ const services = [
         mvpPackage: {
             name: 'The Google First-Page Blueprint',
             hook: 'The best place to hide a dead body is page 2. We put you on Page 1.',
-            price: 'Starting at KSh 20,000/mo',
-            includes: ['Technical Audit', 'Google Business Optimization', 'Content & Backlinks']
+            price: 'Starting at KES 25,000/mo',
+            includes: ['Technical Audit', '10 Authority Backlinks', 'Content Strategy']
         }
     }
 ];
@@ -219,10 +216,7 @@ const processSteps = [
 
 export default function ServicesClient() {
     const isHydrated = useHydration();
-    const pathname = usePathname();
     const [activeService, setActiveService] = useState(services[0].id);
-    const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
-    const [pricingModalServiceId, setPricingModalServiceId] = useState<string>('custom-software-development');
 
     const fadeInUp = {
         initial: { opacity: 0, y: 60 },
@@ -581,7 +575,7 @@ export default function ServicesClient() {
                                                                 </div>
                                                                 <div className="text-right">
                                                                     <p className="text-sm text-gray-400">Investment</p>
-                                                                    <p className="text-[#FFD700] font-bold text-xl">{formatPriceForPath(service.mvpPackage.price, pathname)}</p>
+                                                                    <p className="text-[#FFD700] font-bold text-xl">{service.mvpPackage.price}</p>
                                                                 </div>
                                                             </div>
 
@@ -619,27 +613,14 @@ export default function ServicesClient() {
                                                     </div>
                                                 </div>
 
-                                                {/* Actions */}
-                                                <div className="flex flex-wrap gap-4 items-center">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => {
-                                                            setPricingModalServiceId(service.id);
-                                                            setIsPricingModalOpen(true);
-                                                        }}
-                                                        className="inline-flex items-center space-x-2 bg-[#0047AB] text-white px-7 py-3.5 rounded-full font-bold text-base hover:bg-[#003A8A] transition-all shadow-md hover:shadow-lg cursor-pointer"
-                                                    >
-                                                        <span>View Pricing & Scope Tiers</span>
-                                                        <ArrowRight className="w-4 h-4" />
-                                                    </button>
-                                                    <Link
-                                                        href={`/services/${service.id}`}
-                                                        className="inline-flex items-center space-x-2 bg-gray-100 text-[#1C1C1C] px-7 py-3.5 rounded-full font-bold text-base hover:bg-gray-200 transition-all border border-gray-200"
-                                                    >
-                                                        <span>Deep Dive Service Page</span>
-                                                        <ArrowRight className="w-4 h-4" />
-                                                    </Link>
-                                                </div>
+                                                {/* CTA */}
+                                                <Link
+                                                    href={`/services/${service.id}`}
+                                                    className="inline-flex items-center space-x-2 bg-[#FFD700] text-[#1C1C1C] px-8 py-4 rounded-full font-bold text-lg hover:bg-[#E6C200] transition-all shadow-lg hover:shadow-xl transform hover:scale-105"
+                                                >
+                                                    <span>Know More</span>
+                                                    <ArrowRight className="w-5 h-5" />
+                                                </Link>
 
                                             </motion.div>
                                         )
@@ -720,13 +701,6 @@ export default function ServicesClient() {
 
 
             </main>
-
-            {/* Global Reusable Service Pricing Modal */}
-            <ServicePricingModal
-                isOpen={isPricingModalOpen}
-                onClose={() => setIsPricingModalOpen(false)}
-                initialServiceId={pricingModalServiceId}
-            />
 
             <Footer />
         </div>
