@@ -18,6 +18,7 @@ import { usePathname } from 'next/navigation';
 import { useHydration } from '../hooks/useHydration';
 import Image from 'next/image';
 import { megaMenuCategories } from '../../app/data/services';
+import ServicePricingModal from './services/ServicePricingModal';
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,6 +27,8 @@ export default function Navigation() {
   const [isIndustriesHovered, setIsIndustriesHovered] = useState(false);
   const [expandedMobileSection, setExpandedMobileSection] = useState<'services' | 'industries' | null>(null);
   const [expandedMobileCategory, setExpandedMobileCategory] = useState<string | null>(null);
+  const [isPricingModalOpen, setIsPricingModalOpen] = useState(false);
+  const [pricingModalServiceId, setPricingModalServiceId] = useState<string | undefined>(undefined);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isHydrated = useHydration();
   const pathname = usePathname();
@@ -315,13 +318,25 @@ export default function Navigation() {
                   <span>4+ years experience</span>
                 </div>
               </div>
-              <Link
-                href="/contact"
-                className="bg-[#1C1C1C] text-white px-5 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center space-x-2 text-sm"
-              >
-                <span>Get Free Consultation</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="flex items-center space-x-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsServicesHovered(false);
+                    setIsPricingModalOpen(true);
+                  }}
+                  className="bg-white border border-gray-200 text-[#0047AB] hover:bg-blue-50 px-4 py-2 rounded-lg font-bold transition-all text-xs flex items-center space-x-1.5 shadow-sm cursor-pointer"
+                >
+                  <span>View Service Pricing & Tiers</span>
+                </button>
+                <Link
+                  href="/contact"
+                  className="bg-[#1C1C1C] text-white px-5 py-2 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center space-x-2 text-sm"
+                >
+                  <span>Get Free Consultation</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -582,6 +597,13 @@ export default function Navigation() {
           </div>
         )}
       </div>
+
+      {/* Global Reusable Service Pricing Modal */}
+      <ServicePricingModal
+        isOpen={isPricingModalOpen}
+        onClose={() => setIsPricingModalOpen(false)}
+        initialServiceId={pricingModalServiceId}
+      />
     </nav>
   );
 }
