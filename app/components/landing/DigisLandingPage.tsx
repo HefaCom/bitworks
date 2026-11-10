@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -30,6 +31,7 @@ import {
   ExternalLink,
   Phone,
   Clock,
+  X,
 } from 'lucide-react';
 import Navigation from '../Navigation';
 import GeoNavigation from '../geo/GeoNavigation';
@@ -58,9 +60,46 @@ export interface DigisLandingPageProps {
   region?: 'uk' | 'us';
 }
 
+interface VideoTestimonialCase {
+  id: string;
+  badge: string;
+  name: string;
+  role: string;
+  initial: string;
+  avatarClass: string;
+  quote: string;
+  videoSrc: string;
+}
+
+const VIDEO_TESTIMONIALS: VideoTestimonialCase[] = [
+  {
+    id: 'arthur-darde',
+    badge: 'VIDEO CASE STUDY',
+    name: 'Arthur Darde',
+    role: 'CTO at Otoqi Global',
+    initial: 'O',
+    avatarClass: 'bg-rose-600',
+    quote:
+      'BitWorks built our high-throughput payment routing platform from scratch. We scaled to 450,000 monthly transactions without a single downtime incident.',
+    videoSrc: '/videos/testimonials/arthur-darde-otoqi-global.mp4',
+  },
+  {
+    id: 'ian-dequeiroz',
+    badge: 'VIDEO CASE STUDY',
+    name: 'Ian deQueiroz',
+    role: 'CEO at SENDY Logistics',
+    initial: 'S',
+    avatarClass: 'bg-emerald-600',
+    quote:
+      'Their engineering discipline and daily timezone alignment made them feel like an extension of our in-house London team.',
+    videoSrc: '/videos/testimonials/ian-dequeiroz-sendy-logistics.mp4',
+  },
+];
+
 export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   const [activeServiceTab, setActiveServiceTab] = useState(0);
   const [activeTechCategory, setActiveTechCategory] = useState(0);
+  const [activeVideoCase, setActiveVideoCase] = useState<VideoTestimonialCase | null>(null);
   const [isHydrated, setIsHydrated] = useState(false);
 
   // Form State
@@ -77,6 +116,17 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   useEffect(() => {
     setIsHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (!activeVideoCase) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveVideoCase(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeVideoCase]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1260,89 +1310,125 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
             </h2>
           </div>
 
-          {/* 2 Large Video Case Cards Side-by-Side (Matches Screenshot Video Thumbnails) */}
+          {/* 2 Large Video Case Cards Side-by-Side */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-            {/* Video Card 1 */}
-            <div className="relative rounded-3xl overflow-hidden bg-slate-900 text-white shadow-lg min-h-[300px] flex flex-col justify-between group p-6 sm:p-8">
-              {/* Dark subtle overlay and video interview aesthetic */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081836] via-[#081836]/60 to-transparent z-10" />
+            {VIDEO_TESTIMONIALS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveVideoCase(item)}
+                aria-label={`Play video case study from ${item.name}, ${item.role}`}
+                className="relative rounded-3xl overflow-hidden bg-slate-900 text-white text-left shadow-lg min-h-[300px] sm:min-h-[330px] flex flex-col justify-between group p-6 sm:p-8 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0047AB]"
+              >
+                {/* Live muted video backdrop (mounted client-side to prevent extension attribute hydration mismatch) */}
+                {isHydrated && (
+                  <video
+                    src={item.videoSrc}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover object-top scale-100 group-hover:scale-105 transition-transform duration-500 opacity-75 group-hover:opacity-90"
+                  />
+                )}
 
-              {/* Background Video Simulation */}
-              <div className="absolute inset-0 bg-slate-800 flex items-center justify-center opacity-60">
-                <div className="w-36 h-36 rounded-full bg-slate-700/50 flex items-center justify-center">
-                  <Users className="w-16 h-16 text-slate-500" />
+                {/* Dark gradient scrim preserving card text legibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#081836] via-[#081836]/80 to-[#081836]/20 z-10" />
+
+                {/* Top Tag */}
+                <div className="relative z-20 flex items-center justify-between w-full">
+                  <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-[#081836]/75 backdrop-blur-sm text-white border border-white/25">
+                    {item.badge}
+                  </span>
                 </div>
-              </div>
 
-              {/* Top Tag */}
-              <div className="relative z-20 flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white/20 backdrop-blur-sm text-white border border-white/20">
-                  VIDEO CASE STUDY
-                </span>
-              </div>
-
-              {/* Center Play Button (Dark Circular Button with Triangle - Exact Digis style) */}
-              <div className="relative z-20 flex items-center justify-center my-6">
-                <div className="w-16 h-16 rounded-full bg-[#081836]/90 border-2 border-white/60 text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xl cursor-pointer">
-                  <Play className="w-6 h-6 fill-white ml-1 text-white" />
-                </div>
-              </div>
-
-              {/* Bottom Client Badge & Quote */}
-              <div className="relative z-20">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center font-black text-xs">
-                    O
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-white">Arthur Darde</div>
-                    <div className="text-[11px] text-slate-300">CTO at Otoqi Global</div>
-                  </div>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-200 italic">
-                  &ldquo;BitWorks built our high-throughput payment routing platform from scratch. We scaled to 450,000 monthly transactions without a single downtime incident.&rdquo;
-                </p>
-              </div>
-            </div>
-
-            {/* Video Card 2 */}
-            <div className="relative rounded-3xl overflow-hidden bg-slate-900 text-white shadow-lg min-h-[300px] flex flex-col justify-between group p-6 sm:p-8">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081836] via-[#081836]/60 to-transparent z-10" />
-
-              <div className="absolute inset-0 bg-slate-800 flex items-center justify-center opacity-60">
-                <div className="w-36 h-36 rounded-full bg-slate-700/50 flex items-center justify-center">
-                  <Users className="w-16 h-16 text-slate-500" />
-                </div>
-              </div>
-
-              <div className="relative z-20 flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white/20 backdrop-blur-sm text-white border border-white/20">
-                  VIDEO CASE STUDY
-                </span>
-              </div>
-
-              <div className="relative z-20 flex items-center justify-center my-6">
-                <div className="w-16 h-16 rounded-full bg-[#081836]/90 border-2 border-white/60 text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xl cursor-pointer">
-                  <Play className="w-6 h-6 fill-white ml-1 text-white" />
-                </div>
-              </div>
-
-              <div className="relative z-20">
-                <div className="flex items-center space-x-3 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black text-xs">
-                    S
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-white">Ian deQueiroz</div>
-                    <div className="text-[11px] text-slate-300">CEO at SENDY Logistics</div>
+                {/* Center Play Button */}
+                <div className="relative z-20 flex-1 flex items-center justify-center my-4 w-full">
+                  <div className="w-16 h-16 rounded-full bg-[#081836]/90 border-2 border-white/70 text-white flex items-center justify-center group-hover:scale-110 group-hover:bg-[#0047AB] transition-all shadow-2xl">
+                    <Play className="w-6 h-6 fill-white ml-1 text-white" />
                   </div>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-200 italic">
-                  &ldquo;Their engineering discipline and daily timezone alignment made them feel like an extension of our in-house London team.&rdquo;
-                </p>
-              </div>
-            </div>
+
+                {/* Bottom Client Badge & Quote */}
+                <div className="relative z-20 min-h-[108px] flex flex-col justify-end">
+                  <div className="flex items-center space-x-3 mb-2">
+                    <div
+                      className={`w-8 h-8 rounded-full ${item.avatarClass} text-white flex items-center justify-center font-black text-xs`}
+                    >
+                      {item.initial}
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-white">{item.name}</div>
+                      <div className="text-[11px] text-slate-300">{item.role}</div>
+                    </div>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-200 italic">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                </div>
+              </button>
+            ))}
           </div>
+
+          {/* Interactive Video Case Study Modal */}
+          {isHydrated &&
+            activeVideoCase &&
+            createPortal(
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${activeVideoCase.name} video testimonial`}
+                onClick={() => setActiveVideoCase(null)}
+                className="fixed inset-0 z-[9999] bg-[#081836]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+              >
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-4xl rounded-3xl overflow-hidden bg-[#081836] border border-white/15 shadow-2xl text-white"
+                >
+                  <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+                    <div className="flex items-center space-x-3">
+                      <div
+                        className={`w-9 h-9 rounded-full ${activeVideoCase.avatarClass} text-white flex items-center justify-center font-black text-sm`}
+                      >
+                        {activeVideoCase.initial}
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-white">{activeVideoCase.name}</div>
+                        <div className="text-xs text-slate-300">{activeVideoCase.role}</div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveVideoCase(null)}
+                      aria-label="Close video player"
+                      className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <X className="w-5 h-5 text-white" />
+                    </button>
+                  </div>
+
+                  <div className="aspect-video w-full bg-black">
+                    <video
+                      key={activeVideoCase.id}
+                      src={activeVideoCase.videoSrc}
+                      controls
+                      autoPlay
+                      playsInline
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+
+                  <div className="px-5 py-4 bg-[#081836] border-t border-white/10">
+                    <p className="text-xs sm:text-sm text-slate-200 italic">
+                      &ldquo;{activeVideoCase.quote}&rdquo;
+                    </p>
+                  </div>
+                </div>
+              </div>,
+              document.body
+            )}
 
           {/* 3 Clutch Reviews below (Digiscorp Exact Reference: 3-column cards) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
