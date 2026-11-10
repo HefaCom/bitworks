@@ -274,7 +274,7 @@ export const blogPosts: BlogPost[] = [
         targetKeyword: 'Google Business Profile Kenya',
         content: `
       <h2>Introduction: Why Google Business Profile Dominates Kenyan Commerce</h2>
-      <p>When consumers in Nairobi search for high-intent services like <em>"commercial litigation lawyer Upper Hill"</em>, <em>"pediatrician near Westlands"</em>, or <em>"custom software development company Nairobi"</em>, Google displays the **Google Maps 3-Pack** before any organic search results. In fact, over 65% of mobile search clicks go directly to these top three map listings.</p>
+      <p>When consumers in Nairobi search for high-intent services like <em>"commercial litigation lawyer Upper Hill"</em>, <em>"pediatrician near Westlands"</em>, or <em>"custom software development company Nairobi"</em>, Google displays the <strong>Google Maps 3-Pack</strong> before any organic search results. In fact, over 65% of mobile search clicks go directly to these top three map listings.</p>
 
       <p>Despite this massive commercial advantage, hundreds of Kenyan businesses either leave their Google Business Profile unverified, misconfigure their address, or commit keyword stuffing penalties that trigger account suspension. This engineering guide outlines the exact, verified playbook to claim, optimize, and rank your profile sustainably.</p>
 
@@ -287,7 +287,7 @@ export const blogPosts: BlogPost[] = [
       </ul>
 
       <h2>2. Navigating Kenyan Verification in 2026: Video Verification</h2>
-      <p>Postal postcard verification in Kenya is historically unreliable due to postal delays. Today, Google primarily requires **Video Verification** for Kenyan businesses.</p>
+      <p>Postal postcard verification in Kenya is historically unreliable due to postal delays. Today, Google primarily requires <strong>Video Verification</strong> for Kenyan businesses.</p>
       <p>To pass video verification on the first attempt without rejection, record a continuous, unedited 90-second video displaying three things:</p>
       <ol>
         <li><strong>Location Proof:</strong> Start outside your building. Capture street signage, exterior building names, and recognizable nearby landmarks.</li>

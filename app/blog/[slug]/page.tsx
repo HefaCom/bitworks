@@ -24,16 +24,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   // 1. Query Cloudflare D1 database first for real-time live content
   try {
-    const [postRes, relatedRes] = await Promise.all([
+    const [postRes, allPublishedRes] = await Promise.all([
       runQuery<any>('SELECT * FROM posts WHERE slug = ?', [slug]),
-      runQuery<any>('SELECT * FROM posts WHERE slug != ? AND status = ? LIMIT 3', [slug, 'published'])
+      runQuery<any>('SELECT * FROM posts WHERE status = ? ORDER BY id DESC', ['published'])
     ]);
 
     if (postRes.success && postRes.results && postRes.results.length > 0) {
       post = postRes.results[0];
     }
-    if (relatedRes.success && relatedRes.results && relatedRes.results.length > 0) {
-      relatedPosts = relatedRes.results;
+    if (allPublishedRes.success && allPublishedRes.results && allPublishedRes.results.length > 0) {
+      relatedPosts = allPublishedRes.results
+        .filter((p: any) => p.slug !== slug && p.slug !== 'testing-blog' && (p.content || '').length > 100)
+        .slice(0, 3);
     }
   } catch (err) {
     console.error('Failed to parallel load from D1:', err);
@@ -48,16 +50,62 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  // Determine related articles
+  const normalizeDate = (p: any) => {
+    if (p.date && p.date.trim() !== '') return p.date;
+    if (p.created_at) {
+      const parsed = new Date(p.created_at);
+      if (!isNaN(parsed.getTime())) {
+        return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+    }
+    return 'September 27, 2026';
+  };
+
+  const computeReadTime = (p: any) => {
+    if (p.readTime && p.readTime.trim() !== '' && p.readTime !== '5 min read') return p.readTime;
+    if (p.read_time && p.read_time.trim() !== '' && p.read_time !== '5 min read') return p.read_time;
+    const text = (p.content || '').replace(/<[^>]*>/g, ' ').trim();
+    const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+    const mins = Math.max(1, Math.ceil(words / 220));
+    return `${mins} min read`;
+  };
+
+  post = {
+    ...post,
+    date: normalizeDate(post),
+    readTime: computeReadTime(post),
+  };
+
+  // Determine related articles cleanly and exclude current post
+  relatedPosts = relatedPosts.filter((p: any) => p.slug !== slug);
   if (relatedPosts.length === 0) {
     const relatedIds = post.relatedPosts || [];
-    relatedPosts = blogPosts.filter((p) => relatedIds.includes(p.id) || (p.category === post.category && p.slug !== post.slug)).slice(0, 3);
-    if (relatedPosts.length === 0) {
-      relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+    relatedPosts = blogPosts
+      .filter((p) => (relatedIds.includes(p.id) || p.category === post.category) && p.slug !== post.slug)
+      .slice(0, 3);
+    if (relatedPosts.length < 3) {
+      const existingSlugs = new Set([post.slug, ...relatedPosts.map((p: any) => p.slug)]);
+      const extras = blogPosts.filter((p) => !existingSlugs.has(p.slug)).slice(0, 3 - relatedPosts.length);
+      relatedPosts = [...relatedPosts, ...extras];
     }
   }
 
+  relatedPosts = relatedPosts.map((rp: any) => ({
+    ...rp,
+    date: normalizeDate(rp),
+    readTime: computeReadTime(rp),
+  }));
+
   const isTechArticle = post.category === 'Engineering' || post.category === 'Cloud Architecture' || (Array.isArray(post.tags) && post.tags.includes('Engineering'));
+
+  const isoDate = (() => {
+    try {
+      const d = new Date(post.date || post.created_at || '2026-03-01');
+      return isNaN(d.getTime()) ? '2026-03-01' : d.toISOString().split('T')[0];
+    } catch {
+      return '2026-03-01';
+    }
+  })();
 
   const schemaMarkup = {
     "@context": "https://schema.org",
@@ -80,8 +128,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         "url": "https://www.bitworkske.com/logo.png"
       }
     },
-    "datePublished": post.date ? new Date(post.date).toISOString().split('T')[0] : (post.created_at || "2026-03-01"),
-    "dateModified": post.date ? new Date(post.date).toISOString().split('T')[0] : (post.created_at || "2026-03-01"),
+    "datePublished": isoDate,
+    "dateModified": isoDate,
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": `https://www.bitworkske.com/blog/${post.slug}`

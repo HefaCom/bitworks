@@ -2,7 +2,8 @@
 import { NextResponse } from 'next/server';
 import { runQuery } from '@/lib/cloudflare-db';
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || '';
+const isCloudflareBinding = typeof process !== 'undefined' && process.env.DB !== undefined;
+const BACKEND_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || (!isCloudflareBinding ? 'https://bitworks-backend.haoswipe.workers.dev' : '')).replace(/\/$/, '');
 const SECRET_KEY = process.env.PAYSTACK_SECRET_KEY || '';
 
 // Forward/proxy helper to remote worker
@@ -28,9 +29,12 @@ async function forwardToWorker(request: Request, path: string, method: string) {
   try {
     const response = await fetch(url, options);
     const data = await response.json();
+    if (!response.ok && method === 'GET') {
+      throw new Error(`Worker returned ${response.status}`);
+    }
     return NextResponse.json(data, { status: response.status });
   } catch (err: any) {
-    return NextResponse.json({ success: false, error: `Proxy failed: ${err.message}` }, { status: 500 });
+    return null; // Caller will fall back to local DB query
   }
 }
 
@@ -40,10 +44,11 @@ export async function GET(request: Request) {
   const searchParams = url.search;
   
   if (BACKEND_URL) {
-    return forwardToWorker(request, `/api/comments${searchParams}`, 'GET');
+    const forwarded = await forwardToWorker(request, `/api/comments${searchParams}`, 'GET');
+    if (forwarded) return forwarded;
   }
   
-  // Local SQLite Fallback
+  // Local SQLite / JSON Fallback
   try {
     const postId = url.searchParams.get('post_id');
     const slug = url.searchParams.get('slug');
@@ -84,13 +89,32 @@ export async function GET(request: Request) {
 
 // POST create comment
 export async function POST(request: Request) {
+  let body: any = null;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ success: false, error: 'Invalid request body' }, { status: 400 });
+  }
+
   if (BACKEND_URL) {
-    return forwardToWorker(request, '/api/comments', 'POST');
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/comments`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (response.ok || response.status < 500) {
+        const data = await response.json();
+        return NextResponse.json(data, { status: response.status });
+      }
+    } catch {
+      // Fallback to local DB
+    }
   }
   
-  // Local SQLite Fallback
+  // Local SQLite / JSON Fallback
   try {
-    const { post_id, author_name, author_email, content, parent_id } = await request.json();
+    const { post_id, author_name, author_email, content, parent_id } = body;
     if (!post_id || !author_name || !author_email || !content) {
       return NextResponse.json({ success: false, error: 'All fields are required' }, { status: 400 });
     }
@@ -121,8 +145,9 @@ export async function POST(request: Request) {
 
 // PUT moderate comment
 export async function PUT(request: Request) {
-  if (BACKEND_URL) {
-    return forwardToWorker(request, '/api/comments', 'PUT');
+  if (BACKEND_URL && SECRET_KEY) {
+    const forwarded = await forwardToWorker(request, '/api/comments', 'PUT');
+    if (forwarded) return forwarded;
   }
   
   // Local SQLite Fallback
@@ -148,8 +173,9 @@ export async function DELETE(request: Request) {
   const url = new URL(request.url);
   const searchParams = url.search;
   
-  if (BACKEND_URL) {
-    return forwardToWorker(request, `/api/comments${searchParams}`, 'DELETE');
+  if (BACKEND_URL && SECRET_KEY) {
+    const forwarded = await forwardToWorker(request, `/api/comments${searchParams}`, 'DELETE');
+    if (forwarded) return forwarded;
   }
   
   // Local SQLite Fallback

@@ -47,13 +47,20 @@ function writeDb(data: any) {
 function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
   const normalizedSql = sql.trim().replace(/\s+/g, ' ').toLowerCase();
 
+  // Accurately detect target table from FROM, INSERT INTO, UPDATE, or DELETE FROM
+  const tableMatch = normalizedSql.match(/(?:from|insert\s+into|update|delete\s+from)\s+([a-z_]+)/i);
   let tableName: 'posts' | 'case_studies' | 'leads' | 'orders' | 'products' | 'comments' | '' = '';
-  if (normalizedSql.includes('posts')) tableName = 'posts';
-  else if (normalizedSql.includes('case_studies')) tableName = 'case_studies';
-  else if (normalizedSql.includes('leads')) tableName = 'leads';
-  else if (normalizedSql.includes('orders')) tableName = 'orders';
-  else if (normalizedSql.includes('products')) tableName = 'products';
-  else if (normalizedSql.includes('comments')) tableName = 'comments';
+  const candidate = tableMatch ? (tableMatch[1].toLowerCase() as any) : '';
+  if (['posts', 'case_studies', 'leads', 'orders', 'products', 'comments'].includes(candidate)) {
+    tableName = candidate;
+  } else {
+    if (normalizedSql.includes('from comments') || normalizedSql.includes('into comments') || normalizedSql.includes('update comments')) tableName = 'comments';
+    else if (normalizedSql.includes('from case_studies') || normalizedSql.includes('into case_studies')) tableName = 'case_studies';
+    else if (normalizedSql.includes('from leads') || normalizedSql.includes('into leads')) tableName = 'leads';
+    else if (normalizedSql.includes('from orders') || normalizedSql.includes('into orders')) tableName = 'orders';
+    else if (normalizedSql.includes('from products') || normalizedSql.includes('into products')) tableName = 'products';
+    else if (normalizedSql.includes('from posts') || normalizedSql.includes('into posts')) tableName = 'posts';
+  }
 
   if (!tableName) {
     return { results: [], success: true };
@@ -73,9 +80,45 @@ function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
 
     let results = [...dbData[tableName]];
 
+    // If querying comments, enrich with post info if left joined
+    if (tableName === 'comments') {
+      const allPosts = dbData.posts || [];
+      results = results.map((cmt: any) => {
+        const post = allPosts.find((p: any) => String(p.id) === String(cmt.post_id) || p.slug === String(cmt.post_id));
+        return {
+          ...cmt,
+          post_title: post?.title || '',
+          post_slug: post?.slug || ''
+        };
+      });
+    }
+
     // Filtering logic
     if (normalizedSql.includes('where')) {
-      if (normalizedSql.includes('where id =') && normalizedSql.includes('or slug =')) {
+      // Comments-specific filtering by post_id or slug and status
+      if (tableName === 'comments') {
+        const hasStatusParam = normalizedSql.includes('status = ?') || normalizedSql.includes('status=?');
+        const statusVal = hasStatusParam ? params[params.length - 1] : null;
+
+        if (statusVal) {
+          results = results.filter((c: any) => c.status === statusVal);
+        }
+
+        if (normalizedSql.includes('post_id') || normalizedSql.includes('slug')) {
+          const filterVal = params[0];
+          if (filterVal) {
+            results = results.filter((c: any) => 
+              String(c.post_id) === String(filterVal) || 
+              c.post_slug === String(filterVal) || 
+              (params[1] && (String(c.post_id) === String(params[1]) || c.post_slug === String(params[1])))
+            );
+          }
+        }
+      } else if (normalizedSql.includes('where slug !=') && normalizedSql.includes('status =')) {
+        const excludeSlug = params[0];
+        const statusVal = params[1];
+        results = results.filter((item: any) => item.slug !== excludeSlug && (!item.status || item.status === statusVal));
+      } else if (normalizedSql.includes('where id =') && normalizedSql.includes('or slug =')) {
         const val1 = params[0];
         const val2 = params[1] || val1;
         results = results.filter((item: any) => 
@@ -158,14 +201,22 @@ function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
       const fieldsMatch = sql.match(/set\s+([\s\S]+?)\s+where/i);
       
       if (fieldsMatch) {
-        const updates = fieldsMatch[1].split(',').map(f => f.split('=')[0].trim());
         const updatedData: any = {};
-        
-        updates.forEach((field, idx) => {
-          if (idx < params.length - 1) {
-            updatedData[field] = params[idx];
+        const setParts = fieldsMatch[1].split(',');
+        let paramIdx = 0;
+
+        for (const part of setParts) {
+          const [rawField, rawExpr] = part.split('=').map(s => s.trim());
+          if (!rawField) continue;
+          if (rawExpr === '?') {
+            if (paramIdx < params.length - 1) {
+              updatedData[rawField] = params[paramIdx];
+              paramIdx++;
+            }
+          } else if (/^coalesce\(\s*[a-z_]+\s*,\s*0\s*\)\s*\+\s*1$/i.test(rawExpr) || /^[a-z_]+\s*\+\s*1$/i.test(rawExpr)) {
+            updatedData[rawField] = (Number(currentData[rawField]) || 0) + 1;
           }
-        });
+        }
 
         const merged = { ...currentData, ...updatedData };
         dbData[tableName][index] = merged;
@@ -264,6 +315,24 @@ export async function runQuery<T>(sql: string, params: any[] = []): Promise<DbRe
         }
       }
 
+      if (normalized.startsWith('select * from posts where slug != ? and status = ?')) {
+        const excludeSlug = params[0];
+        const queryStatus = params[1] || 'published';
+        const endpoint = `${workerUrl}/api/blog?status=${encodeURIComponent(queryStatus)}`;
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && Array.isArray(data.data)) {
+            const limitMatch = normalized.match(/limit\s+(\d+)/);
+            const limit = limitMatch ? parseInt(limitMatch[1], 10) : 10;
+            const filtered = data.data.filter((p: any) => p.slug !== excludeSlug).slice(0, limit);
+            const result = { results: filtered as T[], success: true };
+            if (isSelect) queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
+            return result;
+          }
+        }
+      }
+
       if (normalized === 'select * from posts where slug = ?' && params[0]) {
         const endpoint = `${workerUrl}/api/blog?slug=${encodeURIComponent(params[0])}`;
         const res = await fetch(endpoint, { cache: 'no-store' });
@@ -304,6 +373,33 @@ export async function runQuery<T>(sql: string, params: any[] = []): Promise<DbRe
             if (isSelect) queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
             return result;
           }
+        }
+      }
+
+      if (normalized.includes('from comments')) {
+        let endpoint = `${workerUrl}/api/comments`;
+        const qParams: string[] = [];
+        if (params[0]) qParams.push(`post_id=${encodeURIComponent(params[0])}`);
+        if (params[1]) qParams.push(`slug=${encodeURIComponent(params[1])}`);
+        if (normalized.includes('status = ?') || normalized.includes('status=?')) {
+          const statusParam = params[params.length - 1];
+          if (statusParam) qParams.push(`status=${encodeURIComponent(statusParam)}`);
+        }
+        if (qParams.length > 0) {
+          endpoint += `?${qParams.join('&')}`;
+        }
+        try {
+          const res = await fetch(endpoint, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.success && Array.isArray(data.data)) {
+              const result = { results: data.data as T[], success: true };
+              if (isSelect) queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
+              return result;
+            }
+          }
+        } catch (e) {
+          // Continue to generic query proxy or local fallback
         }
       }
 

@@ -37,35 +37,83 @@ import { getTechHireHref } from '../../utils/techHireLinks';
 
 const parseMarkdownContent = (htmlContent: string): string => {
   if (!htmlContent) return '';
+
+  let parsed = htmlContent;
+
+  // Convert markdown headings if present (only outside existing HTML tags)
+  parsed = parsed.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
+  parsed = parsed.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
+
   // Replace ![alt](url) with <img src="url" alt="alt" />
-  let parsed = htmlContent.replace(
+  parsed = parsed.replace(
     /!\[([^\]]*)\]\(([^)]+)\)/g,
     '<img src="$2" alt="$1" class="rounded-3xl border border-slate-200 my-8 w-full object-cover max-h-[500px] shadow-sm" loading="lazy" />'
   );
+
   // Parse markdown links: [text](url) -> <a href="url">text</a>
   parsed = parsed.replace(
     /\[([^\]]+)\]\(([^)]+)\)/g,
     '<a href="$2" class="text-[#0047AB] font-semibold underline underline-offset-4 decoration-blue-300 hover:text-blue-800 transition-colors" target="_blank" rel="noopener noreferrer">$1</a>'
   );
 
-  // Inject ids into H2 headings for Table of Contents smooth scrolling
+  // Parse markdown bold: **text** -> <strong>text</strong>
+  parsed = parsed.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+
+  // Parse markdown italics: *text* -> <em>text</em> (avoiding HTML attributes/stars)
+  parsed = parsed.replace(/(^|[\s(>])\*([^*\n]+)\*([\s.,;:!?<)]|$)/g, '$1<em>$2</em>$3');
+
+  // Parse inline markdown code: `code` -> <code>code</code>
   parsed = parsed.replace(
-    /<h2>(.*?)<\/h2>/g,
-    (match, text) => {
+    /`([^`\n]+)`/g,
+    '<code class="text-blue-600 font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">$1</code>'
+  );
+
+  // Wrap bare text lines in paragraphs if content has no block-level HTML tags
+  if (!/<(p|h[1-6]|ul|ol|blockquote|table|div)\b/i.test(parsed)) {
+    parsed = parsed
+      .split(/\n{2,}/)
+      .map(block => block.trim())
+      .filter(Boolean)
+      .map(block => `<p>${block.replace(/\n/g, '<br />')}</p>`)
+      .join('\n');
+  }
+
+  // Wrap tables in responsive horizontal scroll wrapper
+  parsed = parsed.replace(
+    /<table\b([^>]*)>([\s\S]*?)<\/table>/gi,
+    '<div class="overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm"><table$1 style="margin:0;border:none;">$2</table></div>'
+  );
+
+  // Inject ids into H2 headings for Table of Contents smooth scrolling
+  const usedIds = new Set<string>();
+  parsed = parsed.replace(
+    /<h2([^>]*)>([\s\S]*?)<\/h2>/gi,
+    (_match, attrs, text) => {
       const cleanText = text.replace(/<[^>]*>/g, '').trim();
-      const id = cleanText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      return `<h2 id="${id}" class="scroll-mt-28">${text}</h2>`;
+      let id = cleanText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      if (!id) id = `section-${usedIds.size + 1}`;
+      if (usedIds.has(id)) {
+        id = `${id}-${usedIds.size + 1}`;
+      }
+      usedIds.add(id);
+      const cleanedAttrs = attrs.replace(/\s*id="[^"]*"/i, '').replace(/\s*class="[^"]*"/i, '').trim();
+      const attrSuffix = cleanedAttrs ? ` ${cleanedAttrs}` : '';
+      return `<h2 id="${id}" class="scroll-mt-28"${attrSuffix}>${text}</h2>`;
     }
   );
 
-  // Inject authoritative engineering advisory callout before the second H2 heading
-  let h2Count = 0;
-  parsed = parsed.replace(
-    /<h2 id="([^"]+)"/g,
-    (match, id) => {
-      h2Count++;
-      if (h2Count === 2) {
-        const adHtml = `
+  // Count total H2s so advisory CTA only appears midway through full-length articles
+  const totalH2s = (parsed.match(/<h2\b/gi) || []).length;
+  const targetH2Index = totalH2s >= 4 ? 3 : totalH2s === 3 ? 2 : -1;
+
+  if (targetH2Index > 0) {
+    let h2Count = 0;
+    parsed = parsed.replace(
+      /<h2\b[^>]*>/gi,
+      (match) => {
+        h2Count++;
+        if (h2Count === targetH2Index) {
+          const adHtml = `
           <div class="my-12 p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-[#0A1628] to-blue-950 text-white border border-blue-900/60 rounded-3xl flex flex-col md:flex-row items-center gap-6 justify-between shadow-xl not-prose">
             <div class="space-y-2 text-left">
               <div class="flex items-center gap-2">
@@ -83,12 +131,13 @@ const parseMarkdownContent = (htmlContent: string): string => {
               Request Technical Consultation
             </button>
           </div>
-        `;
-        return adHtml + match;
+          `;
+          return adHtml + match;
+        }
+        return match;
       }
-      return match;
-    }
-  );
+    );
+  }
 
   return parsed;
 };
@@ -124,6 +173,7 @@ interface BlogPost {
   };
   author_name?: string;
   date: string;
+  created_at?: string;
   readTime?: string;
   read_time?: string;
   views: number;
@@ -238,12 +288,24 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
   // Extract headings from post content for dynamic Table of Contents
   useEffect(() => {
     if (!post.content) return;
-    const regex = /<h2>(.*?)<\/h2>/g;
+    let contentToScan = post.content;
+    // Normalize markdown headings
+    contentToScan = contentToScan.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
+
+    const regex = /<h2\b[^>]*>([\s\S]*?)<\/h2>/gi;
     const matches: { id: string; text: string }[] = [];
+    const usedIds = new Set<string>();
     let match;
-    while ((match = regex.exec(post.content)) !== null) {
+
+    while ((match = regex.exec(contentToScan)) !== null) {
       const text = match[1].replace(/<[^>]*>/g, '').trim();
-      const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      if (!text) continue;
+      let id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      if (!id) id = `section-${usedIds.size + 1}`;
+      if (usedIds.has(id)) {
+        id = `${id}-${usedIds.size + 1}`;
+      }
+      usedIds.add(id);
       matches.push({ id, text });
     }
     setHeadings(matches);
@@ -325,8 +387,18 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
     setLoadingComments(true);
     fetchFromApi<any[]>(`/api/comments?post_id=${post.id || ''}&slug=${post.slug || ''}&status=approved`)
       .then(res => {
-        if (res.success && res.data) {
-          setComments(res.data);
+        if (res.success && Array.isArray(res.data)) {
+          // Strict defensive filter: only accept real comment rows matching this post
+          const validComments = res.data.filter((c: any) => {
+            if (!c || typeof c !== 'object') return false;
+            // Exclude any raw blog post objects (which have slug + title + excerpt instead of post_id)
+            if ('excerpt' in c && 'category' in c && !('post_id' in c)) return false;
+            if (!c.author_name && !c.content) return false;
+            if (post.slug && c.post_slug && c.post_slug !== post.slug) return false;
+            if (post.id && c.post_id && String(c.post_id) !== String(post.id) && String(c.post_id) !== post.slug) return false;
+            return true;
+          });
+          setComments(validComments);
         }
         setLoadingComments(false);
       })
@@ -392,6 +464,10 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
   const isImageAvatar = authorAvatar && (authorAvatar.startsWith('/') || authorAvatar.startsWith('http'));
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : `https://www.bitworkske.com/blog/${post.slug}`;
+
+  const displayDate = post.date && post.date.trim() !== ''
+    ? post.date
+    : (post.created_at ? new Date(post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'Recently updated');
 
   return (
     <>
@@ -483,7 +559,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               <div className="flex flex-wrap items-center gap-5 text-slate-400 text-xs sm:text-sm font-medium">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-4 h-4 text-slate-500" />
-                  <span>{post.date}</span>
+                  <span>{displayDate}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Clock className="w-4 h-4 text-slate-500" />
@@ -549,22 +625,11 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
             </div>
 
             {/* Center Content Column */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               {/* Rendered HTML Content */}
               <div
                 ref={articleContentRef}
-                className="prose prose-slate prose-lg max-w-none w-full 
-                  prose-headings:font-bold prose-headings:text-slate-900 prose-headings:tracking-tight
-                  prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-h2:pb-3 prose-h2:border-b prose-h2:border-slate-100
-                  prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4
-                  prose-p:text-slate-700 prose-p:leading-relaxed prose-p:text-base sm:prose-p:text-lg
-                  prose-li:text-slate-700 prose-li:leading-relaxed
-                  prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-800 prose-pre:rounded-2xl prose-pre:p-5 prose-pre:shadow-lg
-                  prose-code:text-blue-600 prose-code:font-mono prose-code:text-sm prose-code:bg-slate-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
-                  prose-table:w-full prose-table:my-8 prose-table:text-sm prose-table:border-collapse
-                  prose-th:bg-slate-100 prose-th:p-3.5 prose-th:text-slate-900 prose-th:font-bold prose-th:text-left prose-th:border prose-th:border-slate-200
-                  prose-td:p-3.5 prose-td:border prose-td:border-slate-200 prose-td:text-slate-700
-                  prose-blockquote:border-l-4 prose-blockquote:border-[#0047AB] prose-blockquote:bg-blue-50/40 prose-blockquote:py-2 prose-blockquote:px-5 prose-blockquote:rounded-r-2xl prose-blockquote:italic"
+                className="blog-prose max-w-none w-full break-words"
                 dangerouslySetInnerHTML={{ __html: parseMarkdownContent(post.content) }}
               />
 
@@ -729,15 +794,15 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                                   <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2.5">
                                       <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center border border-slate-200">
-                                        {cmt.author_name[0]?.toUpperCase()}
+                                        {(cmt.author_name || 'Anonymous')[0]?.toUpperCase()}
                                       </div>
-                                      <span className="text-sm font-bold text-slate-900">{cmt.author_name}</span>
+                                      <span className="text-sm font-bold text-slate-900">{cmt.author_name || 'Anonymous'}</span>
                                       <span className="text-[11px] text-slate-400 font-mono">
-                                        {new Date(cmt.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                                        {cmt.created_at ? new Date(cmt.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}
                                       </span>
                                     </div>
                                   </div>
-                                  <p className="text-sm text-slate-700 leading-relaxed">{cmt.content}</p>
+                                  <p className="text-sm text-slate-700 leading-relaxed break-words whitespace-pre-line">{cmt.content}</p>
 
                                   <div className="flex items-center gap-3 pt-3 border-t border-slate-100 mt-1">
                                     <button
@@ -781,13 +846,13 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                                       <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-2">
                                           <CornerDownRight className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                                          <span className="text-sm font-bold text-slate-900">{reply.author_name}</span>
+                                          <span className="text-sm font-bold text-slate-900">{reply.author_name || 'Anonymous'}</span>
                                           <span className="text-[10px] text-slate-400 font-mono">
-                                            {new Date(reply.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                                            {reply.created_at ? new Date(reply.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''}
                                           </span>
                                         </div>
                                       </div>
-                                      <p className="text-sm text-slate-700 leading-relaxed">{reply.content}</p>
+                                      <p className="text-sm text-slate-700 leading-relaxed break-words whitespace-pre-line">{reply.content}</p>
 
                                       <div className="flex items-center justify-between pt-2 border-t border-slate-200 mt-1">
                                         <button
@@ -1038,9 +1103,9 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
 
                     <div className="p-6 flex flex-col flex-grow">
                       <div className="flex items-center gap-3 text-xs text-slate-500 mb-3">
-                        <span>{relatedPost.date}</span>
+                        <span>{relatedPost.date || (relatedPost.created_at ? new Date(relatedPost.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent')}</span>
                         <span>•</span>
-                        <span>{relatedPost.readTime || relatedPost.read_time || '5 min read'}</span>
+                        <span>{getReadTime(relatedPost.content, relatedPost.readTime || relatedPost.read_time)}</span>
                       </div>
 
                       <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#0047AB] transition-colors line-clamp-2 mb-2">
