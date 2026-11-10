@@ -105,7 +105,7 @@ export default function Navigation() {
   ];
 
   const navItems = [
-    { name: 'Home', href: getGeoHref('/') },
+    // { name: 'Home', href: getGeoHref('/') },
     { name: 'Services', href: getGeoHref('/services'), hasDropdown: true },
     { name: 'Industries', href: getGeoHref('/industries'), hasIndustriesDropdown: true },
     { name: 'Portfolio', href: '/portfolio' },
@@ -119,11 +119,10 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        (isHydrated && isScrolled) || isServicesHovered || isIndustriesHovered
-          ? 'bg-white shadow-md border-b border-gray-100'
-          : 'bg-white/95 backdrop-blur-md'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${(isHydrated && isScrolled) || isServicesHovered || isIndustriesHovered
+        ? 'bg-white shadow-md border-b border-gray-100'
+        : 'bg-white/95 backdrop-blur-md'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex justify-between items-center h-16 sm:h-18">
@@ -134,6 +133,7 @@ export default function Navigation() {
                 src="/images/branding/logo-navbar.png"
                 alt="BitWorks"
                 fill
+                sizes="(min-width: 640px) 208px, 176px"
                 className="object-contain object-left"
                 priority
               />
@@ -146,19 +146,17 @@ export default function Navigation() {
               <div key={item.name} className="relative">
                 {item.hasDropdown ? (
                   <div
-                    className={`transition-colors duration-200 font-medium relative cursor-pointer flex items-center space-x-1 py-4 ${
-                      isActive(item.href) || isServicesHovered
-                        ? 'text-[#0047AB]'
-                        : 'text-[#1C1C1C] hover:text-[#0047AB]'
-                    }`}
+                    className={`transition-colors duration-200 font-medium relative cursor-pointer flex items-center space-x-1 py-4 ${isActive(item.href) || isServicesHovered
+                      ? 'text-[#0047AB]'
+                      : 'text-[#1C1C1C] hover:text-[#0047AB]'
+                      }`}
                     onMouseEnter={handleMouseEnterServices}
                     onMouseLeave={handleMouseLeaveServices}
                   >
                     <Link href={item.href}>{item.name}</Link>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isServicesHovered ? 'rotate-180' : ''
-                      }`}
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${isServicesHovered ? 'rotate-180' : ''
+                        }`}
                     />
                     {(isActive(item.href) || isServicesHovered) && (
                       <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0047AB] rounded-full" />
@@ -166,19 +164,17 @@ export default function Navigation() {
                   </div>
                 ) : item.hasIndustriesDropdown ? (
                   <div
-                    className={`transition-colors duration-200 font-medium relative cursor-pointer flex items-center space-x-1 py-4 ${
-                      isActive(item.href) || isIndustriesHovered
-                        ? 'text-[#0047AB]'
-                        : 'text-[#1C1C1C] hover:text-[#0047AB]'
-                    }`}
+                    className={`transition-colors duration-200 font-medium relative cursor-pointer flex items-center space-x-1 py-4 ${isActive(item.href) || isIndustriesHovered
+                      ? 'text-[#0047AB]'
+                      : 'text-[#1C1C1C] hover:text-[#0047AB]'
+                      }`}
                     onMouseEnter={handleMouseEnterIndustries}
                     onMouseLeave={handleMouseLeaveIndustries}
                   >
                     <Link href={item.href}>{item.name}</Link>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isIndustriesHovered ? 'rotate-180' : ''
-                      }`}
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${isIndustriesHovered ? 'rotate-180' : ''
+                        }`}
                     />
                     {(isActive(item.href) || isIndustriesHovered) && (
                       <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0047AB] rounded-full" />
@@ -187,11 +183,10 @@ export default function Navigation() {
                 ) : (
                   <Link
                     href={item.href}
-                    className={`transition-colors duration-200 font-medium py-4 ${
-                      isActive(item.href)
-                        ? 'text-[#0047AB]'
-                        : 'text-[#1C1C1C] hover:text-[#0047AB]'
-                    }`}
+                    className={`transition-colors duration-200 font-medium py-4 ${isActive(item.href)
+                      ? 'text-[#0047AB]'
+                      : 'text-[#1C1C1C] hover:text-[#0047AB]'
+                      }`}
                   >
                     {item.name}
                     {isActive(item.href) && (
@@ -235,11 +230,10 @@ export default function Navigation() {
            Services Mega Menu — Desktop
            ═══════════════════════════════════════ */}
         <div
-          className={`absolute top-full left-0 right-0 bg-white rounded-b-2xl shadow-2xl border-t border-gray-100 overflow-hidden transition-all duration-300 origin-top z-40 transform ${
-            isServicesHovered
-              ? 'opacity-100 translate-y-0 visible pointer-events-auto'
-              : 'opacity-0 -translate-y-2 invisible pointer-events-none'
-          }`}
+          className={`absolute top-full left-0 right-0 bg-white rounded-b-2xl shadow-2xl border-t border-gray-100 overflow-hidden transition-all duration-300 origin-top z-40 transform ${isServicesHovered
+            ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+            : 'opacity-0 -translate-y-2 invisible pointer-events-none'
+            }`}
           onMouseEnter={handleMouseEnterServices}
           onMouseLeave={handleMouseLeaveServices}
         >
@@ -330,11 +324,10 @@ export default function Navigation() {
            Industries Mega Menu — Desktop
            ═══════════════════════════════════════ */}
         <div
-          className={`absolute top-full left-0 right-0 bg-white rounded-b-2xl shadow-2xl border-t border-gray-100 overflow-hidden transition-all duration-300 origin-top z-40 transform ${
-            isIndustriesHovered
-              ? 'opacity-100 translate-y-0 visible pointer-events-auto'
-              : 'opacity-0 -translate-y-2 invisible pointer-events-none'
-          }`}
+          className={`absolute top-full left-0 right-0 bg-white rounded-b-2xl shadow-2xl border-t border-gray-100 overflow-hidden transition-all duration-300 origin-top z-40 transform ${isIndustriesHovered
+            ? 'opacity-100 translate-y-0 visible pointer-events-auto'
+            : 'opacity-0 -translate-y-2 invisible pointer-events-none'
+            }`}
           onMouseEnter={handleMouseEnterIndustries}
           onMouseLeave={handleMouseLeaveIndustries}
         >
@@ -398,29 +391,27 @@ export default function Navigation() {
         {isOpen && (
           <div className="md:hidden bg-white border-t border-gray-200 max-h-[85vh] overflow-y-auto pb-8 shadow-2xl">
             <div className="px-3 pt-3 pb-4 space-y-1">
-              {/* Home */}
+              {/* Home
               <Link
                 href={getGeoHref('/')}
                 onClick={() => setIsOpen(false)}
-                className={`block px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
-                  pathname === '/' || pathname === '/us' || pathname === '/uk'
+                className={`block px-4 py-3 text-sm font-bold rounded-xl transition-colors ${pathname === '/' || pathname === '/us' || pathname === '/uk'
                     ? 'text-[#0047AB] bg-[#0047AB]/10'
                     : 'text-[#1C1C1C] hover:bg-gray-50'
-                }`}
+                  }`}
               >
                 Home
               </Link>
-
+ */}
               {/* Services Mega Menu Mobile Accordion */}
               <div>
                 <div className="flex items-center justify-between">
                   <Link
                     href={getGeoHref('/services')}
-                    className={`flex-1 px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
-                      pathname.includes('/services')
-                        ? 'text-[#0047AB] bg-[#0047AB]/10'
-                        : 'text-[#1C1C1C] hover:bg-gray-50'
-                    }`}
+                    className={`flex-1 px-4 py-3 text-sm font-bold rounded-xl transition-colors ${pathname.includes('/services')
+                      ? 'text-[#0047AB] bg-[#0047AB]/10'
+                      : 'text-[#1C1C1C] hover:bg-gray-50'
+                      }`}
                     onClick={() => setIsOpen(false)}
                   >
                     Services
@@ -435,9 +426,8 @@ export default function Navigation() {
                     aria-label="Toggle mobile services submenu"
                   >
                     <ChevronDown
-                      className={`w-5 h-5 transition-transform ${
-                        expandedMobileSection === 'services' ? 'rotate-180 text-[#0047AB]' : ''
-                      }`}
+                      className={`w-5 h-5 transition-transform ${expandedMobileSection === 'services' ? 'rotate-180 text-[#0047AB]' : ''
+                        }`}
                     />
                   </button>
                 </div>
@@ -460,9 +450,8 @@ export default function Navigation() {
                             <span>{category.title}</span>
                           </div>
                           <ChevronDown
-                            className={`w-4 h-4 text-gray-400 transition-transform ${
-                              expandedMobileCategory === category.id ? 'rotate-180 text-[#0047AB]' : ''
-                            }`}
+                            className={`w-4 h-4 text-gray-400 transition-transform ${expandedMobileCategory === category.id ? 'rotate-180 text-[#0047AB]' : ''
+                              }`}
                           />
                         </button>
 
@@ -500,11 +489,10 @@ export default function Navigation() {
                   <Link
                     href={getGeoHref('/industries')}
                     onClick={() => setIsOpen(false)}
-                    className={`flex-1 px-4 py-3 text-sm font-bold rounded-xl transition-colors ${
-                      pathname.includes('/industries')
-                        ? 'text-[#0047AB] bg-[#0047AB]/10'
-                        : 'text-[#1C1C1C] hover:bg-gray-50'
-                    }`}
+                    className={`flex-1 px-4 py-3 text-sm font-bold rounded-xl transition-colors ${pathname.includes('/industries')
+                      ? 'text-[#0047AB] bg-[#0047AB]/10'
+                      : 'text-[#1C1C1C] hover:bg-gray-50'
+                      }`}
                   >
                     Industries
                   </Link>
@@ -518,9 +506,8 @@ export default function Navigation() {
                     aria-label="Toggle mobile industries submenu"
                   >
                     <ChevronDown
-                      className={`w-5 h-5 transition-transform ${
-                        expandedMobileSection === 'industries' ? 'rotate-180 text-[#0047AB]' : ''
-                      }`}
+                      className={`w-5 h-5 transition-transform ${expandedMobileSection === 'industries' ? 'rotate-180 text-[#0047AB]' : ''
+                        }`}
                     />
                   </button>
                 </div>
