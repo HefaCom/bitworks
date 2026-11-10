@@ -168,14 +168,27 @@ function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
   }
 
   if (normalizedSql.startsWith('insert into')) {
-    const fieldsMatch = sql.match(/\(([^)]+)\)/);
+    const fieldsMatch = sql.match(/\(([^)]+)\)\s*values\s*\(([^)]+)\)/i) || sql.match(/\(([^)]+)\)/);
     if (!fieldsMatch) throw new Error('Could not parse insert fields');
     
     const fields = fieldsMatch[1].split(',').map(f => f.trim());
+    const valueTokens = fieldsMatch[2]
+      ? fieldsMatch[2].split(',').map(v => v.trim())
+      : fields.map(() => '?');
     const newRow: any = { id: Date.now(), created_at: new Date().toISOString() };
 
+    let paramIdx = 0;
     fields.forEach((field, index) => {
-      newRow[field] = params[index];
+      const token = valueTokens[index];
+      if (token === '?' || token === undefined) {
+        newRow[field] = params[paramIdx++];
+      } else if (/^['"].*['"]$/.test(token)) {
+        newRow[field] = token.slice(1, -1);
+      } else if (!isNaN(Number(token))) {
+        newRow[field] = Number(token);
+      } else {
+        newRow[field] = token;
+      }
     });
 
     // Check if ID already exists (e.g. for case study string IDs)
@@ -192,8 +205,10 @@ function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
 
   if (normalizedSql.startsWith('update')) {
     const idVal = params[params.length - 1];
-    const index = dbData[tableName].findIndex((item: any) => 
-      String(item.id) === String(idVal) || (item.slug && item.slug === String(idVal))
+    const index = dbData[tableName].findIndex((item: any) =>
+      String(item.id) === String(idVal) ||
+      (item.slug && item.slug === String(idVal)) ||
+      (item.reference && item.reference === String(idVal))
     );
 
     if (index !== -1) {
@@ -213,6 +228,8 @@ function runLocalJsonQuery<T>(sql: string, params: any[] = []): DbResult<T> {
               updatedData[rawField] = params[paramIdx];
               paramIdx++;
             }
+          } else if (/^['"].*['"]$/.test(rawExpr)) {
+            updatedData[rawField] = rawExpr.slice(1, -1);
           } else if (/^coalesce\(\s*[a-z_]+\s*,\s*0\s*\)\s*\+\s*1$/i.test(rawExpr) || /^[a-z_]+\s*\+\s*1$/i.test(rawExpr)) {
             updatedData[rawField] = (Number(currentData[rawField]) || 0) + 1;
           }

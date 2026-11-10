@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { runQuery } from '@/lib/cloudflare-db';
 import { sendMail, getAdminLeadEmailHtml, getCustomerConfirmEmailHtml } from '@/lib/mailer';
+import { resolveSiteUrlFromHeaders } from '@/lib/site-url';
 
 // In-memory rate limiting map: IP -> timestamp array
 const rateLimitMap = new Map<string, number[]>();
@@ -72,8 +73,9 @@ export async function POST(request: Request) {
     const adminEmail = process.env.ADMIN_EMAIL || 'bitworkske@gmail.com';
     
     try {
+      const siteUrl = resolveSiteUrlFromHeaders(request.headers);
       // Admin alert email
-      const adminHtml = getAdminLeadEmailHtml({ name, email, phone, company, service, budget, message, timeline });
+      const adminHtml = getAdminLeadEmailHtml({ name, email, phone, company, service, budget, message, timeline, siteUrl });
       await sendMail({
         to: adminEmail,
         subject: `New Lead: ${name} (${service || 'General Inquiry'}) - ${phone}`,

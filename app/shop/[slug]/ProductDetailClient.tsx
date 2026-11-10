@@ -128,16 +128,18 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
 
   const handleCheckoutSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) return;
 
     setCheckoutLoading(true);
     setError('');
 
     try {
       const res = await initializePayment({
-        email,
+        email: trimmedEmail,
         amountKsh: product.price,
-        productId: product.slug
+        productId: product.slug,
+        originHint: typeof window !== 'undefined' ? window.location.origin : undefined,
       });
 
       if (!res.success) {

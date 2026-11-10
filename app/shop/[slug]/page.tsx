@@ -1,5 +1,6 @@
 // app/shop/[slug]/page.tsx
 import { runQuery } from '@/lib/cloudflare-db';
+import { FALLBACK_PRODUCTS_MAP } from '@/lib/products-catalog';
 import ProductDetailClient from './ProductDetailClient';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
@@ -10,42 +11,6 @@ export const revalidate = 3600;
 interface PageProps {
   params: Promise<{ slug: string }> | any;
 }
-
-const fallbackProducts: Record<string, any> = {
-  'mpesa-boilerplate': {
-    id: 1,
-    name: 'M-Pesa API Integration Boilerplate',
-    slug: 'mpesa-boilerplate',
-    price: 6400,
-    description: 'Clean, production-ready Next.js & React Native code to trigger STK Push payments, verify signatures, and receive webhooks with queue decoupling.',
-    short_description: 'Clean, production-ready Next.js & React Native STK Push billing code.',
-    category: 'Developer Kits',
-    images: JSON.stringify(['https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80']),
-    status: 'published'
-  },
-  'sme-notion-os': {
-    id: 2,
-    name: 'Kenyan SME Growth OS (Notion Template)',
-    slug: 'sme-notion-os',
-    price: 2500,
-    description: 'All-in-one Notion workspace tailored for local businesses, featuring Sales Ledger, KRA Tax Estimator, Invoicing, and Cashflow planner.',
-    short_description: 'All-in-one Notion workspace with Cashflow and KRA Tax Ledger.',
-    category: 'Business Templates',
-    images: JSON.stringify(['https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&auto=format&fit=crop&q=80']),
-    status: 'published'
-  },
-  'local-seo-blueprint': {
-    id: 3,
-    name: 'Local SEO & Google Business Profile Blueprint',
-    slug: 'local-seo-blueprint',
-    price: 1200,
-    description: 'Step-by-step PDF playbook showing how to optimize your Nairobi/Kenyan local business for Google Map packs and ranking.',
-    short_description: 'PDF playbook showing how to optimize Google local search results.',
-    category: 'E-Books',
-    images: JSON.stringify(['https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&auto=format&fit=crop&q=80']),
-    status: 'published'
-  }
-};
 
 async function getProduct(slug: string) {
   try {
@@ -59,7 +24,7 @@ async function getProduct(slug: string) {
   } catch (err) {
     console.error('Failed to query product from database:', err);
   }
-  return fallbackProducts[slug] || null;
+  return FALLBACK_PRODUCTS_MAP[slug] || null;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

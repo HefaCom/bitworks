@@ -1,6 +1,7 @@
 // app/api/admin/register-email/route.ts
 import { NextResponse } from 'next/server';
 import { sendMail, getAdminWelcomeEmailHtml, getSuperAdminRegisterAlertHtml } from '@/lib/mailer';
+import { resolveSiteUrlFromHeaders } from '@/lib/site-url';
 
 export async function POST(request: Request) {
   try {
@@ -12,7 +13,8 @@ export async function POST(request: Request) {
     }
 
     // 1. Send Welcome Email to newly registered administrator
-    const welcomeHtml = getAdminWelcomeEmailHtml(email);
+    const siteUrl = resolveSiteUrlFromHeaders(request.headers);
+    const welcomeHtml = getAdminWelcomeEmailHtml(email, siteUrl);
     await sendMail({
       to: email,
       subject: 'Security Access Granted: BitWorks Core Console',

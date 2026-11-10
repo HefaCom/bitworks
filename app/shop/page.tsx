@@ -7,6 +7,7 @@ import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { CertificationsMarquee } from '../components/ui/CompanyMarquee';
 import { fetchFromApi } from '@/lib/api-client';
+import { DEFAULT_PRODUCTS } from '@/lib/products-catalog';
 import { 
   ShoppingBag, 
   Code, 
@@ -65,41 +66,7 @@ export default function ShopPage() {
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
   
   // Fallback products if DB is loading
-  const fallbackProducts = [
-    {
-      id: 1,
-      name: 'M-Pesa API Integration Boilerplate',
-      slug: 'mpesa-boilerplate',
-      price: 6400,
-      description: 'Clean, production-ready Next.js & React Native code to trigger STK Push payments, verify signatures, and receive webhooks with queue decoupling.',
-      short_description: 'Production-ready Next.js 15 & React Native STK Push billing engine with idempotency.',
-      category: 'Developer Kits',
-      images: JSON.stringify(['https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80']),
-      status: 'published'
-    },
-    {
-      id: 2,
-      name: 'Kenyan SME Growth OS (Notion Template)',
-      slug: 'sme-notion-os',
-      price: 2500,
-      description: 'All-in-one Notion workspace tailored for local businesses, featuring Sales Ledger, KRA Tax Estimator, Invoicing, and Cashflow planner.',
-      short_description: 'Complete operating system with Cashflow, Sales Ledger, Invoicing, and KRA Tax Planner.',
-      category: 'Business Templates',
-      images: JSON.stringify(['https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&auto=format&fit=crop&q=80']),
-      status: 'published'
-    },
-    {
-      id: 3,
-      name: 'Local SEO & Google Business Profile Blueprint',
-      slug: 'local-seo-blueprint',
-      price: 1200,
-      description: 'Step-by-step PDF playbook showing how to optimize your Nairobi/Kenyan local business for Google Map packs and ranking.',
-      short_description: 'Actionable playbook to rank in Google Maps 3-pack in Nairobi & East Africa.',
-      category: 'E-Books',
-      images: JSON.stringify(['https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&auto=format&fit=crop&q=80']),
-      status: 'published'
-    }
-  ];
+  const fallbackProducts = DEFAULT_PRODUCTS;
 
   useEffect(() => {
     fetchFromApi<any[]>('/api/products')
