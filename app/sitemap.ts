@@ -13,6 +13,7 @@ import {
 } from '../lib/programmatic/loader';
 import { getHireDeveloperSlugs } from './data/hire-developers/registry';
 import { getCustomLandingSlugs, getUsUkEligibleSlugs } from './data/custom-landings/registry';
+import { getAllBusinessSlugs } from './data/businessLandings';
 import sitemapDatesData from '../lib/sitemap-dates.json';
 
 const sitemapDates = sitemapDatesData as Record<string, string>;
@@ -122,12 +123,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // 11. Tier 9: Industries
-  const industryPages: MetadataRoute.Sitemap = getValidatedIndustrySolutions().map((i) => ({
-    url: `${baseUrl}/industries/${i.slug}`,
-    lastModified: new Date(i.lastVerified),
-    changeFrequency: 'monthly',
-    priority: 0.85,
-  }));
+  const industryPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/us/industries`, lastModified: getPathLastMod('/industries'), changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/uk/industries`, lastModified: getPathLastMod('/industries'), changeFrequency: 'weekly', priority: 0.85 },
+  ];
+  const validatedIndustries = getValidatedIndustrySolutions();
+  for (const i of validatedIndustries) {
+    industryPages.push({
+      url: `${baseUrl}/industries/${i.slug}`,
+      lastModified: new Date(i.lastVerified),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    });
+    industryPages.push({
+      url: `${baseUrl}/us/industries/${i.slug}`,
+      lastModified: new Date(i.lastVerified),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    });
+    industryPages.push({
+      url: `${baseUrl}/uk/industries/${i.slug}`,
+      lastModified: new Date(i.lastVerified),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    });
+  }
 
   // 12. Blog article pages
   const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
@@ -193,6 +213,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
+  // 14. Dedicated Business Landing Pages (Kenya, US, UK)
+  const businessSlugs = getAllBusinessSlugs();
+  const businessLandingPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/website-design`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/us/website-design`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/uk/website-design`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
+  ];
+
+  for (const slug of businessSlugs) {
+    businessLandingPages.push({
+      url: `${baseUrl}/website-design/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    });
+    businessLandingPages.push({
+      url: `${baseUrl}/us/website-design/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    });
+    businessLandingPages.push({
+      url: `${baseUrl}/uk/website-design/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    });
+  }
+
   return [
     ...staticPages,
     ...servicePages,
@@ -208,6 +257,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPages,
     ...hireDeveloperPages,
     ...customLandingPages,
+    ...businessLandingPages,
   ];
 }
 

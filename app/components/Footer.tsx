@@ -54,6 +54,7 @@ export default function Footer() {
   const quickLinks = [
     { name: 'About Us', href: '/about' },
     { name: 'Services', href: '/services' },
+    { name: 'Websites by Industry', href: '/website-design' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' }
@@ -187,6 +188,46 @@ export default function Footer() {
             </div>
           </motion.div>
         </motion.div>
+      </div>
+
+      {/* Popular Business Websites Links Bar */}
+      <div className="border-t border-gray-800 bg-[#161616]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-gray-400">
+            <span className="font-bold text-[#E5A83B] uppercase tracking-wider">Websites by Business:</span>
+            <div className="flex flex-wrap gap-x-3 gap-y-1 text-gray-400">
+              <Link href="/website-design/plumbers" className="hover:text-white transition-colors">Plumbers</Link>
+              <span>•</span>
+              <Link href="/website-design/electricians" className="hover:text-white transition-colors">Electricians</Link>
+              <span>•</span>
+              <Link href="/website-design/cleaning-companies" className="hover:text-white transition-colors">Cleaning</Link>
+              <span>•</span>
+              <Link href="/website-design/pest-control" className="hover:text-white transition-colors">Pest Control</Link>
+              <span>•</span>
+              <Link href="/website-design/solar-companies" className="hover:text-white transition-colors">Solar</Link>
+              <span>•</span>
+              <Link href="/website-design/hvac-companies" className="hover:text-white transition-colors">HVAC</Link>
+              <span>•</span>
+              <Link href="/website-design/roofing-contractors" className="hover:text-white transition-colors">Roofing</Link>
+              <span>•</span>
+              <Link href="/website-design/borehole-drilling" className="hover:text-white transition-colors">Borehole</Link>
+              <span>•</span>
+              <Link href="/website-design/cctv-security" className="hover:text-white transition-colors">CCTV & Security</Link>
+              <span>•</span>
+              <Link href="/website-design/moving-companies" className="hover:text-white transition-colors">Movers</Link>
+              <span>•</span>
+              <Link href="/website-design/real-estate" className="hover:text-white transition-colors">Real Estate</Link>
+              <span>•</span>
+              <Link href="/website-design/dental-clinics" className="hover:text-white transition-colors">Dental</Link>
+              <span>•</span>
+              <Link href="/website-design/private-schools" className="hover:text-white transition-colors">Schools</Link>
+              <span>•</span>
+              <Link href="/website-design/hotels" className="hover:text-white transition-colors">Hotels</Link>
+              <span>•</span>
+              <Link href="/website-design/restaurants" className="hover:text-white transition-colors">Restaurants</Link>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Bottom Bar */}

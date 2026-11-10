@@ -1,97 +1,381 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import {
+  Sparkles,
+  ShieldCheck,
+  Cpu,
+  Layers,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Phone,
+  Mail,
+} from 'lucide-react';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
 import { getValidatedIndustrySolutions } from '@/lib/programmatic/loader';
 import IndustriesExplorer from '../components/programmatic/IndustriesExplorer';
-import { flagshipIndustries } from '@/app/data/industryDetails';
+import FlagshipShowcase from '../components/industry/FlagshipShowcase';
+import BusinessWebsitesBridge from '../components/industry/BusinessWebsitesBridge';
 
 export const metadata: Metadata = {
-  title: 'Industry Digital Engineering Solutions | BitWorks',
-  description: 'Custom enterprise software, mobile apps, and high-throughput transaction architectures engineered for FinTech, HealthTech, Real Estate, Logistics, Retail, and Media.',
+  title: 'Industry Software & Digital Engineering Solutions Kenya | BitWorks',
+  description:
+    'Custom enterprise software, distributed microservices, and high-throughput transaction architectures engineered for FinTech, SACCOs, HealthTech, Logistics, and E-Commerce across Kenya and East Africa.',
   openGraph: {
-    title: 'Industry Digital Engineering Solutions | BitWorks',
-    description: 'Custom software architectures tailored to specific industry operational workflows.',
+    title: 'Industry Software & Digital Engineering Solutions Kenya | BitWorks',
+    description:
+      'Battle-tested software architectures for regulated Kenyan and East African industries. Built with M-Pesa, SASRA, and KRA compliance.',
     type: 'website',
     url: 'https://www.bitworkske.com/industries',
+    images: [
+      {
+        url: 'https://www.bitworkske.com/images/business-landings/og-website-design.webp',
+        width: 1200,
+        height: 630,
+        alt: 'BitWorks Industry Software & Digital Engineering Architecture',
+      },
+    ],
+    siteName: 'BitWorks',
   },
   alternates: {
     canonical: 'https://www.bitworkske.com/industries',
+    languages: {
+      'en-KE': 'https://www.bitworkske.com/industries',
+      'en-US': 'https://www.bitworkske.com/us/industries',
+      'en-GB': 'https://www.bitworkske.com/uk/industries',
+    },
   },
 };
 
 export default function IndustriesHubPage() {
   const industrySolutions = getValidatedIndustrySolutions();
-  const flagshipList = Object.values(flagshipIndustries);
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Industry Software & Digital Engineering Solutions Kenya',
+    description:
+      'Enterprise software architectures, microservices, and technical blueprints for regulated sectors across Kenya and East Africa.',
+    url: 'https://www.bitworkske.com/industries',
+    publisher: {
+      '@type': 'Organization',
+      name: 'BitWorks',
+      url: 'https://www.bitworkske.com',
+      logo: 'https://www.bitworkske.com/images/logo.png',
+    },
+    hasPart: industrySolutions.map((ind) => ({
+      '@type': 'SoftwareApplication',
+      name: ind.industryName,
+      description: ind.summary,
+      url: `https://www.bitworkske.com/industries/${ind.slug}`,
+    })),
+  };
 
   return (
-    <div className="min-h-screen bg-slate-50 mt-16">
+    <div className="min-h-screen bg-white text-slate-900 selection:bg-[#E5A83B]/20 selection:text-[#081836] mt-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navigation />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-[#0047AB] mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
-            <span>Specialized Domain Architectures</span>
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#081836] tracking-tight mb-4">
-            Industry Software & Digital Engineering
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-            Real industry workflows, compliance constraints, and custom tech stacks engineered for financial services, telemedicine, logistics fleets, e-commerce, and media streaming.
-          </p>
+
+      {/* ── Breadcrumbs ── */}
+      <div className="bg-[#081836] border-b border-white/10 pt-24 pb-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav className="flex items-center space-x-2 text-xs text-slate-400 font-medium overflow-x-auto whitespace-nowrap">
+            <Link href="/" className="hover:text-[#E5A83B] transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-white font-semibold">Industries</span>
+          </nav>
+        </div>
+      </div>
+
+      {/* ── Hero Section (Conforming with BitWorks standard: Background Image + Directional Blur + High Contrast) ── */}
+      <section className="relative min-h-[580px] lg:min-h-[660px] flex items-center bg-[#081836] text-white overflow-hidden border-b border-slate-800">
+        {/* Full-bleed Background Image with Progressive Blur & Contrast Gradients */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/business-landings/og-website-design.webp"
+            alt="BitWorks Industry Software & Digital Engineering Architecture"
+            fill
+            className="object-cover object-center lg:object-right"
+            priority
+          />
+
+          {/* Directional Progressive Blur Layer: Heavy blur on the left for text readability, fading to clear on the right */}
+          <div
+            className="absolute inset-0 backdrop-blur-md lg:backdrop-blur-xl"
+            style={{
+              maskImage:
+                'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 35%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0) 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 35%, rgba(0,0,0,0.3) 70%, rgba(0,0,0,0) 100%)',
+            }}
+          />
+
+          {/* Contrast Gradient: Deep Rich Navy on left (100% opacity for sharp contrast), revealing graphic to the right */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#081836] via-[#081836]/95 via-45% to-[#081836]/40 lg:to-transparent" />
+
+          {/* Vignette Gradients */}
+          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#081836]/90 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#081836] to-transparent pointer-events-none" />
         </div>
 
-        {/* Flagship Industry Blueprints */}
-        <section className="mb-20">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-xl sm:text-2xl font-black text-[#081836] uppercase tracking-tight">
-              Flagship Industry Blueprints
-            </h2>
-            <span className="text-xs font-bold text-[#0047AB] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-              Enterprise Grade
-            </span>
+        {/* Hero Content Container */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left Column: Eyebrow, H1, Subheadline & Action CTAs */}
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#E5A83B]/15 text-[#E5A83B] uppercase tracking-wider mb-6 border border-[#E5A83B]/30 backdrop-blur-sm shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
+                <span>32+ Kenya & East Africa Sector Blueprints</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight uppercase leading-[1.12] mb-6 drop-shadow-sm">
+                Industry Software & Digital Engineering Architectures
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl font-normal drop-shadow">
+                We design and deploy mission-critical software systems engineered for East African regulatory realities: atomic double-entry ledgers for SACCOs, sub-second M-Pesa telco callbacks, offline transit POS, and automated KRA eTIMS fiscalization.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2.5 px-8 py-4 rounded-lg bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-[#E5A83B]/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Consult Solutions Architect</span>
+                </Link>
+
+                <a
+                  href="#specialized-blueprints"
+                  className="inline-flex items-center gap-2 px-6 py-4 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm uppercase tracking-wider transition-colors border border-white/15 backdrop-blur-sm"
+                >
+                  <span>Explore Blueprints</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+
+              {/* Targeted Frameworks & Rails Pill Bar */}
+              <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                <span className="font-semibold text-white">Production Rails & Oversight:</span>
+                {[
+                  'M-Pesa Daraja 3.0',
+                  'SASRA Regulated',
+                  'KRA eTIMS',
+                  'PESALINK',
+                  'PostGIS Telemetry',
+                  'Go Microservices',
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="bg-white/10 text-slate-200 px-2.5 py-1 rounded-md border border-white/10 backdrop-blur-sm"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: Floating Glassmorphic Stats Overlay (Complements sharp background image on the right) */}
+            <div className="lg:col-span-5">
+              <div className="bg-[#081836]/70 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-2xl border border-white/15">
+                <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                  <span className="text-xs font-black uppercase tracking-wider text-[#E5A83B]">
+                    Enterprise SLA Blueprint
+                  </span>
+                  <span className="flex items-center gap-1 text-[11px] font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                    <CheckCircle2 className="w-3 h-3" /> Live Production SLA
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  {[
+                    { value: '99.99%', label: 'Core System Uptime SLA' },
+                    { value: '10M+', label: 'Daily Transactions Processed' },
+                    { value: '< 85ms', label: 'P95 Telco Callback Latency' },
+                    { value: 'Zero Drift', label: 'Double-Entry Ledger Integrity' },
+                  ].map((stat, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#E5A83B]/40 transition-colors flex flex-col justify-center"
+                    >
+                      <div className="text-2xl sm:text-3xl font-black text-[#E5A83B] mb-1">
+                        {stat.value}
+                      </div>
+                      <div className="text-xs text-slate-300 font-medium leading-snug">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-3 p-3.5 mt-4 bg-white/[0.03] border border-white/10 rounded-xl">
+                  <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+                  <div>
+                    <div className="text-xs font-bold text-white">Full-Stack Digital Engineering</div>
+                    <div className="text-[11px] text-slate-400">Direct senior communication · Nairobi HQ squads</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Value Props Bar (Conforming to site structure) ── */}
+      <section className="py-12 bg-[#081836] text-white border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { value: '32+', label: 'Production Sector Blueprints' },
+              { value: '98%', label: 'Cash Leakage Eliminated in Transit' },
+              { value: '100%', label: 'KRA eTIMS Statutory Sync' },
+              { value: '4.9/5', label: 'Enterprise Client Rating' },
+            ].map((stat, idx) => (
+              <div key={idx} className="text-center py-2">
+                <div className="text-3xl sm:text-4xl font-black text-[#E5A83B] mb-1">{stat.value}</div>
+                <div className="text-xs sm:text-sm text-slate-300 font-medium">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Main Content Area ── */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+        {/* Section 1: Flagship Enterprise Blueprints */}
+        <section id="flagship-blueprints">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0047AB] bg-blue-50 px-3 py-1 rounded-full border border-blue-200 mb-2">
+                <Cpu className="w-3.5 h-3.5" />
+                <span>Tier-1 Enterprise Solutions</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#081836] tracking-tight">
+                Flagship Industry Blueprints
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 max-w-md">
+              Full-lifecycle engineering architectures featuring complete technical documentation, data models, integration guides, and live SLAs.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {flagshipList.map((flagship) => (
-              <Link
-                key={flagship.slug}
-                href={`/industries/${flagship.slug}`}
-                className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-lg hover:border-[#0047AB] transition-all group flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-[#E5A83B] uppercase tracking-wider">
-                      {flagship.heroStats[0].value} {flagship.heroStats[0].label}
-                    </span>
-                    <ArrowRight className="w-4 h-4 text-[#0047AB] opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-                  </div>
-                  <h3 className="text-lg font-bold text-[#081836] mb-2 group-hover:text-[#0047AB] transition-colors">
-                    {flagship.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed mb-6">
-                    {flagship.subtitle}
-                  </p>
-                </div>
+          <FlagshipShowcase region="ke" />
+        </section>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0047AB]">
-                  <span>Explore Blueprint</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </div>
-              </Link>
-            ))}
+        {/* Section 2: SME & Local Business Websites Bridge */}
+        <section>
+          <BusinessWebsitesBridge region="ke" />
+        </section>
+
+        {/* Section 3: Specialized Sector Blueprints Explorer */}
+        <section id="specialized-blueprints" className="pt-4">
+          <div className="mb-8">
+            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0047AB] bg-blue-50 px-3 py-1 rounded-full border border-blue-200 mb-2">
+              <Layers className="w-3.5 h-3.5" />
+              <span>Full Sector Catalog</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#081836] tracking-tight mb-2">
+              All Specialized Sector Blueprints
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 max-w-3xl">
+              Filter through our verified engineering architectures tailored to Kenyan and East African regulatory frameworks, local telco payment rails, and enterprise compliance requirements.
+            </p>
+          </div>
+
+          <IndustriesExplorer initialIndustries={industrySolutions} region="ke" />
+        </section>
+
+        {/* Section 4: Engineering Rigor & Delivery Standards */}
+        <section className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#081836] tracking-tight mb-3">
+              Production Engineering Standards & Statutory Compliance
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600">
+              Every BitWorks architecture is built upon non-negotiable enterprise foundations designed to safeguard financial integrity, operational uptime, and regulatory standing.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-[#0047AB] font-bold">
+                01
+              </div>
+              <h3 className="text-base font-bold text-[#081836]">Atomic Double-Entry Ledgers</h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Database-enforced balanced debits and credits with serializable isolation, preventing balance drift and financial race conditions.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold">
+                02
+              </div>
+              <h3 className="text-base font-bold text-[#081836]">Circuit Breakers & Retries</h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Asynchronous Redis BullMQ buffering that protects transaction queues during telco maintenance or bank API downtime.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700 font-bold">
+                03
+              </div>
+              <h3 className="text-base font-bold text-[#081836]">Automated Statutory Hooks</h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Native integration with KRA eTIMS, SASRA XML portals, NTSA cashless feeds, and ODPC data privacy retention rules.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-purple-700 font-bold">
+                04
+              </div>
+              <h3 className="text-base font-bold text-[#081836]">Zero Vendor Lock-In</h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Full intellectual property assignment, clean containerized Docker/K8s repositories, and automated CI/CD deployment pipelines.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* All Specialized Sector Blueprints */}
-        <div className="border-t border-slate-200 pt-16">
-          <h2 className="text-xl sm:text-2xl font-black text-[#081836] uppercase tracking-tight mb-6">
-            All Specialized Sector Blueprints
-          </h2>
-          <IndustriesExplorer initialIndustries={industrySolutions} />
-        </div>
+        {/* Section 5: Cross-Border & Regional Reach */}
+        <section className="bg-gradient-to-r from-slate-900 to-[#081836] rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-bold text-[#E5A83B] uppercase tracking-wider">
+              Global Scale, Local Execution
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Looking for US or UK Enterprise Blueprints?
+            </h2>
+            <p className="text-sm text-slate-300 leading-relaxed">
+              BitWorks maintains specialized compliance and architecture hubs for US enterprises (HIPAA, SOC-2, ACH) and UK enterprises (FCA, Open Banking, NHS Interoperability).
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 flex-shrink-0">
+            <Link
+              href="/us/industries"
+              className="px-6 py-3.5 bg-white text-[#081836] hover:bg-slate-100 rounded-xl font-bold text-xs sm:text-sm transition-all text-center"
+            >
+              Explore US Blueprints (USD)
+            </Link>
+            <Link
+              href="/uk/industries"
+              className="px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-xs sm:text-sm transition-all text-center"
+            >
+              Explore UK Blueprints (GBP)
+            </Link>
+          </div>
+        </section>
       </main>
+
       <Footer />
     </div>
   );

@@ -374,6 +374,21 @@ export default function Navigation() {
                 </Link>
               ))}
             </div>
+
+            {/* Dedicated Business Websites Callout */}
+            <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between bg-slate-50 p-4 rounded-xl">
+              <div>
+                <span className="text-xs font-bold text-[#E5A83B] uppercase tracking-wider block">Dedicated Industry Landing Pages</span>
+                <span className="text-sm font-bold text-[#081836]">Website Design for Plumbers, Dentists, Hotels, Schools & 10+ Local Businesses</span>
+              </div>
+              <Link
+                href={getGeoHref('/website-design')}
+                className="px-4 py-2 rounded-lg bg-[#0047AB] text-white font-bold text-xs hover:bg-[#003A8A] transition-colors flex items-center space-x-1"
+              >
+                <span>Browse Business Websites</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
 
@@ -528,7 +543,14 @@ export default function Navigation() {
                       onClick={() => setIsOpen(false)}
                       className="block px-3 py-2 text-xs font-bold text-[#0047AB]"
                     >
-                      Browse All Industries →
+                      Browse All Enterprise Industries →
+                    </Link>
+                    <Link
+                      href={getGeoHref('/website-design')}
+                      onClick={() => setIsOpen(false)}
+                      className="block px-3 py-2 text-xs font-bold text-[#E5A83B]"
+                    >
+                      Websites by Business (Plumbers, Dentists, Hotels...) →
                     </Link>
                   </div>
                 )}

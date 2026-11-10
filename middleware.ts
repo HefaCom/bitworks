@@ -39,6 +39,36 @@ const SERVICE_SLUGS = new Set([
   'seo-optimization',
 ]);
 
+/**
+ * Matcher for business landing queries and slug normalisation
+ */
+const BUSINESS_KEYWORD_MAP: Array<{ match: RegExp; target: string }> = [
+  { match: /plumb/i, target: 'plumbers' },
+  { match: /electric/i, target: 'electricians' },
+  { match: /clean/i, target: 'cleaning-companies' },
+  { match: /(pest|fumigat|exterminat)/i, target: 'pest-control' },
+  { match: /solar/i, target: 'solar-companies' },
+  { match: /(hvac|air-condition|cooling)/i, target: 'hvac-companies' },
+  { match: /roof/i, target: 'roofing-contractors' },
+  { match: /(borehole|well-drill|hydrogeo)/i, target: 'borehole-drilling' },
+  { match: /(cctv|surveillance|security)/i, target: 'cctv-security' },
+  { match: /(mov|relocat|removal)/i, target: 'moving-companies' },
+  { match: /(real-estate|realtor|property)/i, target: 'real-estate' },
+  { match: /(dental|dentist|orthodont)/i, target: 'dental-clinics' },
+  { match: /(school|college|academy)/i, target: 'private-schools' },
+  { match: /(hotel|resort|lodge)/i, target: 'hotels' },
+  { match: /(restaurant|cafe|bistro|dining)/i, target: 'restaurants' },
+];
+
+function resolveBusinessSlug(path: string): string | null {
+  for (const { match, target } of BUSINESS_KEYWORD_MAP) {
+    if (match.test(path)) {
+      return target;
+    }
+  }
+  return null;
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -62,7 +92,39 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // ── 2. Force IP & Region-Based Routing ─────────────────────────────────
+  // ── 2. Business Landing Aliases & Slug Normalisation (No 404s) ─────────
+  const isAltBusinessPattern =
+    pathname.includes('website-developer') ||
+    pathname.includes('website-designer') ||
+    pathname.includes('website-design-for') ||
+    pathname.includes('-website-design-');
+
+  if (isAltBusinessPattern) {
+    const matched = resolveBusinessSlug(pathname);
+    if (matched) {
+      let regionPrefix = '';
+      if (pathname.startsWith('/us')) {
+        regionPrefix = '/us';
+      } else if (pathname.startsWith('/uk')) {
+        regionPrefix = '/uk';
+      } else {
+        const country =
+          request.cookies.get('bitworks_country')?.value?.toUpperCase() ||
+          request.nextUrl.searchParams.get('geo')?.toUpperCase() ||
+          request.headers.get('x-vercel-ip-country')?.toUpperCase() ||
+          request.headers.get('cf-ipcountry')?.toUpperCase() ||
+          '';
+        if (country === 'US' || country === 'USA') regionPrefix = '/us';
+        else if (country === 'GB' || country === 'UK') regionPrefix = '/uk';
+      }
+      return NextResponse.redirect(
+        new URL(`${regionPrefix}/website-design/${matched}`, request.url),
+        301
+      );
+    }
+  }
+
+  // ── 3. Force IP & Region-Based Routing ─────────────────────────────────
   // Skip if already in /us or /uk or admin/api routes
   if (
     pathname.startsWith('/us') ||
@@ -116,6 +178,18 @@ export function middleware(request: NextRequest) {
     ) {
       return NextResponse.redirect(new URL('/us/ai-automation', request.url), 307);
     }
+    if (pathname === '/website-design') {
+      return NextResponse.redirect(new URL('/us/website-design', request.url), 307);
+    }
+    if (pathname.startsWith('/website-design/')) {
+      return NextResponse.redirect(new URL(`/us${pathname}`, request.url), 307);
+    }
+    if (pathname === '/industries') {
+      return NextResponse.redirect(new URL('/us/industries', request.url), 307);
+    }
+    if (pathname.startsWith('/industries/')) {
+      return NextResponse.redirect(new URL(`/us${pathname}`, request.url), 307);
+    }
   }
 
   if (country === 'GB' || country === 'UK') {
@@ -143,6 +217,18 @@ export function middleware(request: NextRequest) {
       pathname === '/data-analytics-ai'
     ) {
       return NextResponse.redirect(new URL('/uk/ai-automation', request.url), 307);
+    }
+    if (pathname === '/website-design') {
+      return NextResponse.redirect(new URL('/uk/website-design', request.url), 307);
+    }
+    if (pathname.startsWith('/website-design/')) {
+      return NextResponse.redirect(new URL(`/uk${pathname}`, request.url), 307);
+    }
+    if (pathname === '/industries') {
+      return NextResponse.redirect(new URL('/uk/industries', request.url), 307);
+    }
+    if (pathname.startsWith('/industries/')) {
+      return NextResponse.redirect(new URL(`/uk${pathname}`, request.url), 307);
     }
   }
 
