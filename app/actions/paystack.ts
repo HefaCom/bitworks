@@ -3,7 +3,7 @@
 
 import { headers } from 'next/headers';
 import { resolveSiteUrlFromHeaders } from '@/lib/site-url';
-import { resolveProductBySlugOrId } from '@/lib/products-catalog';
+import { resolveProductBySlugOrId } from '@/lib/products-server';
 
 interface InitializeParams {
   email: string;

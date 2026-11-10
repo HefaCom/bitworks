@@ -7,11 +7,11 @@ import {
   getAdminOrderEmailHtml,
 } from './mailer';
 import {
-  resolveProductBySlugOrId,
   getProductSetupInstructions,
   getProductActionLabel,
   parseDeliverablesList,
 } from './products-catalog';
+import { resolveProductBySlugOrId } from './products-server';
 import { getConfiguredSiteUrl } from './site-url';
 
 export interface PaystackTransactionLike {
