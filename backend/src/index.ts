@@ -59,6 +59,21 @@ app.get('/api/setup', async (c) => {
     try {
       await c.env.DB.prepare("ALTER TABLE products ADD COLUMN status TEXT DEFAULT 'published'").run();
     } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN featured INTEGER DEFAULT 0").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN deliverables TEXT").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN tech_stack TEXT").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN file_structure TEXT").run();
+    } catch (e) {}
+    try {
+      await c.env.DB.prepare("ALTER TABLE products ADD COLUMN faqs TEXT").run();
+    } catch (e) {}
 
     // Create comments table
     await c.env.DB.prepare("CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, post_id INTEGER, author_name TEXT, author_email TEXT, content TEXT, status TEXT DEFAULT 'pending', created_at TEXT, FOREIGN KEY(post_id) REFERENCES posts(id) ON DELETE CASCADE)").run();
@@ -67,6 +82,12 @@ app.get('/api/setup', async (c) => {
     } catch (e) {}
     try {
       await c.env.DB.prepare("ALTER TABLE comments ADD COLUMN parent_id INTEGER").run();
+    } catch (e) {}
+
+    // Create & migrate case_studies table
+    await c.env.DB.prepare("CREATE TABLE IF NOT EXISTS case_studies (id TEXT PRIMARY KEY, title TEXT, category TEXT, description TEXT, long_description TEXT, client TEXT, duration TEXT, budget TEXT, live_url TEXT, github_url TEXT, color TEXT, icon_name TEXT, technologies TEXT, features TEXT, results TEXT, comparison TEXT, images TEXT, featured INTEGER DEFAULT 0, status TEXT DEFAULT 'published', created_at TEXT)").run();
+    try {
+      await c.env.DB.prepare("ALTER TABLE case_studies ADD COLUMN comparison TEXT").run();
     } catch (e) {}
 
     // Add seed data if posts is empty
@@ -363,8 +384,8 @@ app.post('/api/products', async (c) => {
     const body = await c.req.json();
     const { name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category, status } = body;
 
-    if (!name || !slug || !price) {
-      return c.json({ success: false, error: 'Name, slug, and price are required' }, 400);
+    if (!name || !slug || price === undefined || price === null || Number.isNaN(Number(price))) {
+      return c.json({ success: false, error: 'Name, slug, and valid price are required' }, 400);
     }
 
     const created_at = new Date().toISOString();
@@ -385,8 +406,17 @@ app.put('/api/products', async (c) => {
     const body = await c.req.json();
     const { id, name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category, status } = body;
 
-    if (!id || !name || !slug || !price) {
-      return c.json({ success: false, error: 'ID, name, slug, and price are required' }, 400);
+    if (!id) {
+      return c.json({ success: false, error: 'ID is required' }, 400);
+    }
+
+    if (status && Object.keys(body).length <= 3) {
+      await c.env.DB.prepare('UPDATE products SET status = ? WHERE id = ?').bind(status, id).run();
+      return c.json({ success: true, message: 'Status updated' });
+    }
+
+    if (!name || !slug || price === undefined || price === null || Number.isNaN(Number(price))) {
+      return c.json({ success: false, error: 'ID, name, slug, and valid price are required' }, 400);
     }
 
     await c.env.DB.prepare(`
@@ -627,10 +657,38 @@ app.get('/api/case-studies', async (c) => {
   }
 });
 
+function serializeComparisonJson(raw: unknown): string {
+  if (!raw) return '';
+  let candidate: unknown = raw;
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed === 'null') return '';
+    try {
+      candidate = JSON.parse(trimmed);
+    } catch {
+      return '';
+    }
+  }
+  if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) return '';
+  const obj = candidate as Record<string, unknown>;
+  const challengeSummary = typeof obj.challengeSummary === 'string' ? obj.challengeSummary.trim() : '';
+  const solutionSummary = typeof obj.solutionSummary === 'string' ? obj.solutionSummary.trim() : '';
+  const challengePoints = Array.isArray(obj.challengePoints)
+    ? obj.challengePoints.map((p) => String(p ?? '').trim()).filter(Boolean)
+    : [];
+  const solutionPoints = Array.isArray(obj.solutionPoints)
+    ? obj.solutionPoints.map((p) => String(p ?? '').trim()).filter(Boolean)
+    : [];
+  if (!challengeSummary && !solutionSummary && challengePoints.length === 0 && solutionPoints.length === 0) {
+    return '';
+  }
+  return JSON.stringify({ challengeSummary, challengePoints, solutionSummary, solutionPoints });
+}
+
 app.post('/api/case-studies', async (c) => {
   try {
     const body = await c.req.json();
-    const { id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, images, featured, status } = body;
+    const { id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, comparison, images, featured, status } = body;
 
     if (!id || !title || !description) {
       return c.json({ success: false, error: 'ID, title, and description are required' }, 400);
@@ -641,8 +699,8 @@ app.post('/api/case-studies', async (c) => {
     const csFeatured = featured ? 1 : 0;
 
     await c.env.DB.prepare(`
-      INSERT INTO case_studies (id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, images, featured, status, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO case_studies (id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, comparison, images, featured, status, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       id,
       title,
@@ -659,6 +717,7 @@ app.post('/api/case-studies', async (c) => {
       typeof technologies === 'string' ? technologies : JSON.stringify(technologies || []),
       typeof features === 'string' ? features : JSON.stringify(features || []),
       typeof results === 'string' ? results : JSON.stringify(results || []),
+      serializeComparisonJson(comparison),
       typeof images === 'string' ? images : JSON.stringify(images || []),
       csFeatured,
       csStatus,
@@ -674,24 +733,26 @@ app.post('/api/case-studies', async (c) => {
 app.put('/api/case-studies', async (c) => {
   try {
     const body = await c.req.json();
-    const { id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, images, featured, status } = body;
+    const { id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, comparison, images, featured, status } = body;
 
     if (!id) {
       return c.json({ success: false, error: 'ID is required' }, 400);
     }
 
+    if (status && Object.keys(body).length <= 3 && !title) {
+      await c.env.DB.prepare('UPDATE case_studies SET status = ? WHERE id = ?').bind(status, id).run();
+      return c.json({ success: true, message: 'Case study status updated' });
+    }
+
     const csStatus = status || 'published';
     const csFeatured = featured ? 1 : 0;
+    const hasComparison = Object.prototype.hasOwnProperty.call(body, 'comparison');
 
-    await c.env.DB.prepare(`
-      UPDATE case_studies 
-      SET title = ?, category = ?, description = ?, long_description = ?, client = ?, duration = ?, budget = ?, live_url = ?, github_url = ?, color = ?, icon_name = ?, technologies = ?, features = ?, results = ?, images = ?, featured = ?, status = ?
-      WHERE id = ?
-    `).bind(
+    const baseParams = [
       title,
       category || 'Engineering',
-      description,
-      long_description || description,
+      description || '',
+      long_description || description || '',
       client || 'Enterprise Client',
       duration || '8 Weeks',
       budget || 'Custom Scope',
@@ -702,11 +763,34 @@ app.put('/api/case-studies', async (c) => {
       typeof technologies === 'string' ? technologies : JSON.stringify(technologies || []),
       typeof features === 'string' ? features : JSON.stringify(features || []),
       typeof results === 'string' ? results : JSON.stringify(results || []),
-      typeof images === 'string' ? images : JSON.stringify(images || []),
-      csFeatured,
-      csStatus,
-      id
-    ).run();
+    ];
+
+    if (hasComparison) {
+      await c.env.DB.prepare(`
+        UPDATE case_studies 
+        SET title = ?, category = ?, description = ?, long_description = ?, client = ?, duration = ?, budget = ?, live_url = ?, github_url = ?, color = ?, icon_name = ?, technologies = ?, features = ?, results = ?, comparison = ?, images = ?, featured = ?, status = ?
+        WHERE id = ?
+      `).bind(
+        ...baseParams,
+        serializeComparisonJson(comparison),
+        typeof images === 'string' ? images : JSON.stringify(images || []),
+        csFeatured,
+        csStatus,
+        id
+      ).run();
+    } else {
+      await c.env.DB.prepare(`
+        UPDATE case_studies 
+        SET title = ?, category = ?, description = ?, long_description = ?, client = ?, duration = ?, budget = ?, live_url = ?, github_url = ?, color = ?, icon_name = ?, technologies = ?, features = ?, results = ?, images = ?, featured = ?, status = ?
+        WHERE id = ?
+      `).bind(
+        ...baseParams,
+        typeof images === 'string' ? images : JSON.stringify(images || []),
+        csFeatured,
+        csStatus,
+        id
+      ).run();
+    }
 
     return c.json({ success: true, message: 'Case study updated successfully' });
   } catch (err: any) {

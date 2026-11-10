@@ -44,23 +44,28 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, message: 'Message received.' }, { status: 200 });
     }
 
-    // Required fields: name, email, phone/WhatsApp, message
-    if (!name || !email || !phone || !message) {
+    const safeName = typeof name === 'string' ? name.trim() : '';
+    const safeEmail = typeof email === 'string' ? email.trim() : '';
+    const safePhone = typeof phone === 'string' ? phone.trim() : '';
+    const safeMessage = typeof message === 'string' ? message.trim() : '';
+
+    // Required fields: name, email, message (phone is optional on multiple landing forms)
+    if (!safeName || !safeEmail || !safeMessage) {
       return NextResponse.json(
-        { success: false, error: 'Please fill in all required fields: Name, Email, Phone/WhatsApp, and Project Details.' },
+        { success: false, error: 'Please fill in all required fields: Name, Email, and Project Details.' },
         { status: 400 }
       );
     }
 
     const created_at = new Date().toISOString();
-    console.log(`[CONTACT API] New lead received from ${name} <${email}> (${phone}) at ${created_at}`);
+    console.log(`[CONTACT API] New lead received from ${safeName} <${safeEmail}> (${safePhone || 'no phone'}) at ${created_at}`);
 
     // 1. Save lead to database
     try {
       const dbRes = await runQuery(`
         INSERT INTO leads (name, email, phone, message, status, created_at)
         VALUES (?, ?, ?, ?, 'new', ?)
-      `, [name, email, phone, message, created_at]);
+      `, [safeName, safeEmail, safePhone, safeMessage, created_at]);
 
       if (!dbRes.success) {
         console.error('[CONTACT API] Database insert notice:', dbRes.error);
@@ -71,24 +76,41 @@ export async function POST(request: Request) {
 
     // 2. Dispatch emails
     const adminEmail = process.env.ADMIN_EMAIL || 'bitworkske@gmail.com';
-    
+    const phoneSuffix = safePhone ? ` - ${safePhone}` : '';
+
     try {
       const siteUrl = resolveSiteUrlFromHeaders(request.headers);
       // Admin alert email
-      const adminHtml = getAdminLeadEmailHtml({ name, email, phone, company, service, budget, message, timeline, siteUrl });
-      await sendMail({
+      const adminHtml = getAdminLeadEmailHtml({
+        name: safeName,
+        email: safeEmail,
+        phone: safePhone,
+        company,
+        service,
+        budget,
+        message: safeMessage,
+        timeline,
+        siteUrl,
+      });
+      const adminMail = await sendMail({
         to: adminEmail,
-        subject: `New Lead: ${name} (${service || 'General Inquiry'}) - ${phone}`,
+        subject: `New Lead: ${safeName} (${service || 'General Inquiry'})${phoneSuffix}`,
         html: adminHtml,
       });
+      if (!adminMail.success) {
+        console.warn('[CONTACT API] Admin email dispatch warning:', adminMail.error);
+      }
 
       // Customer confirmation email
-      const customerHtml = getCustomerConfirmEmailHtml(name, service || 'General Inquiry');
-      await sendMail({
-        to: email,
+      const customerHtml = getCustomerConfirmEmailHtml(safeName, service || 'General Inquiry');
+      const customerMail = await sendMail({
+        to: safeEmail,
         subject: 'Consultation Request Received - BitWorks',
         html: customerHtml,
       });
+      if (!customerMail.success) {
+        console.warn('[CONTACT API] Customer email dispatch warning:', customerMail.error);
+      }
     } catch (mailErr) {
       console.error('[CONTACT API] Email dispatch error:', mailErr);
     }

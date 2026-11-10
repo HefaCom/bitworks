@@ -36,6 +36,7 @@ import {
 import Navigation from '../Navigation';
 import GeoNavigation from '../geo/GeoNavigation';
 import Footer from '../Footer';
+import { submitContactInquiry, DEFAULT_CONTACT_ERROR } from '@/lib/contact-client';
 import { useHydration } from '../../hooks/useHydration';
 import { COMPANY_STATS } from '../../../lib/company-stats';
 import {
@@ -92,28 +93,24 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
     nda: false,
   });
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [formError, setFormError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormStatus('submitting');
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          company: formData.company,
-          message: `[Services Directory Lead - Region: ${region || 'Global'}] (Company: ${formData.company}) ${formData.message} (NDA requested: ${formData.nda})`,
-        }),
-      });
-      if (res.ok) {
-        setFormStatus('success');
-      } else {
-        setFormStatus('error');
-      }
-    } catch {
+    setFormError('');
+    const result = await submitContactInquiry({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      company: formData.company,
+      message: `[Services Directory Lead - Region: ${region || 'Global'}] (Company: ${formData.company}) ${formData.message} (NDA requested: ${formData.nda})`,
+    });
+    if (result.ok) {
+      setFormStatus('success');
+      setFormData({ name: '', email: '', phone: '', company: '', message: '', nda: false });
+    } else {
+      setFormError(result.error || DEFAULT_CONTACT_ERROR);
       setFormStatus('error');
     }
   };
@@ -1343,6 +1340,12 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
                       Send me a mutual Non-Disclosure Agreement (NDA) before discovery.
                     </label>
                   </div>
+
+                  {formStatus === 'error' && (
+                    <div className="p-3 rounded-lg bg-rose-500/20 border border-rose-500 text-rose-200 text-xs font-semibold text-center">
+                      {formError || DEFAULT_CONTACT_ERROR}
+                    </div>
+                  )}
 
                   <button
                     type="submit"

@@ -12,11 +12,30 @@ import {
   ExternalLink,
   Layers,
   Sparkles,
+  Target,
   Eye,
   CheckCircle,
   AlertCircle
 } from 'lucide-react';
 import { fetchFromApi } from '@/lib/api-client';
+import {
+  ProjectComparison,
+  parseProjectComparison,
+  resolveProjectComparison
+} from '@/app/data/projects';
+
+function parseArrayField<T>(val: unknown, fallback: T[] = []): T[] {
+  if (Array.isArray(val)) return val as T[];
+  if (typeof val === 'string') {
+    try {
+      const parsed = JSON.parse(val || '[]');
+      return Array.isArray(parsed) ? (parsed as T[]) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+  return fallback;
+}
 
 interface ResultMetric {
   metric: string;
@@ -47,43 +66,57 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
   const [featured, setFeatured] = useState(initialData?.featured ? 1 : 0);
 
   // Arrays
+  const initialTechnologies = parseArrayField<string>(initialData?.technologies);
+  const initialFeatures = parseArrayField<string>(initialData?.features);
+  const initialImages = parseArrayField<string>(initialData?.images);
+  const initialResults = parseArrayField<ResultMetric>(initialData?.results, [
+    { metric: 'Uptime Reliability', value: '99.98%', description: 'Fault-tolerant multi-region deployment' },
+    { metric: 'Transaction Speed', value: '<450ms', description: 'Real-time webhook reconciliation' }
+  ]);
+
   const [techInput, setTechInput] = useState('');
-  const [technologies, setTechnologies] = useState<string[]>(
-    Array.isArray(initialData?.technologies) 
-      ? initialData.technologies 
-      : typeof initialData?.technologies === 'string' 
-        ? JSON.parse(initialData.technologies || '[]') 
-        : []
-  );
+  const [technologies, setTechnologies] = useState<string[]>(initialTechnologies);
 
   const [featureInput, setFeatureInput] = useState('');
-  const [features, setFeatures] = useState<string[]>(
-    Array.isArray(initialData?.features) 
-      ? initialData.features 
-      : typeof initialData?.features === 'string' 
-        ? JSON.parse(initialData.features || '[]') 
-        : []
-  );
+  const [features, setFeatures] = useState<string[]>(initialFeatures);
 
   const [imageInput, setImageInput] = useState('');
-  const [images, setImages] = useState<string[]>(
-    Array.isArray(initialData?.images) 
-      ? initialData.images 
-      : typeof initialData?.images === 'string' 
-        ? JSON.parse(initialData.images || '[]') 
-        : []
-  );
+  const [images, setImages] = useState<string[]>(initialImages);
 
-  const [results, setResults] = useState<ResultMetric[]>(
-    Array.isArray(initialData?.results) 
-      ? initialData.results 
-      : typeof initialData?.results === 'string' 
-        ? JSON.parse(initialData.results || '[]') 
-        : [
-            { metric: 'Uptime Reliability', value: '99.98%', description: 'Fault-tolerant multi-region deployment' },
-            { metric: 'Transaction Speed', value: '<450ms', description: 'Real-time webhook reconciliation' }
-          ]
-  );
+  const [results, setResults] = useState<ResultMetric[]>(initialResults);
+
+  const initialComparison: ProjectComparison =
+    parseProjectComparison(initialData?.comparison) ||
+    (isEdit && initialData
+      ? resolveProjectComparison({
+          id: initialData.id || '',
+          title: initialData.title || '',
+          category: initialData.category || 'Custom Software Development',
+          description: initialData.description || '',
+          longDescription: initialData.long_description || initialData.longDescription || '',
+          client: initialData.client || '',
+          duration: initialData.duration || '8 Weeks',
+          budget: initialData.budget || 'Custom Scope',
+          color: initialData.color || 'blue',
+          technologies: initialTechnologies,
+          features: initialFeatures,
+          results: initialResults,
+          images: initialImages,
+        })
+      : {
+          challengeSummary: '',
+          challengePoints: [],
+          solutionSummary: '',
+          solutionPoints: [],
+        });
+
+  const [challengeSummary, setChallengeSummary] = useState(initialComparison.challengeSummary);
+  const [challengePoints, setChallengePoints] = useState<string[]>(initialComparison.challengePoints);
+  const [challengePointInput, setChallengePointInput] = useState('');
+
+  const [solutionSummary, setSolutionSummary] = useState(initialComparison.solutionSummary);
+  const [solutionPoints, setSolutionPoints] = useState<string[]>(initialComparison.solutionPoints);
+  const [solutionPointInput, setSolutionPointInput] = useState('');
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -144,6 +177,28 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
     setResults(results.filter((_, i) => i !== index));
   };
 
+  const handleAutoPopulateComparison = () => {
+    const generated = resolveProjectComparison({
+      id: id || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+      title: title || 'Custom Project',
+      category: category || 'Custom Software Development',
+      description,
+      longDescription: longDescription || description,
+      client,
+      duration,
+      budget,
+      color,
+      technologies,
+      features,
+      results,
+      images,
+    });
+    setChallengeSummary(generated.challengeSummary);
+    setChallengePoints(generated.challengePoints);
+    setSolutionSummary(generated.solutionSummary);
+    setSolutionPoints(generated.solutionPoints);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title) {
@@ -154,6 +209,14 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
     setSaving(true);
     setError('');
     setSuccess('');
+
+    const cleanedChallengePoints = challengePoints.map((pt) => pt.trim()).filter(Boolean);
+    const cleanedSolutionPoints = solutionPoints.map((pt) => pt.trim()).filter(Boolean);
+    const hasComparison =
+      Boolean(challengeSummary.trim()) ||
+      Boolean(solutionSummary.trim()) ||
+      cleanedChallengePoints.length > 0 ||
+      cleanedSolutionPoints.length > 0;
 
     const payload = {
       id: id || title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
@@ -172,6 +235,14 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
       technologies,
       features,
       results,
+      comparison: hasComparison
+        ? {
+            challengeSummary: challengeSummary.trim(),
+            challengePoints: cleanedChallengePoints,
+            solutionSummary: solutionSummary.trim(),
+            solutionPoints: cleanedSolutionPoints,
+          }
+        : null,
       images: images.length > 0 ? images : ['https://placehold.co/800x450.png']
     };
 
@@ -411,6 +482,140 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Operational Challenge vs. Engineered Solution */}
+          <div className="bg-admin-panel border border-admin-border p-6 rounded-2xl space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-admin-border pb-3">
+              <div>
+                <h2 className="text-sm font-bold uppercase tracking-wider text-admin-white">
+                  Operational Challenge vs. Engineered Solution
+                </h2>
+                <p className="text-[11px] text-admin-muted mt-0.5">
+                  Leave empty to auto-generate tailored points from category, features &amp; metrics, or customize for Cloudflare D1.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleAutoPopulateComparison}
+                className="text-xs font-bold text-admin-accent hover:underline flex items-center gap-1 cursor-pointer shrink-0"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                Auto-Generate From Details
+              </button>
+            </div>
+
+            {[
+              {
+                key: 'challenge',
+                label: 'The Legacy Challenge & Operational Friction',
+                icon: <Target className="w-4 h-4 text-red-400" />,
+                summaryLabel: 'Challenge Intro Summary',
+                summaryPlaceholder: 'Prior to BitWorks’ intervention, client operations relied on...',
+                summary: challengeSummary,
+                setSummary: setChallengeSummary,
+                pointsLabel: 'Challenge Bullet Points',
+                points: challengePoints,
+                setPoints: setChallengePoints,
+                input: challengePointInput,
+                setInput: setChallengePointInput,
+                pointPlaceholder: 'e.g. Manual, paper-heavy coordination delaying client turnaround...',
+                badgeSymbol: '✕',
+                badgeClass: 'text-red-400',
+              },
+              {
+                key: 'solution',
+                label: 'The BitWorks Architectural Solution',
+                icon: <Sparkles className="w-4 h-4 text-emerald-400" />,
+                summaryLabel: 'Solution Intro Summary',
+                summaryPlaceholder: 'BitWorks engineered a high-velocity platform designed for...',
+                summary: solutionSummary,
+                setSummary: setSolutionSummary,
+                pointsLabel: 'Solution Bullet Points',
+                points: solutionPoints,
+                setPoints: setSolutionPoints,
+                input: solutionPointInput,
+                setInput: setSolutionPointInput,
+                pointPlaceholder: 'e.g. Automated workflow pipelines reducing manual processing by 60%...',
+                badgeSymbol: '✓',
+                badgeClass: 'text-emerald-400',
+              },
+            ].map((panel) => (
+              <div key={panel.key} className="space-y-3 p-4 rounded-xl bg-admin-input/40 border border-admin-border">
+                <div className="flex items-center gap-2 text-xs font-bold text-admin-white">
+                  {panel.icon}
+                  <span>{panel.label}</span>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="text-[11px] font-bold text-admin-muted block">{panel.summaryLabel}</label>
+                  <textarea
+                    rows={3}
+                    value={panel.summary}
+                    onChange={(e) => panel.setSummary(e.target.value)}
+                    placeholder={panel.summaryPlaceholder}
+                    className="w-full bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent resize-none"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-[11px] font-bold text-admin-muted block">{panel.pointsLabel}</label>
+                  <div className="space-y-2">
+                    {panel.points.map((pt, idx) => (
+                      <div key={`${panel.key}-pt-${idx}`} className="flex items-center gap-2">
+                        <span className={`text-xs font-bold shrink-0 ${panel.badgeClass}`}>{panel.badgeSymbol}</span>
+                        <input
+                          type="text"
+                          value={pt}
+                          onChange={(e) => {
+                            const next = [...panel.points];
+                            next[idx] = e.target.value;
+                            panel.setPoints(next);
+                          }}
+                          className="flex-1 bg-admin-input border border-admin-border rounded-lg px-3 py-1.5 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => panel.setPoints(panel.points.filter((_, i) => i !== idx))}
+                          className="text-admin-muted hover:text-red-400 p-1"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex gap-2 pt-1">
+                    <input
+                      type="text"
+                      value={panel.input}
+                      onChange={(e) => panel.setInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && panel.input.trim()) {
+                          e.preventDefault();
+                          panel.setPoints([...panel.points, panel.input.trim()]);
+                          panel.setInput('');
+                        }
+                      }}
+                      placeholder={panel.pointPlaceholder}
+                      className="flex-1 bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (panel.input.trim()) {
+                          panel.setPoints([...panel.points, panel.input.trim()]);
+                          panel.setInput('');
+                        }
+                      }}
+                      className="px-3.5 py-2 bg-admin-input hover:bg-admin-border text-admin-white rounded-xl text-xs font-bold border border-admin-border cursor-pointer"
+                    >
+                      Add
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

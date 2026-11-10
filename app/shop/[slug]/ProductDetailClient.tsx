@@ -29,7 +29,6 @@ import {
   ExternalLink,
   MessageSquare
 } from 'lucide-react';
-import { initializePayment } from '../../actions/paystack';
 import Link from 'next/link';
 import { fetchFromApi } from '@/lib/api-client';
 import { motion } from 'framer-motion';
@@ -135,21 +134,29 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
     setError('');
 
     try {
-      const res = await initializePayment({
-        email: trimmedEmail,
-        amountKsh: product.price,
-        productId: product.slug,
-        originHint: typeof window !== 'undefined' ? window.location.origin : undefined,
+      const response = await fetch('/api/paystack/initialize', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: trimmedEmail,
+          amountKsh: product.price,
+          productId: product.slug,
+          originHint: typeof window !== 'undefined' ? window.location.origin : undefined,
+        }),
       });
 
-      if (!res.success) {
+      const res = await response.json();
+
+      if (!response.ok || !res.success || !res.authorizationUrl) {
         setError(res.error || 'Payment initialization failed.');
         setCheckoutLoading(false);
         return;
       }
 
       // Redirect user to Paystack checkout hosted gateway
-      window.location.href = res.authorizationUrl!;
+      window.location.href = res.authorizationUrl;
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'Payment initialization failed. Please try again.');

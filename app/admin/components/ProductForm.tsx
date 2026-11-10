@@ -211,7 +211,7 @@ export default function ProductForm({ productId }: ProductFormProps) {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !slug || !price) {
+    if (!name || !slug || price === '') {
       setMessage('Name, slug, and price are required.');
       return;
     }

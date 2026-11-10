@@ -1,6 +1,7 @@
 // app/api/admin/case-studies/route.ts
 import { NextResponse } from 'next/server';
 import { runQuery } from '@/lib/cloudflare-db';
+import { parseProjectComparison, serializeProjectComparison } from '@/app/data/projects';
 
 // Helper to stringify JSON array fields
 function sanitizeJsonField(val: any): string {
@@ -44,6 +45,7 @@ export async function GET(request: Request) {
         item.technologies = safeParseArray(item.technologies);
         item.features = safeParseArray(item.features);
         item.results = safeParseArray(item.results);
+        item.comparison = parseProjectComparison(item.comparison) || null;
         item.images = safeParseArray(item.images);
       }
       return NextResponse.json({ success: true, data: item });
@@ -64,6 +66,7 @@ export async function GET(request: Request) {
       item.technologies = safeParseArray(item.technologies);
       item.features = safeParseArray(item.features);
       item.results = safeParseArray(item.results);
+      item.comparison = parseProjectComparison(item.comparison) || null;
       item.images = safeParseArray(item.images);
       return item;
     });
@@ -95,6 +98,7 @@ export async function POST(request: Request) {
       technologies,
       features,
       results,
+      comparison,
       images,
       featured,
       status
@@ -112,9 +116,9 @@ export async function POST(request: Request) {
     const res = await runQuery(`
       INSERT INTO case_studies (
         id, title, category, description, long_description, client, duration, budget,
-        live_url, github_url, color, icon_name, technologies, features, results, images,
+        live_url, github_url, color, icon_name, technologies, features, results, comparison, images,
         featured, status, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       id,
       title,
@@ -131,6 +135,7 @@ export async function POST(request: Request) {
       sanitizeJsonField(technologies),
       sanitizeJsonField(features),
       sanitizeJsonField(results),
+      serializeProjectComparison(comparison),
       sanitizeJsonField(images),
       isFeatured,
       itemStatus,
@@ -168,6 +173,7 @@ export async function PUT(request: Request) {
       technologies,
       features,
       results,
+      comparison,
       images,
       featured,
       status
@@ -184,15 +190,9 @@ export async function PUT(request: Request) {
     }
 
     const isFeatured = featured ? 1 : 0;
+    const hasComparison = Object.prototype.hasOwnProperty.call(body, 'comparison');
 
-    const res = await runQuery(`
-      UPDATE case_studies SET
-        title = ?, category = ?, description = ?, long_description = ?, client = ?,
-        duration = ?, budget = ?, live_url = ?, github_url = ?, color = ?,
-        icon_name = ?, technologies = ?, features = ?, results = ?, images = ?,
-        featured = ?, status = ?
-      WHERE id = ?
-    `, [
+    const baseParams = [
       title,
       category || 'Engineering',
       description || '',
@@ -207,11 +207,38 @@ export async function PUT(request: Request) {
       sanitizeJsonField(technologies),
       sanitizeJsonField(features),
       sanitizeJsonField(results),
-      sanitizeJsonField(images),
-      isFeatured,
-      status || 'published',
-      id
-    ]);
+    ];
+
+    const res = hasComparison
+      ? await runQuery(`
+          UPDATE case_studies SET
+            title = ?, category = ?, description = ?, long_description = ?, client = ?,
+            duration = ?, budget = ?, live_url = ?, github_url = ?, color = ?,
+            icon_name = ?, technologies = ?, features = ?, results = ?, comparison = ?, images = ?,
+            featured = ?, status = ?
+          WHERE id = ?
+        `, [
+          ...baseParams,
+          serializeProjectComparison(comparison),
+          sanitizeJsonField(images),
+          isFeatured,
+          status || 'published',
+          id
+        ])
+      : await runQuery(`
+          UPDATE case_studies SET
+            title = ?, category = ?, description = ?, long_description = ?, client = ?,
+            duration = ?, budget = ?, live_url = ?, github_url = ?, color = ?,
+            icon_name = ?, technologies = ?, features = ?, results = ?, images = ?,
+            featured = ?, status = ?
+          WHERE id = ?
+        `, [
+          ...baseParams,
+          sanitizeJsonField(images),
+          isFeatured,
+          status || 'published',
+          id
+        ]);
 
     if (!res.success) {
       return NextResponse.json({ success: false, error: res.error || 'Failed to update case study' }, { status: 500 });

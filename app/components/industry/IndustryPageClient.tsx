@@ -27,6 +27,7 @@ import {
 import Navigation from '../Navigation';
 import GeoNavigation from '../geo/GeoNavigation';
 import Footer from '../Footer';
+import { submitContactInquiry, DEFAULT_CONTACT_ERROR } from '@/lib/contact-client';
 import type { IndustryDetail } from '../../data/industryDetails';
 
 interface IndustryPageClientProps {
@@ -57,6 +58,7 @@ export default function IndustryPageClient({ industry, region }: IndustryPageCli
     nda: false,
   });
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [formError, setFormError] = useState('');
 
   useEffect(() => {
     setIsHydrated(true);
@@ -68,23 +70,19 @@ export default function IndustryPageClient({ industry, region }: IndustryPageCli
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormStatus('submitting');
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          message: `[Industry: ${industry.title}] ${formData.message} (NDA requested: ${formData.nda})`,
-        }),
-      });
-      if (res.ok) {
-        setFormStatus('success');
-      } else {
-        setFormStatus('error');
-      }
-    } catch {
+    setFormError('');
+    const result = await submitContactInquiry({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      service: industry.title,
+      message: `[Industry: ${industry.title}] ${formData.message} (NDA requested: ${formData.nda})`,
+    });
+    if (result.ok) {
+      setFormStatus('success');
+      setFormData({ name: '', email: '', phone: '', message: '', nda: false });
+    } else {
+      setFormError(result.error || DEFAULT_CONTACT_ERROR);
       setFormStatus('error');
     }
   };
@@ -681,7 +679,7 @@ export default function IndustryPageClient({ industry, region }: IndustryPageCli
 
             {formStatus === 'error' && (
               <div className="p-4 rounded-xl bg-rose-500/20 border border-rose-500 text-rose-300 text-sm font-semibold text-center">
-                Something went wrong. Please email us directly at hello@bitworkske.com.
+                {formError || DEFAULT_CONTACT_ERROR}
               </div>
             )}
 

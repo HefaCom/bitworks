@@ -36,6 +36,36 @@ export async function GET(request: Request) {
   }
 }
 
+const EXTENDED_PRODUCT_COLUMNS = [
+  'deliverables TEXT',
+  'tech_stack TEXT',
+  'file_structure TEXT',
+  'faqs TEXT',
+] as const;
+
+let extendedColumnsEnsured = false;
+
+async function ensureProductExtendedColumns(): Promise<void> {
+  if (extendedColumnsEnsured) return;
+  for (const colDef of EXTENDED_PRODUCT_COLUMNS) {
+    try {
+      await runQuery(`ALTER TABLE products ADD COLUMN ${colDef}`);
+    } catch {
+      // Column already exists or storage doesn't require DDL
+    }
+  }
+  extendedColumnsEnsured = true;
+}
+
+function serializeJsonValue(val: unknown, fallback: string): string {
+  if (val === undefined || val === null) return fallback;
+  return typeof val === 'string' ? val : JSON.stringify(val);
+}
+
+function isMissingColumnError(error?: string): boolean {
+  return Boolean(error && /no such column|has no column named/i.test(error));
+}
+
 // POST create new product
 export async function POST(request: Request) {
   try {
@@ -52,11 +82,11 @@ export async function POST(request: Request) {
       file_url,
       category,
       status,
-      featured
+      featured,
     } = body;
 
-    if (!name || price === undefined) {
-      return NextResponse.json({ success: false, error: 'Name and price are required' }, { status: 400 });
+    if (!name || price === undefined || price === null || Number.isNaN(Number(price))) {
+      return NextResponse.json({ success: false, error: 'Name and valid price are required' }, { status: 400 });
     }
 
     const slug = customSlug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -64,14 +94,22 @@ export async function POST(request: Request) {
     const itemStatus = status || 'published';
     const isFeatured = featured ? 1 : 0;
 
-    const res = await runQuery(`
-      INSERT INTO products (
-        name, slug, price, description, short_description, meta_title,
-        meta_description, images, file_url, category, status, featured,
-        deliverables, tech_stack, file_structure, faqs, created_at
-      )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `, [
+    const coreColumns = [
+      'name',
+      'slug',
+      'price',
+      'description',
+      'short_description',
+      'meta_title',
+      'meta_description',
+      'images',
+      'file_url',
+      'category',
+      'status',
+      'featured',
+      'created_at',
+    ];
+    const coreValues: any[] = [
       name,
       slug,
       Number(price),
@@ -79,17 +117,48 @@ export async function POST(request: Request) {
       short_description || '',
       meta_title || name,
       meta_description || short_description || '',
-      typeof images === 'string' ? images : JSON.stringify(images || []),
+      serializeJsonValue(images, '[]'),
       file_url || '',
       category || 'Developer Kits',
       itemStatus,
       isFeatured,
-      typeof body.deliverables === 'string' ? body.deliverables : JSON.stringify(body.deliverables || []),
-      typeof body.tech_stack === 'string' ? body.tech_stack : JSON.stringify(body.tech_stack || {}),
-      body.file_structure || '',
-      typeof body.faqs === 'string' ? body.faqs : JSON.stringify(body.faqs || []),
-      created_at
-    ]);
+      created_at,
+    ];
+
+    const hasExtendedInput =
+      body.deliverables !== undefined ||
+      body.tech_stack !== undefined ||
+      body.file_structure !== undefined ||
+      body.faqs !== undefined;
+
+    if (hasExtendedInput) {
+      await ensureProductExtendedColumns();
+    }
+
+    const insertWithColumns = async (cols: string[], vals: any[]) => {
+      const placeholders = cols.map(() => '?').join(', ');
+      return runQuery(
+        `INSERT INTO products (${cols.join(', ')}) VALUES (${placeholders})`,
+        vals
+      );
+    };
+
+    let res = hasExtendedInput
+      ? await insertWithColumns(
+          [...coreColumns, 'deliverables', 'tech_stack', 'file_structure', 'faqs'],
+          [
+            ...coreValues,
+            serializeJsonValue(body.deliverables, '[]'),
+            serializeJsonValue(body.tech_stack, '{}'),
+            body.file_structure || '',
+            serializeJsonValue(body.faqs, '[]'),
+          ]
+        )
+      : await insertWithColumns(coreColumns, coreValues);
+
+    if (!res.success && hasExtendedInput && isMissingColumnError(res.error)) {
+      res = await insertWithColumns(coreColumns, coreValues);
+    }
 
     if (!res.success) {
       return NextResponse.json({ success: false, error: res.error || 'Failed to create product' }, { status: 500 });
@@ -122,7 +191,7 @@ export async function PUT(request: Request) {
       deliverables,
       tech_stack,
       file_structure,
-      faqs
+      faqs,
     } = body;
 
     if (!id) {
@@ -132,41 +201,64 @@ export async function PUT(request: Request) {
     // Quick status toggle support
     if (status && Object.keys(body).length <= 3) {
       const res = await runQuery('UPDATE products SET status = ? WHERE id = ?', [status, id]);
-      return NextResponse.json({ success: res.success, message: 'Status updated' });
+      if (!res.success) {
+        return NextResponse.json({ success: false, error: res.error || 'Failed to update product status' }, { status: 500 });
+      }
+      return NextResponse.json({ success: true, message: 'Status updated' });
     }
 
-    if (!name || price === undefined) {
-      return NextResponse.json({ success: false, error: 'Name and price are required' }, { status: 400 });
+    if (!name || price === undefined || price === null || Number.isNaN(Number(price))) {
+      return NextResponse.json({ success: false, error: 'Name and valid price are required' }, { status: 400 });
     }
 
-    const isFeatured = featured ? 1 : 0;
+    const coreFields: Array<[string, any]> = [
+      ['name', name],
+      ['slug', slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')],
+      ['price', Number(price)],
+      ['description', description || ''],
+      ['short_description', short_description || ''],
+      ['meta_title', meta_title ?? name],
+      ['meta_description', meta_description ?? short_description ?? ''],
+      ['images', serializeJsonValue(images, '[]')],
+      ['file_url', file_url || ''],
+      ['category', category || ''],
+      ['status', status || 'published'],
+    ];
 
-    const res = await runQuery(`
-      UPDATE products 
-      SET name = ?, slug = ?, price = ?, description = ?, short_description = ?,
-          meta_title = ?, meta_description = ?, images = ?, file_url = ?,
-          category = ?, status = ?, featured = ?,
-          deliverables = ?, tech_stack = ?, file_structure = ?, faqs = ?
-      WHERE id = ?
-    `, [
-      name,
-      slug,
-      Number(price),
-      description || '',
-      short_description || '',
-      meta_title || name,
-      meta_description || short_description || '',
-      typeof images === 'string' ? images : JSON.stringify(images || []),
-      file_url || '',
-      category || '',
-      status || 'published',
-      isFeatured,
-      typeof deliverables === 'string' ? deliverables : JSON.stringify(deliverables || []),
-      typeof tech_stack === 'string' ? tech_stack : JSON.stringify(tech_stack || {}),
-      file_structure || '',
-      typeof faqs === 'string' ? faqs : JSON.stringify(faqs || []),
-      id
-    ]);
+    if (featured !== undefined) {
+      coreFields.push(['featured', featured ? 1 : 0]);
+    }
+
+    const extendedFields: Array<[string, any]> = [];
+    if (deliverables !== undefined) {
+      extendedFields.push(['deliverables', serializeJsonValue(deliverables, '[]')]);
+    }
+    if (tech_stack !== undefined) {
+      extendedFields.push(['tech_stack', serializeJsonValue(tech_stack, '{}')]);
+    }
+    if (file_structure !== undefined) {
+      extendedFields.push(['file_structure', file_structure || '']);
+    }
+    if (faqs !== undefined) {
+      extendedFields.push(['faqs', serializeJsonValue(faqs, '[]')]);
+    }
+
+    if (extendedFields.length > 0) {
+      await ensureProductExtendedColumns();
+    }
+
+    const runUpdate = (fields: Array<[string, any]>) => {
+      const setSql = fields.map(([col]) => `${col} = ?`).join(', ');
+      const values = [...fields.map(([, val]) => val), id];
+      return runQuery(`UPDATE products SET ${setSql} WHERE id = ?`, values);
+    };
+
+    let res = await runUpdate([...coreFields, ...extendedFields]);
+
+    // If extended columns aren't migrated on remote D1 yet, retry cleanly with core fields so the save still succeeds
+    if (!res.success && extendedFields.length > 0 && isMissingColumnError(res.error)) {
+      res = await runUpdate(coreFields);
+    }
 
     if (!res.success) {
       return NextResponse.json({ success: false, error: res.error || 'Failed to update product' }, { status: 500 });

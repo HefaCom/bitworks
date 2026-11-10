@@ -8,6 +8,13 @@ import {
     Home,
 } from 'lucide-react';
 
+export interface ProjectComparison {
+    challengeSummary: string;
+    challengePoints: string[];
+    solutionSummary: string;
+    solutionPoints: string[];
+}
+
 export interface Project {
     id: string;
     title: string;
@@ -22,6 +29,7 @@ export interface Project {
         value: string;
         description: string;
     }[];
+    comparison?: ProjectComparison;
     client: string;
     duration: string;
     budget: string;
@@ -32,6 +40,104 @@ export interface Project {
     // However, for SSG/SSR, passing React components might be tricky if this file is used in Server Components. 
     // Let's store the Lucide Icon component function itself.
     color: string;
+}
+
+/**
+ * Safely parses a comparison value (JSON string or object) from DB rows or API payloads.
+ */
+export function parseProjectComparison(raw: unknown): ProjectComparison | undefined {
+    if (!raw) return undefined;
+
+    let candidate: unknown = raw;
+    if (typeof raw === 'string') {
+        const trimmed = raw.trim();
+        if (!trimmed || trimmed === 'null') return undefined;
+        try {
+            candidate = JSON.parse(trimmed);
+        } catch {
+            return undefined;
+        }
+    }
+
+    if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+        return undefined;
+    }
+
+    const obj = candidate as Record<string, unknown>;
+    const challengeSummary = typeof obj.challengeSummary === 'string' ? obj.challengeSummary.trim() : '';
+    const solutionSummary = typeof obj.solutionSummary === 'string' ? obj.solutionSummary.trim() : '';
+    const challengePoints = Array.isArray(obj.challengePoints)
+        ? obj.challengePoints.map((pt) => String(pt ?? '').trim()).filter(Boolean)
+        : [];
+    const solutionPoints = Array.isArray(obj.solutionPoints)
+        ? obj.solutionPoints.map((pt) => String(pt ?? '').trim()).filter(Boolean)
+        : [];
+
+    if (!challengeSummary && !solutionSummary && challengePoints.length === 0 && solutionPoints.length === 0) {
+        return undefined;
+    }
+
+    return {
+        challengeSummary,
+        challengePoints,
+        solutionSummary,
+        solutionPoints,
+    };
+}
+
+/**
+ * Serializes a comparison payload for D1 storage, returning '' when empty.
+ */
+export function serializeProjectComparison(raw: unknown): string {
+    const parsed = parseProjectComparison(raw);
+    return parsed ? JSON.stringify(parsed) : '';
+}
+
+/**
+ * Resolves the before-vs-after operational comparison for any portfolio project,
+ * supporting explicit project comparisons, static catalog matches (for DB-loaded rows),
+ * and dynamic synthesis for custom CMS entries.
+ */
+export function resolveProjectComparison(project: Project): ProjectComparison {
+    const parsedExplicit = parseProjectComparison(project.comparison);
+    if (
+        parsedExplicit &&
+        parsedExplicit.challengePoints.length > 0 &&
+        parsedExplicit.solutionPoints.length > 0
+    ) {
+        return parsedExplicit;
+    }
+
+    const staticMatch = projects.find((p) => p.id === project.id);
+    if (staticMatch?.comparison) {
+        return staticMatch.comparison;
+    }
+
+    const sector = (project.category || 'digital').toLowerCase();
+    const clientLabel = project.client || 'the organization';
+    const stackPreview = (project.technologies || []).slice(0, 3).join(', ') || 'cloud-native microservices';
+
+    const dynamicFeatures = (project.features || []).slice(0, 2);
+    const dynamicOutcomes = (project.results || []).slice(0, 2).map((r) => `${r.value} ${r.description}`);
+
+    const challengePoints = [
+        `Fragmented ${sector} workflows at ${clientLabel} relied on disconnected tools and manual handoffs.`,
+        ...dynamicFeatures.map((feat) => `No unified automated workflow supporting ${feat.toLowerCase()}.`),
+        `Limited real-time operational visibility and delayed reporting across teams and customers.`,
+    ].slice(0, 4);
+
+    const solutionPoints = [
+        ...dynamicFeatures.map((feat) => `Engineered production support for ${feat}.`),
+        ...dynamicOutcomes.map((outcome) => `Delivered verified benchmark: ${outcome}.`),
+        `Built on ${stackPreview} for reliable performance, clean security boundaries, and maintainable scaling.`,
+    ].slice(0, 4);
+
+    return {
+        challengeSummary: `Prior to BitWorks' engagement, ${clientLabel} faced fragmented ${sector} workflows, slower manual coordination, and architectural bottlenecks limiting scale:`,
+        challengePoints,
+        solutionSummary: `BitWorks engineered ${project.title} on ${stackPreview} to automate core ${sector} workflows and deliver measurable reliability:`,
+        solutionPoints,
+    };
 }
 
 export const projects: Project[] = [
@@ -75,6 +181,22 @@ export const projects: Project[] = [
             { metric: 'UI/UX', value: 'UX', description: 'System-wide standardization of elite brand identity' },
             { metric: '1-Click', value: '1-Click', description: 'Streamlined deposit flow via M-Pesa prompt' }
         ],
+        comparison: {
+            challengeSummary: 'Before BitWorks re-engineered the platform, high-end Nairobi property discovery suffered from static listings, runtime instability, and fragmented agent inquiries:',
+            challengePoints: [
+                'Static, low-engagement property photo lists that failed to showcase luxury developments on mobile.',
+                'Recurring native runtime crashes and UI frame drops during media-heavy property feed transitions.',
+                'Disconnected inquiry flows forcing buyers to leave the app to chase unverified listings and contacts.',
+                'Manual booking deposits lacking automated mobile money prompts or tenant-vs-landlord views.'
+            ],
+            solutionSummary: 'BitWorks engineered a crash-free native mobile real estate platform built around 60 FPS visual storytelling and seamless M-Pesa reservation workflows:',
+            solutionPoints: [
+                'Bespoke 60 FPS cinematic property tours powered by the React Native Animated API across devices.',
+                'Full resolution of underlying native runtime dependency crashes for smooth production stability.',
+                'In-app social discovery hub (nested comments, likes) paired with real-time direct agency messaging.',
+                '1-click M-Pesa deposit prompts alongside dedicated dynamic workflows for tenants and landlords.'
+            ]
+        },
         client: 'Internal Product / Startup, Nairobi',
         duration: 'Continuous Development',
         budget: 'Undisclosed',
@@ -108,6 +230,22 @@ export const projects: Project[] = [
             { metric: '24/7', value: '24/7', description: 'Member access to financial data' },
             { metric: '4', value: '4', description: 'Distinct user roles supported' }
         ],
+        comparison: {
+            challengeSummary: 'Prior to BitWorks’ intervention, startup SACCO operations relied on fragmented paperwork, manual member files, and slow branch verification:',
+            challengePoints: [
+                'Manual, paper-heavy member onboarding susceptible to human error and lost records.',
+                'Multi-day turnaround for loan applications, KYC checks, and manual savings reconciliations.',
+                'Lack of 24/7 member mobile self-service, forcing members to visit or call offices for balances.',
+                'No unified permission hierarchy separating Super Admin, Admin, Staff, and Member actions.'
+            ],
+            solutionSummary: 'BitWorks built an end-to-end mobile SACCO banking and operations suite with automated underwriting workflows and role-based governance:',
+            solutionPoints: [
+                'Digital KYC verification with guided animated onboarding and secure document uploads.',
+                'Automated loan application and approval workflows cutting processing turnaround by 90%.',
+                'Real-time 24/7 member tracking for savings, shares, loans, and searchable transaction histories.',
+                '4-tier Role-Based Access Control (Super Admin, Admin, Staff, Member) with admin analytics.'
+            ]
+        },
         client: 'Penta-O SACCO, Nairobi',
         duration: '3 months',
         budget: 'Ksh 250,000',
@@ -140,6 +278,22 @@ export const projects: Project[] = [
             { metric: '85%', value: '85%', description: 'Patient satisfaction rate' },
             { metric: '200%', value: '200%', description: 'Increase in online bookings' }
         ],
+        comparison: {
+            challengeSummary: 'Before digitization, clinic front desks managed patient queues, consultation payments, and follow-up reminders manually over phones and paper ledgers:',
+            challengePoints: [
+                'High patient no-show rates caused by missed phone callbacks and zero automated SMS reminders.',
+                'Slow reception bottlenecks from manual patient intake, schedule lookups, and paper files.',
+                'Disjointed M-Pesa payment confirmations delaying consultation check-ins.',
+                'Limited visibility into doctor availability calendars and historical patient records.'
+            ],
+            solutionSummary: 'BitWorks delivered a unified online medical booking and patient management platform with automated M-Pesa billing and Twilio SMS alerts:',
+            solutionPoints: [
+                'Self-service online appointment booking synchronized live with doctor availability calendars.',
+                'Automated Twilio SMS appointment reminders reducing missed consultations by 60%.',
+                'Instant M-Pesa payment verification accelerating patient check-in and processing by 40%.',
+                'Centralized patient records, digital prescription tracking, and real-time clinic notifications.'
+            ]
+        },
         client: 'HealthTech Startup, Nairobi',
         duration: '3 months',
         budget: '$15,000',
@@ -171,6 +325,22 @@ export const projects: Project[] = [
             { metric: '90%', value: '90%', description: 'Prediction accuracy' },
             { metric: '25%', value: '25%', description: 'Cost savings' }
         ],
+        comparison: {
+            challengeSummary: 'Agricultural distribution teams lacked forward demand signals and real-time inventory visibility across regional collection and supply routes:',
+            challengePoints: [
+                'Reactive crop purchasing and stock allocations without predictive seasonal demand forecasting.',
+                'High post-harvest spoilage and waste across storage hubs due to delayed inventory reporting.',
+                'Disconnected weather feeds, commodity market prices, and spreadsheet-based ops tracking.',
+                'Manual weekly performance summaries slowing down field procurement decisions.'
+            ],
+            solutionSummary: 'BitWorks engineered a Python and TensorFlow predictive analytics platform unifying supply chain telemetry, inventory alerts, and automated reporting:',
+            solutionPoints: [
+                'Machine-learning demand prediction models achieving 90% forecasting accuracy.',
+                'Live supply-chain monitoring and inventory optimization cutting produce waste by 50%.',
+                'Automated weather data ingestion and market trend views inside a responsive React dashboard.',
+                'API-backed field reporting workflows contributing to a 35% revenue lift and 25% cost savings.'
+            ]
+        },
         client: 'AgriTech Analytics',
         duration: '4 months',
         budget: '$5,000',
@@ -202,6 +372,22 @@ export const projects: Project[] = [
             { metric: '75%', value: '75%', description: 'Time savings' },
             { metric: '95%', value: '95%', description: 'Client satisfaction' }
         ],
+        comparison: {
+            challengeSummary: 'Brand campaign managers were coordinating hundreds of creator partnerships across scattered email threads, DMs, spreadsheets, and manual payout invoices:',
+            challengePoints: [
+                'Hours spent manually sourcing creators, negotiating briefs, and chasing draft approvals in DMs.',
+                'Delayed or error-prone creator payouts reconciled manually across spreadsheets.',
+                'Disconnected contract records and zero unified attribution across live social campaigns.',
+                'No centralized analytics dashboard to compare creator ROI across 200+ active campaigns.'
+            ],
+            solutionSummary: 'BitWorks built an end-to-end creator operations platform automating creator discovery, content approvals, contracts, and Stripe disbursements:',
+            solutionPoints: [
+                'Searchable creator discovery, campaign proposals, and digital contract workflows in one portal.',
+                'Structured content approval pipelines saving 75% of campaign coordination time.',
+                'Automated Stripe creator payouts paired with live social API performance tracking.',
+                'Unified campaign analytics delivering a 90% operational efficiency gain across 200+ campaigns.'
+            ]
+        },
         client: 'Fashion Forward ',
         duration: '5 months',
         budget: '$30,000',
@@ -233,6 +419,22 @@ export const projects: Project[] = [
             { metric: '4.8/5', value: '4.8/5', description: 'App store rating' },
             { metric: '50K+', value: '50K+', description: 'Active users' }
         ],
+        comparison: {
+            challengeSummary: 'Growing customer transaction volume exposed security gaps, weak offline resilience, and slow session authentication in legacy banking tools:',
+            challengePoints: [
+                'Password-only sign-in flows creating friction and higher exposure to credential phishing.',
+                'Frequent failed transfers and blank screens for users in low-connectivity or rural areas.',
+                'Delayed account balance refreshes and lack of instant real-time suspicious-activity alerts.',
+                'Single-language interfaces locking out diverse regional retail banking customers.'
+            ],
+            solutionSummary: 'BitWorks engineered a high-availability React Native and PostgreSQL banking suite built for sub-second security across 50,000+ active accounts:',
+            solutionPoints: [
+                'Native biometric authentication paired with end-to-end encrypted API payloads.',
+                'Offline-tolerant state synchronization supporting seamless transfers and bill payments.',
+                'Instant security alerts and full searchable transaction statements at 99.9% uptime.',
+                'Multi-language localization driving a 4.8/5 rating and 1M+ processed transactions.'
+            ]
+        },
         client: 'FinTech Startup',
         duration: '6 months',
         budget: '$10,000',
@@ -261,6 +463,22 @@ export const projects: Project[] = [
             { metric: '3x', value: '3x', description: 'Faster loan processing' },
             { metric: '99.9%', value: '99.9%', description: 'Uptime' }
         ],
+        comparison: {
+            challengeSummary: 'Urban SACCO administrators struggled with slow dividend runs, manual M-Pesa statement matching, and opaque credit approval queues:',
+            challengePoints: [
+                'Hours spent manually matching M-Pesa paybill codes to member savings accounts.',
+                'Recurring ledger discrepancies during annual dividend calculations and member statements.',
+                'Paper guarantor sign-offs delaying loan disbursements and creating multi-day backlogs.',
+                'Insufficient immutable audit trails for committee approvals and treasury reviews.'
+            ],
+            solutionSummary: 'BitWorks architected the ChamaConnect web platform automating M-Pesa STK collections, reconciliations, dividend runs, and role-scoped approvals:',
+            solutionPoints: [
+                'Automated M-Pesa STK integration and real-time webhook ledger matching (0.5% variance).',
+                'Streamlined committee approval pipelines accelerating loan disbursement speed by 3x.',
+                'One-click dividend calculation workflows and downloadable member statements saving 70% admin time.',
+                'PostgreSQL audit logging and granular role-based access control at 99.9% uptime.'
+            ]
+        },
         client: 'Urban SACCO',
         duration: '4 months',
         budget: '$12,000',
@@ -288,6 +506,22 @@ export const projects: Project[] = [
             { metric: '18%', value: '18%', description: 'Bounce rate reduction' },
             { metric: '40%', value: '40%', description: 'Organic traffic growth' }
         ],
+        comparison: {
+            challengeSummary: 'Slow storefront page loads, clunky category filtering, and multi-step checkouts were costing conversions and organic search visibility:',
+            challengePoints: [
+                'Heavy unoptimized product pages causing high mobile bounce rates and poor Core Web Vitals.',
+                'Slow SQL catalog queries making faceted filtering and search results lag during traffic spikes.',
+                'Multi-screen checkout friction forcing shoppers to drop off before order confirmation.',
+                'Manual inventory updates and opaque post-purchase shipping status leading to support calls.'
+            ],
+            solutionSummary: 'BitWorks rebuilt the storefront with Next.js and Algolia search for sub-second browsing, one-click checkout, and live fulfillment tracking:',
+            solutionPoints: [
+                'Core Web Vitals optimization bringing Largest Contentful Paint to 1.2s and cutting bounce rate 18%.',
+                'Instant Algolia faceted search and product recommendations driving a 22% conversion lift.',
+                'Streamlined one-click Stripe checkout paired with live order status notifications.',
+                'Structured SEO schema and metadata architecture growing organic traffic by 40%.'
+            ]
+        },
         client: 'QuickCart Retail',
         duration: '3 months',
         budget: '$14,000',
@@ -315,6 +549,22 @@ export const projects: Project[] = [
             { metric: '98%', value: '98%', description: 'Instructor satisfaction' },
             { metric: '2x', value: '2x', description: 'Revenue growth' }
         ],
+        comparison: {
+            challengeSummary: 'Training providers managed student cohorts across scattered PDFs, static video links, manual exam spreadsheets, and email-sent certificates:',
+            challengePoints: [
+                'Low student completion rates without structured cohort pacing or interactive checkpoints.',
+                'Hours spent manually grading quizzes, issuing certificates, and answering access tickets.',
+                'No anti-cheat exam safeguards or granular instructor visibility into learner drop-off points.',
+                'Manual enrollment reminders failing to keep cohort deadlines and assessments on track.'
+            ],
+            solutionSummary: 'BitWorks built an automated cohort-based LMS uniting course authoring, anti-cheat assessments, certificate verification, and notifications:',
+            solutionPoints: [
+                'Modular SCORM-style course authoring and cohort tracking increasing course completion 5x.',
+                'Automated quizzes, grading rubrics, and anti-cheat test controls for reliable credentialing.',
+                'Instant verifiable PDF certificate generation paired with automated email and SMS nudges.',
+                'Self-service student portals cutting support tickets by 30% while doubling platform revenue.'
+            ]
+        },
         client: 'EduPath Kenya',
         duration: '6 months',
         budget: '$20,000',
@@ -342,6 +592,22 @@ export const projects: Project[] = [
             { metric: '35%', value: '35%', description: 'Idle time reduction' },
             { metric: '2x', value: '2x', description: 'Dispatcher throughput' }
         ],
+        comparison: {
+            challengeSummary: 'Dispatch operations lacked real-time vehicle location intelligence, optimal stop sequencing, and verifiable digital delivery receipts:',
+            challengePoints: [
+                'Unoptimized manual delivery routing causing excessive fuel spend and prolonged vehicle idle time.',
+                'Phone-based driver check-ins leaving dispatchers blind to live route deviations and delays.',
+                'Paper delivery notes prone to loss, disputes, and delayed client invoicing cycles.',
+                'Dispatcher bottlenecks limiting how many active routes each coordinator could oversee safely.'
+            ],
+            solutionSummary: 'BitWorks engineered an integrated driver mobile app and dispatcher console with Mapbox live geofencing, smart routing, and mobile POD:',
+            solutionPoints: [
+                'Automated Mapbox route optimization cutting fleet fuel spend 25% and idle time 35%.',
+                'Real-time GPS tracking and geofenced milestone alerts doubling dispatcher throughput.',
+                'Offline-ready React Native driver app with photo and signature Proof-of-Delivery capture.',
+                'Historical delivery analytics boosting on-time arrivals by 40%.'
+            ]
+        },
         client: 'FleetFlow Ltd.',
         duration: '5 months',
         budget: '$22,000',
@@ -369,6 +635,22 @@ export const projects: Project[] = [
             { metric: '40%', value: '40%', description: 'Direct bookings increase' },
             { metric: '30%', value: '30%', description: 'Housekeeping efficiency' }
         ],
+        comparison: {
+            challengeSummary: 'Hospitality properties over-relied on high-commission third-party OTAs while manually updating room inventories and housekeeping checklists:',
+            challengePoints: [
+                'Heavy commission losses from guests booking via OTAs instead of commission-free direct channels.',
+                'Calendar sync lags across OTAs creating double-booking risks and manual rate adjustments.',
+                'Paper housekeeping boards slowing down room turnovers between check-out and check-in.',
+                'Fragmented guest communication and review follow-up processes across multi-property teams.'
+            ],
+            solutionSummary: 'BitWorks built a unified hospitality booking engine, OTA channel synchronizer, dynamic pricing module, and live housekeeping ops console:',
+            solutionPoints: [
+                'Commission-free direct booking engine lifting direct website reservations by 40%.',
+                'Two-way OTA channel manager and dynamic pricing engine boosting ADR 18% and occupancy 12%.',
+                'Live mobile housekeeping coordination improving room turnover efficiency by 30%.',
+                'Automated Twilio guest messaging workflows and consolidated property revenue dashboards.'
+            ]
+        },
         client: 'StayNow Group',
         duration: '4 months',
         budget: '$16,000',
@@ -396,6 +678,22 @@ export const projects: Project[] = [
             { metric: '35%', value: '35%', description: 'Response time reduction' },
             { metric: '20%', value: '20%', description: 'Marketing cost reduction' }
         ],
+        comparison: {
+            challengeSummary: 'Before partnering with BitWorks, PropFlow Agency relied on disconnected property portals, manual lead routing, and fragmented follow-up workflows that slowed buyer conversions:',
+            challengePoints: [
+                'Manual lead distribution across agents delaying responses to high-intent property inquiries.',
+                'Fragmented listings management without a unified site builder or synchronized portal feeds.',
+                'Disconnected CRM records and ad-hoc email/SMS outreach causing qualified leads to go cold.',
+                'Limited visibility into individual agent performance metrics and marketing channel ROI.'
+            ],
+            solutionSummary: 'BitWorks delivered a unified real estate marketing and lead-management engine connecting automated capture, CRM synchronization, and performance analytics:',
+            solutionPoints: [
+                'Custom listings and site builder driving 55% organic traffic growth and a 20% marketing cost reduction.',
+                'Automated lead capture and smart routing cutting enquiry response times by 35%.',
+                'Seamless CRM/portal integrations and email/SMS campaigns lifting lead-to-close rates by 2.4x.',
+                'Real-time agent performance dashboards tracking pipeline velocity and conversion outcomes.'
+            ]
+        },
         client: 'PropFlow Agency',
         duration: '5 months',
         budget: '$18,000',
@@ -423,6 +721,22 @@ export const projects: Project[] = [
             { metric: '0.9s', value: '0.9s', description: 'LCP on top stories' },
             { metric: '50%', value: '50%', description: 'Authoring time saved' }
         ],
+        comparison: {
+            challengeSummary: "Prior to the BitWorks rebuild, Pulse Media's legacy publishing stack suffered from sluggish page loads, rigid editorial bottlenecks, and zero native experimentation tools:",
+            challengePoints: [
+                'Heavy frontend payloads slowing story rendering and hurting Core Web Vitals and reader retention.',
+                'Clunky authoring and approval steps wasting journalist time before breaking news could publish.',
+                'No built-in A/B testing for headlines or layouts, leaving homepage click-through optimization to guesswork.',
+                'Coarse content permissions and sluggish archive search slowing down cross-desk collaboration.'
+            ],
+            solutionSummary: 'BitWorks architected a high-speed digital newsroom and CMS tailored for rapid editorial workflows, instant live previews, and reader engagement:',
+            solutionPoints: [
+                'Performance-tuned delivery achieving 0.9s LCP on top stories and driving a 28% engagement increase.',
+                'Streamlined editorial workflows with live publishing and preview cutting authoring time by 50%.',
+                'Native A/B testing and experiments lifting homepage click-through rate (CTR) by 35%.',
+                'Granular content permissions paired with fast newsroom analytics and full-text search.'
+            ]
+        },
         client: 'Pulse Media',
         duration: '6 months',
         budget: '$28,000',
@@ -450,6 +764,22 @@ export const projects: Project[] = [
             { metric: '25%', value: '25%', description: 'Admin overhead reduction' },
             { metric: '2x', value: '2x', description: 'Grant throughput' }
         ],
+        comparison: {
+            challengeSummary: 'Before modernizing with BitWorks, AidTrack Org managed donor communications, grant tracking, and field program outcomes across spreadsheets and manual reports:',
+            challengePoints: [
+                'Manual impact compilation consuming staff hours each quarter to prepare stakeholder reports.',
+                'Fragmented grant review and disbursement steps limiting how quickly funds reached programs.',
+                'Lack of self-service donor visibility into receipts, contributions, and verified program KPIs.',
+                'Broad, untracked spreadsheet access creating governance risks across distributed teams.'
+            ],
+            solutionSummary: 'BitWorks engineered a transparent donor and program operations platform automating grant pipelines, KPI tracking, and stakeholder reporting:',
+            solutionPoints: [
+                'Self-service donor portal with automated receipts driving a 3x donor engagement increase.',
+                'Live program KPIs and automated impact reporting dashboards saving 60% of reporting time.',
+                'Structured digital grant workflows doubling grant throughput (2x) and cutting admin overhead by 25%.',
+                'Role-based access controls safeguarding sensitive donor, financial, and grant records.'
+            ]
+        },
         client: 'AidTrack Org',
         duration: '4 months',
         budget: '$13,000',
@@ -477,6 +807,22 @@ export const projects: Project[] = [
             { metric: '99.9%', value: '99.9%', description: 'Availability' },
             { metric: '50%', value: '50%', description: 'Printing cost reduced' }
         ],
+        comparison: {
+            challengeSummary: 'Prior to launching CivicFlow with BitWorks, County e-Services depended on in-person counters, paper application forms, and manual payment verification:',
+            challengePoints: [
+                'Long physical citizen queues and unscheduled counter bottlenecks for routine service applications.',
+                'Heavy paper printing overhead for application forms, receipts, and manual status inquiries.',
+                'Inconsistent service access across languages, devices, and varying connectivity conditions.',
+                'Limited audit trails for tracking application handoffs, fee collections, and turnaround delays.'
+            ],
+            solutionSummary: 'BitWorks built a resilient public-service portal delivering accessible digital applications, integrated payments, and smart appointment scheduling:',
+            solutionPoints: [
+                'Online service applications and real-time status tracking driving 70% online adoption at 99.9% availability.',
+                'Integrated digital payments and electronic receipts reducing paper printing costs by 50%.',
+                'Smart queue and appointment scheduling cutting citizen wait times by 45%.',
+                'Localized, accessible interfaces backed by immutable audit logs and operational analytics.'
+            ]
+        },
         client: 'County e-Services',
         duration: '7 months',
         budget: '$32,000',
@@ -504,6 +850,22 @@ export const projects: Project[] = [
             { metric: '24h', value: '24h', description: 'Deployment time to sites' },
             { metric: '3x', value: '3x', description: 'ROI in one year' }
         ],
+        comparison: {
+            challengeSummary: 'Before deploying the BitWorks telemetry platform, GridSense Ltd. struggled to consolidate distributed meter readings, spot power anomalies early, and curb energy waste:',
+            challengePoints: [
+                'Manual site checks and delayed spreadsheet audits failing to catch equipment faults or consumption spikes early.',
+                'Fragmented sensor feeds across facilities preventing centralized load and tariff visibility.',
+                'Slow hardware onboarding workflows delaying multi-site energy monitoring rollouts.',
+                'Lack of actionable cost-optimization insights and automated executive reporting exports.'
+            ],
+            solutionSummary: 'BitWorks engineered a real-time IoT energy intelligence platform combining high-throughput telemetry ingestion with automated anomaly detection:',
+            solutionPoints: [
+                'Scalable sensor ingestion and storage enabling 24-hour site deployment across distributed facilities.',
+                'Automated anomaly detection achieving 95% accuracy with instant alerts and operational dashboards.',
+                'Cost-optimization insights reducing energy costs by 18% and delivering 3x ROI in one year.',
+                'Scheduled executive reporting and clean data exports for operations and finance teams.'
+            ]
+        },
         client: 'GridSense Ltd.',
         duration: '5 months',
         budget: '$21,000',

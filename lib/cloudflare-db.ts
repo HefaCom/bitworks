@@ -420,19 +420,29 @@ export async function runQuery<T>(sql: string, params: any[] = []): Promise<DbRe
         }
       }
 
-      if (normalized.includes('from case_studies')) {
-        const endpoint = `${workerUrl}/api/case-studies`;
+      if (normalized.startsWith('select') && normalized.includes('from case_studies') && !normalized.includes('count(*)')) {
+        const isById = (normalized.includes('where id =') || normalized.includes('where id=?')) && params[0];
+        const endpoint = isById
+          ? `${workerUrl}/api/case-studies?id=${encodeURIComponent(params[0])}`
+          : `${workerUrl}/api/case-studies`;
         try {
           const res = await fetch(endpoint, { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
+            if (isById && data.success && data.data && !Array.isArray(data.data)) {
+              const result = { results: [data.data] as T[], success: true };
+              queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
+              return result;
+            }
             if (data.success && Array.isArray(data.data)) {
               let results = data.data;
               if (params[0] && normalized.includes('where status =')) {
                 results = results.filter((cs: any) => cs.status === params[0]);
+              } else if (isById) {
+                results = results.filter((cs: any) => String(cs.id) === String(params[0]));
               }
               const result = { results: results as T[], success: true };
-              if (isSelect) queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
+              queryCache.set(cacheKey, { data: result, timestamp: Date.now() });
               return result;
             }
           }

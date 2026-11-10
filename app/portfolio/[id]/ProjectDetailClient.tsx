@@ -36,7 +36,7 @@ import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import { CertificationsMarquee } from '../../components/ui/CompanyMarquee';
 import HireModal, { HireModalContext } from '../../components/programmatic/HireModal';
-import { projects, Project } from '../../data/projects';
+import { projects, Project, resolveProjectComparison } from '../../data/projects';
 import { useHydration } from '../../hooks/useHydration';
 import { BUSINESS_INFO } from '../../../lib/business-info';
 import { getTechHireHref } from '../../utils/techHireLinks';
@@ -114,6 +114,8 @@ export default function ProjectDetailClient({ initialId, initialProject }: Proje
   if (!project) {
     return notFound();
   }
+
+  const comparison = resolveProjectComparison(project);
 
   // Related projects (excluding current one, pick 3)
   const relatedProjects = projects
@@ -431,85 +433,59 @@ export default function ProjectDetailClient({ initialId, initialProject }: Proje
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-              {/* The Challenge Card */}
-              <div className="p-8 sm:p-10 rounded-2xl bg-[#FFF8F8] border border-red-200/80 relative overflow-hidden">
-                <div className="w-12 h-12 rounded-xl bg-red-100 text-red-600 flex items-center justify-center mb-6">
-                  <Target className="w-6 h-6" />
+              {[
+                {
+                  key: 'challenge',
+                  cardClass: 'bg-[#FFF8F8] border-red-200/80',
+                  iconBoxClass: 'bg-red-100 text-red-600',
+                  badgeClass: 'bg-red-100 text-red-600',
+                  badgeSymbol: '✕',
+                  icon: <Target className="w-6 h-6" />,
+                  heading: 'The Legacy Challenge & Operational Friction',
+                  summary: comparison.challengeSummary,
+                  points: comparison.challengePoints,
+                },
+                {
+                  key: 'solution',
+                  cardClass: 'bg-[#F0FDF4] border-emerald-200/80',
+                  iconBoxClass: 'bg-emerald-100 text-emerald-700',
+                  badgeClass: 'bg-emerald-100 text-emerald-700',
+                  badgeSymbol: '✓',
+                  icon: <Sparkles className="w-6 h-6" />,
+                  heading: 'The BitWorks Architectural Solution',
+                  summary: comparison.solutionSummary,
+                  points: comparison.solutionPoints,
+                },
+              ].map((card) => (
+                <div
+                  key={card.key}
+                  className={`p-8 sm:p-10 rounded-2xl border relative overflow-hidden ${card.cardClass}`}
+                >
+                  <div
+                    className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 ${card.iconBoxClass}`}
+                  >
+                    {card.icon}
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
+                    {card.heading}
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                    {card.summary}
+                  </p>
+                  <ul className="space-y-3.5 text-sm sm:text-base text-slate-700">
+                    {card.points.map((point, idx) => (
+                      <li key={`${card.key}-${idx}`} className="flex items-start">
+                        <span
+                          className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0 ${card.badgeClass}`}
+                        >
+                          {card.badgeSymbol}
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
-                  The Legacy Challenge &amp; Operational Friction
-                </h3>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                  Prior to the BitWorks intervention, administrative operations relied heavily on fragmented processes,
-                  paper records, and manual verification that hindered organizational scalability:
-                </p>
-                <ul className="space-y-3.5 text-sm sm:text-base text-slate-700">
-                  <li className="flex items-start">
-                    <span className="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">
-                      ✕
-                    </span>
-                    <span>Manual, paper-heavy member onboarding susceptible to human error and data loss.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">
-                      ✕
-                    </span>
-                    <span>Multi-day turnaround for loan approval, KYC compliance, and manual balance reconciliations.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">
-                      ✕
-                    </span>
-                    <span>Lack of real-time member mobile self-service, requiring physical branch visits.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">
-                      ✕
-                    </span>
-                    <span>Absence of automated audit trails and role-based permissions across administrative tiers.</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* The Engineered Solution Card */}
-              <div className="p-8 sm:p-10 rounded-2xl bg-[#F0FDF4] border border-emerald-200/80 relative overflow-hidden">
-                <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-6">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-4 uppercase tracking-tight">
-                  The BitWorks Architectural Solution
-                </h3>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-                  BitWorks engineered a high-velocity, bank-grade digital platform designed for zero downtime,
-                  seamless automation, and instantaneous ledger synchronization:
-                </p>
-                <ul className="space-y-3.5 text-sm sm:text-base text-slate-700">
-                  <li className="flex items-start">
-                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">
-                      ✓
-                    </span>
-                    <span>Digital KYC verification with real-time encrypted document storage and biometric security.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">
-                      ✓
-                    </span>
-                    <span>Automated loan approval algorithms reducing underwriting turnaround by 90%.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">
-                      ✓
-                    </span>
-                    <span>24/7 cross-platform mobile self-service app with instant push notifications and transaction logs.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">
-                      ✓
-                    </span>
-                    <span>4-tier Role-Based Access Control (RBAC) with immutable event logging for ISO compliance.</span>
-                  </li>
-                </ul>
-              </div>
+              ))}
             </div>
           </div>
         </section>

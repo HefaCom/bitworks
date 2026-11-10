@@ -46,14 +46,47 @@ CREATE TABLE IF NOT EXISTS orders (
   status TEXT,
   created_at TEXT
 );
+CREATE TABLE IF NOT EXISTS case_studies (
+  id TEXT PRIMARY KEY,
+  title TEXT,
+  category TEXT,
+  description TEXT,
+  long_description TEXT,
+  client TEXT,
+  duration TEXT,
+  budget TEXT,
+  live_url TEXT,
+  github_url TEXT,
+  color TEXT,
+  icon_name TEXT,
+  technologies TEXT,
+  features TEXT,
+  results TEXT,
+  comparison TEXT,
+  images TEXT,
+  featured INTEGER DEFAULT 0,
+  status TEXT DEFAULT 'published',
+  created_at TEXT
+);
+
 CREATE TABLE IF NOT EXISTS products (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT,
   slug TEXT UNIQUE,
   price REAL,
   description TEXT,
+  short_description TEXT,
   file_url TEXT,
   category TEXT,
+  images TEXT,
+  status TEXT DEFAULT 'published',
+  featured INTEGER DEFAULT 0,
+  meta_title TEXT,
+  meta_description TEXT,
+  deliverables TEXT,
+  tech_stack TEXT,
+  file_structure TEXT,
+  faqs TEXT,
   created_at TEXT
 );
 

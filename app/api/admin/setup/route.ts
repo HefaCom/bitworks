@@ -2,7 +2,7 @@
 import { NextResponse } from 'next/server';
 import { runQuery } from '@/lib/cloudflare-db';
 import { blogPosts } from '@/app/blog/data';
-import { projects } from '@/app/data/projects';
+import { projects, parseProjectComparison } from '@/app/data/projects';
 
 export async function GET() {
   try {
@@ -54,12 +54,14 @@ export async function GET() {
         technologies TEXT,
         features TEXT,
         results TEXT,
+        comparison TEXT,
         images TEXT,
         featured INTEGER DEFAULT 0,
         status TEXT DEFAULT 'published',
         created_at TEXT
       )
     `);
+    try { await runQuery("ALTER TABLE case_studies ADD COLUMN comparison TEXT"); } catch (e) {}
 
     // 3. Create comments table
     await runQuery(`
@@ -119,6 +121,10 @@ export async function GET() {
         featured INTEGER DEFAULT 0,
         meta_title TEXT,
         meta_description TEXT,
+        deliverables TEXT,
+        tech_stack TEXT,
+        file_structure TEXT,
+        faqs TEXT,
         created_at TEXT
       )
     `);
@@ -128,6 +134,10 @@ export async function GET() {
     try { await runQuery("ALTER TABLE products ADD COLUMN images TEXT"); } catch (e) {}
     try { await runQuery("ALTER TABLE products ADD COLUMN status TEXT DEFAULT 'published'"); } catch (e) {}
     try { await runQuery("ALTER TABLE products ADD COLUMN featured INTEGER DEFAULT 0"); } catch (e) {}
+    try { await runQuery("ALTER TABLE products ADD COLUMN deliverables TEXT"); } catch (e) {}
+    try { await runQuery("ALTER TABLE products ADD COLUMN tech_stack TEXT"); } catch (e) {}
+    try { await runQuery("ALTER TABLE products ADD COLUMN file_structure TEXT"); } catch (e) {}
+    try { await runQuery("ALTER TABLE products ADD COLUMN faqs TEXT"); } catch (e) {}
 
     // 7. Seed Posts from authoritative blog data
     for (const post of blogPosts) {
@@ -157,11 +167,15 @@ export async function GET() {
 
     // 8. Seed Case Studies from portfolio projects
     for (const proj of projects) {
-      const existing = await runQuery('SELECT id FROM case_studies WHERE id = ?', [proj.id]);
+      const existing = await runQuery<{ id: string; comparison?: string }>(
+        'SELECT id, comparison FROM case_studies WHERE id = ?',
+        [proj.id]
+      );
+      const serializedComparison = proj.comparison ? JSON.stringify(proj.comparison) : '';
       if (!existing.results || existing.results.length === 0) {
         await runQuery(`
-          INSERT INTO case_studies (id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, images, featured, status, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          INSERT INTO case_studies (id, title, category, description, long_description, client, duration, budget, live_url, github_url, color, icon_name, technologies, features, results, comparison, images, featured, status, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `, [
           proj.id,
           proj.title,
@@ -178,10 +192,16 @@ export async function GET() {
           JSON.stringify(proj.technologies || []),
           JSON.stringify(proj.features || []),
           JSON.stringify(proj.results || []),
+          serializedComparison,
           JSON.stringify(proj.images || []),
           1,
           'published',
           new Date().toISOString()
+        ]);
+      } else if (serializedComparison && !parseProjectComparison(existing.results[0]?.comparison)) {
+        await runQuery('UPDATE case_studies SET comparison = ? WHERE id = ?', [
+          serializedComparison,
+          proj.id
         ]);
       }
     }

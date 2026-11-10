@@ -83,8 +83,20 @@ function normalizeCandidateOrigin(raw: string | null | undefined, allowLocal: bo
   }
 }
 
-function extractCandidatesFromHeaders(headerList?: Headers | null, clientOriginHint?: string): string[] {
+function extractCandidatesFromHeaders(
+  headerList?: Headers | null,
+  clientOriginHint?: string,
+  requestUrl?: string
+): string[] {
   const candidates: string[] = [];
+
+  if (requestUrl) {
+    try {
+      candidates.push(new URL(requestUrl).origin);
+    } catch {
+      // Ignore invalid request URL
+    }
+  }
 
   if (headerList) {
     const origin = headerList.get('origin');
@@ -146,9 +158,17 @@ export function getConfiguredSiteUrl(): string {
  * production requests never fall back to localhost even if NEXT_PUBLIC_SITE_URL
  * is misconfigured to localhost.
  */
-export function resolveSiteUrlFromHeaders(headerList?: Headers | null, clientOriginHint?: string): string {
-  const allowLocal = process.env.NODE_ENV !== 'production';
-  const headerCandidates = extractCandidatesFromHeaders(headerList, clientOriginHint);
+export function resolveSiteUrlFromHeaders(
+  headerList?: Headers | null,
+  clientOriginHint?: string,
+  requestUrl?: string
+): string {
+  const isHostedRuntime =
+    process.env.NODE_ENV === 'production' ||
+    Boolean(process.env.VERCEL) ||
+    Boolean(process.env.CF_PAGES);
+  const allowLocal = !isHostedRuntime;
+  const headerCandidates = extractCandidatesFromHeaders(headerList, clientOriginHint, requestUrl);
 
   // 1. Prefer any valid non-local allowed origin from the incoming request
   for (const candidate of headerCandidates) {

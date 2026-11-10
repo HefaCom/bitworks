@@ -54,6 +54,7 @@ import {
 import Navigation from '../Navigation';
 import GeoNavigation from '../geo/GeoNavigation';
 import Footer from '../Footer';
+import { submitContactInquiry, DEFAULT_CONTACT_ERROR } from '@/lib/contact-client';
 import type {
   BusinessLanding,
   RegionalContent,
@@ -216,6 +217,7 @@ export default function BusinessLandingClient({ business, region }: BusinessLand
     message: '',
   });
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [formError, setFormError] = useState('');
 
   useEffect(() => {
     setIsHydrated(true);
@@ -233,23 +235,19 @@ export default function BusinessLandingClient({ business, region }: BusinessLand
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormStatus('submitting');
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          message: `[Website Design: ${business.businessType}] ${formData.message}`,
-        }),
-      });
-      if (res.ok) {
-        setFormStatus('success');
-      } else {
-        setFormStatus('error');
-      }
-    } catch {
+    setFormError('');
+    const result = await submitContactInquiry({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      service: `${business.businessType} Website Design`,
+      message: `[Website Design: ${business.businessType}] ${formData.message}`,
+    });
+    if (result.ok) {
+      setFormStatus('success');
+      setFormData({ name: '', email: '', phone: '', message: '' });
+    } else {
+      setFormError(result.error || DEFAULT_CONTACT_ERROR);
       setFormStatus('error');
     }
   };
@@ -913,7 +911,7 @@ export default function BusinessLandingClient({ business, region }: BusinessLand
 
             {formStatus === 'error' && (
               <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-semibold text-center">
-                Something went wrong. Please email us directly at hello@bitworkske.com.
+                {formError || DEFAULT_CONTACT_ERROR}
               </div>
             )}
 

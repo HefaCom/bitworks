@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { projects } from '../../data/projects';
+import { projects, parseProjectComparison } from '../../data/projects';
 import ProjectDetailClient from './ProjectDetailClient';
 import { runQuery } from '@/lib/cloudflare-db';
 
@@ -29,6 +29,7 @@ async function getProjectData(id: string) {
         technologies: typeof p.technologies === 'string' ? JSON.parse(p.technologies || '[]') : (p.technologies || []),
         features: typeof p.features === 'string' ? JSON.parse(p.features || '[]') : (p.features || []),
         results: typeof p.results === 'string' ? JSON.parse(p.results || '[]') : (p.results || []),
+        comparison: parseProjectComparison(p.comparison),
         images: typeof p.images === 'string' ? JSON.parse(p.images || '[]') : (p.images || []),
       };
     }
