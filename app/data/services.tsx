@@ -1477,6 +1477,8 @@ export function getServiceById(id: string): Service | undefined {
         'core-enterprise': 'core-enterprise-systems',
         'custom-software': 'custom-software-development',
         'web-design': 'web-applications',
+        'web-development': 'web-applications',
+        'web-mobile-development': 'web-applications',
         'ai-automation': 'data-analytics-ai',
         'seo-marketing': 'seo-optimization',
         // Mega menu sub-item links:
@@ -1516,6 +1518,8 @@ export function getServiceSlugs(): string[] {
         'core-enterprise',
         'custom-software',
         'web-design',
+        'web-development',
+        'web-mobile-development',
         'ai-automation',
         'seo-marketing',
         'business-intelligence-dashboards',

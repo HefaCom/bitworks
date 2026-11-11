@@ -15,9 +15,23 @@ import {
   Settings,
   Sparkles,
   Trash2,
-  Edit3
+  Edit3,
+  Plus,
+  Layers,
+  HelpCircle,
+  Wand2
 } from 'lucide-react';
 import { fetchFromApi } from '@/lib/api-client';
+import {
+  ProductFaq,
+  ProductTechSpec,
+  FALLBACK_PRODUCTS_MAP,
+  parseDeliverablesList,
+  parseProductTechSpecs,
+  resolveProductAnatomy,
+  resolveProductSpecificFaqs,
+  suggestProductSeoFaqs,
+} from '@/lib/products-catalog';
 
 interface ProductFormProps {
   productId?: string;
@@ -51,6 +65,10 @@ export default function ProductForm({ productId }: ProductFormProps) {
   const [fileUrl, setFileUrl] = useState('');
   const [category, setCategory] = useState('Developer Kits');
   const [status, setStatus] = useState<'published' | 'draft'>('published');
+  const [deliverables, setDeliverables] = useState<string[]>([]);
+  const [techSpecs, setTechSpecs] = useState<ProductTechSpec[]>([]);
+  const [fileStructure, setFileStructure] = useState('');
+  const [faqs, setFaqs] = useState<ProductFaq[]>([]);
   
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState('');
@@ -89,6 +107,37 @@ export default function ProductForm({ productId }: ProductFormProps) {
             }
             setImages(paddedImages);
             setStatus(p.status || 'published');
+
+            const fallback = p.slug ? FALLBACK_PRODUCTS_MAP[p.slug] : undefined;
+            const hasDbDeliverables = typeof p.deliverables === 'string' && p.deliverables.trim().length > 0;
+            if (hasDbDeliverables && p.deliverables.trim() === '[]') {
+              setDeliverables([]);
+            } else if (hasDbDeliverables) {
+              setDeliverables(parseDeliverablesList(p.deliverables, p.category));
+            } else if (fallback?.deliverables) {
+              setDeliverables(parseDeliverablesList(fallback.deliverables, p.category));
+            }
+
+            const dbSpecs = parseProductTechSpecs(p.tech_stack);
+            if (dbSpecs.length > 0) {
+              setTechSpecs(dbSpecs);
+            } else if (fallback?.tech_stack) {
+              setTechSpecs(parseProductTechSpecs(fallback.tech_stack));
+            }
+
+            if (typeof p.file_structure === 'string' && p.file_structure.trim()) {
+              setFileStructure(p.file_structure.trim());
+            } else if (fallback?.file_structure) {
+              setFileStructure(fallback.file_structure.trim());
+            }
+
+            const hasDbFaqs =
+              typeof p.faqs === 'string' && p.faqs.trim().length > 0 && p.faqs.trim() !== '[]';
+            setFaqs(
+              hasDbFaqs
+                ? resolveProductSpecificFaqs(p)
+                : resolveProductSpecificFaqs({ ...(fallback || {}), ...p, faqs: fallback?.faqs })
+            );
           }
           setFetching(false);
         })
@@ -221,6 +270,16 @@ export default function ProductForm({ productId }: ProductFormProps) {
       ? dbId
       : (productId && !isNaN(Number(productId)) ? Number(productId) : productId);
 
+    const cleanDeliverables = deliverables.map((d) => d.trim()).filter(Boolean);
+    const cleanTechSpecsObj = Object.fromEntries(
+      techSpecs
+        .map((s) => [s.key.trim(), s.value.trim()] as [string, string])
+        .filter(([k, v]) => k.length > 0 && v.length > 0)
+    );
+    const cleanFaqs = faqs
+      .map((f) => ({ q: f.q.trim(), a: f.a.trim() }))
+      .filter((f) => f.q.length > 0 && f.a.length > 0);
+
     const payload = {
       id: targetId,
       name,
@@ -233,7 +292,11 @@ export default function ProductForm({ productId }: ProductFormProps) {
       images: JSON.stringify(images.filter(Boolean)),
       file_url: fileUrl,
       category,
-      status
+      status,
+      deliverables: JSON.stringify(cleanDeliverables),
+      tech_stack: JSON.stringify(cleanTechSpecsObj),
+      file_structure: fileStructure.trim(),
+      faqs: JSON.stringify(cleanFaqs),
     };
 
     try {
@@ -263,12 +326,54 @@ export default function ProductForm({ productId }: ProductFormProps) {
     );
   }
 
+  const handleAutoPopulateAnatomy = () => {
+    const baseDeliverables =
+      deliverables.filter((d) => d.trim()).length > 0
+        ? deliverables.filter((d) => d.trim())
+        : parseDeliverablesList(undefined, category);
+    if (deliverables.filter((d) => d.trim()).length === 0) {
+      setDeliverables(baseDeliverables);
+    }
+    const generated = resolveProductAnatomy({
+      name: name || 'Digital Product',
+      slug,
+      category,
+      file_url: fileUrl,
+      deliverables: JSON.stringify(baseDeliverables),
+    });
+    setTechSpecs(generated.specs);
+    setFileStructure(generated.fileStructure);
+  };
+
+  const handleAutoSuggestFaqs = () => {
+    const suggestions = suggestProductSeoFaqs({
+      name: name || 'Digital Product',
+      slug,
+      category,
+      file_url: fileUrl,
+      deliverables: JSON.stringify(deliverables.filter((d) => d.trim())),
+    });
+    setFaqs((prev) => {
+      const existing = new Set(prev.map((item) => item.q.toLowerCase().trim()));
+      const merged = [...prev];
+      for (const s of suggestions) {
+        if (!existing.has(s.q.toLowerCase().trim())) {
+          merged.push(s);
+        }
+      }
+      return merged;
+    });
+  };
+
   // Real-time SEO checks
   const seoWarnings = [];
   if (!slug) seoWarnings.push('Slug pointer is missing');
   if (shortDescription.length < 40) seoWarnings.push('Short description is too brief (target > 40 chars)');
   if (!metaTitle) seoWarnings.push('Meta title is not configured');
   if (metaDescription.length < 50) seoWarnings.push('Meta description is too brief (target > 50 chars)');
+  if (faqs.filter((f) => f.q.trim() && f.a.trim()).length === 0) {
+    seoWarnings.push('Add at least 1 product-specific SEO FAQ for FAQPage rich results');
+  }
 
   return (
     <div className="space-y-6 animate-fade-in max-w-7xl mx-auto text-admin-text">
@@ -488,6 +593,252 @@ export default function ProductForm({ productId }: ProductFormProps) {
               )}
             </div>
 
+          </div>
+
+          {/* Package Anatomy, Deliverables & Technical Stack Panel */}
+          <div className="bg-admin-panel border border-admin-border rounded-2xl p-6 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-admin-border/50 pb-4">
+              <div className="flex items-start gap-2.5">
+                <Layers className="w-4 h-4 text-admin-accent mt-0.5 shrink-0" />
+                <div>
+                  <h2 className="text-sm font-black uppercase tracking-wider text-admin-white">Package Anatomy &amp; Technical Stack</h2>
+                  <p className="text-[11px] text-admin-muted mt-0.5">
+                    Configure deliverables, technical spec cards, and directory structure for this product. Leave specs or hierarchy blank to dynamically synthesize them from product metadata.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={handleAutoPopulateAnatomy}
+                className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#0047AB] bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-xl transition-all cursor-pointer shrink-0"
+              >
+                <Wand2 className="w-3.5 h-3.5" />
+                <span>Auto-Generate Anatomy</span>
+              </button>
+            </div>
+
+            {/* Included Deliverables */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <label className="block text-[10px] font-black text-admin-muted uppercase tracking-wider">
+                  Included Deliverables ({deliverables.length})
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setDeliverables((prev) => [...prev, ''])}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0047AB] hover:underline cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Deliverable</span>
+                </button>
+              </div>
+              {deliverables.length === 0 ? (
+                <p className="text-xs text-admin-muted bg-admin-input border border-dashed border-admin-border rounded-xl px-4 py-3">
+                  No custom deliverables added yet. Category defaults will display until customized.
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {deliverables.map((item, idx) => (
+                    <div key={idx} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={item}
+                        onChange={(e) =>
+                          setDeliverables((prev) => prev.map((row, i) => (i === idx ? e.target.value : row)))
+                        }
+                        placeholder={`e.g. Deliverable item #${idx + 1}`}
+                        className="flex-1 bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setDeliverables((prev) => prev.filter((_, i) => i !== idx))}
+                        aria-label={`Remove deliverable ${idx + 1}`}
+                        className="p-2 rounded-xl border border-admin-border text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Technical Stack / Spec Pairs */}
+            <div className="space-y-3 pt-4 border-t border-admin-border/50">
+              <div className="flex items-center justify-between">
+                <label className="block text-[10px] font-black text-admin-muted uppercase tracking-wider">
+                  Technical Stack / Specification Cards ({techSpecs.length})
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setTechSpecs((prev) => [...prev, { key: '', value: '' }])}
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0047AB] hover:underline cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Spec Row</span>
+                </button>
+              </div>
+              {techSpecs.length === 0 ? (
+                <p className="text-xs text-admin-muted bg-admin-input border border-dashed border-admin-border rounded-xl px-4 py-3">
+                  No custom spec rows saved — dynamic specs will be synthesized automatically from this product&apos;s category, format, and deliverables.
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {techSpecs.map((spec, idx) => (
+                    <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                      <input
+                        type="text"
+                        value={spec.key}
+                        onChange={(e) =>
+                          setTechSpecs((prev) =>
+                            prev.map((row, i) => (i === idx ? { ...row, key: e.target.value } : row))
+                          )
+                        }
+                        placeholder="Spec label (e.g. Framework)"
+                        className="sm:col-span-4 bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs font-bold text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                      />
+                      <input
+                        type="text"
+                        value={spec.value}
+                        onChange={(e) =>
+                          setTechSpecs((prev) =>
+                            prev.map((row, i) => (i === idx ? { ...row, value: e.target.value } : row))
+                          )
+                        }
+                        placeholder="Detail (e.g. Next.js 15 App Router & TypeScript)"
+                        className="sm:col-span-7 bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                      />
+                      <div className="sm:col-span-1 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => setTechSpecs((prev) => prev.filter((_, i) => i !== idx))}
+                          aria-label={`Remove spec ${idx + 1}`}
+                          className="p-2 rounded-xl border border-admin-border text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Package Hierarchy / Directory Structure */}
+            <div className="space-y-2 pt-4 border-t border-admin-border/50">
+              <label className="block text-[10px] font-black text-admin-muted uppercase tracking-wider">
+                Package Hierarchy / Directory Structure (Optional Custom Tree)
+              </label>
+              <textarea
+                rows={7}
+                value={fileStructure}
+                onChange={(e) => setFileStructure(e.target.value)}
+                placeholder={[
+                  'my-product-package.zip',
+                  '├── 01_Core_Modules/',
+                  '│   └── index.ts',
+                  '└── README_QUICKSTART.md',
+                ].join('\n')}
+                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-3 font-mono text-xs leading-relaxed text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+              />
+            </div>
+          </div>
+
+          {/* Product-Specific SEO FAQs Panel */}
+          <div className="bg-admin-panel border border-admin-border rounded-2xl p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-admin-border/50 pb-4">
+              <div className="flex items-start gap-2.5">
+                <HelpCircle className="w-4 h-4 text-admin-accent mt-0.5 shrink-0" />
+                <div>
+                  <h2 className="text-sm font-black uppercase tracking-wider text-admin-white">
+                    Product-Specific SEO FAQs ({faqs.length})
+                  </h2>
+                  <p className="text-[11px] text-admin-muted mt-0.5">
+                    Displayed directly on the product page beside BitWorks General Delivery &amp; Licensing FAQs, and output in structured FAQPage JSON-LD for search visibility.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleAutoSuggestFaqs}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0047AB] bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-xl transition-all cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Suggest SEO FAQs</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFaqs((prev) => [...prev, { q: '', a: '' }])}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-xl transition-all cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add FAQ</span>
+                </button>
+              </div>
+            </div>
+
+            {faqs.length === 0 ? (
+              <div className="text-xs text-admin-muted bg-admin-input border border-dashed border-admin-border rounded-xl px-4 py-5 text-center space-y-1">
+                <p className="font-bold text-admin-white">No product-specific FAQs added yet.</p>
+                <p>Click &ldquo;Suggest SEO FAQs&rdquo; or &ldquo;Add FAQ&rdquo; to target search questions specific to this product. General delivery &amp; licensing FAQs remain visible automatically.</p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {faqs.map((faq, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-xl bg-admin-input border border-admin-border space-y-3"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-admin-accent">
+                        Product FAQ #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setFaqs((prev) => prev.filter((_, i) => i !== idx))}
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-500 hover:text-rose-400 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Remove</span>
+                      </button>
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-admin-muted mb-1">
+                        Question
+                      </label>
+                      <input
+                        type="text"
+                        value={faq.q}
+                        onChange={(e) =>
+                          setFaqs((prev) =>
+                            prev.map((row, i) => (i === idx ? { ...row, q: e.target.value } : row))
+                          )
+                        }
+                        placeholder="e.g. Does this boilerplate support Safaricom Buy Goods Till numbers?"
+                        className="w-full bg-admin-panel border border-admin-border rounded-xl px-3.5 py-2 text-xs font-semibold text-admin-white placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-admin-muted mb-1">
+                        SEO Answer
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={faq.a}
+                        onChange={(e) =>
+                          setFaqs((prev) =>
+                            prev.map((row, i) => (i === idx ? { ...row, a: e.target.value } : row))
+                          )
+                        }
+                        placeholder="Provide a clear, keyword-rich factual answer..."
+                        className="w-full bg-admin-panel border border-admin-border rounded-xl px-3.5 py-2 text-xs leading-relaxed text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all resize-none"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
         </div>

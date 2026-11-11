@@ -23,23 +23,18 @@ const nextConfig: NextConfig = {
       // Web development non-canonical variants to canonical service URL
       {
         source: '/web-development',
-        destination: '/services/web-mobile-development',
+        destination: '/services/web-applications',
         permanent: true,
       },
       {
         source: '/services/web-development',
-        destination: '/services/web-mobile-development',
+        destination: '/services/web-applications',
         permanent: true,
       },
-      // Mobile app development non-canonical variants
+      // Mobile app development non-canonical root variant -> canonical /services/mobile-app-development
       {
         source: '/mobile-app-development',
-        destination: '/services/web-mobile-development',
-        permanent: true,
-      },
-      {
-        source: '/services/mobile-app-development',
-        destination: '/services/web-mobile-development',
+        destination: '/services/mobile-app-development',
         permanent: true,
       },
       // Data Analytics & AI non-canonical root variant

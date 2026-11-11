@@ -166,6 +166,42 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.8;
 }
 
+.blog-prose :where(h1):not(:where(.not-prose, .not-prose *)) {
+  color: #081836;
+  font-size: 1.875rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-top: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .blog-prose :where(h1):not(:where(.not-prose, .not-prose *)) {
+    font-size: 2.25rem;
+  }
+}
+
+.blog-prose > h1:first-child {
+  margin-top: 0;
+}
+
+.blog-prose :where(hr):not(:where(.not-prose, .not-prose *)) {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin: 2.25rem 0;
+}
+
+.blog-prose :where(del):not(:where(.not-prose, .not-prose *)) {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.blog-prose :where(ul ul, ul ol, ol ul, ol ol):not(:where(.not-prose, .not-prose *)) {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
 .blog-prose :where(h2):not(:where(.not-prose, .not-prose *)) {
   color: #081836;
   font-size: 1.625rem;
@@ -349,6 +385,35 @@ h1, h2, h3, h4, h5, h6 {
   margin: 2rem 0;
   max-width: 100%;
   height: auto;
+}
+
+/* Compact overrides placed after base .blog-prose media queries so they win cleanly in CRM split preview */
+.blog-prose-compact {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.blog-prose-compact :where(h1):not(:where(.not-prose, .not-prose *)) {
+  font-size: 1.45rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.blog-prose-compact :where(h2):not(:where(.not-prose, .not-prose *)) {
+  font-size: 1.2rem;
+  margin-top: 1.4rem;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.4rem;
+}
+
+.blog-prose-compact :where(h3):not(:where(.not-prose, .not-prose *)) {
+  font-size: 1.05rem;
+  margin-top: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.blog-prose-compact :where(p):not(:where(.not-prose, .not-prose *)) {
+  margin-bottom: 0.85rem;
 }
 
 

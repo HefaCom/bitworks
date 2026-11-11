@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { runQuery } from '@/lib/cloudflare-db';
 import { blogPosts } from '@/app/blog/data';
 import { projects, parseProjectComparison } from '@/app/data/projects';
+import { DEFAULT_PRODUCTS } from '@/lib/products-catalog';
 
 export async function GET() {
   try {
@@ -206,52 +207,24 @@ export async function GET() {
       }
     }
 
-    // 9. Seed Shop Products if missing
-    const defaultProducts = [
-      {
-        name: 'M-Pesa API Integration Boilerplate',
-        slug: 'mpesa-boilerplate',
-        price: 6400,
-        description: 'Clean, production-ready Next.js & React Native code to trigger STK Push payments, verify signatures, and receive webhooks with queue decoupling.',
-        short_description: 'Production Next.js & React Native Daraja 3.0 M-Pesa billing kit.',
-        file_url: 'https://bitworkske.com/downloads/mpesa-boilerplate.zip',
-        category: 'Developer Kits',
-        images: JSON.stringify(['https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80']),
-        status: 'published',
-        featured: 1
-      },
-      {
-        name: 'Kenyan SME Growth OS (Notion Template)',
-        slug: 'sme-notion-os',
-        price: 2500,
-        description: 'All-in-one workspace tailored for local businesses, featuring Sales Ledger, KRA Tax Estimator, Invoicing, and Cashflow planner.',
-        short_description: 'Business ledger, cashflow tracker & KRA compliance toolkit.',
-        file_url: 'https://notion.so/templates/sme-growth-os',
-        category: 'Business Templates',
-        images: JSON.stringify(['https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&auto=format&fit=crop&q=80']),
-        status: 'published',
-        featured: 1
-      },
-      {
-        name: 'Local SEO & Google Business Profile Blueprint',
-        slug: 'local-seo-blueprint',
-        price: 1200,
-        description: 'Step-by-step PDF playbook showing how to optimize your Nairobi/Kenyan local business for Google Map packs and ranking.',
-        short_description: 'Technical Kenyan Local SEO playbook & verification walkthrough.',
-        file_url: 'https://bitworkske.com/downloads/local-seo-blueprint.pdf',
-        category: 'E-Books',
-        images: JSON.stringify(['https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&auto=format&fit=crop&q=80']),
-        status: 'published',
-        featured: 0
-      }
-    ];
+    // 9. Seed Shop Products & backfill missing extended metadata if unpopulated
+    const isUnpopulated = (val: unknown) =>
+      val === undefined ||
+      val === null ||
+      (typeof val === 'string' && (!val.trim() || val.trim() === '[]' || val.trim() === '{}'));
 
-    for (const prod of defaultProducts) {
-      const existing = await runQuery('SELECT id FROM products WHERE slug = ?', [prod.slug]);
+    for (const prod of DEFAULT_PRODUCTS) {
+      const existing = await runQuery<any>(
+        'SELECT id, deliverables, tech_stack, file_structure, faqs FROM products WHERE slug = ?',
+        [prod.slug]
+      );
       if (!existing.results || existing.results.length === 0) {
         await runQuery(`
-          INSERT INTO products (name, slug, price, description, short_description, file_url, category, images, status, featured, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          INSERT INTO products (
+            name, slug, price, description, short_description, file_url, category, images,
+            status, featured, deliverables, tech_stack, file_structure, faqs, created_at
+          )
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `, [
           prod.name,
           prod.slug,
@@ -262,9 +235,31 @@ export async function GET() {
           prod.category,
           prod.images,
           prod.status,
-          prod.featured,
+          prod.featured ?? 0,
+          prod.deliverables || '[]',
+          prod.tech_stack || '{}',
+          prod.file_structure || '',
+          prod.faqs || '[]',
           new Date().toISOString()
         ]);
+      } else {
+        const row = existing.results[0];
+        const nextDeliverables = isUnpopulated(row.deliverables) ? prod.deliverables || '[]' : row.deliverables;
+        const nextTechStack = isUnpopulated(row.tech_stack) ? prod.tech_stack || '{}' : row.tech_stack;
+        const nextTree = isUnpopulated(row.file_structure) ? prod.file_structure || '' : row.file_structure;
+        const nextFaqs = isUnpopulated(row.faqs) ? prod.faqs || '[]' : row.faqs;
+
+        if (
+          nextDeliverables !== row.deliverables ||
+          nextTechStack !== row.tech_stack ||
+          nextTree !== row.file_structure ||
+          nextFaqs !== row.faqs
+        ) {
+          await runQuery(
+            'UPDATE products SET deliverables = ?, tech_stack = ?, file_structure = ?, faqs = ? WHERE id = ?',
+            [nextDeliverables, nextTechStack, nextTree, nextFaqs, row.id]
+          );
+        }
       }
     }
 

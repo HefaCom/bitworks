@@ -32,51 +32,14 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { fetchFromApi } from '@/lib/api-client';
+import { renderMarkdownToHtml } from '@/lib/markdown';
 import HireModal, { HireModalContext } from '../../components/programmatic/HireModal';
 import { getTechHireHref } from '../../utils/techHireLinks';
 
 const parseMarkdownContent = (htmlContent: string): string => {
   if (!htmlContent) return '';
 
-  let parsed = htmlContent;
-
-  // Convert markdown headings if present (only outside existing HTML tags)
-  parsed = parsed.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
-  parsed = parsed.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
-
-  // Replace ![alt](url) with <img src="url" alt="alt" />
-  parsed = parsed.replace(
-    /!\[([^\]]*)\]\(([^)]+)\)/g,
-    '<img src="$2" alt="$1" class="rounded-3xl border border-slate-200 my-8 w-full object-cover max-h-[500px] shadow-sm" loading="lazy" />'
-  );
-
-  // Parse markdown links: [text](url) -> <a href="url">text</a>
-  parsed = parsed.replace(
-    /\[([^\]]+)\]\(([^)]+)\)/g,
-    '<a href="$2" class="text-[#0047AB] font-semibold underline underline-offset-4 decoration-blue-300 hover:text-blue-800 transition-colors" target="_blank" rel="noopener noreferrer">$1</a>'
-  );
-
-  // Parse markdown bold: **text** -> <strong>text</strong>
-  parsed = parsed.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-
-  // Parse markdown italics: *text* -> <em>text</em> (avoiding HTML attributes/stars)
-  parsed = parsed.replace(/(^|[\s(>])\*([^*\n]+)\*([\s.,;:!?<)]|$)/g, '$1<em>$2</em>$3');
-
-  // Parse inline markdown code: `code` -> <code>code</code>
-  parsed = parsed.replace(
-    /`([^`\n]+)`/g,
-    '<code class="text-blue-600 font-mono text-sm bg-slate-100 px-1.5 py-0.5 rounded">$1</code>'
-  );
-
-  // Wrap bare text lines in paragraphs if content has no block-level HTML tags
-  if (!/<(p|h[1-6]|ul|ol|blockquote|table|div)\b/i.test(parsed)) {
-    parsed = parsed
-      .split(/\n{2,}/)
-      .map(block => block.trim())
-      .filter(Boolean)
-      .map(block => `<p>${block.replace(/\n/g, '<br />')}</p>`)
-      .join('\n');
-  }
+  let parsed = renderMarkdownToHtml(htmlContent);
 
   // Wrap tables in responsive horizontal scroll wrapper
   parsed = parsed.replace(
@@ -288,9 +251,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
   // Extract headings from post content for dynamic Table of Contents
   useEffect(() => {
     if (!post.content) return;
-    let contentToScan = post.content;
-    // Normalize markdown headings
-    contentToScan = contentToScan.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
+    const contentToScan = renderMarkdownToHtml(post.content);
 
     const regex = /<h2\b[^>]*>([\s\S]*?)<\/h2>/gi;
     const matches: { id: string; text: string }[] = [];

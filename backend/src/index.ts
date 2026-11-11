@@ -379,10 +379,32 @@ app.get('/api/products', async (c) => {
   }
 });
 
+const serializeProductJsonField = (val: unknown): string => {
+  if (val === undefined || val === null) return '';
+  if (typeof val === 'string') return val;
+  return JSON.stringify(val);
+};
+
 app.post('/api/products', async (c) => {
   try {
     const body = await c.req.json();
-    const { name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category, status } = body;
+    const {
+      name,
+      slug,
+      price,
+      description,
+      short_description,
+      meta_title,
+      meta_description,
+      images,
+      file_url,
+      category,
+      status,
+      deliverables,
+      tech_stack,
+      file_structure,
+      faqs,
+    } = body;
 
     if (!name || !slug || price === undefined || price === null || Number.isNaN(Number(price))) {
       return c.json({ success: false, error: 'Name, slug, and valid price are required' }, 400);
@@ -391,9 +413,31 @@ app.post('/api/products', async (c) => {
     const created_at = new Date().toISOString();
 
     await c.env.DB.prepare(`
-      INSERT INTO products (name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category, status, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `).bind(name, slug, Number(price), description || '', short_description || '', meta_title || '', meta_description || '', images || '', file_url || '', category || 'Other', status || 'published', created_at).run();
+      INSERT INTO products (
+        name, slug, price, description, short_description, meta_title, meta_description,
+        images, file_url, category, status, deliverables, tech_stack, file_structure, faqs, created_at
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `)
+      .bind(
+        name,
+        slug,
+        Number(price),
+        description || '',
+        short_description || '',
+        meta_title || '',
+        meta_description || '',
+        serializeProductJsonField(images),
+        file_url || '',
+        category || 'Other',
+        status || 'published',
+        serializeProductJsonField(deliverables),
+        serializeProductJsonField(tech_stack),
+        typeof file_structure === 'string' ? file_structure : '',
+        serializeProductJsonField(faqs),
+        created_at
+      )
+      .run();
 
     return c.json({ success: true, message: 'Product created successfully' }, 201);
   } catch (err: any) {
@@ -404,7 +448,24 @@ app.post('/api/products', async (c) => {
 app.put('/api/products', async (c) => {
   try {
     const body = await c.req.json();
-    const { id, name, slug, price, description, short_description, meta_title, meta_description, images, file_url, category, status } = body;
+    const {
+      id,
+      name,
+      slug,
+      price,
+      description,
+      short_description,
+      meta_title,
+      meta_description,
+      images,
+      file_url,
+      category,
+      status,
+      deliverables,
+      tech_stack,
+      file_structure,
+      faqs,
+    } = body;
 
     if (!id) {
       return c.json({ success: false, error: 'ID is required' }, 400);
@@ -421,9 +482,29 @@ app.put('/api/products', async (c) => {
 
     await c.env.DB.prepare(`
       UPDATE products 
-      SET name = ?, slug = ?, price = ?, description = ?, short_description = ?, meta_title = ?, meta_description = ?, images = ?, file_url = ?, category = ?, status = ?
+      SET name = ?, slug = ?, price = ?, description = ?, short_description = ?, meta_title = ?, meta_description = ?,
+          images = ?, file_url = ?, category = ?, status = ?, deliverables = ?, tech_stack = ?, file_structure = ?, faqs = ?
       WHERE id = ?
-    `).bind(name, slug, Number(price), description || '', short_description || '', meta_title || '', meta_description || '', images || '', file_url || '', category || '', status || 'published', id).run();
+    `)
+      .bind(
+        name,
+        slug,
+        Number(price),
+        description || '',
+        short_description || '',
+        meta_title || '',
+        meta_description || '',
+        serializeProductJsonField(images),
+        file_url || '',
+        category || '',
+        status || 'published',
+        serializeProductJsonField(deliverables),
+        serializeProductJsonField(tech_stack),
+        typeof file_structure === 'string' ? file_structure : '',
+        serializeProductJsonField(faqs),
+        id
+      )
+      .run();
 
     return c.json({ success: true, message: 'Product updated successfully' });
   } catch (err: any) {

@@ -603,11 +603,11 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
       answer: (
         <>
           Absolutely. We maintain an extensive directory of delivered production systems on our{' '}
-          <Link href={getGeoLink('/portfolio')} className="text-[#0047AB] font-bold hover:underline">
+          <Link href="/portfolio" className="text-[#0047AB] font-bold hover:underline">
             Portfolio & Case Studies Directory
           </Link>
           . Explore flagship implementations including{' '}
-          <Link href={getGeoLink('/portfolio/haoswipe-real-estate-mobile-app')} className="text-[#0047AB] font-bold hover:underline">
+          <Link href="/portfolio/haoswipe-real-estate" className="text-[#0047AB] font-bold hover:underline">
             HaoSwipe Real Estate Mobile App
           </Link>
           , enterprise banking platforms, and automated SACCO lending portals handling millions of dollars in monthly transaction volume.
@@ -642,7 +642,7 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
             schedule a 30-minute technical discovery call
           </button>{' '}
           or send your project requirements directly via our{' '}
-          <Link href={getGeoLink('/contact')} className="text-[#0047AB] font-bold hover:underline">
+          <Link href="/contact" className="text-[#0047AB] font-bold hover:underline">
             Contact & Estimation Portal
           </Link>
           . We review your specifications under mutual NDA and deliver a detailed architectural proposal, technical milestone roadmap, and transparent quote within 24 to 48 hours.

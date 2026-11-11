@@ -3,7 +3,6 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import ReactMarkdown from 'react-markdown';
 import {
   ArrowLeft,
   Save,
@@ -20,10 +19,12 @@ import {
   List,
   ListOrdered,
   Code,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Minus
 } from 'lucide-react';
 
 import { fetchFromApi } from '@/lib/api-client';
+import { renderMarkdownToHtml } from '@/lib/markdown';
 
 interface BlogFormProps {
   postId?: string;
@@ -158,6 +159,54 @@ export default function BlogForm({ postId }: BlogFormProps) {
       textarea.focus();
       textarea.setSelectionRange(start + before.length, start + before.length + selected.length);
     }, 0);
+  };
+
+  const insertBlockFormatting = (prefix: string, mode: 'single' | 'lines' | 'ordered' | 'divider' = 'lines') => {
+    const textarea = document.getElementById('editor-textarea') as HTMLTextAreaElement;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const text = textarea.value;
+    const selected = text.substring(start, end);
+    const lineStartIdx = text.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+    const textBeforeOnLine = text.slice(lineStartIdx, start);
+
+    if (mode === 'divider') {
+      const leading = start === 0 ? '' : textBeforeOnLine.trim() === '' ? '\n' : '\n\n';
+      const replacement = `${leading}---\n\n`;
+      setContent(text.slice(0, start) + replacement + text.slice(end));
+      setTimeout(() => {
+        textarea.focus();
+        const cursor = start + replacement.length;
+        textarea.setSelectionRange(cursor, cursor);
+      }, 0);
+      return;
+    }
+
+    if (selected.includes('\n') && (mode === 'lines' || mode === 'ordered')) {
+      const lines = selected.split('\n');
+      let orderIndex = 1;
+      const prefixed = lines
+        .map((line) => {
+          if (!line.trim()) return line;
+          const marker = mode === 'ordered' ? `${orderIndex++}. ` : prefix;
+          return `${marker}${line}`;
+        })
+        .join('\n');
+      const leading = textBeforeOnLine.trim().length > 0 ? '\n' : '';
+      const replacement = `${leading}${prefixed}`;
+      setContent(text.slice(0, start) + replacement + text.slice(end));
+      setTimeout(() => {
+        textarea.focus();
+        textarea.setSelectionRange(start + leading.length, start + replacement.length);
+      }, 0);
+      return;
+    }
+
+    const needsNewline = textBeforeOnLine.trim().length > 0;
+    const actualBefore = needsNewline ? `\n${prefix}` : prefix;
+    insertFormatting(actualBefore, '');
   };
 
   const fetchGallery = async () => {
@@ -394,7 +443,7 @@ export default function BlogForm({ postId }: BlogFormProps) {
                 <button
                   type="button"
                   onClick={() => setEditorMode('split')}
-                  className={`hidden md:flex px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider items-center gap-1.5 transition-all cursor-pointer
+                  className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer
                     ${editorMode === 'split' ? 'bg-admin-accent text-white' : 'text-admin-muted hover:text-admin-text'}`}
                 >
                   <Sparkles className="w-3 h-3" />
@@ -405,86 +454,102 @@ export default function BlogForm({ postId }: BlogFormProps) {
 
             {/* Markdown Toolbar (Only visible in Write or Split modes) */}
             {(editorMode === 'write' || editorMode === 'split') && (
-              <div className="flex items-center gap-1.5 border-b border-admin-border bg-admin-panel-solid/40 px-6 py-2.5 overflow-x-auto hide-scrollbar">
+              <div className="flex items-center gap-1.5 border-b border-admin-border bg-admin-panel-solid/40 px-6 py-2.5 overflow-x-auto hide-scrollbar shrink-0">
                 <button
                   type="button"
                   onClick={() => insertFormatting('**', '**')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer"
-                  title="Bold"
+                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
+                  title="Bold (**text**)"
                 >
                   <Bold className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => insertFormatting('*', '*')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer"
-                  title="Italic"
+                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
+                  title="Italic (*text*)"
                 >
                   <Italic className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => insertFormatting('[', '](url)')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer"
-                  title="Link"
+                  onClick={() => insertFormatting('[', '](https://)')}
+                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
+                  title="Link ([text](url))"
                 >
                   <Link2 className="w-3.5 h-3.5" />
                 </button>
-                <div className="w-px h-4 bg-admin-border mx-1"></div>
+                <div className="w-px h-4 bg-admin-border mx-1 shrink-0"></div>
                 <button
                   type="button"
-                  onClick={() => insertFormatting('## ')}
-                  className="px-2 py-0.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted text-[10px] font-bold cursor-pointer"
-                  title="Heading 2"
+                  onClick={() => insertBlockFormatting('# ', 'single')}
+                  className="px-2 py-0.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted text-[10px] font-bold cursor-pointer shrink-0"
+                  title="Heading 1 (# )"
+                >
+                  H1
+                </button>
+                <button
+                  type="button"
+                  onClick={() => insertBlockFormatting('## ', 'single')}
+                  className="px-2 py-0.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted text-[10px] font-bold cursor-pointer shrink-0"
+                  title="Heading 2 (## )"
                 >
                   H2
                 </button>
                 <button
                   type="button"
-                  onClick={() => insertFormatting('### ')}
-                  className="px-2 py-0.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted text-[10px] font-bold cursor-pointer"
-                  title="Heading 3"
+                  onClick={() => insertBlockFormatting('### ', 'single')}
+                  className="px-2 py-0.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted text-[10px] font-bold cursor-pointer shrink-0"
+                  title="Heading 3 (### )"
                 >
                   H3
                 </button>
-                <div className="w-px h-4 bg-admin-border mx-1"></div>
+                <div className="w-px h-4 bg-admin-border mx-1 shrink-0"></div>
                 <button
                   type="button"
-                  onClick={() => insertFormatting('> ')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer"
-                  title="Blockquote"
+                  onClick={() => insertBlockFormatting('> ', 'lines')}
+                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
+                  title="Blockquote (> )"
                 >
                   <Quote className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => insertFormatting('* ')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer"
-                  title="Bulleted List"
+                  onClick={() => insertBlockFormatting('- ', 'lines')}
+                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
+                  title="Bulleted List (- )"
                 >
                   <List className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => insertFormatting('1. ')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer"
-                  title="Numbered List"
+                  onClick={() => insertBlockFormatting('1. ', 'ordered')}
+                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
+                  title="Numbered List (1. )"
                 >
                   <ListOrdered className="w-3.5 h-3.5" />
                 </button>
-                <div className="w-px h-4 bg-admin-border mx-1"></div>
                 <button
                   type="button"
-                  onClick={() => insertFormatting('```\n', '\n```')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer"
-                  title="Code Block"
+                  onClick={() => insertBlockFormatting('---', 'divider')}
+                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
+                  title="Horizontal Divider (---)"
+                >
+                  <Minus className="w-3.5 h-3.5" />
+                </button>
+                <div className="w-px h-4 bg-admin-border mx-1 shrink-0"></div>
+                <button
+                  type="button"
+                  onClick={() => insertFormatting('\n```\n', '\n```\n')}
+                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
+                  title="Code Block (```)"
                 >
                   <Code className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => openGallery('editor')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer"
+                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
                   title="Upload / Insert Image from Gallery"
                 >
                   <ImageIcon className="w-3.5 h-3.5" />
@@ -493,7 +558,7 @@ export default function BlogForm({ postId }: BlogFormProps) {
             )}
 
             {/* Editor Workspace */}
-            <div className="flex-1 flex overflow-hidden bg-[#0d0f14]/10">
+            <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-[#0d0f14]/10 min-h-0">
 
               {/* Textarea Code Area */}
               {(editorMode === 'write' || editorMode === 'split') && (
@@ -501,45 +566,25 @@ export default function BlogForm({ postId }: BlogFormProps) {
                   id="editor-textarea"
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  placeholder="Start composing in HTML or standard Markdown syntax..."
-                  className={`w-full h-full bg-transparent p-6 text-xs text-admin-text placeholder-admin-muted/40 font-mono focus:outline-none resize-none overflow-y-auto leading-relaxed border-r border-admin-border
-                    ${editorMode === 'split' ? 'md:w-1/2 font-mono' : 'w-full'}`}
+                  placeholder="Compose using Markdown (#, ##, >, -, 1., ```) or HTML..."
+                  className={`bg-transparent p-6 text-xs text-admin-text placeholder-admin-muted/40 font-mono focus:outline-none resize-none overflow-y-auto leading-relaxed border-admin-border
+                    ${editorMode === 'split' ? 'w-full h-1/2 md:w-1/2 md:h-full border-b md:border-b-0 md:border-r' : 'w-full h-full'}`}
                 />
               )}
 
               {/* Render Preview Pane */}
               {(editorMode === 'preview' || editorMode === 'split') && (
                 <div
-                  className={`p-6 overflow-y-auto prose prose-invert max-w-none text-xs text-admin-text leading-relaxed font-sans
-                    ${editorMode === 'split' ? 'md:w-1/2 w-full' : 'w-full'}`}
+                  className={`p-6 overflow-y-auto bg-white max-w-none
+                    ${editorMode === 'split' ? 'w-full h-1/2 md:w-1/2 md:h-full' : 'w-full h-full'}`}
                 >
                   {content ? (
-                    /<\/?[a-z][\s\S]*>/i.test(content) ? (
-                      <div
-                        className="space-y-4"
-                        dangerouslySetInnerHTML={{ __html: content }}
-                      />
-                    ) : (
-                      <ReactMarkdown
-                        components={{
-                          h1: ({ node, ...props }) => <h1 className="text-admin-white text-xl font-black mt-6 mb-3 border-b border-admin-border pb-2" {...props} />,
-                          h2: ({ node, ...props }) => <h2 className="text-admin-white text-lg font-bold mt-5 mb-2.5" {...props} />,
-                          h3: ({ node, ...props }) => <h3 className="text-admin-white text-md font-bold mt-4 mb-2" {...props} />,
-                          p: ({ node, ...props }) => <p className="mb-4 text-admin-text" {...props} />,
-                          ul: ({ node, ...props }) => <ul className="list-disc pl-6 mb-4 space-y-1.5 text-admin-text" {...props} />,
-                          ol: ({ node, ...props }) => <ol className="list-decimal pl-6 mb-4 space-y-1.5 text-admin-text" {...props} />,
-                          li: ({ node, ...props }) => <li className="pl-1" {...props} />,
-                          blockquote: ({ node, ...props }) => <blockquote className="border-l-4 border-admin-accent pl-4 py-1 italic bg-admin-input/40 rounded-r-xl my-4 text-admin-muted" {...props} />,
-                          code: ({ node, ...props }) => <code className="bg-admin-input px-1.5 py-0.5 rounded font-mono text-[10px] text-admin-accent-sec border border-admin-border" {...props} />,
-                          pre: ({ node, ...props }) => <pre className="bg-admin-panel-solid border border-admin-border-solid p-4 rounded-2xl font-mono text-[10px] overflow-x-auto my-4 text-admin-accent-sec" {...props} />,
-                          a: ({ node, ...props }) => <a className="text-admin-accent underline hover:opacity-80" {...props} />,
-                        }}
-                      >
-                        {content}
-                      </ReactMarkdown>
-                    )
+                    <div
+                      className="blog-prose blog-prose-compact max-w-none break-words"
+                      dangerouslySetInnerHTML={{ __html: renderMarkdownToHtml(content) }}
+                    />
                   ) : (
-                    <div className="h-full flex items-center justify-center text-admin-muted/60">
+                    <div className="h-full flex items-center justify-center text-slate-400 text-xs">
                       <p>Workspace content renders here...</p>
                     </div>
                   )}
