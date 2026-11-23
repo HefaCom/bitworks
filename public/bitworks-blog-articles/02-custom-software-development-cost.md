@@ -2,7 +2,7 @@
 title: "Custom Software Development Cost in 2027: What Determines the Price?"
 slug: "custom-software-development-cost"
 canonical_url: "https://www.bitworkske.com/blog/custom-software-development-cost"
-publish_date: "2026-12-08"
+publish_date: "2026-11-08"
 category: "Custom Software Development"
 market: ["Global", "Kenya", "East Africa"]
 search_intent: "Commercial investigation"

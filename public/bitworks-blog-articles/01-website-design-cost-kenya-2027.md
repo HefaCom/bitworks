@@ -3,7 +3,7 @@ title: "Website Design Cost in Kenya in 2027: What Businesses Should Budget"
 slug: "how-much-does-a-website-cost-in-kenya-2026"
 canonical_url: "https://www.bitworkske.com/blog/how-much-does-a-website-cost-in-kenya-2026"
 publication_action: "Refresh the existing 2026 article at this URL; do not publish a competing URL. Preserve existing backlinks and update the title, body, dateModified and internal links."
-publish_date: "2026-12-01"
+publish_date: "2026-11-01"
 category: "Web Development"
 market: ["Kenya", "East Africa"]
 search_intent: "Commercial investigation"

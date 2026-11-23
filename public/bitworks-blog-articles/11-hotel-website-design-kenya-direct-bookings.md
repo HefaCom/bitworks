@@ -2,7 +2,7 @@
 title: "Hotel Website Design in Kenya: Direct Bookings, M-Pesa and Guest Experience"
 slug: "hotel-website-design-kenya-direct-bookings"
 canonical_url: "https://www.bitworkske.com/blog/hotel-website-design-kenya-direct-bookings"
-publish_date: "2027-02-09"
+publish_date: "2026-11-10"
 category: "Hospitality & Website Design"
 market: ["Kenya", "East Africa", "Global hospitality buyers"]
 search_intent: "Commercial investigation"

@@ -2,7 +2,7 @@
 title: "10 Business Processes SMEs Can Automate to Save Time and Reduce Manual Work"
 slug: "business-process-automation-smes"
 canonical_url: "https://www.bitworkske.com/blog/business-process-automation-smes"
-publish_date: "2027-01-05"
+publish_date: "2026-11-20"
 category: "Automation & Integration"
 market: ["Global", "Kenya", "East Africa"]
 search_intent: "Informational / commercial investigation"

@@ -2,7 +2,7 @@
 title: "SACCO Management Software in Kenya: Features, Integrations and Security"
 slug: "sacco-management-software-kenya"
 canonical_url: "https://www.bitworkske.com/blog/sacco-management-software-kenya"
-publish_date: "2027-01-12"
+publish_date: "2026-11-22"
 category: "FinTech & Financial Services"
 market: ["Kenya", "East Africa"]
 search_intent: "Commercial investigation"

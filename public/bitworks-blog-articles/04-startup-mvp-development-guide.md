@@ -2,7 +2,7 @@
 title: "Startup MVP Development: How to Plan Features, Budget and Launch"
 slug: "startup-mvp-development-guide"
 canonical_url: "https://www.bitworkske.com/blog/startup-mvp-development-guide"
-publish_date: "2026-12-22"
+publish_date: "2026-11-18"
 category: "Product Engineering"
 market: ["Global", "Kenya", "East Africa"]
 search_intent: "Informational / commercial investigation"

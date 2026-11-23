@@ -2,7 +2,7 @@
 title: "Business Intelligence Dashboard Development: KPIs, Integrations and Costs"
 slug: "business-intelligence-dashboard-development"
 canonical_url: "https://www.bitworkske.com/blog/business-intelligence-dashboard-development"
-publish_date: "2027-02-16"
+publish_date: "2026-11-12"
 category: "Data Analytics & AI"
 market: ["Global", "Kenya", "East Africa"]
 search_intent: "Commercial investigation"

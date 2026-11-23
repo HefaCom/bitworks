@@ -3,7 +3,7 @@ title: "M-Pesa Daraja API Integration in Kenya: Requirements and Production Chec
 slug: "m-pesa-daraja-api-integration-what-actually-breaks"
 canonical_url: "https://www.bitworkske.com/blog/m-pesa-daraja-api-integration-what-actually-breaks"
 publication_action: "Refresh and substantially expand the existing production-focused Daraja article at this URL. Avoid publishing a second page targeting the same primary keyword."
-publish_date: "2026-12-15"
+publish_date: "2026-11-15"
 category: "Fintech & Integrations"
 market: ["Kenya", "East Africa"]
 search_intent: "Informational with strong commercial investigation"

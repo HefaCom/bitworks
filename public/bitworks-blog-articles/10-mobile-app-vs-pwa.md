@@ -2,7 +2,7 @@
 title: "Mobile App vs Progressive Web App: Which Is Better for Your Business?"
 slug: "mobile-app-vs-pwa"
 canonical_url: "https://www.bitworkske.com/blog/mobile-app-vs-pwa"
-publish_date: "2027-02-02"
+publish_date: "2026-11-20"
 category: "Mobile & Web Applications"
 market: ["Global", "Kenya", "East Africa"]
 search_intent: "Commercial investigation"

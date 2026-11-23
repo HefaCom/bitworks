@@ -3,7 +3,7 @@ title: "Google Business Profile Kenya: How to Improve Local Search Visibility"
 slug: "setting-up-google-business-profile-kenyan-business"
 canonical_url: "https://www.bitworkske.com/blog/setting-up-google-business-profile-kenyan-business"
 publication_action: "Refresh the existing Google Business Profile article at this URL. Remove unsupported numerical ranking claims and replace them with Google's current published guidance. Do not create a duplicate URL."
-publish_date: "2027-01-26"
+publish_date: "2026-11-20"
 category: "Local SEO & Marketing"
 market: ["Kenya", "East Africa"]
 search_intent: "Informational / commercial investigation"

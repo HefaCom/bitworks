@@ -2,7 +2,7 @@
 title: "How to Build an E-commerce Website in Kenya: M-Pesa, Inventory and Delivery"
 slug: "ecommerce-website-kenya-mpesa"
 canonical_url: "https://www.bitworkske.com/blog/ecommerce-website-kenya-mpesa"
-publish_date: "2026-12-29"
+publish_date: "2026-11-19"
 category: "E-commerce & Retail"
 market: ["Kenya", "East Africa"]
 search_intent: "Commercial investigation"
