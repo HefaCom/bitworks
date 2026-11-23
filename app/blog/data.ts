@@ -102,7 +102,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "8 min read",
     "views": 1200,
     "category": "Web Development",
-    "categoryImage": "/images/blog_hero/development.png",
+    "categoryImage": "/images/blog_hero/website-design-cost-kenya.jpg",
     "tags": [
       "Website Design Kenya",
       "Web Development",
@@ -110,7 +110,7 @@ export const blogPosts: BlogPost[] = [
       "E-commerce",
       "Digital Strategy"
     ],
-    "image": "/images/blog_hero/development.png",
+    "image": "/images/blog_hero/website-design-cost-kenya.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -185,7 +185,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "7 min read",
     "views": 1385,
     "category": "Custom Software Development",
-    "categoryImage": "/images/blog_hero/development.png",
+    "categoryImage": "/images/blog_hero/custom-software-development-cost.jpg",
     "tags": [
       "Custom Software",
       "Software Development Cost",
@@ -193,7 +193,7 @@ export const blogPosts: BlogPost[] = [
       "SaaS",
       "Product Engineering"
     ],
-    "image": "/images/blog_hero/development.png",
+    "image": "/images/blog_hero/custom-software-development-cost.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -269,7 +269,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "8 min read",
     "views": 1570,
     "category": "Fintech & Integrations",
-    "categoryImage": "/images/blog_hero/insights.png",
+    "categoryImage": "/images/blog_hero/mpesa-daraja-api-integration.jpg",
     "tags": [
       "M-Pesa",
       "Daraja API",
@@ -277,7 +277,7 @@ export const blogPosts: BlogPost[] = [
       "Payment Integration",
       "Webhooks"
     ],
-    "image": "/images/blog_hero/insights.png",
+    "image": "/images/blog_hero/mpesa-daraja-api-integration.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -352,7 +352,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "8 min read",
     "views": 1755,
     "category": "Product Engineering",
-    "categoryImage": "/images/blog_hero/development.png",
+    "categoryImage": "/images/blog_hero/startup-mvp-development.jpg",
     "tags": [
       "Startup MVP",
       "Product Development",
@@ -360,7 +360,7 @@ export const blogPosts: BlogPost[] = [
       "Software Development",
       "Product Strategy"
     ],
-    "image": "/images/blog_hero/development.png",
+    "image": "/images/blog_hero/startup-mvp-development.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -436,7 +436,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "8 min read",
     "views": 1940,
     "category": "E-commerce & Retail",
-    "categoryImage": "/images/blog_hero/development.png",
+    "categoryImage": "/images/blog_hero/ecommerce-website-kenya.jpg",
     "tags": [
       "E-commerce Kenya",
       "M-Pesa",
@@ -444,7 +444,7 @@ export const blogPosts: BlogPost[] = [
       "Retail Technology",
       "Web Development"
     ],
-    "image": "/images/blog_hero/development.png",
+    "image": "/images/blog_hero/ecommerce-website-kenya.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -519,7 +519,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "8 min read",
     "views": 2125,
     "category": "Automation & Integration",
-    "categoryImage": "/images/blog_hero/insights.png",
+    "categoryImage": "/images/blog_hero/business-process-automation-smes.jpg",
     "tags": [
       "Business Automation",
       "Workflow Automation",
@@ -527,7 +527,7 @@ export const blogPosts: BlogPost[] = [
       "n8n",
       "Integrations"
     ],
-    "image": "/images/blog_hero/insights.png",
+    "image": "/images/blog_hero/business-process-automation-smes.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -603,7 +603,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "7 min read",
     "views": 2310,
     "category": "FinTech & Financial Services",
-    "categoryImage": "/images/blog_hero/insights.png",
+    "categoryImage": "/images/blog_hero/sacco-management-software-kenya.jpg",
     "tags": [
       "SACCO Software",
       "Kenya Fintech",
@@ -611,7 +611,7 @@ export const blogPosts: BlogPost[] = [
       "Member Portal",
       "Data Security"
     ],
-    "image": "/images/blog_hero/insights.png",
+    "image": "/images/blog_hero/sacco-management-software-kenya.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -686,7 +686,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "7 min read",
     "views": 2495,
     "category": "AI & Automation",
-    "categoryImage": "/images/blog_hero/ai_ml.png",
+    "categoryImage": "/images/blog_hero/ai-chatbot-vs-ai-agent.jpg",
     "tags": [
       "AI Chatbots",
       "AI Agents",
@@ -694,7 +694,7 @@ export const blogPosts: BlogPost[] = [
       "Artificial Intelligence",
       "Customer Support"
     ],
-    "image": "/images/blog_hero/ai_ml.png",
+    "image": "/images/blog_hero/ai-chatbot-vs-ai-agent.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -770,7 +770,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "8 min read",
     "views": 2680,
     "category": "Local SEO & Marketing",
-    "categoryImage": "/images/blog_hero/tips.png",
+    "categoryImage": "/images/blog_hero/google-business-profile-kenya.jpg",
     "tags": [
       "Google Business Profile",
       "Local SEO Kenya",
@@ -778,7 +778,7 @@ export const blogPosts: BlogPost[] = [
       "Digital Marketing",
       "Small Business"
     ],
-    "image": "/images/blog_hero/tips.png",
+    "image": "/images/blog_hero/google-business-profile-kenya.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -853,7 +853,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "7 min read",
     "views": 2865,
     "category": "Mobile & Web Applications",
-    "categoryImage": "/images/blog_hero/development.png",
+    "categoryImage": "/images/blog_hero/mobile-app-vs-pwa.jpg",
     "tags": [
       "Mobile App Development",
       "PWA",
@@ -861,7 +861,7 @@ export const blogPosts: BlogPost[] = [
       "Web Development",
       "Product Strategy"
     ],
-    "image": "/images/blog_hero/development.png",
+    "image": "/images/blog_hero/mobile-app-vs-pwa.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -937,7 +937,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "8 min read",
     "views": 3050,
     "category": "Hospitality & Website Design",
-    "categoryImage": "/images/blog_hero/tips.png",
+    "categoryImage": "/images/blog_hero/hotel-website-design-kenya.jpg",
     "tags": [
       "Hotel Website Design",
       "Hospitality Kenya",
@@ -945,7 +945,7 @@ export const blogPosts: BlogPost[] = [
       "M-Pesa",
       "Booking Engine"
     ],
-    "image": "/images/blog_hero/tips.png",
+    "image": "/images/blog_hero/hotel-website-design-kenya.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"
@@ -1021,7 +1021,7 @@ export const blogPosts: BlogPost[] = [
     "readTime": "8 min read",
     "views": 3235,
     "category": "Data Analytics & AI",
-    "categoryImage": "/images/blog_hero/ai_ml.png",
+    "categoryImage": "/images/blog_hero/business-intelligence-dashboard.jpg",
     "tags": [
       "Business Intelligence",
       "BI Dashboard",
@@ -1029,7 +1029,7 @@ export const blogPosts: BlogPost[] = [
       "Data Analytics",
       "Data Visualisation"
     ],
-    "image": "/images/blog_hero/ai_ml.png",
+    "image": "/images/blog_hero/business-intelligence-dashboard.jpg",
     "accentColors": {
       "top": "#0047AB",
       "bottom": "#00C896"

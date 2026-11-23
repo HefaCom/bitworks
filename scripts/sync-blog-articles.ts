@@ -7,6 +7,21 @@ const ARTICLES_DIR = path.join(process.cwd(), 'public', 'bitworks-blog-articles'
 const DATA_FILE = path.join(process.cwd(), 'app', 'blog', 'data.ts');
 const LOCAL_DB_FILE = path.join(process.cwd(), 'local_db.json');
 
+const SLUG_IMAGE_MAP: Record<string, string> = {
+  'how-much-does-a-website-cost-in-kenya-2026': '/images/blog_hero/website-design-cost-kenya.jpg',
+  'custom-software-development-cost': '/images/blog_hero/custom-software-development-cost.jpg',
+  'm-pesa-daraja-api-integration-what-actually-breaks': '/images/blog_hero/mpesa-daraja-api-integration.jpg',
+  'startup-mvp-development-guide': '/images/blog_hero/startup-mvp-development.jpg',
+  'ecommerce-website-kenya-mpesa': '/images/blog_hero/ecommerce-website-kenya.jpg',
+  'business-process-automation-smes': '/images/blog_hero/business-process-automation-smes.jpg',
+  'sacco-management-software-kenya': '/images/blog_hero/sacco-management-software-kenya.jpg',
+  'ai-chatbot-vs-ai-agent-for-business': '/images/blog_hero/ai-chatbot-vs-ai-agent.jpg',
+  'setting-up-google-business-profile-kenyan-business': '/images/blog_hero/google-business-profile-kenya.jpg',
+  'mobile-app-vs-pwa': '/images/blog_hero/mobile-app-vs-pwa.jpg',
+  'hotel-website-design-kenya-direct-bookings': '/images/blog_hero/hotel-website-design-kenya.jpg',
+  'business-intelligence-dashboard-development': '/images/blog_hero/business-intelligence-dashboard.jpg',
+};
+
 const CATEGORY_IMAGE_MAP: Record<string, string> = {
   'Web Development': '/images/blog_hero/development.png',
   'Custom Software Development': '/images/blog_hero/development.png',
@@ -78,7 +93,8 @@ async function run() {
     const publishDate = frontmatter.publish_date || '2026-12-01';
     const formattedDate = formatDate(publishDate);
     const readTime = computeReadTime(content);
-    const categoryImage = CATEGORY_IMAGE_MAP[category] || '/images/blog_hero/development.png';
+    const articleImage = SLUG_IMAGE_MAP[slug] || CATEGORY_IMAGE_MAP[category] || '/images/blog_hero/development.png';
+    const categoryImage = articleImage;
 
     const tags = Array.isArray(frontmatter.tags)
       ? frontmatter.tags
@@ -105,7 +121,7 @@ async function run() {
       category,
       categoryImage,
       tags,
-      image: categoryImage,
+      image: articleImage,
       accentColors: { top: '#0047AB', bottom: '#00C896' },
       featured: i === 0 || i === 2,
       targetKeyword: frontmatter.primary_keyword || '',
