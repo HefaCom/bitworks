@@ -33,25 +33,29 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { fetchFromApi } from '@/lib/api-client';
 import { renderMarkdownToHtml } from '@/lib/markdown';
+import { resolveBlogCTA, ResolvedBlogCTA } from '@/lib/blog-seo';
 import HireModal, { HireModalContext } from '../../components/programmatic/HireModal';
 import { getTechHireHref } from '../../utils/techHireLinks';
 
-const parseMarkdownContent = (htmlContent: string): string => {
+const parseMarkdownContent = (htmlContent: string, postCategory?: string, postSlug?: string, postMarket?: string[]): string => {
   if (!htmlContent) return '';
 
   let parsed = renderMarkdownToHtml(htmlContent);
 
-  // Wrap tables in responsive horizontal scroll wrapper
-  parsed = parsed.replace(
-    /<table\b([^>]*)>([\s\S]*?)<\/table>/gi,
-    '<div class="overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm"><table$1 style="margin:0;border:none;">$2</table></div>'
-  );
+  // Wrap tables in responsive horizontal scroll wrapper if not already wrapped
+  if (!parsed.includes('overflow-x-auto')) {
+    parsed = parsed.replace(
+      /<table\b([^>]*)>([\s\S]*?)<\/table>/gi,
+      '<div class="overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm not-prose"><table$1 style="margin:0;border:none;">$2</table></div>'
+    );
+  }
 
-  // Inject ids into H2 headings for Table of Contents smooth scrolling
+  // Inject ids into H2 headings for Table of Contents smooth scrolling if missing
   const usedIds = new Set<string>();
   parsed = parsed.replace(
     /<h2([^>]*)>([\s\S]*?)<\/h2>/gi,
-    (_match, attrs, text) => {
+    (orig, attrs, text) => {
+      if (attrs.includes('id=')) return orig;
       const cleanText = text.replace(/<[^>]*>/g, '').trim();
       let id = cleanText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
       if (!id) id = `section-${usedIds.size + 1}`;
@@ -59,40 +63,84 @@ const parseMarkdownContent = (htmlContent: string): string => {
         id = `${id}-${usedIds.size + 1}`;
       }
       usedIds.add(id);
-      const cleanedAttrs = attrs.replace(/\s*id="[^"]*"/i, '').replace(/\s*class="[^"]*"/i, '').trim();
+      const cleanedAttrs = attrs.replace(/\s*class="[^"]*"/i, '').trim();
       const attrSuffix = cleanedAttrs ? ` ${cleanedAttrs}` : '';
       return `<h2 id="${id}" class="scroll-mt-28"${attrSuffix}>${text}</h2>`;
     }
   );
 
-  // Count total H2s so advisory CTA only appears midway through full-length articles
+  // Count total H2s so contextual advisory CTA only appears midway through full-length articles
   const totalH2s = (parsed.match(/<h2\b/gi) || []).length;
   const targetH2Index = totalH2s >= 4 ? 3 : totalH2s === 3 ? 2 : -1;
 
   if (targetH2Index > 0) {
+    const resolvedCTA = resolveBlogCTA(postCategory || '', postSlug || '', postMarket);
+    const inArticle = resolvedCTA.inArticle;
+
     let h2Count = 0;
     parsed = parsed.replace(
       /<h2\b[^>]*>/gi,
       (match) => {
         h2Count++;
         if (h2Count === targetH2Index) {
+          const highlightsBoxes = (inArticle.pitchHighlights || [])
+            .map(
+              (h) => `
+              <div class="p-3 sm:p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 flex items-start gap-2.5 shadow-sm">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-black text-xs flex-shrink-0 mt-0.5">✓</span>
+                <span class="text-xs text-slate-200 font-medium leading-relaxed">${h}</span>
+              </div>`
+            )
+            .join('');
+
           const adHtml = `
-          <div class="my-12 p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-[#0A1628] to-blue-950 text-white border border-blue-900/60 rounded-3xl flex flex-col md:flex-row items-center gap-6 justify-between shadow-xl not-prose">
-            <div class="space-y-2 text-left">
-              <div class="flex items-center gap-2">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 tracking-wide uppercase">
-                  Architecture Review
+          <div class="my-10 p-6 sm:p-8 bg-gradient-to-br from-[#07162c] via-[#091b36] to-[#0d2244] text-white border border-blue-500/30 rounded-3xl shadow-2xl not-prose relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Header Row: Category Badge + Sub-badge + Status -->
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black bg-[#E5A83B]/20 text-[#E5A83B] border border-[#E5A83B]/40 tracking-widest uppercase">
+                  ${inArticle.badge}
                 </span>
-                <span class="text-xs text-slate-400">BitWorks Principal Advisory</span>
+                <span class="text-xs text-slate-300 font-medium">${inArticle.subBadge}</span>
               </div>
-              <h4 class="text-lg font-bold text-white leading-snug">Need technical leadership or system audit for your build?</h4>
-              <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
-                Avoid costly technical debt, timeout bottlenecks, and unscalable cloud configurations. Our senior architects review production codebases and design resilient enterprise architectures.
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>24-48h Scoping</span>
+              </span>
+            </div>
+
+            <!-- Main Pitch: Headline + Body -->
+            <div class="relative z-10 pt-4 space-y-2.5">
+              <h4 class="text-xl sm:text-2xl font-black text-white leading-tight tracking-tight">
+                ${inArticle.title}
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal max-w-3xl">
+                ${inArticle.description}
               </p>
             </div>
-            <button type="button" data-hire-trigger="true" class="hire-trigger-btn px-6 py-3.5 bg-[#0047AB] hover:bg-blue-600 text-white rounded-full font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap shadow-lg shadow-blue-900/50 cursor-pointer flex-shrink-0">
-              Request Technical Consultation
-            </button>
+
+            <!-- Deliverables / Highlight Cards -->
+            ${highlightsBoxes ? `
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-5">
+              ${highlightsBoxes}
+            </div>` : ''}
+
+            <!-- Action Bar Footer -->
+            <div class="relative z-10 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a href="${inArticle.primaryButtonHref}" data-analytics-event="blog_cta_click" class="hire-trigger-btn px-6 py-3.5 bg-[#E5A83B] hover:bg-[#D4972A] text-slate-950 hover:text-black rounded-xl font-black text-xs uppercase tracking-wider transition-all whitespace-nowrap shadow-lg shadow-amber-900/40 cursor-pointer text-center flex items-center justify-center gap-2 hover:-translate-y-0.5">
+                  <span>${inArticle.primaryButtonText}</span>
+                </a>
+                <a href="https://wa.me/254707615535?text=${encodeURIComponent(inArticle.whatsappMessage)}" target="_blank" rel="noopener noreferrer" data-analytics-event="whatsapp_click" class="px-5 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer text-center flex items-center justify-center gap-2 shadow-md hover:-translate-y-0.5">
+                  <span>Chat on WhatsApp →</span>
+                </a>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium text-center sm:text-right">
+                ⚡ Direct engineer consultation • Zero obligation
+              </span>
+            </div>
           </div>
           `;
           return adHtml + match;
@@ -123,6 +171,25 @@ interface BlogPost {
   title: string;
   excerpt: string;
   content: string;
+  market?: string[];
+  canonical_url?: string;
+  canonicalUrl?: string;
+  primary_keyword?: string;
+  primaryKeyword?: string;
+  secondary_keywords?: string[];
+  secondaryKeywords?: string[];
+  search_intent?: string;
+  searchIntent?: string;
+  open_graph_title?: string;
+  openGraphTitle?: string;
+  open_graph_description?: string;
+  openGraphDescription?: string;
+  featured_image_alt?: string;
+  featuredImageAlt?: string;
+  publish_date?: string;
+  publishDate?: string;
+  date_modified?: string;
+  dateModified?: string;
   author?: {
     name: string;
     role?: string;
@@ -460,18 +527,30 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
           >
             {/* Top Navigation Bar */}
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <Link
-                href={backUrl}
-                className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-1.5 rounded-full border border-slate-700 transition-all"
-              >
-                <ChevronLeft className="w-4 h-4" />
-                <span>Back to Engineering Blog</span>
-              </Link>
+              <div className="flex items-center gap-2">
+                <Link
+                  href={backUrl}
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-1.5 rounded-full border border-slate-700 transition-all"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  <span>Back to Blog</span>
+                </Link>
+                <span className="text-slate-600 text-xs hidden sm:inline">/</span>
+                <Link
+                  href={`/blog/category/${encodeURIComponent(post.category.toLowerCase())}`}
+                  className="text-xs text-slate-400 hover:text-blue-400 transition-colors font-medium hidden sm:inline"
+                >
+                  {post.category}
+                </Link>
+              </div>
 
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold rounded-full uppercase tracking-wider">
+                <Link
+                  href={`/blog/category/${encodeURIComponent(post.category.toLowerCase())}`}
+                  className="px-3 py-1 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 text-xs font-bold rounded-full uppercase tracking-wider transition-colors"
+                >
                   {post.category}
-                </span>
+                </Link>
                 {post.featured && (
                   <span className="px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold rounded-full flex items-center gap-1">
                     <Star className="w-3.5 h-3.5 fill-current" />
@@ -591,8 +670,51 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               <div
                 ref={articleContentRef}
                 className="blog-prose max-w-none w-full break-words"
-                dangerouslySetInnerHTML={{ __html: parseMarkdownContent(post.content) }}
+                dangerouslySetInnerHTML={{ __html: parseMarkdownContent(post.content, post.category, post.slug, post.market) }}
               />
+
+              {/* Strategic Commercial Conversion Block */}
+              {(() => {
+                const ctaInfo = resolveBlogCTA(post.category, post.slug, post.market);
+                const finalCta = ctaInfo.finalCta;
+                return (
+                  <div className="mt-12 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#07162c] via-[#091b36] to-[#0d2244] text-white border border-[#162D58] relative overflow-hidden shadow-2xl not-prose">
+                    <div className="relative z-10 space-y-4">
+                      <div className="flex items-center gap-2">
+                        <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-[#E5A83B]/20 text-[#E5A83B] border border-[#E5A83B]/30">
+                          {finalCta.badge}
+                        </span>
+                        <span className="text-xs text-slate-400">BitWorks Client Acquisition</span>
+                      </div>
+                      <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                        {finalCta.headline}
+                      </h3>
+                      <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl font-normal">
+                        {finalCta.description}
+                      </p>
+                      <div className="pt-2 flex flex-wrap items-center gap-4">
+                        <Link
+                          href={finalCta.buttonHref}
+                          data-analytics-event="blog_cta_click"
+                          className="px-7 py-3.5 bg-[#E5A83B] hover:bg-[#D4972A] text-slate-950 hover:text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-md shadow-amber-900/40 flex items-center gap-2 hover:-translate-y-0.5"
+                        >
+                          <span>{finalCta.buttonText}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                        <a
+                          href={finalCta.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-analytics-event="whatsapp_click"
+                          className="px-6 py-3.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-2 hover:-translate-y-0.5"
+                        >
+                          <span>{finalCta.whatsappText}</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Mobile Share Bar */}
               <div className="lg:hidden mt-10 py-6 border-t border-b border-slate-100 flex items-center justify-between">
@@ -881,34 +1003,45 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                   </div>
                 )}
 
-                {/* Engineering Discovery CTA Box */}
-                <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-7 rounded-3xl border border-blue-900/50 shadow-xl relative overflow-hidden flex flex-col gap-4">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/10 rounded-full blur-2xl pointer-events-none" />
-                  <div className="space-y-1.5">
-                    <span className="text-[9px] font-bold tracking-widest bg-blue-500/20 text-blue-300 border border-blue-500/30 px-2.5 py-0.5 rounded-full uppercase">
-                      Enterprise Engineering
-                    </span>
-                    <h4 className="text-lg font-extrabold text-white leading-snug">
-                      Building Mission-Critical Systems in East Africa?
-                    </h4>
-                  </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    From high-throughput Daraja M-Pesa webhooks to multi-tenant cloud platforms, our senior engineers deliver resilient, scalable code on time.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => openHireModal('Production Architecture Consultation')}
-                    className="mt-2 w-full py-3 bg-[#0047AB] hover:bg-blue-600 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-all text-center shadow-lg shadow-blue-900/40 cursor-pointer"
-                  >
-                    Schedule Discovery Call
-                  </button>
-                  <Link
-                    href="/services"
-                    className="text-center text-xs font-semibold text-slate-400 hover:text-white transition-colors"
-                  >
-                    Explore BitWorks Engineering Services →
-                  </Link>
-                </div>
+                {/* Dynamic Pitch-Driven Sidebar Conversion Card */}
+                {(() => {
+                  const resolvedCTA = resolveBlogCTA(post.category, post.slug, post.market);
+                  const inArticle = resolvedCTA.inArticle;
+                  return (
+                    <div className="bg-gradient-to-br from-[#07162c] via-[#091b36] to-[#0d2244] text-white p-7 rounded-3xl border-2 border-blue-500/30 shadow-xl relative overflow-hidden flex flex-col gap-4 not-prose">
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl pointer-events-none" />
+                      <div className="space-y-1.5 relative z-10">
+                        <span className="text-[9px] font-bold tracking-widest bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2.5 py-0.5 rounded-full uppercase">
+                          {inArticle.sidebarBadge || inArticle.badge}
+                        </span>
+                        <h4 className="text-lg font-black text-white leading-snug">
+                          {inArticle.sidebarHeadline}
+                        </h4>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed relative z-10">
+                        {inArticle.sidebarBody}
+                      </p>
+                      <div className="space-y-2 pt-1 relative z-10">
+                        <Link
+                          href={inArticle.sidebarButtonHref || inArticle.primaryButtonHref}
+                          data-analytics-event="blog_sidebar_cta_click"
+                          className="w-full py-3 bg-[#E5A83B] hover:bg-[#D4972A] text-slate-950 font-black text-xs uppercase tracking-wider transition-all text-center rounded-xl shadow-lg shadow-amber-900/30 block"
+                        >
+                          {inArticle.sidebarButtonText}
+                        </Link>
+                        <a
+                          href={`https://wa.me/254707615535?text=${encodeURIComponent(inArticle.whatsappMessage)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-analytics-event="whatsapp_click"
+                          className="w-full py-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 rounded-xl font-bold text-[11px] uppercase tracking-wider transition-all text-center flex items-center justify-center gap-1.5"
+                        >
+                          <span>Chat on WhatsApp</span>
+                        </a>
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 {/* About Author Card */}
                 <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">

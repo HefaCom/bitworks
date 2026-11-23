@@ -128,30 +128,30 @@ export default function BlogClient({ initialPosts = blogPosts }: BlogClientProps
                 Home
               </Link>
               <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-              <span className="text-[#0047AB] font-bold">Engineering Blog &amp; Insights</span>
+              <span className="text-[#0047AB] font-bold">Business Technology &amp; Growth Guides</span>
             </nav>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-8 space-y-6">
                 <div className="inline-flex items-center space-x-2.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-bold text-[#0047AB] uppercase tracking-wider">
                   <span className="w-2 h-2 rounded-full bg-[#E5A83B] animate-pulse" />
-                  <span>BitWorks Engineering Publications</span>
+                  <span>BitWorks Technology &amp; Growth Publications</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-[#0B1B3D] tracking-tight leading-[1.1] uppercase">
-                  Engineering Insights &amp; Architectural Guides
+                <h1 className="text-3xl sm:text-5xl lg:text-[50px] font-black text-[#0B1B3D] tracking-tight leading-[1.1] uppercase">
+                  Business Technology, Digital Growth &amp; Software Engineering
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal max-w-2xl">
-                  Deep dives on high-concurrency web systems, fintech payment architectures, cloud infrastructure, and search optimization—written directly by practicing software engineers.
+                  Actionable technology guides, transparent software pricing breakdowns, M-Pesa payment integrations, AI automation, and search visibility insights—built to help businesses and founders make informed buying and engineering decisions.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 pt-1">
                   <button
-                    onClick={() => openHireModal('We would like to consult with your engineering leads on an upcoming product.')}
-                    className="inline-flex items-center space-x-2 bg-[#E5A83B] hover:bg-[#D4972A] text-white font-bold px-7 py-3.5 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 text-sm uppercase tracking-wider"
+                    onClick={() => openHireModal('We would like to consult with your technology architects on an upcoming project.')}
+                    className="inline-flex items-center space-x-2 bg-[#E5A83B] hover:bg-[#D4972A] text-white font-bold px-7 py-3.5 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 text-sm uppercase tracking-wider cursor-pointer"
                   >
-                    <span>✉ CONSULT WITH OUR ARCHITECTS</span>
+                    <span>✉ CONSULT WITH OUR EXPERTS</span>
                     <ArrowRight className="w-4 h-4 ml-1" />
                   </button>
 
@@ -159,7 +159,7 @@ export default function BlogClient({ initialPosts = blogPosts }: BlogClientProps
                     href="#articles-feed"
                     className="inline-flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3.5 rounded-lg transition-colors text-sm uppercase tracking-wider"
                   >
-                    <span>BROWSE ALL ARTICLES</span>
+                    <span>BROWSE ALL GUIDES</span>
                   </a>
                 </div>
               </div>
@@ -171,22 +171,22 @@ export default function BlogClient({ initialPosts = blogPosts }: BlogClientProps
                     100%
                   </div>
                   <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">
-                    Engineering-Authored Insights
+                    Practitioner-Led Knowledge
                   </div>
                   <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                    Zero AI fluff. Real production post-mortems, architectural blueprints, and benchmarked metrics.
+                    Zero generic filler. Transparent cost breakdowns, production architectures, and real-world implementation checklists.
                   </p>
                 </div>
 
                 <div className="relative bg-[#091836] border border-[#162D58] rounded-xl p-6 text-white overflow-hidden shadow-md">
                   <div className="text-3xl sm:text-4xl font-black text-[#E5A83B] mb-1">
-                    &lt; 2 Hrs
+                    24-48 Hr
                   </div>
                   <div className="text-xs font-bold text-slate-300 uppercase tracking-wider">
-                    Direct Engineer Response SLA
+                    Scoping &amp; Estimate Turnaround
                   </div>
                   <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                    Connect directly with principal software architects for project scoping and code audits.
+                    Connect directly with principal software architects for requirements scoping, system audits, and itemized quotations.
                   </p>
                 </div>
               </div>

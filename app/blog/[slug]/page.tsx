@@ -5,6 +5,8 @@ import BlogPostClient from './BlogPostClient';
 import { notFound } from 'next/navigation';
 import { runQuery } from '@/lib/cloudflare-db';
 import { blogPosts } from '../data';
+import { buildArticleSchema, resolveBlogOgImage } from '@/lib/blog-seo';
+import { extractFaqs } from '@/lib/markdown';
 import type { Metadata } from 'next';
 
 export const dynamic = 'force-dynamic';
@@ -18,7 +20,7 @@ interface BlogPostPageProps {
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  
+
   let post: any = null;
   let relatedPosts: any[] = [];
 
@@ -26,7 +28,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   try {
     const [postRes, allPublishedRes] = await Promise.all([
       runQuery<any>('SELECT * FROM posts WHERE slug = ?', [slug]),
-      runQuery<any>('SELECT * FROM posts WHERE status = ? ORDER BY id DESC', ['published'])
+      runQuery<any>('SELECT * FROM posts WHERE status = ? ORDER BY id DESC', ['published']),
     ]);
 
     if (postRes.success && postRes.results && postRes.results.length > 0) {
@@ -52,13 +54,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const normalizeDate = (p: any) => {
     if (p.date && p.date.trim() !== '') return p.date;
+    if (p.publish_date) {
+      const parsed = new Date(p.publish_date);
+      if (!isNaN(parsed.getTime())) {
+        return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+    }
     if (p.created_at) {
       const parsed = new Date(p.created_at);
       if (!isNaN(parsed.getTime())) {
         return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       }
     }
-    return 'September 27, 2026';
+    return 'Dec 1, 2026';
   };
 
   const computeReadTime = (p: any) => {
@@ -96,81 +104,23 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     readTime: computeReadTime(rp),
   }));
 
-  const isTechArticle = post.category === 'Engineering' || post.category === 'Cloud Architecture' || (Array.isArray(post.tags) && post.tags.includes('Engineering'));
+  const canonicalUrl = post.canonical_url || post.canonicalUrl || `https://www.bitworkske.com/blog/${post.slug}`;
+  const ogImageUrl = resolveBlogOgImage(post.category, post.image || post.featured_image_filename);
+  const faqs = extractFaqs(post.content || '');
 
-  const isoDate = (() => {
-    try {
-      const d = new Date(post.date || post.created_at || '2026-03-01');
-      return isNaN(d.getTime()) ? '2026-03-01' : d.toISOString().split('T')[0];
-    } catch {
-      return '2026-03-01';
-    }
-  })();
-
-  const schemaMarkup = {
-    "@context": "https://schema.org",
-    "@type": isTechArticle ? "TechArticle" : "BlogPosting",
-    "headline": post.title,
-    "description": post.excerpt || post.meta_description,
-    "image": post.image ? [post.image] : ["https://www.bitworkske.com/logo.png"],
-    "author": {
-      "@type": "Person",
-      "name": post.author?.name || post.author_name || "Hezron Okoko",
-      "jobTitle": post.author?.role || "Lead Systems Architect & Principal Consultant",
-      "url": "https://www.bitworkske.com/about"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "BitWorks Software Limited",
-      "url": "https://www.bitworkske.com",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.bitworkske.com/logo.png"
-      }
-    },
-    "datePublished": isoDate,
-    "dateModified": isoDate,
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": `https://www.bitworkske.com/blog/${post.slug}`
-    },
-    "keywords": Array.isArray(post.tags) ? post.tags.join(', ') : post.tags || ""
-  };
-
-  const breadcrumbMarkup = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.bitworkske.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Engineering Blog",
-        "item": "https://www.bitworkske.com/blog"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": post.title,
-        "item": `https://www.bitworkske.com/blog/${post.slug}`
-      }
-    ]
-  };
+  // Generate complete Schema.org structured data graph (Article + BreadcrumbList + FAQPage)
+  const fullSchemaMarkup = buildArticleSchema({
+    post,
+    canonicalUrl,
+    imageUrl: ogImageUrl,
+    faqs,
+  });
 
   return (
     <div className="min-h-screen bg-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaMarkup) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbMarkup) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(fullSchemaMarkup) }}
       />
       <Navigation />
       <BlogPostClient post={post} relatedPosts={relatedPosts} />
@@ -182,7 +132,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 // Generate rich SEO metadata dynamically
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  
+
   let post: any = blogPosts.find((p) => p.slug === slug);
   if (!post) {
     try {
@@ -195,48 +145,67 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   if (!post) {
     return {
-      title: 'Blog Post Not Found | BitWorks Engineering',
-      description: 'The requested engineering article could not be found.',
+      title: 'Article Not Found | BitWorks Blog',
+      description: 'The requested guide or article could not be found.',
     };
   }
 
-  const title = post.meta_title || post.title || post.seo?.title || 'BitWorks Engineering Blog';
-  const description = post.meta_description || post.excerpt || post.seo?.description || '';
-  const canonicalUrl = `https://www.bitworkske.com/blog/${post.slug}`;
+  const rawTitle = post.meta_title || post.metaTitle || post.seo_title || post.seoTitle || post.title || 'BitWorks Blog';
+  const cleanTitle = rawTitle.includes('BitWorks') ? rawTitle : `${rawTitle} | BitWorks`;
+
+  const description =
+    post.meta_description || post.metaDescription || post.excerpt || post.seo?.description || '';
+
+  const canonicalUrl = post.canonical_url || post.canonicalUrl || `https://www.bitworkske.com/blog/${post.slug}`;
   const authorName = post.author?.name || post.author_name || 'Hezron Okoko';
+  const ogImageUrl = resolveBlogOgImage(post.category, post.image || post.featured_image_filename);
+
+  const ogTitle = post.open_graph_title || post.openGraphTitle || cleanTitle;
+  const ogDescription = post.open_graph_description || post.openGraphDescription || description;
+
+  const rawTags = post.tags;
+  const tagsList: string[] = Array.isArray(rawTags)
+    ? rawTags
+    : typeof rawTags === 'string'
+    ? rawTags.split(',').map((t: string) => t.trim()).filter(Boolean)
+    : [];
+
+  const publishDate = post.publishDate || post.publish_date || post.date || post.created_at;
+  const modifiedDate = post.dateModified || post.date_modified || publishDate;
 
   return {
-    title: `${title} | BitWorks Engineering`,
+    title: cleanTitle,
     description,
     authors: [{ name: authorName }],
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       url: canonicalUrl,
       type: 'article',
       locale: 'en_KE',
-      siteName: 'BitWorks Engineering',
-      publishedTime: post.date || post.created_at,
+      siteName: 'BitWorks',
+      publishedTime: publishDate,
+      modifiedTime: modifiedDate,
       authors: [authorName],
-      tags: Array.isArray(post.tags) ? post.tags : (post.tags ? post.tags.split(',').map((t: string) => t.trim()) : []),
+      tags: tagsList,
       images: [
         {
-          url: post.image || 'https://placehold.co/1200x630.png',
+          url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: title,
-        }
+          alt: post.featured_image_alt || post.featuredImageAlt || cleanTitle,
+        },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
-      description,
-      images: [post.image || 'https://placehold.co/1200x630.png'],
-      creator: '@hezronokoko',
+      title: ogTitle,
+      description: ogDescription,
+      images: [ogImageUrl],
+      creator: '@_hezron__',
     },
   };
 }

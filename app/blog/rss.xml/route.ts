@@ -7,7 +7,7 @@ export async function GET() {
   const rssItems = blogPosts
     .map((post) => {
       const postUrl = `${siteUrl}/blog/${post.slug}`;
-      const pubDate = new Date(post.date).toUTCString();
+      const pubDate = new Date(post.publishDate || post.date).toUTCString();
 
       return `
     <item>
@@ -25,9 +25,9 @@ export async function GET() {
   const rssFeed = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>BitWorks Blog - Digital Engineering, Web, and Local SEO in Kenya</title>
+    <title>BitWorks Blog - Business Technology, Software Pricing &amp; Digital Growth</title>
     <link>${siteUrl}/blog</link>
-    <description>Technical guides, local SEO strategies, and digital engineering insights for Kenyan and East African businesses.</description>
+    <description>Actionable technology guides, transparent software pricing breakdowns, M-Pesa API integrations, and digital growth strategies for businesses in Kenya and worldwide.</description>
     <language>en-KE</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${siteUrl}/blog/rss.xml" rel="self" type="application/rss+xml"/>

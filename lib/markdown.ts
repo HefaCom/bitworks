@@ -17,6 +17,195 @@ function isSafeUrl(url: string): boolean {
   return true;
 }
 
+export function slugifyHeading(text: string): string {
+  return text
+    .replace(/<[^>]*>/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+export interface ParsedFrontmatter {
+  title?: string;
+  slug?: string;
+  canonical_url?: string;
+  canonicalUrl?: string;
+  publication_action?: string;
+  publish_date?: string;
+  publishDate?: string;
+  date_modified?: string;
+  dateModified?: string;
+  category?: string;
+  market?: string[];
+  search_intent?: string;
+  searchIntent?: string;
+  primary_keyword?: string;
+  primaryKeyword?: string;
+  targetKeyword?: string;
+  secondary_keywords?: string[];
+  secondaryKeywords?: string[];
+  seo_title?: string;
+  seoTitle?: string;
+  meta_title?: string;
+  metaTitle?: string;
+  meta_description?: string;
+  metaDescription?: string;
+  excerpt?: string;
+  open_graph_title?: string;
+  openGraphTitle?: string;
+  open_graph_description?: string;
+  openGraphDescription?: string;
+  featured_image_filename?: string;
+  featuredImageFilename?: string;
+  featured_image_alt?: string;
+  featuredImageAlt?: string;
+  featured_image_brief?: string;
+  author?: string;
+  review_required?: string;
+  tags?: string[];
+  status?: 'draft' | 'published';
+  featured?: boolean;
+  [key: string]: any;
+}
+
+function parseYamlValue(raw: string): any {
+  const val = raw.trim();
+  if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+    return val.slice(1, -1);
+  }
+  if (val.startsWith('[') && val.endsWith(']')) {
+    return val
+      .slice(1, -1)
+      .split(',')
+      .map((s) => {
+        let trimmed = s.trim();
+        if ((trimmed.startsWith('"') && trimmed.endsWith('"')) || (trimmed.startsWith("'") && trimmed.endsWith("'"))) {
+          trimmed = trimmed.slice(1, -1);
+        }
+        return trimmed;
+      })
+      .filter(Boolean);
+  }
+  if (val === 'true') return true;
+  if (val === 'false') return false;
+  if (!isNaN(Number(val)) && val !== '') return Number(val);
+  return val;
+}
+
+export function extractFrontmatter(rawContent: string): { frontmatter: ParsedFrontmatter; content: string } {
+  if (!rawContent || !rawContent.startsWith('---')) {
+    return { frontmatter: {}, content: rawContent || '' };
+  }
+
+  const endIdx = rawContent.indexOf('\n---', 3);
+  if (endIdx === -1) {
+    return { frontmatter: {}, content: rawContent };
+  }
+
+  const yamlBlock = rawContent.slice(3, endIdx).trim();
+  const content = rawContent.slice(endIdx + 4).trim();
+  const frontmatter: ParsedFrontmatter = {};
+
+  const lines = yamlBlock.split('\n');
+  let currentKey: string | null = null;
+  let currentArray: string[] | null = null;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+
+    if (line.startsWith('  - ') || line.startsWith('    - ')) {
+      if (currentKey && currentArray) {
+        let itemVal = trimmed.replace(/^-\s*/, '');
+        if ((itemVal.startsWith('"') && itemVal.endsWith('"')) || (itemVal.startsWith("'") && itemVal.endsWith("'"))) {
+          itemVal = itemVal.slice(1, -1);
+        }
+        currentArray.push(itemVal);
+        continue;
+      }
+    }
+
+    const colonIdx = line.indexOf(':');
+    if (colonIdx !== -1) {
+      if (currentKey && currentArray) {
+        (frontmatter as any)[currentKey] = currentArray;
+        currentKey = null;
+        currentArray = null;
+      }
+      const key = line.slice(0, colonIdx).trim();
+      const rawVal = line.slice(colonIdx + 1).trim();
+
+      if (!rawVal) {
+        currentKey = key;
+        currentArray = [];
+      } else {
+        (frontmatter as any)[key] = parseYamlValue(rawVal);
+      }
+    }
+  }
+
+  if (currentKey && currentArray) {
+    (frontmatter as any)[currentKey] = currentArray;
+  }
+
+  // Canonicalize normalized camelCase aliases
+  if (frontmatter.canonical_url && !frontmatter.canonicalUrl) frontmatter.canonicalUrl = frontmatter.canonical_url;
+  if (frontmatter.publish_date && !frontmatter.publishDate) frontmatter.publishDate = frontmatter.publish_date;
+  if (frontmatter.primary_keyword && !frontmatter.primaryKeyword) frontmatter.primaryKeyword = frontmatter.primary_keyword;
+  if (frontmatter.primary_keyword && !frontmatter.targetKeyword) frontmatter.targetKeyword = frontmatter.primary_keyword;
+  if (frontmatter.secondary_keywords && !frontmatter.secondaryKeywords) frontmatter.secondaryKeywords = frontmatter.secondary_keywords;
+  if (frontmatter.search_intent && !frontmatter.searchIntent) frontmatter.searchIntent = frontmatter.search_intent;
+  if (frontmatter.seo_title && !frontmatter.seoTitle) frontmatter.seoTitle = frontmatter.seo_title;
+  if (frontmatter.seo_title && !frontmatter.meta_title) frontmatter.meta_title = frontmatter.seo_title;
+  if (frontmatter.meta_title && !frontmatter.metaTitle) frontmatter.metaTitle = frontmatter.meta_title;
+  if (frontmatter.meta_description && !frontmatter.metaDescription) frontmatter.metaDescription = frontmatter.meta_description;
+  if (frontmatter.open_graph_title && !frontmatter.openGraphTitle) frontmatter.openGraphTitle = frontmatter.open_graph_title;
+  if (frontmatter.open_graph_description && !frontmatter.openGraphDescription) frontmatter.openGraphDescription = frontmatter.open_graph_description;
+  if (frontmatter.featured_image_filename && !frontmatter.featuredImageFilename) frontmatter.featuredImageFilename = frontmatter.featured_image_filename;
+  if (frontmatter.featured_image_alt && !frontmatter.featuredImageAlt) frontmatter.featuredImageAlt = frontmatter.featured_image_alt;
+
+  return { frontmatter, content };
+}
+
+export function extractFaqs(content: string): Array<{ question: string; answer: string }> {
+  if (!content) return [];
+  const faqMatch = content.match(/## Frequently asked questions\s*\n([\s\S]*?)(?=\n## |\n---|\n### Sources|\n<!--|$)/i);
+  if (!faqMatch) return [];
+
+  const section = faqMatch[1].trim();
+  const items: Array<{ question: string; answer: string }> = [];
+  const regex = /###\s+([^\n]+)\n([\s\S]*?)(?=\n###|\s*$)/g;
+  let match;
+  while ((match = regex.exec(section)) !== null) {
+    items.push({
+      question: match[1].trim(),
+      answer: match[2].trim(),
+    });
+  }
+  return items;
+}
+
+export function extractHeadings(content: string): Array<{ level: number; text: string; id: string }> {
+  if (!content) return [];
+  const headings: Array<{ level: number; text: string; id: string }> = [];
+  const usedIds = new Set<string>();
+
+  const lines = content.split('\n');
+  for (const line of lines) {
+    const headingMatch = matchHeading(line);
+    if (headingMatch && headingMatch.level >= 2 && headingMatch.level <= 3) {
+      let id = slugifyHeading(headingMatch.text);
+      if (!id) id = `section-${headings.length + 1}`;
+      if (usedIds.has(id)) {
+        id = `${id}-${headings.length + 1}`;
+      }
+      usedIds.add(id);
+      headings.push({ level: headingMatch.level, text: headingMatch.text, id });
+    }
+  }
+  return headings;
+}
+
 export function parseInlineMarkdown(text: string): string {
   if (!text) return '';
 
@@ -161,7 +350,6 @@ function parseListSequence(
   while (idx < lines.length) {
     const line = lines[idx];
     if (!line.trim()) {
-      // Allow a single blank line only if the very next non-empty line continues at same indent & list type
       const next = lines[idx + 1];
       const nextMarker = next ? matchListMarker(next) : null;
       if (nextMarker && nextMarker.indent >= baseIndent && (nextMarker.indent > baseIndent || nextMarker.type === expectedType)) {
@@ -173,7 +361,6 @@ function parseListSequence(
 
     const marker = matchListMarker(line);
     if (!marker) {
-      // Continuation indented line belonging to previous item
       if (block.items.length > 0 && /^\s{2,}\S/.test(line)) {
         block.items[block.items.length - 1].content += ' ' + line.trim();
         idx++;
@@ -202,6 +389,83 @@ function parseListSequence(
   }
 
   return { block, nextIdx: idx };
+}
+
+function isTableRow(line: string): boolean {
+  const trimmed = line.trim();
+  return trimmed.startsWith('|') && trimmed.endsWith('|') && trimmed.includes('|');
+}
+
+function isTableSeparator(line: string): boolean {
+  const trimmed = line.trim();
+  if (!isTableRow(trimmed)) return false;
+  const inner = trimmed.slice(1, -1).trim();
+  const cells = inner.split('|').map((c) => c.trim());
+  return cells.length > 0 && cells.every((c) => /^:?-+:?$/.test(c));
+}
+
+function parseTableBlock(
+  lines: string[],
+  startIdx: number
+): { html: string; nextIdx: number } | null {
+  const headerLine = lines[startIdx].trim();
+  if (startIdx + 1 >= lines.length) return null;
+  const separatorLine = lines[startIdx + 1].trim();
+  if (!isTableSeparator(separatorLine)) return null;
+
+  const headerCells = headerLine
+    .slice(1, -1)
+    .split('|')
+    .map((c) => c.trim());
+  const alignments = separatorLine
+    .slice(1, -1)
+    .split('|')
+    .map((c) => {
+      const t = c.trim();
+      if (t.startsWith(':') && t.endsWith(':')) return 'center';
+      if (t.endsWith(':')) return 'right';
+      return 'left';
+    });
+
+  const theadHtml = headerCells
+    .map((cell, i) => {
+      const align = alignments[i] || 'left';
+      return `<th class="py-3 px-4 font-bold text-slate-900 text-sm border-b border-slate-200 text-${align}">${parseInlineMarkdown(cell)}</th>`;
+    })
+    .join('');
+
+  const rowsHtml: string[] = [];
+  let idx = startIdx + 2;
+  while (idx < lines.length) {
+    const line = lines[idx].trim();
+    if (!line || !isTableRow(line)) break;
+    const cells = line
+      .slice(1, -1)
+      .split('|')
+      .map((c) => c.trim());
+    const rowTds = cells
+      .map((cell, i) => {
+        const align = alignments[i] || 'left';
+        return `<td class="py-3 px-4 text-slate-700 text-sm border-b border-slate-100 text-${align}">${parseInlineMarkdown(cell)}</td>`;
+      })
+      .join('');
+    rowsHtml.push(`<tr class="hover:bg-slate-50/60 transition-colors">${rowTds}</tr>`);
+    idx++;
+  }
+
+  const tableHtml = `
+<div class="overflow-x-auto my-8 rounded-2xl border border-slate-200 shadow-sm bg-white not-prose">
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="bg-slate-50">${theadHtml}</tr>
+    </thead>
+    <tbody>
+      ${rowsHtml.join('\n')}
+    </tbody>
+  </table>
+</div>`.trim();
+
+  return { html: tableHtml, nextIdx: idx };
 }
 
 function extractHtmlBlock(lines: string[], startIdx: number): { html: string; nextIdx: number } {
@@ -237,7 +501,6 @@ function extractHtmlBlock(lines: string[], startIdx: number): { html: string; ne
 
   while (idx < lines.length && balance > 0) {
     const current = lines[idx];
-    // Prevent an unclosed <p> or <h1-6> from swallowing subsequent Markdown blocks across blank lines
     if ((tagName === 'p' || /^h[1-6]$/.test(tagName)) && !current.trim()) {
       break;
     }
@@ -252,6 +515,13 @@ function extractHtmlBlock(lines: string[], startIdx: number): { html: string; ne
 export function renderMarkdownToHtml(rawContent: string): string {
   if (!rawContent) return '';
 
+  // 0. Automatically extract and strip YAML frontmatter if present
+  let contentToProcess = rawContent;
+  if (rawContent.trimStart().startsWith('---')) {
+    const extracted = extractFrontmatter(rawContent);
+    contentToProcess = extracted.content;
+  }
+
   const blockPlaceholders: string[] = [];
   const stashBlock = (html: string) => {
     const id = blockPlaceholders.length;
@@ -259,7 +529,7 @@ export function renderMarkdownToHtml(rawContent: string): string {
     return `\n@@MD_BLOCK_${id}@@\n`;
   };
 
-  let normalized = rawContent.replace(/\r\n/g, '\n');
+  let normalized = contentToProcess.replace(/\r\n/g, '\n');
 
   // 1. Protect fenced code blocks (```lang ... ```)
   normalized = normalized.replace(/^```([^\n]*)\n([\s\S]*?)^```[ \t]*(?=\n|$)/gm, (_m, langRaw, codeBody) => {
@@ -278,6 +548,7 @@ export function renderMarkdownToHtml(rawContent: string): string {
 
   const lines = normalized.split('\n');
   const output: string[] = [];
+  const usedHeadingIds = new Set<string>();
   let i = 0;
 
   while (i < lines.length) {
@@ -296,10 +567,29 @@ export function renderMarkdownToHtml(rawContent: string): string {
       continue;
     }
 
+    // Check for GFM Markdown Table
+    if (isTableRow(line) && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const parsedTable = parseTableBlock(lines, i);
+      if (parsedTable) {
+        output.push(stashBlock(parsedTable.html));
+        i = parsedTable.nextIdx;
+        continue;
+      }
+    }
+
     // Headings (#Test, ##Test, # .. ######)
     const headingMatch = matchHeading(line);
     if (headingMatch) {
-      output.push(`<h${headingMatch.level}>${parseInlineMarkdown(headingMatch.text)}</h${headingMatch.level}>`);
+      let slugId = slugifyHeading(headingMatch.text);
+      if (!slugId) slugId = `section-${usedHeadingIds.size + 1}`;
+      if (usedHeadingIds.has(slugId)) {
+        slugId = `${slugId}-${usedHeadingIds.size + 1}`;
+      }
+      usedHeadingIds.add(slugId);
+
+      const idAttr = ` id="${slugId}"`;
+      const classAttr = headingMatch.level >= 2 ? ' class="scroll-mt-28"' : '';
+      output.push(`<h${headingMatch.level}${idAttr}${classAttr}>${parseInlineMarkdown(headingMatch.text)}</h${headingMatch.level}>`);
       i++;
       continue;
     }
@@ -353,7 +643,8 @@ export function renderMarkdownToHtml(rawContent: string): string {
         HR_REGEX.test(curr) ||
         BLOCKQUOTE_REGEX.test(curr) ||
         matchListMarker(curr) ||
-        BLOCK_HTML_START_REGEX.test(curr)
+        BLOCK_HTML_START_REGEX.test(curr) ||
+        (isTableRow(curr) && i + 1 < lines.length && isTableSeparator(lines[i + 1]))
       ) {
         break;
       }

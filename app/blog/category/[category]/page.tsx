@@ -3,38 +3,54 @@ import CategoryClient from './CategoryClient';
 import { Metadata } from 'next';
 
 interface CategoryPageProps {
-    params: Promise<{
-        category: string;
-    }>;
+  params: Promise<{
+    category: string;
+  }>;
 }
 
 export async function generateStaticParams() {
-    // Extract all unique categories
-    const categories = Array.from(new Set(blogPosts.map((post) => post.category)));
+  const rawCategories = Array.from(new Set(blogPosts.map((post) => post.category)));
+  const set = new Set<string>();
 
-    return categories.map((category) => ({
-        category: category,
-    }));
+  rawCategories.forEach((cat) => {
+    set.add(cat);
+    set.add(cat.toLowerCase());
+    const slugified = cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    set.add(slugified);
+  });
+
+  return Array.from(set).map((category) => ({
+    category,
+  }));
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
-    const { category } = await params;
-    const decodedCategory = decodeURIComponent(category);
+  const { category } = await params;
+  const decodedCategory = decodeURIComponent(category);
+  const prettyName = decodedCategory
+    .split(/[-_ ]+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 
-    return {
-        title: `${decodedCategory} Articles | BitWorks Blog`,
-        description: `Read all the latest articles and insights about ${decodedCategory} from the BitWorks team.`,
-    };
+  return {
+    title: `${prettyName} Articles & Guides | BitWorks`,
+    description: `Explore practical business technology guides, development pricing, and implementation architectures for ${prettyName} from BitWorks.`,
+    alternates: {
+      canonical: `https://www.bitworkske.com/blog/category/${encodeURIComponent(category.toLowerCase())}`,
+    },
+  };
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
-    const { category } = await params;
-    const decodedCategory = decodeURIComponent(category);
+  const { category } = await params;
+  const decodedCategory = decodeURIComponent(category);
+  const normalizedTarget = decodedCategory.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-    // Filter posts that match the category (case-insensitive)
-    const filteredPosts = blogPosts.filter(
-        (post) => post.category.toLowerCase() === decodedCategory.toLowerCase()
-    );
+  // Filter posts that match the category (case-insensitive or slugified match)
+  const filteredPosts = blogPosts.filter((post) => {
+    const catNorm = post.category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    return catNorm === normalizedTarget || post.category.toLowerCase() === decodedCategory.toLowerCase();
+  });
 
-    return <CategoryClient category={category} posts={filteredPosts} />;
+  return <CategoryClient category={category} posts={filteredPosts} />;
 }

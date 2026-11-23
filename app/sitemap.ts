@@ -152,9 +152,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 12. Blog article pages
   const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: 'monthly',
-    priority: 0.75,
+    lastModified: new Date(post.dateModified || post.publishDate || post.date),
+    changeFrequency: 'weekly',
+    priority: 0.85,
   }));
 
   // 13. Hire Developer & Programmatic Service Pages (Global, US, UK)

@@ -9,7 +9,9 @@
     "start": "next start",
     "generate:sitemap-dates": "tsx scripts/generate-sitemap-dates.ts",
     "content:check": "tsx scripts/content-check.ts",
-    "test:gates": "tsx scripts/test-gates.ts"
+    "test:gates": "tsx scripts/test-gates.ts",
+    "sync:blog": "tsx scripts/sync-blog-articles.ts",
+    "sync:backend": "tsx scripts/push-to-remote-backend.ts"
   },
   "dependencies": {
     "firebase": "^12.9.0",

@@ -54,7 +54,16 @@ export async function POST(request: Request) {
       status,
       tags,
       meta_title,
-      meta_description
+      meta_description,
+      canonical_url,
+      primary_keyword,
+      secondary_keywords,
+      search_intent,
+      market,
+      open_graph_title,
+      open_graph_description,
+      featured_image_alt,
+      date_modified,
     } = body;
 
     if (!title || !content) {
@@ -66,29 +75,46 @@ export async function POST(request: Request) {
     const isFeatured = featured ? 1 : 0;
     const postStatus = status || 'published';
     const formattedTags = Array.isArray(tags) ? tags.join(', ') : (tags || '');
+    const formattedSecondary = Array.isArray(secondary_keywords)
+      ? JSON.stringify(secondary_keywords)
+      : (secondary_keywords || '');
+    const formattedMarket = Array.isArray(market)
+      ? JSON.stringify(market)
+      : (market || '');
 
     const res = await runQuery(`
       INSERT INTO posts (
         title, slug, excerpt, content, author_name, date, read_time,
-        category, image, featured, status, tags, meta_title, meta_description, created_at
+        category, image, featured, status, tags, meta_title, meta_description,
+        canonical_url, primary_keyword, secondary_keywords, search_intent, market,
+        open_graph_title, open_graph_description, featured_image_alt, date_modified, created_at
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `, [
       title,
       slug,
       excerpt || '',
       content,
       author_name || 'Hezron Okoko',
-      date || new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+      date || new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       read_time || '5 min read',
-      category || 'Engineering',
-      image || 'https://placehold.co/800x450.png',
+      category || 'Web Development',
+      image || '/images/blog_hero/development.png',
       isFeatured,
       postStatus,
       formattedTags,
       meta_title || title,
       meta_description || excerpt || '',
-      created_at
+      canonical_url || `https://www.bitworkske.com/blog/${slug}`,
+      primary_keyword || '',
+      formattedSecondary,
+      search_intent || '',
+      formattedMarket,
+      open_graph_title || meta_title || title,
+      open_graph_description || meta_description || excerpt || '',
+      featured_image_alt || title,
+      date_modified || new Date().toISOString().split('T')[0],
+      created_at,
     ]);
 
     if (!res.success) {
@@ -120,7 +146,16 @@ export async function PUT(request: Request) {
       status,
       tags,
       meta_title,
-      meta_description
+      meta_description,
+      canonical_url,
+      primary_keyword,
+      secondary_keywords,
+      search_intent,
+      market,
+      open_graph_title,
+      open_graph_description,
+      featured_image_alt,
+      date_modified,
     } = body;
 
     if (!id) {
@@ -139,12 +174,20 @@ export async function PUT(request: Request) {
 
     const isFeatured = featured ? 1 : 0;
     const formattedTags = Array.isArray(tags) ? tags.join(', ') : (tags || '');
+    const formattedSecondary = Array.isArray(secondary_keywords)
+      ? JSON.stringify(secondary_keywords)
+      : (secondary_keywords || '');
+    const formattedMarket = Array.isArray(market)
+      ? JSON.stringify(market)
+      : (market || '');
 
     const res = await runQuery(`
       UPDATE posts 
       SET title = ?, slug = ?, excerpt = ?, content = ?, author_name = ?, date = ?,
           read_time = ?, category = ?, image = ?, featured = ?, status = ?, tags = ?,
-          meta_title = ?, meta_description = ?
+          meta_title = ?, meta_description = ?, canonical_url = ?, primary_keyword = ?,
+          secondary_keywords = ?, search_intent = ?, market = ?, open_graph_title = ?,
+          open_graph_description = ?, featured_image_alt = ?, date_modified = ?
       WHERE id = ?
     `, [
       title,
@@ -161,7 +204,16 @@ export async function PUT(request: Request) {
       formattedTags,
       meta_title || title,
       meta_description || excerpt || '',
-      id
+      canonical_url || `https://www.bitworkske.com/blog/${slug}`,
+      primary_keyword || '',
+      formattedSecondary,
+      search_intent || '',
+      formattedMarket,
+      open_graph_title || meta_title || title,
+      open_graph_description || meta_description || excerpt || '',
+      featured_image_alt || title,
+      date_modified || new Date().toISOString().split('T')[0],
+      id,
     ]);
 
     if (!res.success) {
