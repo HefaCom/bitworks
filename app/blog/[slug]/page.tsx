@@ -1,4 +1,5 @@
 // app/blog/[slug]/page.tsx
+import { cache } from 'react';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import BlogPostClient from './BlogPostClient';
@@ -9,8 +10,34 @@ import { buildArticleSchema, resolveBlogOgImage } from '@/lib/blog-seo';
 import { extractFaqs } from '@/lib/markdown';
 import type { Metadata } from 'next';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 3600;
+
+const getBlogPostBySlug = cache(async (slug: string): Promise<any | null> => {
+  try {
+    const postRes = await runQuery<any>('SELECT * FROM posts WHERE slug = ?', [slug]);
+    if (postRes.success && postRes.results && postRes.results.length > 0) {
+      return postRes.results[0];
+    }
+  } catch (err) {
+    console.error('Failed to query post from D1:', err);
+  }
+  return blogPosts.find((p) => p.slug === slug) || null;
+});
+
+const getPublishedPostsList = cache(async (): Promise<any[]> => {
+  try {
+    const allPublishedRes = await runQuery<any>(
+      'SELECT * FROM posts WHERE status = ? ORDER BY id DESC',
+      ['published']
+    );
+    if (allPublishedRes.success && allPublishedRes.results && allPublishedRes.results.length > 0) {
+      return allPublishedRes.results;
+    }
+  } catch (err) {
+    console.error('Failed to query published posts from D1:', err);
+  }
+  return [];
+});
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -21,32 +48,15 @@ interface BlogPostPageProps {
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
 
-  let post: any = null;
-  let relatedPosts: any[] = [];
+  const [loadedPost, allPublished] = await Promise.all([
+    getBlogPostBySlug(slug),
+    getPublishedPostsList(),
+  ]);
 
-  // 1. Query Cloudflare D1 database first for real-time live content
-  try {
-    const [postRes, allPublishedRes] = await Promise.all([
-      runQuery<any>('SELECT * FROM posts WHERE slug = ?', [slug]),
-      runQuery<any>('SELECT * FROM posts WHERE status = ? ORDER BY id DESC', ['published']),
-    ]);
-
-    if (postRes.success && postRes.results && postRes.results.length > 0) {
-      post = postRes.results[0];
-    }
-    if (allPublishedRes.success && allPublishedRes.results && allPublishedRes.results.length > 0) {
-      relatedPosts = allPublishedRes.results
-        .filter((p: any) => p.slug !== slug && p.slug !== 'testing-blog' && (p.content || '').length > 100)
-        .slice(0, 3);
-    }
-  } catch (err) {
-    console.error('Failed to parallel load from D1:', err);
-  }
-
-  // 2. Fallback to local static blog data if not found in DB
-  if (!post) {
-    post = blogPosts.find((p) => p.slug === slug);
-  }
+  let post: any = loadedPost;
+  let relatedPosts: any[] = allPublished
+    .filter((p: any) => p.slug !== slug && p.slug !== 'testing-blog' && (p.content || '').length > 100)
+    .slice(0, 3);
 
   if (!post) {
     notFound();
@@ -133,15 +143,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  let post: any = blogPosts.find((p) => p.slug === slug);
-  if (!post) {
-    try {
-      const res = await runQuery<any>('SELECT * FROM posts WHERE slug = ?', [slug]);
-      if (res.success && res.results && res.results.length > 0) {
-        post = res.results[0];
-      }
-    } catch (e) {}
-  }
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     return {

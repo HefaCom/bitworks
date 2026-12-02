@@ -36,7 +36,23 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { name, email, phone, company, service, budget, message, timeline, website_url } = body;
+    const {
+      name,
+      email,
+      phone,
+      company,
+      service,
+      budget,
+      currency,
+      segment,
+      message,
+      timeline,
+      source_page,
+      utm_source,
+      utm_medium,
+      utm_campaign,
+      website_url,
+    } = body;
 
     // Honeypot check: if hidden honeypot field is filled, silently ignore (spam bot)
     if (website_url) {
@@ -48,6 +64,17 @@ export async function POST(request: Request) {
     const safeEmail = typeof email === 'string' ? email.trim() : '';
     const safePhone = typeof phone === 'string' ? phone.trim() : '';
     const safeMessage = typeof message === 'string' ? message.trim() : '';
+    const attributionLine = [
+      segment ? `Segment: ${segment}` : '',
+      currency ? `Currency: ${currency}` : '',
+      source_page ? `Source Page: ${source_page}` : '',
+      utm_source ? `UTM: ${utm_source}/${utm_medium || '-'}/${utm_campaign || '-'}` : '',
+    ]
+      .filter(Boolean)
+      .join(' | ');
+    const persistedMessage = attributionLine
+      ? `${safeMessage}\n\n[Attribution: ${attributionLine}]`
+      : safeMessage;
 
     // Required fields: name, email, message (phone is optional on multiple landing forms)
     if (!safeName || !safeEmail || !safeMessage) {
@@ -65,7 +92,7 @@ export async function POST(request: Request) {
       const dbRes = await runQuery(`
         INSERT INTO leads (name, email, phone, message, status, created_at)
         VALUES (?, ?, ?, ?, 'new', ?)
-      `, [safeName, safeEmail, safePhone, safeMessage, created_at]);
+      `, [safeName, safeEmail, safePhone, persistedMessage, created_at]);
 
       if (!dbRes.success) {
         console.error('[CONTACT API] Database insert notice:', dbRes.error);
@@ -87,8 +114,8 @@ export async function POST(request: Request) {
         phone: safePhone,
         company,
         service,
-        budget,
-        message: safeMessage,
+        budget: currency ? `${budget || 'TBD'} (${currency})` : budget,
+        message: persistedMessage,
         timeline,
         siteUrl,
       });
@@ -117,7 +144,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: 'Thank you! Your inquiry has been received. Our team will contact you within 2 hours.',
+      message: 'Thank you! Your inquiry has been received. Our team will respond within 24 hours.',
     }, { status: 201 });
   } catch (err: any) {
     console.error('[CONTACT API] Unhandled server error:', err);

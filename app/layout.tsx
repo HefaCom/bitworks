@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Open_Sans, Montserrat } from 'next/font/google';
 import './globals.css';
 import GeoBanner from './components/GeoBanner';
+import AnalyticsAndConsent from './components/AnalyticsAndConsent';
 import { BUSINESS_INFO } from '../lib/business-info';
 
 const openSans = Open_Sans({
@@ -158,6 +159,7 @@ export default function RootLayout({
         <main id="main-content">
           {children}
         </main>
+        <AnalyticsAndConsent />
       </body>
     </html>
   );

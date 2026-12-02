@@ -249,9 +249,15 @@ export default function GeoNavigation({ region }: GeoNavigationProps) {
           </div>
 
           {/* Right Action: Clean Contact CTA (Manual Geo Switchers Removed - Handled via IP) */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden md:flex items-center space-x-3">
             <Link
-              href="/contact"
+              href="/book-a-call"
+              className="border border-[#0047AB] text-[#0047AB] hover:bg-blue-50 px-4 py-2 rounded-xl text-xs font-bold transition-all"
+            >
+              Book a Call
+            </Link>
+            <Link
+              href="/get-a-quote?segment=us_uk"
               className="bg-[#0047AB] hover:bg-[#003A8A] text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-all shadow-sm hover:shadow-md"
             >
               Get a Quote
@@ -594,9 +600,16 @@ export default function GeoNavigation({ region }: GeoNavigationProps) {
               </Link>
 
               {/* Mobile CTA Button */}
-              <div className="pt-4 mt-2 border-t border-gray-100">
+              <div className="pt-4 mt-2 border-t border-gray-100 space-y-2">
                 <Link
-                  href="/contact"
+                  href="/book-a-call"
+                  onClick={() => setIsOpen(false)}
+                  className="block w-full py-3 border border-[#0047AB] text-[#0047AB] text-center rounded-xl font-bold text-sm"
+                >
+                  Book a Call
+                </Link>
+                <Link
+                  href="/get-a-quote?segment=us_uk"
                   onClick={() => setIsOpen(false)}
                   className="block w-full py-3.5 bg-[#0047AB] hover:bg-[#003A8A] text-white text-center rounded-xl font-bold text-sm shadow-md"
                 >

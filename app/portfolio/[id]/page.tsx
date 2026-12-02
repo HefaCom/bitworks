@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { Metadata } from 'next';
 import { projects, parseProjectComparison } from '../../data/projects';
 import ProjectDetailClient from './ProjectDetailClient';
@@ -9,7 +10,7 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-async function getProjectData(id: string) {
+const getProjectData = cache(async function getProjectData(id: string) {
   try {
     const res = await runQuery<any>('SELECT * FROM case_studies WHERE id = ?', [id]);
     if (res.success && res.results && res.results.length > 0) {
@@ -38,7 +39,7 @@ async function getProjectData(id: string) {
   }
 
   return projects.find((p) => p.id === id) || null;
-}
+});
 
 export async function generateStaticParams() {
   try {
@@ -69,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `https://www.bitworkske.com/portfolio/${project.id}`;
   const firstImage = Array.isArray(project.images) && project.images.length > 0
     ? project.images[0]
-    : 'https://placehold.co/1200x630.png';
+    : 'https://www.bitworkske.com/images/og/og-default.jpg';
 
   return {
     title: `${project.title} | BitWorks Case Study & Portfolio`,

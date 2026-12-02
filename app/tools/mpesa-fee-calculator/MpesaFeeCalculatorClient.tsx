@@ -5,6 +5,7 @@ import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import Link from 'next/link';
 import { Calculator, ArrowRight, Code, Copy, Check, Info } from 'lucide-react';
+import { trackEvent } from '../../../lib/analytics';
 
 // Official Safaricom M-Pesa Tariffs (2025/2026 Bands)
 function calculateMpesaFees(amount: number) {
@@ -129,6 +130,7 @@ export default function MpesaFeeCalculatorPage() {
                     max="250000"
                     value={amount || ''}
                     onChange={(e) => setAmount(Math.min(250000, Math.max(0, Number(e.target.value))))}
+                    onBlur={() => trackEvent('tool_calculation', { tool_name: 'mpesa_fee_calculator', amount })}
                     className="w-full pl-16 pr-4 py-3.5 bg-gray-50 border border-gray-300 rounded-2xl text-xl font-bold text-gray-900 focus:bg-white focus:border-[#0047AB] focus:ring-2 focus:ring-[#0047AB]/20 outline-none transition-all"
                     placeholder="e.g. 5000"
                   />
@@ -144,7 +146,10 @@ export default function MpesaFeeCalculatorPage() {
                 {[500, 1000, 2500, 5000, 10000, 20000, 50000].map((val) => (
                   <button
                     key={val}
-                    onClick={() => setAmount(val)}
+                    onClick={() => {
+                      setAmount(val);
+                      trackEvent('tool_calculation', { tool_name: 'mpesa_fee_calculator', amount: val });
+                    }}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                       amount === val
                         ? 'bg-[#0047AB] text-white border-[#0047AB]'

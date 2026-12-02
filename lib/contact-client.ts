@@ -5,8 +5,14 @@ export interface ContactPayload {
   company?: string;
   service?: string;
   budget?: string;
+  currency?: string;
+  segment?: 'ke_sme' | 'us_uk' | 'ngo_me';
   timeline?: string;
   message: string;
+  source_page?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
   website_url?: string;
 }
 
@@ -41,4 +47,3 @@ export async function submitContactInquiry(payload: ContactPayload): Promise<Con
     };
   }
 }
-

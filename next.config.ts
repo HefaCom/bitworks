@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // experimental: {
-  //   optimizePackageImports: ['framer-motion', 'lucide-react'],
-  // },
+  distDir: process.env.NEXT_DIST_DIR || '.next',
+  experimental: {
+    optimizePackageImports: ['lucide-react'],
+  },
   compress: true,
   poweredByHeader: false,
   images: {
@@ -54,6 +55,19 @@ const nextConfig: NextConfig = {
         source: '/influencer-campaign-systems',
         destination: '/services/influencer-campaign-systems',
         permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
       },
     ];
   },

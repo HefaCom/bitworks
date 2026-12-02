@@ -42,6 +42,12 @@ const parseMarkdownContent = (htmlContent: string, postCategory?: string, postSl
 
   let parsed = renderMarkdownToHtml(htmlContent);
 
+  // Strip a duplicate leading <h1> if the markdown starts with `# Title`,
+  // and demote any remaining body <h1> tags to <h2> so each post has strictly 1 <h1>.
+  parsed = parsed
+    .replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, '')
+    .replace(/<(\/?)h1\b([^>]*)>/gi, '<$1h2$2>');
+
   // Wrap tables in responsive horizontal scroll wrapper if not already wrapped
   if (!parsed.includes('overflow-x-auto')) {
     parsed = parsed.replace(

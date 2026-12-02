@@ -5,6 +5,7 @@ import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import Link from 'next/link';
 import { DollarSign, ArrowRight, Code, Copy, Check, PieChart, ShieldCheck } from 'lucide-react';
+import { trackEvent } from '../../../lib/analytics';
 
 // Kenyan Statutory Tax & Deduction Rules (2025/2026 Bands)
 function calculateKenyanPayroll(grossSalary: number) {
@@ -162,6 +163,7 @@ export default function PayrollCalculatorPage() {
                     max="5000000"
                     value={gross || ''}
                     onChange={(e) => setGross(Math.max(0, Number(e.target.value)))}
+                    onBlur={() => trackEvent('tool_calculation', { tool_name: 'kenya_payroll_calculator', gross_salary: gross })}
                     className="w-full pl-16 pr-4 py-3.5 bg-gray-50 border border-gray-300 rounded-2xl text-xl font-bold text-gray-900 focus:bg-white focus:border-[#0047AB] focus:ring-2 focus:ring-[#0047AB]/20 outline-none transition-all"
                     placeholder="e.g. 85000"
                   />
@@ -173,7 +175,10 @@ export default function PayrollCalculatorPage() {
                 {[35000, 60000, 85000, 120000, 200000, 350000].map((val) => (
                   <button
                     key={val}
-                    onClick={() => setGross(val)}
+                    onClick={() => {
+                      setGross(val);
+                      trackEvent('tool_calculation', { tool_name: 'kenya_payroll_calculator', gross_salary: val });
+                    }}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                       gross === val
                         ? 'bg-[#0047AB] text-white border-[#0047AB]'

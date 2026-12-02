@@ -30,6 +30,8 @@ import Footer from '../components/Footer';
 import { useHydration } from '../hooks/useHydration';
 import { BUSINESS_INFO } from '../../lib/business-info';
 import { COMPANY_STATS } from '../../lib/company-stats';
+import { submitContactInquiry } from '../../lib/contact-client';
+import { trackEvent, captureAttributionParams, type SegmentType } from '../../lib/analytics';
 import {
   DarajaStackLogo,
   KoboOdkStackLogo,
@@ -62,6 +64,46 @@ export default function ContactClient() {
     setModalOpen(true);
   };
 
+  type ContactSegment = 'ke_sme' | 'ngo_me' | 'us_uk';
+
+  const segmentBudgets: Record<ContactSegment, { label: string; currency: 'KES' | 'USD' | 'GBP'; ranges: string[] }> = {
+    ke_sme: {
+      label: 'Kenya / EA Business',
+      currency: 'KES',
+      ranges: [
+        'Under KSh 50,000',
+        'KSh 50,000 – 150,000 (Starter)',
+        'KSh 150,000 – 500,000 (Professional)',
+        'KSh 500,000+ (Enterprise Scope)',
+        'Not sure yet (Exploring Options)',
+      ],
+    },
+    ngo_me: {
+      label: 'NGO / Donor M&E',
+      currency: 'USD',
+      ranges: [
+        '$2,500 – $5,000 (30-Day M&E Core)',
+        '$5,000 – $15,000 (Multi-Program Pipeline)',
+        '$15,000+ (Enterprise / Donor Portal)',
+        'KSh 250,000 – 750,000',
+        'Not sure yet (RFP / Grant Sizing)',
+      ],
+    },
+    us_uk: {
+      label: 'US / UK Squad',
+      currency: 'USD',
+      ranges: [
+        '$3,500 – $7,500 / mo (Dedicated Developer)',
+        '$7,500 – $15,000 / mo (2-Engineer Pod)',
+        '$15,000+ / mo (Managed Delivery Squad)',
+        '£3,000 – £12,000+ (UK Contract)',
+        'Not sure yet (Exploring Retainer)',
+      ],
+    },
+  };
+
+  const [segment, setSegment] = useState<ContactSegment>('ke_sme');
+
   // Form State
   const [formData, setFormData] = useState({
     name: '',
@@ -69,7 +111,7 @@ export default function ContactClient() {
     phone: '',
     company: '',
     service: 'Custom Software Development',
-    budget: 'KSh 50,000 – 150,000 (Starter)',
+    budget: segmentBudgets.ke_sme.ranges[1],
     timeline: 'Within 2-4 Weeks',
     message: '',
     nda: false,
@@ -78,6 +120,36 @@ export default function ContactClient() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState('');
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const seg = (params.get('segment') || params.get('region') || '').toLowerCase();
+      if (seg === 'us' || seg === 'uk' || seg === 'us_uk') {
+        setSegment('us_uk');
+        setFormData((prev) => ({
+          ...prev,
+          service: 'Dedicated Engineering Squad / Staff Augmentation',
+          budget: segmentBudgets.us_uk.ranges[0],
+        }));
+      } else if (seg === 'ngo' || seg === 'ngo_me') {
+        setSegment('ngo_me');
+        setFormData((prev) => ({ ...prev, budget: segmentBudgets.ngo_me.ranges[0] }));
+      }
+    } catch {
+      // Ignore query parse failures
+    }
+  }, []);
+
+  const handleSegmentChange = (nextSeg: ContactSegment) => {
+    setSegment(nextSeg);
+    setFormData((prev) => ({
+      ...prev,
+      budget: segmentBudgets[nextSeg].ranges[1] || segmentBudgets[nextSeg].ranges[0],
+    }));
+  };
+
+  const budgetRanges = segmentBudgets[segment].ranges;
 
   const servicesList = [
     'Custom Software Development',
@@ -88,14 +160,6 @@ export default function ContactClient() {
     'API & Microservices Integration',
     'Cloud Architecture & DevOps (AWS / GCP)',
     'Enterprise Architecture & Security Audit',
-  ];
-
-  const budgetRanges = [
-    'Under KSh 50,000',
-    'KSh 50,000 – 150,000 (Starter)',
-    'KSh 150,000 – 500,000 (Professional)',
-    'KSh 500,000+ (Enterprise Scope)',
-    'Not sure yet (Exploring Options)',
   ];
 
   const timelineOptions = [
@@ -124,32 +188,40 @@ export default function ContactClient() {
     setIsSubmitting(true);
     setSubmitError('');
 
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          company: formData.company,
-          service: formData.service,
-          budget: formData.budget,
-          timeline: formData.timeline,
-          message: `[Contact Page Submission] (Company: ${formData.company || 'N/A'}) (Timeline: ${formData.timeline}) (Budget: ${formData.budget}) (Service: ${formData.service}) (NDA requested: ${formData.nda})\n\nMessage:\n${formData.message}`,
-        }),
-      });
+    const activeCurrency =
+      segment === 'us_uk' && formData.budget.includes('£')
+        ? 'GBP'
+        : segmentBudgets[segment].currency;
 
-      if (res.ok) {
-        setIsSubmitted(true);
-      } else {
-        const errorData = await res.json().catch(() => ({}));
-        setSubmitError(errorData.error || 'Failed to send your request. Please try again or WhatsApp us directly.');
-      }
-    } catch {
-      setSubmitError('Network error. Please check your connection or contact us directly via email.');
-    } finally {
-      setIsSubmitting(false);
+    const attribution = captureAttributionParams();
+    const res = await submitContactInquiry({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      company: formData.company,
+      service: formData.service,
+      budget: formData.budget,
+      currency: activeCurrency,
+      segment,
+      timeline: formData.timeline,
+      message: `[Contact Page Submission] (Company: ${formData.company || 'N/A'}) (Timeline: ${formData.timeline}) (Budget: ${formData.budget}) (Service: ${formData.service}) (NDA requested: ${formData.nda})\n\nMessage:\n${formData.message}`,
+      website_url: formData.website_url,
+      ...attribution,
+    });
+
+    setIsSubmitting(false);
+
+    if (res.ok) {
+      setIsSubmitted(true);
+      trackEvent('generate_lead', {
+        lead_source: 'contact_form',
+        segment: segment as SegmentType,
+        currency: activeCurrency,
+        service: formData.service,
+        source_page: '/contact',
+      });
+    } else {
+      setSubmitError(res.error || 'Failed to send your request. Please try again or WhatsApp us directly.');
     }
   };
 
@@ -358,6 +430,7 @@ export default function ContactClient() {
               <div className="space-y-4">
                 <a
                   href={`tel:${BUSINESS_INFO.telephoneRaw}`}
+                  onClick={() => trackEvent('tel_click', { location: 'contact_card', source_page: '/contact' })}
                   className="p-5 bg-white rounded-xl border border-slate-200 hover:border-[#0047AB] shadow-2xs hover:shadow-md transition-all flex items-start space-x-4 group block"
                 >
                   <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#0047AB] flex items-center justify-center flex-shrink-0 group-hover:bg-[#0047AB] group-hover:text-white transition-colors">
@@ -392,6 +465,7 @@ export default function ContactClient() {
                   href={`https://wa.me/254707615535?text=${encodeURIComponent('Hello BitWorks, I would like to discuss a project.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { location: 'contact_card', source_page: '/contact' })}
                   className="p-5 bg-white rounded-xl border border-slate-200 hover:border-emerald-500 shadow-2xs hover:shadow-md transition-all flex items-start space-x-4 group block"
                 >
                   <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
@@ -484,6 +558,30 @@ export default function ContactClient() {
                     autoComplete="off"
                     className="hidden"
                   />
+
+                  {/* Region / Segment Selector */}
+                  <div>
+                    <span className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+                      Project Region &amp; Pricing Currency
+                    </span>
+                    <div className="grid grid-cols-3 gap-2" role="group" aria-label="Select region and currency">
+                      {(['ke_sme', 'ngo_me', 'us_uk'] as ContactSegment[]).map((key) => (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => handleSegmentChange(key)}
+                          aria-pressed={segment === key}
+                          className={`px-2.5 py-2 rounded-lg text-[11px] font-bold border transition-colors ${
+                            segment === key
+                              ? 'bg-[#E5A83B] text-[#081836] border-[#E5A83B]'
+                              : 'bg-[#0b1e38] text-slate-300 border-blue-900/60 hover:border-[#E5A83B]'
+                          }`}
+                        >
+                          {segmentBudgets[key].label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
                   {/* Name & Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

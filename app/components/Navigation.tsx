@@ -14,6 +14,7 @@ import {
   ShoppingCart,
 } from 'lucide-react';
 import Link from 'next/link';
+import { trackEvent } from '../../lib/analytics';
 import { usePathname } from 'next/navigation';
 import { useHydration } from '../hooks/useHydration';
 import Image from 'next/image';
@@ -109,8 +110,9 @@ export default function Navigation() {
     { name: 'Services', href: getGeoHref('/services'), hasDropdown: true },
     { name: 'Industries', href: getGeoHref('/industries'), hasIndustriesDropdown: true },
     { name: 'Portfolio', href: '/portfolio' },
+    { name: 'Tools', href: '/tools' },
+    { name: 'Pricing', href: '/pricing' },
     { name: 'About', href: '/about' },
-    { name: 'Contact', href: '/contact' },
   ];
 
   const toggleMobileCategory = (categoryId: string) => {
@@ -199,17 +201,25 @@ export default function Navigation() {
           </div>
 
           {/* Desktop Right CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-5">
+          <div className="hidden md:flex items-center space-x-3">
             <a
               href="tel:+254707615535"
-              className="flex items-center space-x-1.5 text-xs font-semibold text-[#1C1C1C] hover:text-[#0047AB] transition-colors"
+              onClick={() => trackEvent('tel_click', { location: 'navbar_desktop' })}
+              className="hidden lg:flex items-center space-x-1.5 text-xs font-semibold text-[#1C1C1C] hover:text-[#0047AB] transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[#0047AB]" />
               <span>+254 707 615 535</span>
             </a>
             <Link
-              href="/contact"
-              className="bg-[#0047AB] text-white px-6 py-2.5 rounded-xl hover:bg-[#003A8A] transition-all font-bold text-sm shadow-sm hover:shadow-md"
+              href="/book-a-call"
+              onClick={() => trackEvent('book_call_click', { location: 'navbar_desktop' })}
+              className="border border-[#0047AB] text-[#0047AB] px-3.5 py-2 rounded-xl hover:bg-blue-50 transition-all font-bold text-xs"
+            >
+              Book a Call
+            </Link>
+            <Link
+              href="/get-a-quote"
+              className="bg-[#0047AB] text-white px-5 py-2.5 rounded-xl hover:bg-[#003A8A] transition-all font-bold text-sm shadow-sm hover:shadow-md"
             >
               Get a Quote
             </Link>
@@ -563,6 +573,20 @@ export default function Navigation() {
 
               {/* Contact */}
               <Link
+                href="/tools"
+                onClick={() => setIsOpen(false)}
+                className="block px-4 py-3 text-sm font-bold text-[#1C1C1C] hover:bg-gray-50 rounded-xl"
+              >
+                Free Tools &amp; Calculators
+              </Link>
+              <Link
+                href="/pricing"
+                onClick={() => setIsOpen(false)}
+                className="block px-4 py-3 text-sm font-bold text-[#1C1C1C] hover:bg-gray-50 rounded-xl"
+              >
+                Pricing
+              </Link>
+              <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
                 className="block px-4 py-3 text-sm font-bold text-[#1C1C1C] hover:bg-gray-50 rounded-xl"
@@ -571,16 +595,27 @@ export default function Navigation() {
               </Link>
 
               {/* Direct Phone & Quote Buttons */}
-              <div className="pt-4 mt-2 border-t border-gray-200">
+              <div className="pt-4 mt-2 border-t border-gray-200 space-y-2">
                 <a
                   href="tel:+254707615535"
-                  className="flex items-center justify-center space-x-2 px-4 py-3 text-sm font-bold text-[#0047AB] bg-blue-50 rounded-xl mb-2"
+                  onClick={() => trackEvent('tel_click', { location: 'navbar_mobile' })}
+                  className="flex items-center justify-center space-x-2 px-4 py-3 text-sm font-bold text-[#0047AB] bg-blue-50 rounded-xl"
                 >
                   <Phone className="w-4 h-4" />
                   <span>Call +254 707 615 535</span>
                 </a>
                 <Link
-                  href="/contact"
+                  href="/book-a-call"
+                  onClick={() => {
+                    trackEvent('book_call_click', { location: 'navbar_mobile' });
+                    setIsOpen(false);
+                  }}
+                  className="block w-full border border-[#0047AB] text-[#0047AB] py-3 rounded-xl text-center font-bold text-sm"
+                >
+                  Book Discovery Call
+                </Link>
+                <Link
+                  href="/get-a-quote"
                   className="block w-full bg-[#0047AB] hover:bg-[#003A8A] text-white py-3.5 rounded-xl text-center font-bold text-sm shadow-md"
                   onClick={() => setIsOpen(false)}
                 >

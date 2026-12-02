@@ -5,6 +5,7 @@ import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import Link from 'next/link';
 import { Terminal, ArrowRight, Code, Copy, Check, Search, AlertCircle, CheckCircle2, RefreshCw } from 'lucide-react';
+import { trackEvent } from '../../../lib/analytics';
 
 interface ErrorDiagnostic {
   code: string;
@@ -105,6 +106,12 @@ export default function DarajaErrorDecoderPage() {
       }
     }
     setDiagnostic(match || null);
+    if (cleaned.length >= 3) {
+      trackEvent('tool_calculation', {
+        tool_name: 'daraja_error_decoder',
+        error_code: match ? match.code : 'unknown',
+      });
+    }
   };
 
   const embedCode = `<iframe src="https://www.bitworkske.com/tools/daraja-error-decoder?embed=true" width="100%" height="520" frameborder="0" style="border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08);"></iframe>`;

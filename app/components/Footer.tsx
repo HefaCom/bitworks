@@ -19,9 +19,58 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import { useState, type FormEvent } from 'react';
+import { trackEvent, captureAttributionParams } from '../../lib/analytics';
 
 export default function Footer() {
   const pathname = usePathname();
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterHp, setNewsletterHp] = useState('');
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [newsletterFeedback, setNewsletterFeedback] = useState('');
+
+  const handleNewsletterSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const trimmed = newsletterEmail.trim();
+    if (!trimmed) {
+      setNewsletterStatus('error');
+      setNewsletterFeedback('Please enter a valid email address.');
+      return;
+    }
+
+    setNewsletterStatus('submitting');
+    setNewsletterFeedback('');
+
+    try {
+      const attribution = captureAttributionParams();
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: trimmed,
+          source_page: attribution.source_page || pathname || '/',
+          magnet_type: 'footer_newsletter',
+          website_url: newsletterHp,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.success) {
+        setNewsletterStatus('success');
+        setNewsletterFeedback(data.message || 'Subscribed! Check your inbox soon.');
+        setNewsletterEmail('');
+        trackEvent('lead_magnet_submit', {
+          magnet_type: 'footer_newsletter',
+          source_page: pathname || '/',
+        });
+      } else {
+        setNewsletterStatus('error');
+        setNewsletterFeedback(data?.error || 'Could not subscribe right now. Please try again.');
+      }
+    } catch {
+      setNewsletterStatus('error');
+      setNewsletterFeedback('Network error. Please try again shortly.');
+    }
+  };
   const isActive = (href: string) => {
     if (!pathname) return false;
     if (href === '/') return pathname === '/';
@@ -98,7 +147,15 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center space-x-3 text-gray-300">
                 <Phone className="w-4 h-4 text-[#00C896]" />
-                <span><a href="tel:+254707615535" aria-label="Call BitWorks at +254 707 615 535">+254 707 615 535</a></span>
+                <span>
+                  <a
+                    href="tel:+254707615535"
+                    aria-label="Call BitWorks at +254 707 615 535"
+                    onClick={() => trackEvent('tel_click', { location: 'footer', source_page: pathname || '/' })}
+                  >
+                    +254 707 615 535
+                  </a>
+                </span>
               </div>
               <div className="flex items-center space-x-3 text-gray-300">
                 <Mail className="w-4 h-4 text-[#00C896]" />
@@ -149,22 +206,47 @@ export default function Footer() {
               <p className="text-gray-300 text-sm mb-4">
                 Get the latest insights on digital transformation and technology.
               </p>
-              <form onSubmit={(e) => e.preventDefault()} className="flex" role="search" aria-label="Newsletter Subscription">
-                <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  placeholder="Enter your email"
-                  aria-label="Email address for newsletter"
-                  className="flex-1 px-4 py-2 bg-gray-800 text-white rounded-l-lg focus:outline-none focus:ring-2 focus:ring-[#00C896]"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe to newsletter"
-                  className="bg-[#0047AB] px-4 py-2 rounded-r-lg hover:bg-[#003A8A] transition-colors focus:outline-none focus:ring-2 focus:ring-[#00C896]"
-                >
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+              <form onSubmit={handleNewsletterSubmit} className="space-y-2" aria-label="Newsletter Subscription">
+                <div className="flex">
+                  <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+                  <input
+                    id="newsletter-email"
+                    type="email"
+                    required
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    placeholder="Enter your email"
+                    aria-label="Email address for newsletter"
+                    className="flex-1 px-4 py-2 bg-gray-800 text-white rounded-l-lg focus:outline-none focus:ring-2 focus:ring-[#00C896]"
+                  />
+                  {/* Honeypot field for spam protection */}
+                  <input
+                    type="text"
+                    name="website_url"
+                    value={newsletterHp}
+                    onChange={(e) => setNewsletterHp(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+                  <button
+                    type="submit"
+                    disabled={newsletterStatus === 'submitting'}
+                    aria-label="Subscribe to newsletter"
+                    className="bg-[#0047AB] px-4 py-2 rounded-r-lg hover:bg-[#003A8A] disabled:opacity-60 transition-colors focus:outline-none focus:ring-2 focus:ring-[#00C896]"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+                {newsletterFeedback && (
+                  <p
+                    role="status"
+                    className={`text-xs ${newsletterStatus === 'success' ? 'text-[#00C896]' : 'text-red-400'}`}
+                  >
+                    {newsletterFeedback}
+                  </p>
+                )}
               </form>
             </div>
 
@@ -179,6 +261,11 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Follow BitWorks on ${social.name}`}
+                    onClick={() => {
+                      if (social.name === 'WhatsApp') {
+                        trackEvent('whatsapp_click', { location: 'footer_social', source_page: pathname || '/' });
+                      }
+                    }}
                     className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-[#0047AB] transition-colors focus:outline-none focus:ring-2 focus:ring-[#00C896]"
                   >
                     {social.icon}
@@ -195,36 +282,36 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-gray-400">
             <span className="font-bold text-[#E5A83B] uppercase tracking-wider">Websites by Business:</span>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 text-gray-400">
-              <Link href="/website-design/plumbers" className="hover:text-white transition-colors">Plumbers</Link>
-              <span>•</span>
-              <Link href="/website-design/electricians" className="hover:text-white transition-colors">Electricians</Link>
-              <span>•</span>
-              <Link href="/website-design/cleaning-companies" className="hover:text-white transition-colors">Cleaning</Link>
-              <span>•</span>
-              <Link href="/website-design/pest-control" className="hover:text-white transition-colors">Pest Control</Link>
-              <span>•</span>
-              <Link href="/website-design/solar-companies" className="hover:text-white transition-colors">Solar</Link>
-              <span>•</span>
-              <Link href="/website-design/hvac-companies" className="hover:text-white transition-colors">HVAC</Link>
-              <span>•</span>
-              <Link href="/website-design/roofing-contractors" className="hover:text-white transition-colors">Roofing</Link>
-              <span>•</span>
-              <Link href="/website-design/borehole-drilling" className="hover:text-white transition-colors">Borehole</Link>
-              <span>•</span>
-              <Link href="/website-design/cctv-security" className="hover:text-white transition-colors">CCTV & Security</Link>
-              <span>•</span>
-              <Link href="/website-design/moving-companies" className="hover:text-white transition-colors">Movers</Link>
-              <span>•</span>
-              <Link href="/website-design/real-estate" className="hover:text-white transition-colors">Real Estate</Link>
-              <span>•</span>
-              <Link href="/website-design/dental-clinics" className="hover:text-white transition-colors">Dental</Link>
-              <span>•</span>
-              <Link href="/website-design/private-schools" className="hover:text-white transition-colors">Schools</Link>
-              <span>•</span>
-              <Link href="/website-design/hotels" className="hover:text-white transition-colors">Hotels</Link>
-              <span>•</span>
-              <Link href="/website-design/restaurants" className="hover:text-white transition-colors">Restaurants</Link>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-gray-300">
+              <Link href="/website-design/plumbers" className="py-1.5 inline-block hover:text-white transition-colors">Plumbers</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/electricians" className="py-1.5 inline-block hover:text-white transition-colors">Electricians</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/cleaning-companies" className="py-1.5 inline-block hover:text-white transition-colors">Cleaning</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/pest-control" className="py-1.5 inline-block hover:text-white transition-colors">Pest Control</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/solar-companies" className="py-1.5 inline-block hover:text-white transition-colors">Solar</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/hvac-companies" className="py-1.5 inline-block hover:text-white transition-colors">HVAC</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/roofing-contractors" className="py-1.5 inline-block hover:text-white transition-colors">Roofing</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/borehole-drilling" className="py-1.5 inline-block hover:text-white transition-colors">Borehole</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/cctv-security" className="py-1.5 inline-block hover:text-white transition-colors">CCTV & Security</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/moving-companies" className="py-1.5 inline-block hover:text-white transition-colors">Movers</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/real-estate" className="py-1.5 inline-block hover:text-white transition-colors">Real Estate</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/dental-clinics" className="py-1.5 inline-block hover:text-white transition-colors">Dental</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/private-schools" className="py-1.5 inline-block hover:text-white transition-colors">Schools</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/hotels" className="py-1.5 inline-block hover:text-white transition-colors">Hotels</Link>
+              <span aria-hidden="true">•</span>
+              <Link href="/website-design/restaurants" className="py-1.5 inline-block hover:text-white transition-colors">Restaurants</Link>
             </div>
           </div>
         </div>
@@ -259,14 +346,16 @@ export default function Footer() {
         href="https://wa.me/254707615535"
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 z-50"
+        aria-label="Chat with BitWorks on WhatsApp"
+        onClick={() => trackEvent('whatsapp_click', { location: 'floating_button', source_page: pathname || '/' })}
+        className="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 z-50 focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ delay: 1 }}
       >
-        <MessageCircle className="w-6 h-6 text-white" />
+        <MessageCircle className="w-6 h-6 text-white" aria-hidden="true" />
       </motion.a>
     </footer>
   );
