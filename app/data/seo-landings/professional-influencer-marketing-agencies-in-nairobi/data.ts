@@ -28,7 +28,7 @@ export const data: SEOLandingPageData = {
 
     breadcrumbs: [
         { label: 'Services', href: '/services' },
-        { label: 'Influencer Marketing', href: '/influencer-campaigns' },
+        { label: 'Influencer Marketing', href: '/services/influencer-campaign-systems' },
         { label: 'Nairobi' },
     ],
 
@@ -142,7 +142,7 @@ export const data: SEOLandingPageData = {
         { href: '/professional-seo-digital-marketing-experts-in-nairobi', label: 'SEO & Marketing in Nairobi' },
         { href: '/professional-web-developers-in-nairobi', label: 'Web Developers in Nairobi' },
         { href: '/professional-data-analytics-ai-experts-in-nairobi', label: 'Data Analytics in Nairobi' },
-        { href: '/influencer-campaigns', label: 'Influencer Campaign Services' },
+        { href: '/services/influencer-campaign-systems', label: 'Influencer Campaign Services' },
         { href: '/portfolio', label: 'View Our Portfolio' },
         { href: '/contact', label: 'Contact Us' },
         { href: '/blog', label: 'Read Our Blog' },

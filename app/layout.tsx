@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Open_Sans, Montserrat } from 'next/font/google';
 import './globals.css';
-import ClientGeoRouter from './components/ClientGeoRouter';
+import GeoBanner from './components/GeoBanner';
 import { BUSINESS_INFO } from '../lib/business-info';
 
 const openSans = Open_Sans({
@@ -43,15 +43,6 @@ export const metadata: Metadata = {
     title: 'BitWorks - Turning Ideas into Digital Reality',
     description: 'Professional web development, mobile apps, and data analytics services in Kenya.',
     images: ['https://www.bitworkske.com/images/og/og-default.jpg'],
-  },
-  alternates: {
-    canonical: 'https://www.bitworkske.com',
-    languages: {
-      'en-KE': 'https://www.bitworkske.com',
-      'en-US': 'https://www.bitworkske.com/us',
-      'en-GB': 'https://www.bitworkske.com/uk',
-      'x-default': 'https://www.bitworkske.com',
-    },
   },
 };
 
@@ -157,7 +148,7 @@ export default function RootLayout({
         className={`${montserrat.variable} ${openSans.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
-        <ClientGeoRouter />
+        <GeoBanner />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0047AB] focus:text-white focus:rounded-md focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#00C896]"

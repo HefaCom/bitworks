@@ -221,7 +221,7 @@ export default function ContactClient() {
             Portfolio & Case Studies Directory
           </Link>
           , including real estate platforms like{' '}
-          <Link href="/portfolio/haoswipe-real-estate-mobile-app" className="text-[#0047AB] font-bold hover:underline">
+          <Link href="/portfolio/haoswipe-real-estate" className="text-[#0047AB] font-bold hover:underline">
             HaoSwipe
           </Link>{' '}
           and multi-currency SACCO banking engines. We can also provide client references relevant to your industry upon request.

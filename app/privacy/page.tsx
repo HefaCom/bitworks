@@ -6,6 +6,9 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
     title: 'Privacy Policy | BitWorks',
     description: 'Learn how BitWorks handles your personal information and protects your privacy.',
+    alternates: {
+        canonical: 'https://www.bitworkske.com/privacy',
+    },
 };
 
 export default function PrivacyPage() {

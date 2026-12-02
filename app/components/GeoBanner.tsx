@@ -1,142 +1,119 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { X, ArrowRight, Globe } from 'lucide-react';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { Globe, X } from 'lucide-react';
 
-const STORAGE_KEY = 'bitworks_geo_banner_dismissed';
+type SuggestedRegion = 'us' | 'uk' | null;
 
-interface RegionInfo {
-  code: 'us' | 'uk';
-  name: string;
-  currency: string;
-  flag: string;
-  href: string;
-  label: string;
-}
-
-const REGIONS: Record<'us' | 'uk', RegionInfo> = {
-  us: {
-    code: 'us',
-    name: 'United States',
-    currency: 'USD ($)',
-    flag: '🇺🇸',
-    href: '/us',
-    label: 'Explore US Plans & Retainers (USD $)',
-  },
-  uk: {
-    code: 'uk',
-    name: 'United Kingdom',
-    currency: 'GBP (£)',
-    flag: '🇬🇧',
-    href: '/uk',
-    label: 'Explore UK Plans & Retainers (GBP £)',
-  },
-};
-
+/**
+ * Non-blocking regional switcher banner (replaces forced IP/timezone 307/JS redirects).
+ * Crawlers and human visitors receive HTTP 200 on /, /us, and /uk and may switch voluntarily.
+ */
 export default function GeoBanner() {
-  const [detectedRegion, setDetectedRegion] = useState<RegionInfo | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const [suggested, setSuggested] = useState<SuggestedRegion>(null);
+  const [dismissed, setDismissed] = useState(true);
 
   useEffect(() => {
-    // Only show on root/Kenya pages, not on /us or /uk
-    if (!pathname || pathname.startsWith('/us') || pathname.startsWith('/uk')) {
-      setIsVisible(false);
+    if (!pathname) return;
+
+    // Only suggest regional pages from root homepage or global service directories
+    if (
+      pathname.startsWith('/us') ||
+      pathname.startsWith('/uk') ||
+      pathname.startsWith('/admin') ||
+      pathname.startsWith('/api') ||
+      pathname.startsWith('/shop') ||
+      pathname.startsWith('/ngo') ||
+      pathname.startsWith('/tools')
+    ) {
+      setSuggested(null);
       return;
     }
 
-    // Check for manual URL override for testing (e.g. ?geo=us or ?geo=uk)
-    const geoQuery = searchParams?.get('geo')?.toLowerCase();
-    if (geoQuery === 'us' || geoQuery === 'uk') {
-      setDetectedRegion(REGIONS[geoQuery]);
-      setIsVisible(true);
-      return;
-    }
-
-    // Check if user previously dismissed banner
     try {
-      if (localStorage.getItem(STORAGE_KEY) === 'true') {
+      if (window.localStorage.getItem('bw_geo_banner_dismissed') === '1') {
+        setDismissed(true);
         return;
       }
+
+      const params = new URLSearchParams(window.location.search);
+      const geoParam = params.get('geo')?.toUpperCase();
+      if (geoParam === 'US' || geoParam === 'USA') {
+        setSuggested('us');
+        setDismissed(false);
+        return;
+      }
+      if (geoParam === 'GB' || geoParam === 'UK') {
+        setSuggested('uk');
+        setDismissed(false);
+        return;
+      }
+
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (
+        tz.startsWith('America/') ||
+        tz.startsWith('US/') ||
+        tz === 'EST5EDT' ||
+        tz === 'CST6CDT' ||
+        tz === 'PST8PDT'
+      ) {
+        setSuggested('us');
+        setDismissed(false);
+      } else if (tz === 'Europe/London' || tz === 'Europe/Belfast' || tz === 'GB') {
+        setSuggested('uk');
+        setDismissed(false);
+      }
     } catch {
-      // Ignore
+      // Non-critical client environment fallback
     }
-
-    // Client-side detection: Timezone and locale
-    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-    const isUSTimezone = timeZone.startsWith('America/') || timeZone.includes('US/');
-    const isUKTimezone = timeZone === 'Europe/London' || timeZone === 'Europe/Belfast' || timeZone === 'GB';
-
-    if (isUSTimezone) {
-      setDetectedRegion(REGIONS.us);
-      setIsVisible(true);
-      return;
-    }
-
-    if (isUKTimezone) {
-      setDetectedRegion(REGIONS.uk);
-      setIsVisible(true);
-      return;
-    }
-
-    // Async check from edge headers
-    fetch('/api/geo')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.country === 'US') {
-          setDetectedRegion(REGIONS.us);
-          setIsVisible(true);
-        } else if (data.country === 'GB' || data.country === 'UK') {
-          setDetectedRegion(REGIONS.uk);
-          setIsVisible(true);
-        }
-      })
-      .catch(() => {
-        // Ignore network errors
-      });
-  }, [pathname, searchParams]);
+  }, [pathname]);
 
   const handleDismiss = () => {
-    setIsVisible(false);
+    setDismissed(true);
     try {
-      localStorage.setItem(STORAGE_KEY, 'true');
+      window.localStorage.setItem('bw_geo_banner_dismissed', '1');
     } catch {
-      // Ignore
+      // Ignore storage errors
     }
   };
 
-  if (!isVisible || !detectedRegion) return null;
+  if (dismissed || !suggested) return null;
+
+  const isUS = suggested === 'us';
+  const targetHref = isUS ? '/us' : '/uk';
+  const label = isUS
+    ? 'Visiting from North America? View dedicated US-timezone squads in USD.'
+    : 'Visiting from the UK? View GMT/BST-overlap engineering teams in GBP.';
 
   return (
-    <aside
-      aria-label="Regional site notice"
-      className="bg-gradient-to-r from-[#0047AB] via-[#003A8A] to-[#0A0F1C] text-white py-2.5 px-4 text-sm font-medium relative z-50 shadow-md border-b border-white/10"
+    <div
+      role="region"
+      aria-label="Regional edition notice"
+      className="bg-[#081836] text-white border-b border-white/10 text-xs px-4 py-2 relative z-[60]"
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 flex-1 justify-center sm:justify-start flex-wrap">
-          <Globe className="w-4 h-4 text-[#FFD700] flex-shrink-0" />
-          <span>
-            Visiting from {detectedRegion.flag} {detectedRegion.name}? We offer dedicated packages in {detectedRegion.currency}.
-          </span>
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <Globe className="w-3.5 h-3.5 text-[#E5A83B] shrink-0" />
+          <span className="truncate text-slate-200">{label}</span>
           <Link
-            href={detectedRegion.href}
-            className="inline-flex items-center gap-1 font-bold text-[#FFD700] hover:underline underline-offset-4 ml-1"
+            href={targetHref}
+            className="font-bold text-[#E5A83B] hover:underline whitespace-nowrap shrink-0"
           >
-            <span>{detectedRegion.label}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            {isUS ? 'Switch to BitWorks US →' : 'Switch to BitWorks UK →'}
           </Link>
         </div>
         <button
+          type="button"
           onClick={handleDismiss}
-          aria-label="Dismiss regional notice"
-          className="p-1 rounded-md text-white/70 hover:text-white hover:bg-white/10 transition-colors flex-shrink-0"
+          aria-label="Dismiss regional banner"
+          className="p-1 text-slate-300 hover:text-white rounded transition-colors shrink-0 cursor-pointer"
         >
-          <X className="w-4 h-4" />
+          <X className="w-3.5 h-3.5" />
         </button>
       </div>
-    </aside>
+    </div>
   );
 }

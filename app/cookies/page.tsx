@@ -6,6 +6,9 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
     title: 'Cookie Policy | BitWorks',
     description: 'Understand how we use cookies and similar tracking technologies across the BitWorks website.',
+    alternates: {
+        canonical: 'https://www.bitworkske.com/cookies',
+    },
 };
 
 export default function CookiesPage() {

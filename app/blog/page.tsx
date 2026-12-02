@@ -119,7 +119,7 @@ export default async function BlogPage() {
     url: 'https://www.bitworkske.com/blog',
     publisher: {
       '@type': 'Organization',
-      name: 'BitWorks Software Limited',
+      name: 'BitWorks Digital Agency',
       url: 'https://www.bitworkske.com',
       logo: {
         '@type': 'ImageObject',

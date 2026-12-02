@@ -6,6 +6,9 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
     title: 'Terms of Service | BitWorks',
     description: 'Read the terms and conditions that govern your use of the BitWorks platform and services.',
+    alternates: {
+        canonical: 'https://www.bitworkske.com/terms',
+    },
 };
 
 export default function TermsPage() {

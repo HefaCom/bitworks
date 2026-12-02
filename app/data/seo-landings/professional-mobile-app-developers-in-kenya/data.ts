@@ -28,7 +28,7 @@ export const data: SEOLandingPageData = {
 
     breadcrumbs: [
         { label: 'Services', href: '/services' },
-        { label: 'Mobile Development', href: '/mobile-development' },
+        { label: 'Mobile Development', href: '/services/mobile-app-development' },
         { label: 'Kenya' },
     ],
 
@@ -142,7 +142,7 @@ export const data: SEOLandingPageData = {
         { href: '/professional-web-developers-in-kenya', label: 'Web Developers in Kenya' },
         { href: '/professional-data-analytics-ai-experts-in-kenya', label: 'Data Analytics & AI in Kenya' },
         { href: '/professional-business-automation-experts-in-kenya', label: 'Business Automation in Kenya' },
-        { href: '/mobile-development', label: 'Mobile Development Services' },
+        { href: '/services/mobile-app-development', label: 'Mobile Development Services' },
         { href: '/portfolio', label: 'View Our Portfolio' },
         { href: '/contact', label: 'Contact Us' },
         { href: '/blog', label: 'Read Our Blog' },

@@ -27,6 +27,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category } = await params;
   const decodedCategory = decodeURIComponent(category);
+  const slugified = decodedCategory
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
   const prettyName = decodedCategory
     .split(/[-_ ]+/)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -36,7 +40,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     title: `${prettyName} Articles & Guides | BitWorks`,
     description: `Explore practical business technology guides, development pricing, and implementation architectures for ${prettyName} from BitWorks.`,
     alternates: {
-      canonical: `https://www.bitworkske.com/blog/category/${encodeURIComponent(category.toLowerCase())}`,
+      canonical: `https://www.bitworkske.com/blog/category/${slugified}`,
     },
   };
 }
