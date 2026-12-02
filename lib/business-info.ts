@@ -8,6 +8,7 @@
 
 export const BUSINESS_INFO = {
   name: 'BitWorks',
+  // Unify legalName across root layout, blog, and contact schemas (confirm exact BRS name on CR12)
   legalName: 'BitWorks Digital Agency',
   tagline: 'Turning Ideas into Digital Reality',
   telephone: '+254 707 615 535',
@@ -16,7 +17,7 @@ export const BUSINESS_INFO = {
   email: 'hello@bitworkske.com',
   website: 'https://www.bitworkske.com',
   address: {
-    streetAddress: '{{TODO: HEZRON — full Westlands street address, e.g. Ring Road Parklands, Westlands}}',
+    streetAddress: process.env.NEXT_PUBLIC_OFFICE_STREET || 'Westlands, Nairobi',
     addressLocality: 'Nairobi',
     addressRegion: 'Nairobi County',
     postalCode: '00100',
@@ -46,9 +47,9 @@ export const BUSINESS_INFO = {
       closes: '13:00',
     },
   ],
-  priceRange: 'KSh 25,000 - KSh 1,000,000+',
-  currenciesAccepted: 'KES, USD',
-  paymentAccepted: 'Cash, Credit Card, M-Pesa, Bank Transfer, PayPal',
+  priceRange: 'KSh 35,000 - KSh 7,800,000',
+  currenciesAccepted: 'KES, USD, GBP',
+  paymentAccepted: 'Bank Transfer, M-Pesa, Paystack, Card, LPO (Verified Institutions)',
   areaServed: [
     { '@type': 'City', name: 'Nairobi' },
     { '@type': 'City', name: 'Mombasa' },
@@ -56,13 +57,15 @@ export const BUSINESS_INFO = {
     { '@type': 'City', name: 'Kampala' },
     { '@type': 'Country', name: 'Kenya' },
     { '@type': 'Country', name: 'Uganda' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'United States' },
   ],
   socialProfiles: {
     linkedin: 'https://www.linkedin.com/company/bitworkske/?viewAsMember=true',
     instagram: 'https://www.instagram.com/bitworkske/',
     twitter: 'https://x.com/bitworkske',
     whatsapp: 'https://wa.me/254707615535',
-    googleBusinessProfile: '{{TODO: HEZRON — Google Business Profile link once claimed and verified}}',
-    bookingUrl: '{{TODO: HEZRON — Cal.com or Google Calendar appointment booking link}}',
+    googleBusinessProfile: process.env.NEXT_PUBLIC_GBP_URL || '',
+    bookingUrl: process.env.NEXT_PUBLIC_CAL_LINK || '/book-a-call',
   },
 } as const;

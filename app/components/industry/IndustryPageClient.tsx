@@ -636,7 +636,7 @@ export default function IndustryPageClient({ industry, region }: IndustryPageCli
               </label>
               <input
                 type="tel"
-                placeholder="+44 20 7946 0912 / +254 707 615 535"
+                placeholder="+254 707 615 535"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-[#E5A83B]"

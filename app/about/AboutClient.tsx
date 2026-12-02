@@ -33,15 +33,12 @@ import Footer from '../components/Footer';
 import { useHydration } from '../hooks/useHydration';
 import { COMPANY_STATS } from '../../lib/company-stats';
 import {
-  AwsPartnerLogo,
-  GoogleCloudPartnerLogo,
-  StripePartnerLogo,
-  MicrosoftPartnerLogo,
-  Iso27001Logo,
-  GdprAuditLogo,
-  Soc2Type2Logo,
-  ClutchBadge,
-  UpworkBadge,
+  DarajaStackLogo,
+  KoboOdkStackLogo,
+  SecurityTlsBadge,
+  ClientIpBadge,
+  OdpcAwareBadge,
+  MutualNdaBadge,
 } from '../components/icons/PartnerLogos';
 import { CertificationsMarquee } from '../components/ui/CompanyMarquee';
 import HireModal, { HireModalContext } from '../components/programmatic/HireModal';
@@ -142,52 +139,52 @@ export default function AboutClient() {
     },
     {
       year: '2022',
-      title: 'FinTech & High-Throughput Engines',
+      title: 'FinTech & Transaction Platforms',
       description:
-        'Engineered core transaction platforms, PCI-compliant payment integrations (Stripe, M-Pesa Daraja), and multi-currency banking portals managing over $10M in processed volume.',
-      badge: 'Scale',
+        'Built digital SACCO core workflows, payment integrations (Safaricom M-Pesa Daraja, Stripe), and role-based financial administration portals.',
+      badge: 'FinTech',
     },
     {
       year: '2023',
-      title: 'AI Modernization & Cloud Infrastructure',
+      title: 'Cloud, Data & Applied AI Systems',
       description:
-        'Pioneered AI-native engineering workflows, generative LLM fine-tuning, automated RAG pipelines, and cloud migrations across AWS, Google Cloud, and Kubernetes.',
-      badge: 'Innovation',
+        'Expanded into data analytics pipelines, applied LLM/RAG workflows, mobile apps, and structured CI/CD infrastructure on AWS and cloud hosts.',
+      badge: 'Data & AI',
     },
     {
       year: '2024+',
-      title: 'Global Delivery & Regional Hubs',
+      title: 'Kenya SMEs, NGO M&E & Global Squads',
       description:
-        'Expanded dedicated software engineering squads serving clients across East Africa, North America (US Hub), and the United Kingdom (London GMT Desk) with 80+ delivered production platforms.',
-      badge: 'Expansion',
+        'Serving East African SMEs, NGO monitoring & evaluation teams (KoboToolbox/ODK/CVA), and remote US/UK product squads from Nairobi.',
+      badge: 'Multi-Segment',
     },
   ];
 
   // 4. Value Drivers
   const whyUsPoints = [
     {
-      title: 'Top 3.5% Elite Talent Only',
-      description: 'Zero junior experimenters. Every engineer on your project is an evaluated senior with proven enterprise production tenure.',
+      title: 'Practical Engineering Evaluations',
+      description: 'Engineers are assessed through real system architecture, clean TypeScript/Python PRs, and code reviews—not inflated marketing slogans.',
     },
     {
-      title: 'Strict Timezone Co-Working Overlap',
-      description: 'Direct daily standups, shared Slack channels, and synchronous sprints across US (EST/PST), UK (GMT), and East Africa (EAT).',
+      title: 'Direct Timezone Collaboration',
+      description: 'Scheduled daily overlap across East Africa (EAT UTC+3), United Kingdom (GMT/BST), and US Eastern mornings (EST).',
     },
     {
-      title: 'Guaranteed 99.9% Uptime SLAs',
-      description: 'We build high-availability architectures equipped with real-time Datadog monitoring and automated incident failover.',
+      title: 'Monitored Cloud Reliability',
+      description: 'Structured logging, automated CI checks, encrypted daily database backups, and alerting runbooks built into every launch.',
     },
     {
-      title: 'Clean Code & Full Documentation',
-      description: 'Comprehensive API documentation, unit/integration test suites, and clean architecture that any team can maintain.',
+      title: 'Clean Code & Full Ownership',
+      description: 'Comprehensive API documentation, automated test suites, and 100% repository & database ownership handed to your team.',
     },
     {
-      title: 'Bank-Grade Security Benchmarks',
-      description: 'End-to-end data encryption at rest and in transit, ISO 27001 readiness, and full GDPR / HIPAA compliance protocols.',
+      title: 'Data Privacy & Access Hygiene',
+      description: 'TLS 1.3 in transit, encryption at rest, RBAC permissions, and Kenya Data Protection Act (ODPC) awareness built from Day 1.',
     },
     {
-      title: 'Rapid 48-Hour Team Onboarding',
-      description: 'Start immediate sprint execution without the traditional 3-month recruitment delays of internal agency hiring.',
+      title: 'Transparent Scoping & Turnaround',
+      description: 'Receive a concrete milestone estimate or sprint plan within 24 hours and onboard dedicated engineers in 5–10 business days.',
     },
   ];
 
@@ -252,10 +249,10 @@ export default function AboutClient() {
             {/* Right: 2x2 Dark Navy Cards with Concentric Wave Texture & Gold Stats (5 cols) */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { value: COMPANY_STATS.projectsDelivered, label: 'Completed Production Systems' },
-                { value: 'Top 3.5%', label: 'Vetted Senior Engineers' },
-                { value: COMPANY_STATS.yearsOfExperience, label: 'Proven Delivery Track Record' },
-                { value: '$45M+', label: 'Processed Client Transaction Volume' },
+                { value: COMPANY_STATS.projectsDelivered, label: COMPANY_STATS.projectsDeliveredLabel },
+                { value: 'EAT · GMT · EST', label: 'Daily Overlap Windows' },
+                { value: COMPANY_STATS.yearsOfExperience, label: 'Years Shipping Since 2021' },
+                { value: 'Mutual NDA', label: 'Available Before Scoping' },
               ].map((stat, index) => (
                 <div
                   key={index}

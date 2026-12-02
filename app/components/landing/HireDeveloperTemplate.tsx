@@ -193,7 +193,7 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <button
                   onClick={() => triggerModal(`Schedule a Call for ${data.techName} Project`, 'Hero CTA')}
-                  className="px-8 py-4 bg-[#FF9900] hover:bg-[#ea8800] text-white font-extrabold uppercase text-sm tracking-wider rounded-md shadow-md hover:shadow-lg transition-all cursor-pointer text-center"
+                  className="px-8 py-4 bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold uppercase text-sm tracking-wider rounded-md shadow-md hover:shadow-lg transition-all cursor-pointer text-center"
                 >
                   SCHEDULE A CALL
                 </button>
@@ -413,31 +413,16 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
             ))}
           </div>
 
-          {/* Clutch / Reviews Bar (4 cards in a row) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-            {data.testimonials.map((t, idx) => (
-              <div
-                key={idx}
-                className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex text-[#FF9900] text-xs">
-                      ★★★★★
-                    </div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      Verified Review
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-700 line-clamp-3 italic mb-3">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-
-                <div className="text-[11px] font-bold text-[#061838] border-t border-slate-100 pt-2 flex items-center justify-between">
-                  <span>{t.name}</span>
-                  <span className="text-slate-400 font-normal">{t.location || 'US'}</span>
-                </div>
+          {/* Delivery Assurance Bar */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            {[
+              { title: 'Direct GitHub & Jira Access', detail: 'Code commits land straight inside client-owned repositories.' },
+              { title: 'EAT · GMT · EST Overlap', detail: 'Daily standups and real-time Slack collaboration.' },
+              { title: 'Mutual NDA & Clear IP', detail: '100% source code ownership and transparent monthly billing.' },
+            ].map((item) => (
+              <div key={item.title} className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                <div className="text-xs font-bold text-[#061838] mb-1">{item.title}</div>
+                <p className="text-xs text-slate-600">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -684,43 +669,10 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
           <div className="text-center">
             <Link
               href="/portfolio"
-              className="inline-flex items-center justify-center px-8 py-3.5 bg-[#FF9900] hover:bg-[#ea8800] text-white font-extrabold uppercase text-xs tracking-wider rounded-md shadow-sm hover:shadow-md transition-all cursor-pointer"
+              className="inline-flex items-center justify-center px-8 py-3.5 bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold uppercase text-xs tracking-wider rounded-md shadow-sm hover:shadow-md transition-all cursor-pointer"
             >
               VIEW MORE CASES
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. TESTIMONIALS (Light Background #f8faff with 4 Review Cards) */}
-      <section className="py-20 bg-[#f8faff] border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#061838] tracking-tight text-center mb-12">
-            TESTIMONIALS
-          </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {data.testimonials.map((t, idx) => (
-              <div
-                key={idx}
-                className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex text-[#FF9900] text-sm mb-3">
-                    ★★★★★
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic mb-6">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-
-                <div className="border-t border-slate-100 pt-4">
-                  <div className="text-xs font-bold text-[#061838] uppercase tracking-wider">{t.name}</div>
-                  <div className="text-[11px] text-blue-600 font-semibold">{t.role}</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">{t.company} • {t.location}</div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -900,7 +852,7 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                       id="hire-phone"
                       type="tel"
                       required
-                      placeholder="e.g. +1 415 555 0192"
+                      placeholder="Phone with country code"
                       value={formState.phone}
                       onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
                       className="w-full px-4 py-3 bg-[#0b1e38] border border-blue-900/60 rounded text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#FF9900] transition-colors"
@@ -990,7 +942,7 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                   <button
                     type="submit"
                     disabled={formLoading}
-                    className="px-9 py-4 bg-[#FF9900] hover:bg-[#ea8800] text-white font-black uppercase text-sm tracking-wider rounded-md shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50 text-center"
+                    className="px-9 py-4 bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-black uppercase text-sm tracking-wider rounded-md shadow-md hover:shadow-lg transition-all cursor-pointer disabled:opacity-50 text-center"
                   >
                     {formLoading ? (
                       <span className="flex items-center justify-center space-x-2">
@@ -1040,8 +992,8 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                 Hire Senior {data.techName} Developers
               </div>
               <div className="text-xs text-slate-500 flex items-center space-x-1">
-                <span className="text-[#FF9900]">★★★★★</span>
-                <span className="font-semibold">4.9/5 Rating (Clutch)</span>
+                <span className="font-semibold text-emerald-700">100% Client IP</span>
+                <span>· Direct Git Access</span>
               </div>
             </div>
 
@@ -1066,7 +1018,7 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
 
               <button
                 onClick={() => triggerModal(`Hire ${data.techName} Team Now`, 'Sticky bar action')}
-                className="w-full sm:w-auto px-6 py-2.5 bg-[#FF9900] hover:bg-[#ea8800] text-white font-black text-xs uppercase tracking-wider rounded-md shadow transition-all cursor-pointer"
+                className="w-full sm:w-auto px-6 py-2.5 bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-black text-xs uppercase tracking-wider rounded-md shadow transition-all cursor-pointer"
               >
                 HIRE {data.techName} TEAM
               </button>

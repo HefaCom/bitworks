@@ -1,21 +1,7 @@
 'use client';
 
 import React from 'react';
-import {
-  AwsPartnerLogo,
-  GoogleCloudPartnerLogo,
-  StripePartnerLogo,
-  MicrosoftPartnerLogo,
-  Iso27001Logo,
-  GdprAuditLogo,
-  Soc2Type2Logo,
-  ClutchBadge,
-  UpworkBadge,
-  HubSpotLogo,
-  BlaBlaCarLogo,
-  RoomsterLogo,
-  CloudflareLogo,
-} from '../icons/PartnerLogos';
+import { ShieldCheck, Lock, Code2, FileCheck2, Database, Server, KeyRound, GitBranch } from 'lucide-react';
 
 interface MarqueeProps {
   className?: string;
@@ -25,8 +11,8 @@ interface MarqueeProps {
 }
 
 /**
- * 1. Trusted Client & Ecosystem Companies Marquee
- * Featured on Homepages and Tech Ecosystem Sections
+ * 1. Core Engineering Stack & Ecosystem Capabilities Marquee
+ * Replaces unverified enterprise client logos with verifiable platforms BitWorks engineers build on.
  */
 export function CompanyMarquee({
   className = '',
@@ -34,26 +20,26 @@ export function CompanyMarquee({
   direction = 'left',
   variant = 'light',
 }: MarqueeProps) {
-  const companies = [
-    { id: 'hubspot', label: 'HubSpot', component: <HubSpotLogo className="h-6 sm:h-7 w-auto" /> },
-    { id: 'roomster', label: 'Roomster', component: <RoomsterLogo className="h-6 sm:h-7 w-auto" /> },
-    { id: 'blablacar', label: 'BlaBlaCar', component: <BlaBlaCarLogo className="h-6 sm:h-7 w-auto" /> },
-    { id: 'stripe', label: 'Stripe Verified Partner', component: <StripePartnerLogo className="h-7 sm:h-8 w-auto" /> },
-    { id: 'aws', label: 'AWS Partner Network', component: <AwsPartnerLogo className="h-7 sm:h-8 w-auto" /> },
-    { id: 'google-cloud', label: 'Google Cloud Partner', component: <GoogleCloudPartnerLogo className="h-7 sm:h-8 w-auto" /> },
-    { id: 'cloudflare', label: 'Cloudflare', component: <CloudflareLogo className="h-6 sm:h-7 w-auto" /> },
-    { id: 'microsoft', label: 'Microsoft Solutions Partner', component: <MicrosoftPartnerLogo className="h-7 sm:h-8 w-auto" /> },
+  const capabilities = [
+    { id: 'nextjs', label: 'Next.js & TypeScript', sub: 'SSR Web Apps', icon: <Code2 className="w-4 h-4 text-[#0047AB]" /> },
+    { id: 'daraja', label: 'Safaricom Daraja', sub: 'STK · C2B · B2C', icon: <KeyRound className="w-4 h-4 text-emerald-500" /> },
+    { id: 'etims', label: 'KRA eTIMS', sub: 'OSCU & VSCU', icon: <FileCheck2 className="w-4 h-4 text-amber-500" /> },
+    { id: 'kobo', label: 'KoboToolbox & ODK', sub: 'NGO M&E Data', icon: <Database className="w-4 h-4 text-sky-500" /> },
+    { id: 'python', label: 'Python & Django', sub: 'APIs & AI RAG', icon: <Server className="w-4 h-4 text-indigo-500" /> },
+    { id: 'laravel', label: 'Laravel & Postgres', sub: 'FinTech Ledgers', icon: <Database className="w-4 h-4 text-rose-500" /> },
+    { id: 'mobile', label: 'Flutter & React Native', sub: 'Offline Mobile', icon: <Code2 className="w-4 h-4 text-cyan-500" /> },
+    { id: 'cicd', label: 'Docker & CI/CD', sub: 'Automated QA', icon: <GitBranch className="w-4 h-4 text-teal-500" /> },
   ];
 
   const isDark = variant === 'dark';
-  const duration = speed === 'fast' ? '22s' : speed === 'slow' ? '45s' : '30s';
+  const duration = speed === 'fast' ? '22s' : speed === 'slow' ? '45s' : '32s';
 
   return (
     <div
+      role="region"
+      aria-label="Core engineering technologies and API platforms"
       className={`relative w-full overflow-hidden select-none group ${className}`}
-      aria-label="Trusted companies and technology partners"
     >
-      {/* Left & Right Gradient Vignette Fade Masks */}
       <div
         className={`pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-28 md:w-36 z-10 ${
           isDark
@@ -69,75 +55,59 @@ export function CompanyMarquee({
         }`}
       />
 
-      {/* Scrolling Content Track - Seamless Parent Animation */}
       <div
         className={`flex w-max items-center group-hover:[animation-play-state:paused] active:[animation-play-state:paused] ${
           direction === 'left' ? 'animate-marquee' : 'animate-marquee-reverse'
         }`}
         style={{ animationDuration: duration }}
       >
-        {/* Track 1 */}
-        <div className="flex shrink-0 items-center gap-3.5 sm:gap-6 md:gap-8 pr-3.5 sm:pr-6 md:pr-8 py-2">
-          {companies.map((item, idx) => (
-            <div
-              key={`comp-1-${idx}`}
-              className={`flex items-center justify-center px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl transition-all duration-300 hover:scale-105 shrink-0 ${
-                isDark
-                  ? 'bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 shadow-sm'
-                  : 'bg-[#F8FAFC] hover:bg-white border border-slate-200/80 hover:border-[#0047AB]/30 shadow-xs hover:shadow-md'
-              }`}
-            >
-              <div className="opacity-90 hover:opacity-100 transition-opacity">
-                {item.component}
+        {[0, 1].map((trackIdx) => (
+          <div
+            key={trackIdx}
+            aria-hidden={trackIdx === 1 ? 'true' : undefined}
+            className="flex shrink-0 items-center gap-3.5 sm:gap-5 pr-3.5 sm:pr-5 py-2"
+          >
+            {capabilities.map((item) => (
+              <div
+                key={`stack-${trackIdx}-${item.id}`}
+                className={`flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl shrink-0 ${
+                  isDark
+                    ? 'bg-white/5 border border-white/10 text-white'
+                    : 'bg-[#F8FAFC] border border-slate-200/80 text-slate-900 shadow-2xs'
+                }`}
+              >
+                {item.icon}
+                <div className="leading-tight">
+                  <div className="text-xs sm:text-sm font-bold whitespace-nowrap">{item.label}</div>
+                  <div className={`text-[10px] font-mono whitespace-nowrap ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                    {item.sub}
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Track 2 (Duplicate for seamless infinite loop) */}
-        <div
-          aria-hidden="true"
-          className="flex shrink-0 items-center gap-3.5 sm:gap-6 md:gap-8 pr-3.5 sm:pr-6 md:pr-8 py-2"
-        >
-          {companies.map((item, idx) => (
-            <div
-              key={`comp-2-${idx}`}
-              className={`flex items-center justify-center px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl transition-all duration-300 hover:scale-105 shrink-0 ${
-                isDark
-                  ? 'bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 shadow-sm'
-                  : 'bg-[#F8FAFC] hover:bg-white border border-slate-200/80 hover:border-[#0047AB]/30 shadow-xs hover:shadow-md'
-              }`}
-            >
-              <div className="opacity-90 hover:opacity-100 transition-opacity">
-                {item.component}
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
 /**
- * 2. Enterprise Partner & Security Certifications Marquee
- * Featured on Services, About, and Contact pages
+ * 2. Implemented Engineering & Security Controls Marquee
+ * Replaces unverified ISO 27001 / SOC 2 / GDPR certification badges with factual implemented practices.
  */
 export function CertificationsMarquee({
   className = '',
   speed = 'normal',
   variant = 'light',
 }: MarqueeProps) {
-  const certifications = [
-    { id: 'aws', label: 'AWS Partner Network', component: <AwsPartnerLogo className="h-7 sm:h-8 w-auto" /> },
-    { id: 'gcp', label: 'Google Cloud Partner', component: <GoogleCloudPartnerLogo className="h-7 sm:h-8 w-auto" /> },
-    { id: 'stripe', label: 'Stripe Verified Partner', component: <StripePartnerLogo className="h-7 sm:h-8 w-auto" /> },
-    { id: 'msft', label: 'Microsoft Solutions Partner', component: <MicrosoftPartnerLogo className="h-7 sm:h-8 w-auto" /> },
-    { id: 'iso', label: 'ISO 27001 Certified', component: <Iso27001Logo className="h-8 sm:h-9 w-auto" /> },
-    { id: 'gdpr', label: 'GDPR Compliant & DPA Audited', component: <GdprAuditLogo className="h-8 sm:h-9 w-auto" /> },
-    { id: 'soc2', label: 'SOC 2 Type II Certified', component: <Soc2Type2Logo className="h-8 sm:h-9 w-auto" /> },
-    { id: 'clutch', label: 'Clutch Top Developer 4.9 Rating', component: <ClutchBadge className="h-8 sm:h-9 w-auto" /> },
-    { id: 'upwork', label: 'Upwork Top Rated Plus 100% Success', component: <UpworkBadge className="h-8 sm:h-9 w-auto" /> },
+  const controls = [
+    { id: 'tls', label: 'TLS 1.3 + AES-256', sub: 'Encryption Controls', icon: <Lock className="w-4 h-4 text-emerald-500" /> },
+    { id: 'ip', label: '100% Client IP', sub: 'Direct Repo Ownership', icon: <GitBranch className="w-4 h-4 text-[#E5A83B]" /> },
+    { id: 'rbac', label: 'RBAC & Audit Logs', sub: 'Least-Privilege Auth', icon: <ShieldCheck className="w-4 h-4 text-sky-500" /> },
+    { id: 'odpc', label: 'Kenya ODPC Aware', sub: 'Consent & Minimization', icon: <FileCheck2 className="w-4 h-4 text-teal-500" /> },
+    { id: 'nda', label: 'Mutual NDA Available', sub: 'Pre-Scoping Protection', icon: <KeyRound className="w-4 h-4 text-indigo-400" /> },
+    { id: 'recon', label: 'Idempotent Webhooks', sub: 'FinTech & CVA Safe', icon: <Database className="w-4 h-4 text-amber-400" /> },
   ];
 
   const isDark = variant === 'dark';
@@ -145,10 +115,10 @@ export function CertificationsMarquee({
 
   return (
     <div
+      role="region"
+      aria-label="Implemented engineering security and privacy controls"
       className={`relative w-full overflow-hidden select-none group ${className}`}
-      aria-label="Partner and security certifications"
     >
-      {/* Left & Right Gradient Vignette Fade Masks */}
       <div
         className={`pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-28 md:w-36 z-10 ${
           isDark
@@ -164,49 +134,36 @@ export function CertificationsMarquee({
         }`}
       />
 
-      {/* Scrolling Content Track - Seamless Parent Animation */}
       <div
         className="flex w-max items-center group-hover:[animation-play-state:paused] active:[animation-play-state:paused] animate-marquee"
         style={{ animationDuration: duration }}
       >
-        {/* Track 1 */}
-        <div className="flex shrink-0 items-center gap-3.5 sm:gap-6 md:gap-8 pr-3.5 sm:pr-6 md:pr-8 py-2">
-          {certifications.map((item, idx) => (
-            <div
-              key={`cert-1-${idx}`}
-              className={`flex items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl transition-all duration-300 hover:scale-105 shrink-0 ${
-                isDark
-                  ? 'bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 shadow-sm'
-                  : 'bg-[#F8FAFC] hover:bg-white border border-slate-200/80 hover:border-[#0047AB]/30 shadow-xs hover:shadow-md'
-              }`}
-            >
-              <div className="opacity-90 hover:opacity-100 transition-opacity">
-                {item.component}
+        {[0, 1].map((trackIdx) => (
+          <div
+            key={trackIdx}
+            aria-hidden={trackIdx === 1 ? 'true' : undefined}
+            className="flex shrink-0 items-center gap-3.5 sm:gap-5 pr-3.5 sm:pr-5 py-2"
+          >
+            {controls.map((item) => (
+              <div
+                key={`ctrl-${trackIdx}-${item.id}`}
+                className={`flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl shrink-0 ${
+                  isDark
+                    ? 'bg-white/5 border border-white/10 text-white'
+                    : 'bg-[#F8FAFC] border border-slate-200/80 text-slate-900 shadow-2xs'
+                }`}
+              >
+                {item.icon}
+                <div className="leading-tight">
+                  <div className="text-xs sm:text-sm font-bold whitespace-nowrap">{item.label}</div>
+                  <div className={`text-[10px] font-mono whitespace-nowrap ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                    {item.sub}
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Track 2 (Duplicate for seamless infinite loop) */}
-        <div
-          aria-hidden="true"
-          className="flex shrink-0 items-center gap-3.5 sm:gap-6 md:gap-8 pr-3.5 sm:pr-6 md:pr-8 py-2"
-        >
-          {certifications.map((item, idx) => (
-            <div
-              key={`cert-2-${idx}`}
-              className={`flex items-center justify-center px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl transition-all duration-300 hover:scale-105 shrink-0 ${
-                isDark
-                  ? 'bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 shadow-sm'
-                  : 'bg-[#F8FAFC] hover:bg-white border border-slate-200/80 hover:border-[#0047AB]/30 shadow-xs hover:shadow-md'
-              }`}
-            >
-              <div className="opacity-90 hover:opacity-100 transition-opacity">
-                {item.component}
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   );

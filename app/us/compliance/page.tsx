@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import RegionalCompliancePage from '../../components/programmatic/RegionalCompliancePage';
 
 export const metadata: Metadata = {
-  title: 'US Security, SOC 2, HIPAA & Compliance Engineering | BitWorks',
+  title: 'US Security, Privacy & Engineering Controls | BitWorks',
   description:
-    'Enterprise security and compliance engineering for US teams: HIPAA, SOC 2 Type II readiness, PCI-DSS payment isolation, and ADA / WCAG 2.1 AA.',
+    'Security engineering practices for US product teams: encryption in transit and at rest, RBAC, tokenized Stripe/Plaid billing, and WCAG accessibility.',
   alternates: {
     canonical: 'https://www.bitworkske.com/us/compliance',
   },
   openGraph: {
-    title: 'US Security & Compliance Engineering | BitWorks',
+    title: 'US Security & Engineering Controls | BitWorks',
     description:
-      'HIPAA, SOC 2 Type II, PCI-DSS, and ADA accessibility engineering for US software products.',
+      'Practical application security, RBAC access control, tokenized payments, and ADA accessibility engineering for US software.',
     type: 'website',
     url: 'https://www.bitworkske.com/us/compliance',
     locale: 'en_US',

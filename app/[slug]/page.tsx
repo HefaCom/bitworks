@@ -94,26 +94,21 @@ export default async function LandingPage({ params }: LandingPageProps) {
     // 3. Check hire-developer pages
     const hireData = getHireDeveloperData(slug);
     if (hireData) {
-        const productSchema = {
+        const serviceSchema = {
             '@context': 'https://schema.org',
-            '@type': 'Product',
+            '@type': 'Service',
             name: hireData.headline,
             description: hireData.metaDescription,
-            brand: {
-                '@type': 'Brand',
+            provider: {
+                '@type': 'Organization',
                 name: 'BitWorks',
-            },
-            aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: hireData.schemaRating,
-                reviewCount: hireData.schemaReviewCount,
-                bestRating: '5',
+                url: 'https://www.bitworkske.com',
             },
             offers: {
                 '@type': 'AggregateOffer',
                 priceCurrency: 'USD',
-                lowPrice: '2000',
-                highPrice: '15000',
+                lowPrice: '3200',
+                highPrice: '8500',
                 priceSpecification: {
                     '@type': 'UnitPriceSpecification',
                     billingDuration: 'P1M',
@@ -177,7 +172,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
             <div className="min-h-screen">
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
                 />
                 <script
                     type="application/ld+json"

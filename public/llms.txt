@@ -1,46 +1,39 @@
-# BitWorks Digital Agency
+# BitWorks
 
-> Elite software engineering, mobile app development, distributed cloud systems, and AI automation studio based in Nairobi (Silicon Savannah) with regional delivery desks in the United States and the United Kingdom.
+> Software engineering, mobile app development, M-Pesa/eTIMS integrations, NGO M&E pipelines, and dedicated remote product teams based in Westlands, Nairobi, Kenya.
 
-BitWorks provides venture-backed startups, mid-market enterprises, and corporate innovators with dedicated software engineering squads, turnkey product development, and technical staff augmentation.
+BitWorks builds reliable software systems for East African SMEs and NGOs while providing dedicated US/UK time-zone engineering squads with direct Git ownership.
 
 ## Core Capabilities & Services
 
-- [Custom Software Development](https://www.bitworkske.com/services/custom-software-development): End-to-end web, API, and cloud application engineering tailored to enterprise workflows.
-- [Mobile App Development](https://www.bitworkske.com/services/mobile-app-development): Production-grade iOS and Android applications built natively and with React Native / Expo SDK.
-- [Web & Cloud Engineering](https://www.bitworkske.com/services/web-mobile-development): High-throughput Next.js, React, Node.js, and TypeScript architectures deployed on AWS, GCP, and Kubernetes.
-- [AI & Data Automation](https://www.bitworkske.com/services/data-analytics-ai): Production RAG pipelines, LLM fine-tuning, computer vision, data engineering, and ETL systems.
-- [FinTech & Core Banking](https://www.bitworkske.com/portfolio/pentao-sacco): SACCO core banking platforms, PCI-compliant payment integrations (M-Pesa Daraja, Stripe, Flutterwave), and automated loan underwriting.
-- [Dedicated Engineering Squads](https://www.bitworkske.com/services): Embedded senior developers, technical architects, and UI/UX systems engineers.
+- [Custom Software & ERP Systems](https://www.bitworkske.com/services/custom-software-development): End-to-end web, API, and cloud application engineering tailored to business workflows.
+- [Mobile App Development](https://www.bitworkske.com/services/mobile-app-development): Production iOS and Android applications built with React Native, Expo, and Flutter.
+- [M-Pesa & Kenyan Integrations](https://www.bitworkske.com/services): Safaricom Daraja (STK Push, C2B Paybill reconciliation, B2C payouts), KRA eTIMS, and payment gateway workflows.
+- [AI & Data Pipelines](https://www.bitworkske.com/services/data-analytics-ai): Applied LLM/RAG workflows, analytics warehouses, and KoboToolbox/ODK data pipelines.
+- [Penta-O SACCO Core Portal Case Study](https://www.bitworkske.com/portfolio/pentao-sacco): Role-based digital SACCO portal and member mobile self-service workflows.
 
-## Dynamic Hire Developer Talent Directory
+## Regional Delivery Options
 
-BitWorks maintains 150+ programmatic technology directories for dedicated engineer hiring. Clients can assemble dedicated teams across:
+- East Africa & Global Root (EAT UTC+3): https://www.bitworkske.com
+- United States Squads (EST/PST Overlap): https://www.bitworkske.com/us
+- United Kingdom Squads (GMT/BST Overlap): https://www.bitworkske.com/uk
 
-- Frontend: Next.js, React, TypeScript, Vue.js, Angular, React Native, Flutter, Swift, Kotlin
-- Backend & Distributed: Python, Node.js, Go (Golang), Java, C# .NET, PHP/Laravel, Rust
-- Cloud, DevOps & Data: AWS, Google Cloud, Docker, Kubernetes, Terraform, PostgreSQL, MongoDB, Redis, Kafka, BigQuery
-- AI / ML: PyTorch, TensorFlow, LangChain, OpenAI APIs, Vector Databases, Computer Vision
+## Commercial & Engineering Practices
 
-### Regional Access Points:
-- Global / Africa (Nairobi UTC+3): https://www.bitworkske.com
-- United States (EST/PST Business Hours): https://www.bitworkske.com/us
-- United Kingdom & Europe (GMT/BST Hours): https://www.bitworkske.com/uk
+- **IP Ownership**: 100% client source code and database ownership upon milestone completion.
+- **Security Controls**: TLS 1.3 in transit, encryption at rest, role-based access control (RBAC), mutual NDA options, and Kenya ODPC privacy awareness.
+- **Engagement Models**: Dedicated monthly engineering retainers (USD/GBP), fixed-scope integration sprints, and milestone project builds.
 
-## Commercial & Engagement Terms
+## Free Engineering Tools
 
-- **Sprint Kickoff**: Senior squads onboarded and coding within 48 to 72 hours.
-- **IP Ownership**: 100% intellectual property assignment upon milestone clearance.
-- **Security & Compliance**: SOC 2 Type II, ISO 27001, GDPR, and PCI-DSS aligned practices.
-- **Pricing Models**:
-  - Dedicated Engineering Squads: Monthly retainer per senior engineer with transparent hourly/monthly rates.
-  - Fixed-Scope Project Delivery: Milestone-based delivery with strict SLA guarantees.
-  - Staff Augmentation: Flexible sprint-to-sprint capacity expansion.
+- [M-Pesa Fee Calculator](https://www.bitworkske.com/tools/mpesa-fee-calculator)
+- [Kenya Payroll Calculator](https://www.bitworkske.com/tools/payroll-calculator)
+- [Daraja Error Decoder](https://www.bitworkske.com/tools/daraja-error-decoder)
 
-## Client Communication & Discovery
+## Contact & Discovery
 
-- **Technical Inquiries**: hello@bitworkske.com
-- **Direct Hotline**: +254 707 615 535
-- **Instant WhatsApp Desk**: https://wa.me/254707615535
-- **Book Discovery Call**: https://www.bitworkske.com/contact
-- **Full LLM Knowledgebase**: https://www.bitworkske.com/llms-full.txt
+- **Email**: hello@bitworkske.com
+- **Phone / WhatsApp**: +254 707 615 535 (`https://wa.me/254707615535`)
+- **Book Consultation**: https://www.bitworkske.com/book-a-call
+- **Request Estimate**: https://www.bitworkske.com/get-a-quote
+- **Extended Context**: https://www.bitworkske.com/llms-full.txt

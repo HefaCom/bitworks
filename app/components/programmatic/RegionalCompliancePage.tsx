@@ -11,54 +11,54 @@ interface RegionalCompliancePageProps {
 
 const REGION_FRAMEWORKS = {
   us: {
-    badge: 'US Security & Regulatory Readiness',
-    headline: 'Enterprise Compliance & Security Engineering for US Teams',
+    badge: 'US Security & Engineering Controls',
+    headline: 'Security-First Software Engineering for US Teams',
     intro:
-      'BitWorks architects software aligned with HIPAA, SOC 2 Type II readiness, PCI-DSS Level 1, and ADA / WCAG 2.1 AA requirements—backed by mutual NDAs, AES-256 encryption, and audit-logged CI/CD workflows.',
+      'BitWorks implements practical engineering security controls—TLS 1.3 transport encryption, AES-256 encryption at rest, RBAC, tokenized Stripe/Plaid billing (reducing PCI scope), and WCAG 2.1 accessibility—hosted inside your US cloud VPC under mutual NDA.',
     standards: [
       {
-        title: 'HIPAA & HealthTech Privacy',
-        detail: 'PHI encryption at rest/in transit, BAA-ready cloud VPCs, and immutable clinical audit logs.',
+        title: 'HealthTech Privacy Controls',
+        detail: 'PHI encryption at rest/in transit, BAA-aligned client cloud VPC isolation, and immutable clinical audit logs.',
       },
       {
-        title: 'SOC 2 Type II & ISO 27001 Controls',
-        detail: 'Role-based access controls, least-privilege IAM, secret rotation, and automated vulnerability scanning.',
+        title: 'Access & Change Control Practices',
+        detail: 'Role-based access controls, least-privilege IAM, secret rotation, and automated CI dependency scanning.',
       },
       {
         title: 'ADA / WCAG Accessibility',
         detail: 'Semantic ARIA interfaces, keyboard navigation audits, and automated accessibility CI checks.',
       },
       {
-        title: 'PCI-DSS Payment Isolation',
-        detail: 'Tokenized Stripe, Plaid, and ACH payment pipelines with zero cardholder storage footprint.',
+        title: 'Tokenized Payment Isolation',
+        detail: 'Hosted Stripe, Plaid, and ACH payment pipelines avoiding direct cardholder data storage.',
       },
     ],
-    ctaHref: '/contact',
+    ctaHref: '/get-a-quote',
   },
   uk: {
-    badge: 'UK Security & Regulatory Readiness',
-    headline: 'Enterprise Compliance & Security Engineering for UK Organisations',
+    badge: 'UK Data Privacy & Engineering Controls',
+    headline: 'Security-First Software Engineering for UK Organisations',
     intro:
-      'BitWorks builds software aligned with UK GDPR, Data Protection Act 2019, Cyber Essentials Plus principles, Open Banking (CMA9), and FCA/NHS security standards—backed by full London timezone overlap.',
+      'BitWorks builds software aligned with UK data protection principles—data minimization, uk-london AWS residency, RBAC permissions, audit trails, and mutual NDAs—delivered during UK GMT/BST working hours.',
     standards: [
       {
-        title: 'UK GDPR & DPA Privacy Engineering',
-        detail: 'Data minimization, EU/UK region residency controls, DSR automation, and encrypted telemetry.',
+        title: 'UK Data Protection By Design',
+        detail: 'Data minimization, EU/UK region residency controls, DSR support workflows, and encrypted telemetry.',
       },
       {
-        title: 'FCA & Open Banking Alignment',
-        detail: 'Double-entry core ledgers, Maker-Checker approvals, and ISO 20022 financial audit trails.',
+        title: 'FinTech & Ledger Integrity',
+        detail: 'Double-entry core ledgers, Maker-Checker approvals, and immutable financial transaction trails.',
       },
       {
-        title: 'Cyber Essentials & ISO 27001 Readiness',
-        detail: 'Hardened container baselines, automated dependency scanning, and RBAC permission boundaries.',
+        title: 'Hardened Infrastructure Baselines',
+        detail: 'Minimal container images, automated dependency scanning, and RBAC permission boundaries.',
       },
       {
-        title: 'NHS Interoperability & Accessibility',
-        detail: 'WCAG 2.1 AA public-sector UI compliance and HL7/FHIR healthcare data integration security.',
+        title: 'Accessibility & Public Sector UI',
+        detail: 'Semantic HTML, keyboard navigation, and WCAG 2.1 AA contrast and screen-reader standards.',
       },
     ],
-    ctaHref: '/contact',
+    ctaHref: '/get-a-quote',
   },
 } as const;
 

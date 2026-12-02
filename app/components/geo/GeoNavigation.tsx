@@ -340,19 +340,19 @@ export default function GeoNavigation({ region }: GeoNavigationProps) {
               <div className="flex items-center space-x-6">
                 <span className="flex items-center space-x-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <strong>Top 3.5% Talent Only</strong>
+                  <strong>100% Client IP Ownership</strong>
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <span className="w-2 h-2 rounded-full bg-blue-500" />
-                  <strong>Zero Timezone Friction</strong>
+                  <strong>EST &amp; GMT Overlap Windows</strong>
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <span className="w-2 h-2 rounded-full bg-amber-500" />
-                  <strong>ISO 27001 & SOC 2 Verified</strong>
+                  <strong>Mutual NDA &amp; Security Controls</strong>
                 </span>
               </div>
               <Link
-                href="/contact"
+                href="/book-a-call"
                 className="font-bold text-[#0047AB] hover:underline flex items-center space-x-1"
               >
                 <span>Schedule a 15-Min Discovery Call</span>

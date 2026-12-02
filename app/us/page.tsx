@@ -4,11 +4,11 @@ import DigisLandingPage from '../components/landing/DigisLandingPage';
 export const metadata: Metadata = {
   title: 'Custom Software Development & Cloud Engineering USA | BitWorks',
   description:
-    'Premier custom software development, mobile apps, and cloud engineering for US enterprises. Top 3.5% vetted developers, daily EST/PST co-working overlap, and US-standard MSAs.',
+    'Dedicated software engineering squads, full-stack developers, and cloud infrastructure for US companies. Daily EST/PST morning overlap, transparent USD monthly retainers, and direct US IP terms.',
   openGraph: {
     title: 'Custom Software Development & Cloud Engineering USA | BitWorks',
     description:
-      'Premier custom software development, mobile apps, and cloud engineering for US enterprises. Top 3.5% vetted developers, daily EST/PST co-working overlap, and US-standard MSAs.',
+      'Dedicated software engineering squads, mobile apps, and cloud infrastructure for US companies with daily EST/PST overlap and direct IP ownership.',
     type: 'website',
     locale: 'en_US',
     siteName: 'BitWorks US',

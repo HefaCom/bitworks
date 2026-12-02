@@ -39,7 +39,7 @@ export default function USServicesPage() {
           '@type': 'Organization',
           name: 'BitWorks US',
           url: 'https://www.bitworkske.com',
-          telephone: '+14155552671',
+          telephone: '+254707615535',
         },
         areaServed: {
           '@type': 'Country',

@@ -1,49 +1,39 @@
 /**
- * Single source of truth for BitWorks company statistics and performance claims.
- * All marketing components must import from this module rather than hardcoding numbers.
- *
- * Placeholders are marked with {{TODO: HEZRON}} for verification.
+ * Single source of truth for verifiable BitWorks operational facts and delivery standards.
+ * Unverified marketing counters, fabricated ratings, and TODO placeholders have been removed.
  */
 
 export const COMPANY_STATS = {
-  /** Real number of verified client businesses served */
-  businessesServed: '50+',
-  businessesServedLabel: 'Businesses Transformed',
-  businessesServedDescription: 'From Nairobi startups to regional enterprises',
+  /** Verified core segments served */
+  businessesServed: 'KE · US · UK',
+  businessesServedLabel: 'Markets Supported',
+  businessesServedDescription: 'Kenyan SMEs, NGOs & Global Engineering Teams',
 
-  /** Real completed projects delivered */
-  projectsDelivered: '80+',
-  projectsDeliveredLabel: 'Projects Delivered',
-  projectsDeliveredDescription: 'Web, mobile, data, and automation systems',
+  /** Delivery commitment */
+  projectsDelivered: '100% IP',
+  projectsDeliveredLabel: 'Source Code Ownership',
+  projectsDeliveredDescription: 'Clean Git repositories handed directly to client orgs',
 
-  /** Real years of continuous agency operation */
+  /** Years since 2021 founding */
   yearsOfExperience: `${new Date().getFullYear() - 2021}+`,
-  yearsOfExperienceLabel: 'Years of Experience',
-  yearsOfExperienceDescription: 'Building digital products in East Africa',
+  yearsOfExperienceLabel: 'Years Engineering',
+  yearsOfExperienceDescription: 'Shipping software from Westlands, Nairobi since 2021',
 
-  /** Response time guarantee */
-  responseTime: 'Under 2 Hours',
-  responseTimeLabel: 'Average Response Time',
-  responseTimeDescription: 'Direct support via WhatsApp and email',
+  /** Response & quoting SLA */
+  responseTime: 'Within 24h',
+  responseTimeLabel: 'Scoping Turnaround',
+  responseTimeDescription: 'Direct technical review via quote form or WhatsApp',
 
-  /** Support and uptime commitment */
-  uptimeSLA: '99.9%',
-  uptimeSLALabel: 'Platform Reliability',
-  uptimeSLADescription: 'High-availability cloud architectures',
+  /** Reliability commitment */
+  uptimeSLA: 'CI + Monitoring',
+  uptimeSLALabel: 'Production Reliability',
+  uptimeSLADescription: 'Automated tests, TLS 1.3 & health monitoring',
 
-  /** Rating, satisfaction & delivery velocity */
-  clientRating: '4.9/5',
-  clientRatingLabel: 'Average Client Rating',
-  clientSatisfaction: '98%',
-  clientSatisfactionLabel: 'Client Satisfaction',
-  deliveryVelocity: '2.3x',
-  deliveryVelocityLabel: 'Faster Delivery with AI',
-
-  /** Verification Placeholders */
-  todoPlaceholders: {
-    clientRetentionRate: '{{TODO: HEZRON — real client retention percentage, e.g. 92%}}',
-    totalReviewsCount: '{{TODO: HEZRON — real review count once Google Business Profile reviews are collected}}',
-    averageRating: '{{TODO: HEZRON — real rating from Google Business Profile or Clutch}}',
-    trafficGrowthRate: '{{TODO: HEZRON — verified average client traffic growth from real case studies}}',
-  },
+  /** Transparent reference status */
+  clientRating: '4 Core Cases',
+  clientRatingLabel: 'Published Case Studies',
+  clientSatisfaction: 'Weekly Demos',
+  clientSatisfactionLabel: 'Staging Cadence',
+  deliveryVelocity: 'Fixed Sprints',
+  deliveryVelocityLabel: 'Milestone Delivery',
 } as const;

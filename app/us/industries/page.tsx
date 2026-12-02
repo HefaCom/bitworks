@@ -164,11 +164,11 @@ export default function USIndustriesHubPage() {
               <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs text-slate-300">
                 <span className="font-semibold text-white">Production Rails & Compliance:</span>
                 {[
-                  'HIPAA Omnibus',
-                  'SOC 2 Type II',
-                  'Plaid & FedNow',
+                  'HIPAA-Aware Architecture',
+                  'Role-Based Access Controls',
+                  'Plaid & Stripe',
                   'FMCSA ELD',
-                  'AWS GovCloud',
+                  'AWS VPC Isolation',
                   'Kafka Streams',
                   'Go / Fiber',
                 ].map((item) => (
@@ -196,10 +196,10 @@ export default function USIndustriesHubPage() {
 
                 <div className="grid grid-cols-2 gap-4">
                   {[
-                    { value: '99.999%', label: 'Cloud Architecture SLA' },
-                    { value: '100%', label: 'SOC-2 & HIPAA Compliant' },
-                    { value: '< 75ms', label: 'US-East & West API Latency' },
-                    { value: 'EST / PST', label: 'Dedicated Co-Working Sync' },
+                    { value: 'CI + Telemetry', label: 'Automated Observability' },
+                    { value: 'TLS 1.3 + RBAC', label: 'Security Controls' },
+                    { value: 'EST / PST', label: 'Daily Morning Sync' },
+                    { value: '100% IP', label: 'Direct GitHub Ownership' },
                   ].map((stat, idx) => (
                     <div
                       key={idx}
@@ -219,7 +219,7 @@ export default function USIndustriesHubPage() {
                   <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
                   <div>
                     <div className="text-xs font-bold text-white">Full-Stack Digital Engineering</div>
-                    <div className="text-[11px] text-slate-400">Direct senior communication · Top 3.5% vetted talent</div>
+                    <div className="text-[11px] text-slate-300">Direct senior engineer communication · Transparent monthly rates</div>
                   </div>
                 </div>
               </div>
@@ -233,10 +233,10 @@ export default function USIndustriesHubPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { value: '32+', label: 'US Sector Blueprint Stacks' },
-              { value: 'Zero Drift', label: 'Double-Entry Financial Ledgers' },
+              { value: 'US Stacks', label: 'Sector Blueprint Architectures' },
+              { value: 'Double-Entry', label: 'Financial Ledger Integrity' },
               { value: '100%', label: 'US IP Ownership Assignment' },
-              { value: '4.9/5', label: 'Enterprise Client Rating' },
+              { value: '5–10 Days', label: 'Squad Kickoff Window' },
             ].map((stat, idx) => (
               <div key={idx} className="text-center py-2">
                 <div className="text-3xl sm:text-4xl font-black text-[#E5A83B] mb-1">{stat.value}</div>
@@ -308,9 +308,9 @@ export default function USIndustriesHubPage() {
               <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-[#0047AB] font-bold">
                 01
               </div>
-              <h3 className="text-base font-bold text-[#081836]">HIPAA & SOC 2 Type II</h3>
+              <h3 className="text-base font-bold text-[#081836]">Access Controls &amp; Audit Logging</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                AES-256 encrypted data at rest, TLS 1.3 in transit, role-based access control (RBAC), and automated audit logs for third-party compliance verification.
+                AES-256 encrypted data at rest, TLS 1.3 in transit, role-based access control (RBAC), and immutable audit trails inside client-owned VPCs.
               </p>
             </div>
 

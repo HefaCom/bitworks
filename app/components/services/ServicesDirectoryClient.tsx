@@ -40,17 +40,12 @@ import { submitContactInquiry, DEFAULT_CONTACT_ERROR } from '@/lib/contact-clien
 import { useHydration } from '../../hooks/useHydration';
 import { COMPANY_STATS } from '../../../lib/company-stats';
 import {
-  AwsPartnerLogo,
-  GoogleCloudPartnerLogo,
-  StripePartnerLogo,
-  MicrosoftPartnerLogo,
-  Iso27001Logo,
-  GdprAuditLogo,
-  Soc2Type2Logo,
-  HubSpotLogo,
-  ClutchBadge,
-  GoodFirmsBadge,
-  UpworkBadge,
+  NextJsStackLogo,
+  DarajaStackLogo,
+  KoboOdkStackLogo,
+  PythonLaravelStackLogo,
+  SecurityTlsBadge,
+  ClientIpBadge,
 } from '../icons/PartnerLogos';
 import { CertificationsMarquee } from '../ui/CompanyMarquee';
 import { getTechHireHref } from '../../utils/techHireLinks';
@@ -725,10 +720,10 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
             {/* Right: 2x2 Dark Navy Cards with Concentric Wave Texture & Gold Stats (5 cols) */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { value: COMPANY_STATS.projectsDelivered, label: 'Completed Production Systems' },
-                { value: 'Top 3.5%', label: 'Vetted Senior Engineers' },
-                { value: COMPANY_STATS.yearsOfExperience, label: 'Proven Delivery Track Record' },
-                { value: '100%', label: 'In-House Engineers & IP Ownership' },
+                { value: COMPANY_STATS.projectsDelivered, label: COMPANY_STATS.projectsDeliveredLabel },
+                { value: 'EAT · GMT · EST', label: 'Daily Overlap Hours' },
+                { value: COMPANY_STATS.yearsOfExperience, label: 'Years Shipping Since 2021' },
+                { value: 'Direct', label: 'Principal Engineer Access' },
               ].map((stat, index) => (
                 <div
                   key={index}
@@ -1082,67 +1077,51 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
       </section>
 
       {/* ═══════════════════════════════════════
-         9. TESTIMONIALS (Digiscorp Reference: Video Interview Thumbnails + Verified Review Cards)
+         9. VERIFIED PLATFORMS & PORTFOLIO REFERENCES
          ═══════════════════════════════════════ */}
       <section className="py-16 sm:py-24 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="text-2xl sm:text-4xl font-black text-[#081836] uppercase tracking-tight mb-2">
-              Testimonials & Proven Impact
+              Delivered Platforms &amp; Direct References
             </h2>
             <p className="text-slate-600 text-sm sm:text-base">
-              Verified feedback from enterprise directors, startup founders, and technical leaders who scale their technology with BitWorks.
+              Inspect production systems delivered across financial services, real estate, and healthcare—and request verified client contact references upon shortlisting.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-            {/* Video Card 1 */}
-            <div className="relative rounded-2xl overflow-hidden bg-slate-900 text-white shadow-md min-h-[280px] flex flex-col justify-between group p-6 sm:p-8">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081836] via-[#081836]/70 to-transparent z-10" />
-              <div className="relative z-20 flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white/20 backdrop-blur-sm text-white border border-white/20">
-                  ENTERPRISE FINTECH CASE
+            <Link
+              href="/portfolio/pentao-sacco"
+              className="rounded-2xl bg-[#081836] text-white p-8 border border-slate-800 hover:border-[#E5A83B] transition-colors flex flex-col justify-between"
+            >
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 text-[#E5A83B] mb-4">
+                  FINTECH · SACCO CORE BANKING
                 </span>
-                <div className="flex items-center text-amber-400 text-xs">
-                  {'★'.repeat(5)}
-                </div>
+                <h3 className="text-xl font-bold mb-2">Penta-O SACCO Core Portal</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Digitized member share contributions, RBAC loan approvals, and member self-service visibility workflows.
+                </p>
               </div>
-              <div className="relative z-20 my-6 flex justify-center">
-                <div className="w-14 h-14 rounded-full bg-[#E5A83B] text-[#081836] flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg cursor-pointer">
-                  <Play className="w-5 h-5 fill-current ml-0.5" />
-                </div>
-              </div>
-              <div className="relative z-20">
-                <div className="text-sm font-bold text-white mb-1">Arthur Darde</div>
-                <div className="text-xs text-slate-300">
-                  Chief Technology Officer, Pan-Africa Sacco & Payments Network
-                </div>
-              </div>
-            </div>
+              <div className="mt-6 text-xs font-bold text-[#E5A83B]">Inspect Case Study →</div>
+            </Link>
 
-            {/* Video Card 2 */}
-            <div className="relative rounded-2xl overflow-hidden bg-slate-900 text-white shadow-md min-h-[280px] flex flex-col justify-between group p-6 sm:p-8">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#081836] via-[#081836]/70 to-transparent z-10" />
-              <div className="relative z-20 flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-white/20 backdrop-blur-sm text-white border border-white/20">
-                  REAL ESTATE PROPTECH CASE
+            <Link
+              href="/portfolio/haoswipe-real-estate"
+              className="rounded-2xl bg-[#081836] text-white p-8 border border-slate-800 hover:border-[#E5A83B] transition-colors flex flex-col justify-between"
+            >
+              <div>
+                <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 text-[#E5A83B] mb-4">
+                  PROPTECH · MOBILE APP
                 </span>
-                <div className="flex items-center text-amber-400 text-xs">
-                  {'★'.repeat(5)}
-                </div>
+                <h3 className="text-xl font-bold mb-2">HaoSwipe Property Discovery App</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Cross-platform React Native housing marketplace connecting property seekers and agents with mobile deposit flows.
+                </p>
               </div>
-              <div className="relative z-20 my-6 flex justify-center">
-                <div className="w-14 h-14 rounded-full bg-[#E5A83B] text-[#081836] flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg cursor-pointer">
-                  <Play className="w-5 h-5 fill-current ml-0.5" />
-                </div>
-              </div>
-              <div className="relative z-20">
-                <div className="text-sm font-bold text-white mb-1">Sarah Jenkins</div>
-                <div className="text-xs text-slate-300">
-                  Head of Product, HaoSwipe Real Estate Platform
-                </div>
-              </div>
-            </div>
+              <div className="mt-6 text-xs font-bold text-[#E5A83B]">Inspect Case Study →</div>
+            </Link>
           </div>
         </div>
       </section>

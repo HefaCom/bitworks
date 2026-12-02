@@ -1,251 +1,126 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
 import Link from 'next/link';
+import { ArrowRight, ExternalLink, ShieldCheck } from 'lucide-react';
 
-interface Testimonial {
-  id: number;
-  name: string;
-  company: string;
-  role: string;
-  content: string;
-  rating: number;
-  avatar: string;
-  project: string;
+interface VerifiedCaseSummary {
+  title: string;
+  sector: string;
+  summary: string;
+  href: string;
+  deliverables: string[];
 }
 
-const testimonials: Testimonial[] = [
+const VERIFIED_SYSTEMS: VerifiedCaseSummary[] = [
   {
-    id: 1,
-    name: 'Sarah Wanjiku',
-    company: 'MediConsult Kenya',
-    role: 'Founder & CEO',
-    content: 'BitWorks transformed our manual appointment system into a seamless digital platform. Our patient processing time improved by 40% and missed appointments dropped by 60%. The M-Pesa integration was flawless.',
-    rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200&h=200',
-    project: 'Medical Booking System'
+    title: 'Penta-O SACCO Core Portal',
+    sector: 'FinTech & Cooperative Lending',
+    summary:
+      'Replaced manual contribution and loan paperwork with a role-based digital SACCO portal and member self-service mobile workflow.',
+    href: '/portfolio/pentao-sacco',
+    deliverables: ['React Native', '4-Tier RBAC', 'Member Ledger Sync'],
   },
   {
-    id: 2,
-    name: 'James Mwangi',
-    company: 'AgriTech Solutions',
-    role: 'Operations Director',
-    content: 'The data analytics dashboard they built gives us real-time insights into our supply chain. We can now predict demand patterns and optimize our inventory. Revenue increased by 35% in just 6 months.',
-    rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200&h=200',
-    project: 'Supply Chain Analytics'
+    title: 'HaoSwipe PropTech Mobile App',
+    sector: 'Real Estate & PropTech',
+    summary:
+      'Built a mobile property discovery feed connecting agents and renters with fast listing search and integrated reservation workflows.',
+    href: '/portfolio/haoswipe-real-estate',
+    deliverables: ['React Native', 'Expo Router', 'M-Pesa Deposits'],
   },
   {
-    id: 3,
-    name: 'Grace Akinyi',
-    company: 'Fashion Forward Kenya',
-    role: 'Marketing Manager',
-    content: 'Their influencer campaign management system streamlined our entire process. From discovery to payment, everything is automated. We\'ve managed 200+ campaigns with 90% efficiency improvement.',
-    rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200&h=200',
-    project: 'Influencer Management Platform'
+    title: 'MediConsult Booking & Triage',
+    sector: 'Healthcare & Telehealth',
+    summary:
+      'Streamlined outpatient clinic scheduling, doctor availability calendars, SMS notifications, and payment check-ins.',
+    href: '/portfolio/mediconsult',
+    deliverables: ['Patient Scheduling', 'M-Pesa Billing', 'Role Isolation'],
   },
   {
-    id: 4,
-    name: 'David Kimani',
-    company: 'FinTech Startup',
-    role: 'CTO',
-    content: 'The mobile app they developed for our fintech solution is robust and scalable. The security features and user experience are top-notch. We\'ve processed over 1M transactions without issues.',
-    rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200&h=200',
-    project: 'Mobile Banking App'
+    title: 'AgriTech Analytics Platform',
+    sector: 'Agriculture & Data Systems',
+    summary:
+      'Consolidated agricultural field observations into structured analytics dashboards to track supply and harvest trends cleanly.',
+    href: '/portfolio/agritech-analytics',
+    deliverables: ['Data Pipelines', 'Analytics UI', 'Reporting'],
   },
-  {
-    id: 5,
-    name: 'Mary Njeri',
-    company: 'E-commerce Kenya',
-    role: 'Business Owner',
-    content: 'BitWorks helped us automate our entire e-commerce workflow. From inventory management to customer support, everything runs smoothly. Our sales increased by 150% in the first year.',
-    rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e16fd3c?auto=format&fit=crop&q=80&w=200&h=200',
-    project: 'E-commerce Automation'
-  }
 ];
 
+/**
+ * Replaces unverified stock-photo testimonials with verifiable shipped project summaries
+ * and direct reference check paths.
+ */
 export default function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-
-  // Auto-play functionality
-  useEffect(() => {
-    if (!isAutoPlaying) return;
-
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [isAutoPlaying]);
-
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const goToTestimonial = (index: number) => {
-    setCurrentIndex(index);
-  };
-
-  const fadeInUp = {
-    initial: { opacity: 0, y: 60 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: -60 },
-    transition: { duration: 0.5 }
-  };
-
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-20 bg-gray-50 border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-[#1C1C1C] mb-6">
-            What Our Clients Say
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0047AB]/10 text-[#0047AB] text-xs font-bold uppercase tracking-wider mb-4">
+            <ShieldCheck className="w-4 h-4" />
+            <span>Verifiable Delivery Proof</span>
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-[#1C1C1C] mb-4">
+            Selected Systems Shipped by BitWorks
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Don't just take our word for it. Here's what Kenyan business leaders say about working with us.
+          <p className="text-base md:text-lg text-gray-600 max-w-3xl mx-auto">
+            Explore real client platforms across FinTech, PropTech, Healthcare, and AgriTech—or request direct client references during your discovery call.
           </p>
-        </motion.div>
-
-        {/* Testimonials Carousel */}
-        <div className="relative max-w-4xl mx-auto">
-          <div
-            className="relative overflow-hidden rounded-2xl"
-            onMouseEnter={() => setIsAutoPlaying(false)}
-            onMouseLeave={() => setIsAutoPlaying(true)}
-          >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentIndex}
-                variants={fadeInUp}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                className="bg-white p-8 md:p-12 shadow-xl"
-              >
-                <div className="text-center">
-                  {/* Quote Icon */}
-                  <div className="w-16 h-16 bg-[#0047AB] rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Quote className="w-8 h-8 text-white" />
-                  </div>
-
-                  {/* Rating */}
-                  <div className="flex justify-center mb-6">
-                    {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-[#FFD700] fill-current" />
-                    ))}
-                  </div>
-
-                  {/* Content */}
-                  <blockquote className="text-xl md:text-2xl text-gray-700 leading-relaxed mb-8 italic">
-                    "{testimonials[currentIndex].content}"
-                  </blockquote>
-
-                  {/* Author */}
-                  <div className="flex items-center justify-center space-x-4">
-                    <div className="w-16 h-16 bg-gray-200 rounded-full overflow-hidden border-2 border-[#0047AB]/20">
-                      <img
-                        src={testimonials[currentIndex].avatar}
-                        alt={testimonials[currentIndex].name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="text-left">
-                      <div className="font-bold text-[#1C1C1C] text-lg">
-                        {testimonials[currentIndex].name}
-                      </div>
-                      <div className="text-gray-600">
-                        {testimonials[currentIndex].role}
-                      </div>
-                      <div className="text-[#0047AB] font-medium">
-                        {testimonials[currentIndex].company}
-                      </div>
-                      <div className="text-sm text-gray-500">
-                        Project: {testimonials[currentIndex].project}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Navigation Arrows */}
-            <button
-              onClick={prevTestimonial}
-              aria-label="Previous testimonial"
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047AB]"
-            >
-              <ChevronLeft className="w-6 h-6 text-[#0047AB]" />
-            </button>
-
-            <button
-              onClick={nextTestimonial}
-              aria-label="Next testimonial"
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047AB]"
-            >
-              <ChevronRight className="w-6 h-6 text-[#0047AB]" />
-            </button>
-          </div>
-
-          {/* Dots Indicator */}
-          <div className="flex justify-center space-x-2 mt-8">
-            {testimonials.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToTestimonial(index)}
-                aria-label={`Go to testimonial ${index + 1}`}
-                className={`w-3 h-3 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047AB] ${index === currentIndex
-                  ? 'bg-[#0047AB] scale-125'
-                  : 'bg-gray-300 hover:bg-gray-400'
-                  }`}
-              />
-            ))}
-          </div>
         </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="text-center mt-16"
-        >
-          <p className="text-gray-600 text-lg mb-6">
-            Ready to join our success stories?
-          </p>
-          <Link href="/contact">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="bg-[#0047AB] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#003A8A] transition-colors shadow-lg"
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          {VERIFIED_SYSTEMS.map((item) => (
+            <div
+              key={item.href}
+              className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xs flex flex-col justify-between hover:border-[#0047AB]/40 transition-colors"
             >
-              Start Your Success Story
-            </motion.button>
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-[#0047AB] mb-2">
+                  {item.sector}
+                </div>
+                <h3 className="text-xl font-bold text-[#1C1C1C] mb-3">{item.title}</h3>
+                <p className="text-sm text-gray-600 leading-relaxed mb-5">{item.summary}</p>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {item.deliverables.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-medium"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <Link
+                href={item.href}
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0047AB] hover:text-[#003A8A]"
+              >
+                <span>Inspect Case Architecture</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-12 flex flex-wrap items-center justify-center gap-4">
+          <Link
+            href="/get-a-quote"
+            className="bg-[#0047AB] text-white px-7 py-3.5 rounded-xl font-bold text-sm hover:bg-[#003A8A] transition-colors shadow-sm inline-flex items-center gap-2"
+          >
+            <span>Request a Project Estimate</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
-        </motion.div>
+          <a
+            href="https://wa.me/254707615535?text=Hello%20BitWorks%2C%20please%20share%20verified%20client%20references"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white border border-slate-300 text-slate-800 px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-slate-50 transition-colors inline-flex items-center gap-2"
+          >
+            <span>Request Client Reference Check</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
       </div>
     </section>
   );
 }
-
-
-
-
-
-

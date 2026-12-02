@@ -166,23 +166,23 @@ export default function HeroArchitectureShowcase() {
           {/* Bottom Telemetry Bar */}
           <div className="grid grid-cols-3 gap-2.5 mt-4 pt-3.5 border-t border-white/10 text-center">
             <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-              <span className="text-[9px] font-mono text-slate-400 block uppercase">Velocity</span>
+              <span className="text-[9px] font-mono text-slate-300 block uppercase">Delivery</span>
               <span className="text-xs sm:text-sm font-black text-[#E5A83B] inline-flex items-center gap-1 justify-center mt-0.5">
                 <Cpu className="w-3 h-3" />
-                {COMPANY_STATS.deliveryVelocity} Faster
+                {COMPANY_STATS.deliveryVelocity}
               </span>
             </div>
             <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-              <span className="text-[9px] font-mono text-slate-400 block uppercase">Uptime SLA</span>
+              <span className="text-[9px] font-mono text-slate-300 block uppercase">Reliability</span>
               <span className="text-xs sm:text-sm font-black text-white block mt-0.5">
                 {COMPANY_STATS.uptimeSLA}
               </span>
             </div>
             <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-              <span className="text-[9px] font-mono text-slate-400 block uppercase">Compliance</span>
+              <span className="text-[9px] font-mono text-slate-300 block uppercase">Security</span>
               <span className="text-xs sm:text-sm font-black text-emerald-400 inline-flex items-center gap-1 justify-center mt-0.5">
                 <ShieldCheck className="w-3 h-3" />
-                ISO 27001
+                TLS 1.3 + RBAC
               </span>
             </div>
           </div>

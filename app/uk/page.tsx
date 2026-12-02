@@ -4,11 +4,11 @@ import DigisLandingPage from '../components/landing/DigisLandingPage';
 export const metadata: Metadata = {
   title: 'Custom Software Development & Cloud Engineering UK | BitWorks',
   description:
-    'Premier custom software development, mobile apps, and cloud engineering for UK enterprises. Top 3.5% vetted developers, London timezone overlap, and GDPR/FCA compliance.',
+    'Dedicated software developers and custom cloud engineering for UK businesses. 6+ hours daily London GMT/BST overlap, transparent GBP rates, and UK data-residency architecture.',
   openGraph: {
     title: 'Custom Software Development & Cloud Engineering UK | BitWorks',
     description:
-      'Premier custom software development, mobile apps, and cloud engineering for UK enterprises. Top 3.5% vetted developers, London timezone overlap, and GDPR/FCA compliance.',
+      'Dedicated software developers and cloud engineering for UK businesses with full London GMT/BST timezone overlap.',
     type: 'website',
     locale: 'en_GB',
     siteName: 'BitWorks UK',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Custom Software Development & Cloud Engineering UK | BitWorks',
-    description: 'Premier custom software development and cloud engineering for UK enterprises. GDPR compliant.',
+    description: 'Dedicated software development and cloud engineering for UK businesses with London timezone overlap.',
   },
   alternates: {
     canonical: 'https://www.bitworkske.com/uk',
@@ -42,7 +42,7 @@ export default function UKPage() {
             '@type': 'ProfessionalService',
             name: 'BitWorks – Software Engineering & Cloud Solutions UK',
             description:
-              'Professional custom software engineering, mobile apps, and cloud infrastructure for UK businesses. GDPR compliant.',
+              'Dedicated software engineering, mobile apps, and cloud infrastructure for UK businesses.',
             url: 'https://www.bitworkske.com/uk',
             areaServed: {
               '@type': 'Country',

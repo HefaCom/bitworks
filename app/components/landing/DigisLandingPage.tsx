@@ -1,23 +1,19 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   ArrowRight,
-  Star,
   Mail,
   ChevronRight,
   Lock,
-  Play,
   Shield,
   Phone,
   Clock,
-  X,
   MessageSquare,
   CheckCircle2,
-  Quote,
+  ShieldCheck,
 } from 'lucide-react';
 import Navigation from '../Navigation';
 import GeoNavigation from '../geo/GeoNavigation';
@@ -26,23 +22,21 @@ import { submitContactInquiry, DEFAULT_CONTACT_ERROR } from '@/lib/contact-clien
 import { COMPANY_STATS } from '../../../lib/company-stats';
 import { getTechHireHref } from '../../utils/techHireLinks';
 import {
-  AwsPartnerLogo,
-  GoogleCloudPartnerLogo,
-  StripePartnerLogo,
-  MicrosoftPartnerLogo,
-  Iso27001Logo,
-  GdprAuditLogo,
+  NextJsStackLogo,
+  DarajaStackLogo,
+  KoboOdkStackLogo,
+  PythonLaravelStackLogo,
+  SecurityTlsBadge,
+  ClientIpBadge,
 } from '../icons/PartnerLogos';
 import { CompanyMarquee, CertificationsMarquee } from '../ui/CompanyMarquee';
 import HeroArchitectureShowcase from './HeroArchitectureShowcase';
 import CaseShowcaseSection from './CaseShowcaseSection';
 import {
-  VIDEO_TESTIMONIALS,
-  VideoTestimonialCase,
   DELIVERY_STAGES,
   ABOUT_METRICS,
   WHY_CHOOSE_ITEMS,
-  CLUTCH_REVIEWS,
+  VERIFIED_PROOF_HIGHLIGHTS,
   TECH_CATEGORIES,
   getServicesList,
 } from './landing-data';
@@ -55,7 +49,6 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   const [activeServiceTab, setActiveServiceTab] = useState(0);
   const [activeDeliveryStep, setActiveDeliveryStep] = useState(0);
   const [activeTechCategory, setActiveTechCategory] = useState(0);
-  const [activeVideoCase, setActiveVideoCase] = useState<VideoTestimonialCase | null>(null);
   const [isHydrated, setIsHydrated] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -72,17 +65,6 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   useEffect(() => {
     setIsHydrated(true);
   }, []);
-
-  useEffect(() => {
-    if (!activeVideoCase) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setActiveVideoCase(null);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeVideoCase]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,17 +89,23 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   const regionPrefix = region ? `/${region}` : '';
 
   const heroContent = {
-    title: 'AI-NATIVE OFFSHORE SOFTWARE DEVELOPMENT COMPANY',
+    badge: region === 'uk' ? 'UK / GMT Overlap Squads' : region === 'us' ? 'US / EST Overlap Squads' : 'Nairobi Software & Integration Studio',
+    headlineTop: region ? 'Dedicated Engineering' : 'Software, M-Pesa & M&E',
+    headlineAccent: region ? 'Squads From' : 'Systems Built in',
+    headlineBottom: region ? 'Nairobi to Your Stack' : 'Kenya for Growth',
     subtitle:
       region === 'uk'
-        ? `Hire dedicated developers who ship ${COMPANY_STATS.deliveryVelocity} faster with AI. Certified AI-native software delivery by verified engineering squads with London timezone overlap and full GDPR compliance.`
+        ? 'Dedicated React, Next.js, Laravel, Python, and AI engineers in Westlands, Nairobi with 6+ hours daily London GMT/BST overlap, transparent GBP rates, and direct GitHub ownership.'
         : region === 'us'
-          ? `Hire dedicated developers who ship ${COMPANY_STATS.deliveryVelocity} faster with AI. Certified AI-native software delivery by verified engineering squads with daily EST/PST co-working overlap and US-standard MSAs.`
-          : `Hire dedicated developers who ship ${COMPANY_STATS.deliveryVelocity} faster with AI. Certified AI-native software delivery by verified engineering squads with ${COMPANY_STATS.projectsDelivered} delivered systems.`,
+          ? 'Senior Next.js, Python, Go, Mobile, and AI engineers integrated directly into your Slack, Linear, and GitHub workflows with EST morning overlap and clean US IP terms.'
+          : 'Productized M-Pesa Daraja sprints, KRA eTIMS integrations, custom SACCO/SME web & mobile apps, and offline NGO M&E platforms—engineered in Westlands, Nairobi with upfront KES/USD pricing.',
     secondarySubtitle:
-      'Accelerate time-to-market with specialized architectural pods, strict SLA uptime, and full IP ownership.',
-    phone: region === 'uk' ? '+44 20 7946 0912' : '+254 707 615 535',
-    ctaBtn: 'SCHEDULE A CALL WITH AN EXPERT',
+      region
+        ? 'Scale delivery capacity without recruiting delays, strict NDAs, and clean IP ownership from Day 1.'
+        : 'Serving Kenyan & East African SMEs, NGOs & donors (/ngo), and dedicated US (/us) & UK (/uk) product squads.',
+    phone: '+254 707 615 535',
+    ctaBtn: region ? 'Book a 30-Min Engineering Call' : 'Get a Scoped Quote in 24h',
+    ctaHref: region ? '/book-a-call' : '/get-a-quote',
   };
 
   const getServiceLink = (slug: string) => {
@@ -131,13 +119,13 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   const activeStage = DELIVERY_STAGES[activeDeliveryStep] || DELIVERY_STAGES[0];
   const activeTech = TECH_CATEGORIES[activeTechCategory] || TECH_CATEGORIES[0];
 
-  const partners = [
-    { label: 'Select Tier Partner', logo: <AwsPartnerLogo className="h-8 w-auto" /> },
-    { label: 'Build Partner', logo: <GoogleCloudPartnerLogo className="h-8 w-auto" /> },
-    { label: 'Verified Partner', logo: <StripePartnerLogo className="h-7 w-auto" /> },
-    { label: 'Solutions Partner', logo: <MicrosoftPartnerLogo className="h-8 w-auto" /> },
-    { label: 'InfoSec Certified', logo: <Iso27001Logo className="h-9 w-auto" /> },
-    { label: 'Privacy Audited', logo: <GdprAuditLogo className="h-9 w-auto" /> },
+  const verifiedStandards = [
+    { label: 'Core Web Stack', badge: <NextJsStackLogo className="w-full justify-center" /> },
+    { label: 'Kenya Payments', badge: <DarajaStackLogo className="w-full justify-center" /> },
+    { label: 'NGO & M&E Data', badge: <KoboOdkStackLogo className="w-full justify-center" /> },
+    { label: 'API Engineering', badge: <PythonLaravelStackLogo className="w-full justify-center" /> },
+    { label: 'Encryption Controls', badge: <SecurityTlsBadge className="w-full justify-center" /> },
+    { label: 'Source Ownership', badge: <ClientIpBadge className="w-full justify-center" /> },
   ];
 
   return (
@@ -168,54 +156,65 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left Column: Positioning, Dual CTAs & Verifiable Trust Metrics */}
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45 }}
-                className="lg:col-span-6"
-              >
+              {/* Left Column: Immediate SSR Paint (no opacity: 0 delay blocking LCP) */}
+              <div className="lg:col-span-6">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[11px] font-mono font-bold text-[#E5A83B] tracking-wider uppercase mb-4">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>ISO 27001 • {COMPANY_STATS.deliveryVelocity} AI-Native Velocity</span>
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  <span>{heroContent.badge}</span>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-white tracking-tight uppercase leading-[1.08] mb-4">
-                  AI-Native Offshore{' '}
+                  {heroContent.headlineTop}{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E5A83B] to-[#F7D184]">
-                    Software Development
+                    {heroContent.headlineAccent}
                   </span>{' '}
-                  Company
+                  {heroContent.headlineBottom}
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-200 leading-relaxed mb-3 max-w-xl">
                   {heroContent.subtitle}
                 </p>
 
-                <p className="text-xs sm:text-sm text-slate-400 mb-6 max-w-xl">
+                <p className="text-xs sm:text-sm text-slate-300 mb-6 max-w-xl">
                   {heroContent.secondarySubtitle}
                 </p>
 
                 {/* Primary + Secondary CTAs */}
                 <div className="flex flex-wrap items-center gap-3 mb-7">
-                  <a
-                    href="#contact-form"
+                  <Link
+                    href={heroContent.ctaHref}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-[#E5A83B]/20 transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
                   >
                     <Mail className="w-4 h-4" />
                     <span>{heroContent.ctaBtn}</span>
-                  </a>
+                  </Link>
 
-                  <a
-                    href="#cases"
+                  <Link
+                    href={region ? '/book-a-call' : '/pricing'}
                     className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap"
                   >
-                    <span>View Live Systems</span>
+                    <span>{region ? 'View Calendar Slots' : 'View KES / USD Pricing'}</span>
                     <ArrowRight className="w-4 h-4 text-[#E5A83B]" />
-                  </a>
+                  </Link>
+
+                  {!region && (
+                    <div className="w-full flex flex-wrap gap-3 text-xs pt-1">
+                      <Link href="/us" className="text-slate-300 hover:text-[#E5A83B] underline">
+                        Hiring US-Overlap Squads? → /us
+                      </Link>
+                      <span className="text-slate-600">·</span>
+                      <Link href="/uk" className="text-slate-300 hover:text-[#E5A83B] underline">
+                        UK GMT Teams → /uk
+                      </Link>
+                      <span className="text-slate-600">·</span>
+                      <Link href="/tools/daraja-error-decoder" className="text-slate-300 hover:text-[#E5A83B] underline">
+                        Daraja Error Decoder
+                      </Link>
+                    </div>
+                  )}
                 </div>
 
-                {/* High-Contrast Metric Bar */}
+                {/* Verifiable Operational Pillars Bar */}
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-4 pt-5 border-t border-white/15">
                   <div className="sm:pr-4 sm:border-r sm:border-white/15 whitespace-nowrap">
                     <div className="text-xl sm:text-2xl font-black text-white leading-none mb-1">
@@ -244,46 +243,36 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                     </div>
                   </div>
 
-                  <a
-                    href="https://clutch.co"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/reviews"
                     className="flex items-center space-x-2 group hover:opacity-90 transition-opacity whitespace-nowrap"
                   >
-                    <div className="w-7 h-7 rounded-full bg-white text-[#081836] flex items-center justify-center font-black text-xs shadow-sm shrink-0">
-                      C
+                    <div className="w-7 h-7 rounded-full bg-[#E5A83B] text-[#081836] flex items-center justify-center font-black text-xs shadow-sm shrink-0">
+                      <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="flex items-center space-x-0.5">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} className="w-3 h-3 text-[#E5A83B] fill-current" />
-                        ))}
-                      </div>
                       <div className="text-[11px] font-bold text-white">
-                        {COMPANY_STATS.clientRating}{' '}
-                        <span className="font-normal text-slate-400">on Clutch</span>
+                        {COMPANY_STATS.clientRating}
+                      </div>
+                      <div className="text-[10px] text-slate-300 group-hover:underline">
+                        Inspect Work &amp; References
                       </div>
                     </div>
-                  </a>
+                  </Link>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Right Column: Interactive Architecture & Delivery Control Plane */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.08 }}
-                className="lg:col-span-6"
-              >
+              <div className="lg:col-span-6">
                 <HeroArchitectureShowcase />
-              </motion.div>
+              </div>
             </div>
 
-            {/* Seamless Dark Brand & Cloud Partner Marquee */}
+            {/* Clean Core Stack & Ecosystem Marquee */}
             <div className="mt-12 sm:mt-14 pt-8 border-t border-white/10">
               <div className="text-center mb-4">
-                <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-400 uppercase tracking-widest">
-                  Trusted by Forward-Thinking Enterprises &amp; Fast-Scaling Startups
+                <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-300 uppercase tracking-widest">
+                  Core Engineering Platforms &amp; Payment Rails We Build On
                 </span>
               </div>
               <CompanyMarquee variant="dark" speed="normal" />
@@ -299,10 +288,10 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div className="max-w-2xl">
                 <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-[#0047AB] mb-2">
-                  How BitWorks Ships {COMPANY_STATS.deliveryVelocity} Faster
+                  How BitWorks Ships Production Systems
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#081836] uppercase tracking-tight">
-                  Dedicated Squads From Spec to Production
+                  From Scoped Blueprint to Clean Ownership
                 </h2>
               </div>
               <a
@@ -615,96 +604,55 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
               </div>
             </div>
 
-            {/* Integrated Certified AI Banner with Bespoke Geometric Seal */}
+            {/* Engineering Controls & Ownership Banner (Zero Self-Issued Cert Seals) */}
             <div className="mt-14 p-6 sm:p-10 rounded-3xl bg-gradient-to-r from-white/[0.07] via-[#0B234D] to-white/[0.05] border border-white/15 flex flex-col lg:flex-row items-center justify-between gap-8">
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                {/* Crisp Geometric Vector Certified Seal */}
-                <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 flex items-center justify-center">
-                  <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
-                    <circle
-                      cx="60"
-                      cy="60"
-                      r="54"
-                      fill="#06122B"
-                      stroke="#E5A83B"
-                      strokeWidth="2.5"
-                      strokeDasharray="6 3"
-                    />
-                    <circle cx="60" cy="60" r="44" fill="#0B234D" stroke="#3B82F6" strokeWidth="1.5" />
-                    <path
-                      d="M60 22 L66 34 L79 34 L69 42 L72 55 L60 47 L48 55 L51 42 L41 34 L54 34 Z"
-                      fill="#E5A83B"
-                    />
-                    <text
-                      x="60"
-                      y="73"
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="9.5"
-                      fontWeight="900"
-                      fontFamily="monospace"
-                    >
-                      CERTIFIED
-                    </text>
-                    <text
-                      x="60"
-                      y="86"
-                      textAnchor="middle"
-                      fill="#E5A83B"
-                      fontSize="8"
-                      fontWeight="700"
-                      fontFamily="monospace"
-                    >
-                      AI PARTNER
-                    </text>
-                  </svg>
+                <div className="w-16 h-16 rounded-2xl bg-[#E5A83B]/15 border border-[#E5A83B]/40 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-8 h-8 text-[#E5A83B]" />
                 </div>
 
                 <div>
                   <h3 className="text-lg sm:text-2xl font-black text-white uppercase tracking-tight mb-2 text-center sm:text-left">
-                    We didn&apos;t just add AI to our pitch deck. We got certified.
+                    Honest Engineering Security &amp; Direct Code Ownership
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl text-center sm:text-left">
-                    True innovation requires disciplined mastery. Our architects undergo rigorous verification in AI-native engineering, automated test harnesses, and cloud security before shipping production code.
+                    Every repository uses TLS 1.3 in transit, encryption at rest, parameterized queries, least-privilege RBAC, and automated CI checks inside cloud accounts controlled directly by your organization.
                   </p>
                 </div>
               </div>
 
-              <a
-                href="#contact-form"
+              <Link
+                href="/about"
                 className="px-6 py-3.5 rounded-xl bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold text-xs uppercase tracking-wider whitespace-nowrap flex-shrink-0 shadow-lg transition-transform hover:scale-105"
               >
-                Verify Credentials
-              </a>
+                Review Our Practices
+              </Link>
             </div>
 
-            {/* Partnership & Certifications 6-Card Grid */}
+            {/* Verified Stack & Practice 6-Card Grid */}
             <div className="mt-14">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-slate-400 uppercase tracking-widest block">
-                    Cloud Ecosystem &amp; Security Accreditations
+                  <span className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-widest block">
+                    Core Platforms &amp; Implemented Security Controls
                   </span>
                 </div>
                 <Link
-                  href={`${regionPrefix}/compliance`}
+                  href="/about"
                   className="text-xs font-bold text-[#E5A83B] hover:underline inline-flex items-center gap-1"
                 >
-                  <span>Explore Security &amp; Compliance</span>
+                  <span>About Our Studio &amp; Team</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
-                {partners.map((p) => (
+                {verifiedStandards.map((item) => (
                   <div
-                    key={p.label}
-                    className="p-4 bg-white rounded-xl border border-slate-200/90 shadow-sm flex flex-col items-center justify-center text-center hover:scale-[1.03] transition-transform min-h-[100px]"
+                    key={item.label}
+                    className="p-3 bg-white rounded-xl border border-slate-200/90 shadow-sm flex flex-col items-center justify-center text-center min-h-[84px]"
                   >
-                    <div className="mb-1.5">{p.logo}</div>
-                    <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wide">
-                      {p.label}
-                    </span>
+                    {item.badge}
                   </div>
                 ))}
               </div>
@@ -857,158 +805,38 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
         </section>
 
         {/* ═══════════════════════════════════════
-           8. TESTIMONIALS (Video Case Studies + Clutch Proof)
+           8. VERIFIABLE ENGINEERING PROOF & PUBLIC TOOLS
            ═══════════════════════════════════════ */}
         <section className="py-16 sm:py-24 bg-white border-b border-slate-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12">
               <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-[#0047AB] mb-2">
-                Verified Client Voices
+                Show, Don&apos;t Claim
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#081836] uppercase tracking-tight">
-                Testimonials &amp; Executive Proof
+                Live Engineering Proof &amp; Public Utilities
               </h2>
             </div>
 
-            {/* 2 Large Video Case Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-              {VIDEO_TESTIMONIALS.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveVideoCase(item)}
-                  aria-label={`Play video case study from ${item.name}, ${item.role}`}
-                  className="relative rounded-3xl overflow-hidden bg-slate-900 text-white text-left shadow-lg border border-slate-800 hover:border-[#E5A83B]/60 min-h-[300px] sm:min-h-[340px] flex flex-col justify-between group p-6 sm:p-8 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0047AB] transition-all"
-                >
-                  {isHydrated && (
-                    <video
-                      src={item.videoSrc}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      aria-hidden="true"
-                      className="absolute inset-0 w-full h-full object-cover object-top scale-100 group-hover:scale-105 transition-transform duration-500 opacity-75 group-hover:opacity-90"
-                    />
-                  )}
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#081836] via-[#081836]/75 to-[#081836]/20 z-10" />
-
-                  <div className="relative z-20 flex items-center justify-between w-full">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-[#081836]/80 backdrop-blur-sm text-[#E5A83B] border border-white/20">
-                      {item.badge}
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-200 opacity-80 group-hover:opacity-100">
-                      Watch Story →
-                    </span>
-                  </div>
-
-                  <div className="relative z-20 flex-1 flex items-center justify-center my-4 w-full">
-                    <div className="w-16 h-16 rounded-full bg-[#081836]/90 border-2 border-white/75 text-white flex items-center justify-center group-hover:scale-110 group-hover:bg-[#E5A83B] group-hover:text-[#081836] group-hover:border-[#E5A83B] transition-all shadow-2xl">
-                      <Play className="w-6 h-6 fill-current ml-1" />
-                    </div>
-                  </div>
-
-                  <div className="relative z-20 min-h-[108px] flex flex-col justify-end">
-                    <div className="flex items-center space-x-3 mb-2">
-                      <div
-                        className={`w-8 h-8 rounded-full ${item.avatarClass} text-white flex items-center justify-center font-black text-xs`}
-                      >
-                        {item.initial}
-                      </div>
-                      <div>
-                        <div className="text-sm font-bold text-white">{item.name}</div>
-                        <div className="text-[11px] text-slate-300">{item.role}</div>
-                      </div>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-200 italic">&ldquo;{item.quote}&rdquo;</p>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            {/* Interactive Video Modal */}
-            {isHydrated &&
-              activeVideoCase &&
-              createPortal(
-                <div
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label={`${activeVideoCase.name} video testimonial`}
-                  onClick={() => setActiveVideoCase(null)}
-                  className="fixed inset-0 z-[9999] bg-[#081836]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
-                >
-                  <div
-                    onClick={(e) => e.stopPropagation()}
-                    className="relative w-full max-w-4xl rounded-3xl overflow-hidden bg-[#081836] border border-white/15 shadow-2xl text-white"
-                  >
-                    <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
-                      <div className="flex items-center space-x-3">
-                        <div
-                          className={`w-9 h-9 rounded-full ${activeVideoCase.avatarClass} text-white flex items-center justify-center font-black text-sm`}
-                        >
-                          {activeVideoCase.initial}
-                        </div>
-                        <div>
-                          <div className="text-sm font-bold text-white">{activeVideoCase.name}</div>
-                          <div className="text-xs text-slate-300">{activeVideoCase.role}</div>
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setActiveVideoCase(null)}
-                        aria-label="Close video player"
-                        className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer"
-                      >
-                        <X className="w-5 h-5 text-white" />
-                      </button>
-                    </div>
-
-                    <div className="aspect-video w-full bg-black">
-                      <video
-                        key={activeVideoCase.id}
-                        src={activeVideoCase.videoSrc}
-                        controls
-                        autoPlay
-                        playsInline
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-
-                    <div className="px-5 py-4 bg-[#081836] border-t border-white/10">
-                      <p className="text-xs sm:text-sm text-slate-200 italic">
-                        &ldquo;{activeVideoCase.quote}&rdquo;
-                      </p>
-                    </div>
-                  </div>
-                </div>,
-                document.body
-              )}
-
-            {/* 3 Executive Clutch Review Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {CLUTCH_REVIEWS.map((rev) => (
+              {VERIFIED_PROOF_HIGHLIGHTS.map((item) => (
                 <div
-                  key={rev.name}
-                  className="p-6 bg-[#F8FAFC] rounded-2xl border border-slate-200 flex flex-col justify-between relative overflow-hidden"
+                  key={item.title}
+                  className="p-6 bg-[#F8FAFC] rounded-2xl border border-slate-200 flex flex-col justify-between hover:border-[#0047AB]/40 transition-colors"
                 >
-                  <Quote className="w-8 h-8 text-slate-200 absolute top-5 right-5 pointer-events-none" />
                   <div>
-                    <div className="flex items-center space-x-1 mb-3">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 text-[#E5A83B] fill-current" />
-                      ))}
-                      <span className="text-[11px] font-bold text-[#081836] ml-2">Clutch 5.0</span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mb-5 relative z-10">
-                      &ldquo;{rev.quote}&rdquo;
+                    <h3 className="text-base font-bold text-[#081836] mb-2">{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                      {item.summary}
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-slate-200">
-                    <div className="text-xs font-bold text-[#081836]">{rev.name}</div>
-                    <div className="text-[11px] text-slate-500">{rev.role}</div>
-                  </div>
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0047AB] hover:underline"
+                  >
+                    <span>{item.ctaLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
                 </div>
               ))}
             </div>
@@ -1086,7 +914,7 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                   <div className="flex items-center space-x-2.5 text-xs text-slate-200">
                     <Shield className="w-4 h-4 text-emerald-400" />
                     <span>
-                      <strong>Compliance:</strong> ISO 27001 &amp; GDPR Ready
+                      <strong>Security:</strong> Mutual NDA, TLS 1.3 &amp; 100% Client IP
                     </span>
                   </div>
 

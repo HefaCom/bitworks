@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${ind.title} for US Enterprises | BitWorks`,
-    description: `${ind.metaDescription} Custom software engineering for US companies with dedicated EST/PST timezone overlap and top 3.5% vetted talent.`,
+    description: `${ind.metaDescription} Custom software engineering for US companies with daily EST/PST overlap and direct repository ownership.`,
     alternates: {
       canonical: `https://www.bitworkske.com/us/industries/${industry}`,
     },

@@ -217,36 +217,7 @@ const sharedIndustries: IndustryServed[] = [
     { title: 'Real Estate', description: 'Property listing platforms, virtual tour applications, and tenant management systems for the real estate market.', icon: <Building2 className="w-6 h-6" /> },
 ];
 
-const sharedTestimonials: Testimonial[] = [
-    {
-        name: 'James Mwangi',
-        role: 'CEO',
-        company: 'TechVentures Nairobi',
-        quote: 'BitWorks delivered our platform ahead of schedule. Their understanding of the Kenyan market and M-Pesa integrations saved us months of trial and error. The team communicates clearly and ships quality work.',
-        rating: 5,
-    },
-    {
-        name: 'Sarah Achieng',
-        role: 'Marketing Director',
-        company: 'Savannah Brands',
-        quote: 'We needed a partner who understood both technology and our local audience. BitWorks built our influencer management system from scratch and it has completely transformed how we run campaigns.',
-        rating: 5,
-    },
-    {
-        name: 'David Ouma',
-        role: 'Operations Manager',
-        company: 'QuickServe Logistics',
-        quote: 'The automation workflows BitWorks set up for our dispatch operations cut our manual work by over 60%. Their team was responsive, professional, and genuinely invested in our success.',
-        rating: 5,
-    },
-    {
-        name: 'Grace Wanjiku',
-        role: 'Founder',
-        company: 'EduSpark Kenya',
-        quote: 'BitWorks built our learning management system and student portal. The platform handles thousands of students daily without a hitch. Their ongoing support has been exceptional.',
-        rating: 5,
-    },
-];
+const sharedTestimonials: Testimonial[] = [];
 
 /* ────────────────────────────────────────────
    Service Definitions

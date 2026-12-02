@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import RegionalCompliancePage from '../../components/programmatic/RegionalCompliancePage';
 
 export const metadata: Metadata = {
-  title: 'UK Security, UK GDPR, FCA & Compliance Engineering | BitWorks',
+  title: 'UK Security, Privacy & Engineering Controls | BitWorks',
   description:
-    'Enterprise security and compliance engineering for UK organisations: UK GDPR privacy, FCA & Open Banking readiness, Cyber Essentials, and WCAG 2.1 AA.',
+    'Security and data-protection engineering for UK organisations: London/EU cloud residency, RBAC access controls, mutual NDAs, and WCAG accessibility.',
   alternates: {
     canonical: 'https://www.bitworkske.com/uk/compliance',
   },
   openGraph: {
-    title: 'UK Security & Compliance Engineering | BitWorks',
+    title: 'UK Security & Engineering Controls | BitWorks',
     description:
-      'UK GDPR, FCA, Open Banking, and ISO 27001 readiness for UK software products.',
+      'UK data residency, financial ledger controls, mutual NDAs, and accessibility engineering for UK software.',
     type: 'website',
     url: 'https://www.bitworkske.com/uk/compliance',
     locale: 'en_GB',

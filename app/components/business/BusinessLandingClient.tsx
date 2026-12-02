@@ -629,10 +629,8 @@ export default function BusinessLandingClient({ business, region }: BusinessLand
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════════════════
-          10. TESTIMONIALS
-          ════════════════════════════════════════════════════════ */}
-      {business.testimonials.length > 0 && (
+      {/* 10. TESTIMONIALS — suppressed until real verified quotes exist (BW-002) */}
+      {false && business.testimonials.length > 0 && (
         <section className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12">
@@ -882,7 +880,7 @@ export default function BusinessLandingClient({ business, region }: BusinessLand
               </label>
               <input
                 type="tel"
-                placeholder={regionKey === 'ke' ? '+254 712 345 678' : regionKey === 'us' ? '+1 (555) 123-4567' : '+44 20 7946 0912'}
+                placeholder={regionKey === 'ke' ? '+254 7XX XXX XXX' : regionKey === 'us' ? 'Your direct phone (with country code)' : 'Your direct UK phone (+44)'}
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-[#0047AB] focus:ring-1 focus:ring-[#0047AB]"

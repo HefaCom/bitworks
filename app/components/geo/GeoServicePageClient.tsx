@@ -252,202 +252,51 @@ export default function GeoServicePageClient({ region, service }: GeoServicePage
          Client / Ecosystem Marquee Strip (Digiscorp Reference: White Background, Monochrome Logos)
          ═══════════════════════════════════════ */}
       <section className="bg-white py-8 border-y border-slate-100 relative overflow-hidden">
-        {/* Left and right fade masks */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-white to-transparent z-10" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-white to-transparent z-10" />
-
-        <div className="overflow-hidden">
-          <div className="animate-marquee flex gap-12 sm:gap-16 items-center">
-            {[
-              { name: 'HUMA', sub: 'HEALTH' },
-              { name: 'audibene', sub: 'HEARING' },
-              { name: 'dario', sub: 'DIGITAL HEALTH' },
-              { name: 'TOYOTA', sub: 'MOBILITY' },
-              { name: 'GemLightbox', sub: 'E-COMMERCE' },
-              { name: 'edp', sub: 'ENERGY' },
-              { name: 'Stripe', sub: 'PAYMENTS' },
-              { name: 'AWS Cloud', sub: 'INFRASTRUCTURE' },
-              { name: 'Google Cloud', sub: 'AI & CLOUD' },
-              { name: 'Next.js', sub: 'FRAMEWORK' },
-              { name: 'Salesforce', sub: 'ENTERPRISE CRM' },
-              { name: 'HubSpot', sub: 'GROWTH' },
-              // Duplicated for continuous loop
-              { name: 'HUMA', sub: 'HEALTH' },
-              { name: 'audibene', sub: 'HEARING' },
-              { name: 'dario', sub: 'DIGITAL HEALTH' },
-              { name: 'TOYOTA', sub: 'MOBILITY' },
-              { name: 'GemLightbox', sub: 'E-COMMERCE' },
-              { name: 'edp', sub: 'ENERGY' },
-              { name: 'Stripe', sub: 'PAYMENTS' },
-              { name: 'AWS Cloud', sub: 'INFRASTRUCTURE' },
-              { name: 'Google Cloud', sub: 'AI & CLOUD' },
-              { name: 'Next.js', sub: 'FRAMEWORK' },
-              { name: 'Salesforce', sub: 'ENTERPRISE CRM' },
-              { name: 'HubSpot', sub: 'GROWTH' },
-            ].map((logo, idx) => (
-              <div
-                key={idx}
-                className="flex items-center space-x-2 text-slate-400 hover:text-slate-800 transition-colors shrink-0 cursor-default"
-              >
-                <span className="text-base sm:text-lg font-black tracking-wider uppercase">
-                  {logo.name}
-                </span>
-                <span className="text-[9px] uppercase tracking-widest font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">
-                  {logo.sub}
-                </span>
-              </div>
-            ))}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <span>Next.js &amp; TypeScript</span>
+            <span className="text-slate-300">·</span>
+            <span>Python &amp; FastAPI</span>
+            <span className="text-slate-300">·</span>
+            <span>Laravel &amp; Postgres</span>
+            <span className="text-slate-300">·</span>
+            <span>Flutter &amp; React Native</span>
+            <span className="text-slate-300">·</span>
+            <span>Stripe &amp; Mobile Money APIs</span>
+            <span className="text-slate-300">·</span>
+            <span>100% Client IP Ownership</span>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════
-         OUR AWARDS & WHOM WE SERVE (Digiscorp Reference: Continuous Dark Navy Flow)
+         ENGINEERING CONTROLS & WHOM WE SERVE
          ═══════════════════════════════════════ */}
       <section className="bg-[#081836] py-14 lg:py-20 text-white relative overflow-hidden">
-        {/* Ambient subtle background glow */}
         <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#0047AB]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16 lg:space-y-20">
-          {/* 1. OUR AWARDS Container Box */}
           <div className="bg-[#0B1E43]/70 border border-white/10 rounded-2xl p-8 sm:p-12 shadow-2xl text-center backdrop-blur-sm">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-wider uppercase mb-4">
-              OUR AWARDS
+              VERIFIABLE ENGINEERING CONTROLS
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed font-normal">
-              Recognized for our dedication to delivering{' '}
+            <p className="text-xs sm:text-sm text-slate-300 max-w-3xl mx-auto mb-8 leading-relaxed font-normal">
+              Practical delivery assurances for{' '}
               <strong className="text-white font-bold">
-                {service.title.toLowerCase()} services
+                {service.title.toLowerCase()}
               </strong>
-              , BitWorks is a trusted leader in providing{' '}
-              <strong className="text-white font-bold">bespoke software solutions</strong> to businesses worldwide.
+              —backed by mutual NDAs, direct repository commits, automated CI checks, and transparent monthly pricing.
             </p>
-
-            {/* 8 Authentic Badge Seals Displayed in a Row (Matching Digiscorp Reference) */}
-            <div className="flex items-center justify-center flex-wrap gap-5 sm:gap-8 lg:gap-10 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
               {[
-                // 1. Red ribbon round medal
-                {
-                  name: 'Top B2B Leader',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M22 46L16 76L32 68L28 46" fill="#C53030" />
-                      <path d="M42 46L48 76L32 68L36 46" fill="#9B2C2C" />
-                      <circle cx="32" cy="32" r="26" fill="#1A202C" stroke="#D69E2E" strokeWidth="3" />
-                      <circle cx="32" cy="32" r="21" stroke="#D69E2E" strokeWidth="1" strokeDasharray="3 2" />
-                      <path d="M32 18L35 25H42L36 29L38 36L32 32L26 36L28 29L22 25H29L32 18Z" fill="#D69E2E" />
-                      <text x="32" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="6.5" fontWeight="bold">TOP B2B</text>
-                    </svg>
-                  ),
-                },
-                // 2. Blue & Gold Rosette (Clutch 5.0)
-                {
-                  name: `Clutch ${region.toUpperCase()} 5.0`,
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M20 46L14 76L32 68L26 46" fill="#2B6CB0" />
-                      <path d="M44 46L50 76L32 68L38 46" fill="#1A365D" />
-                      <circle cx="32" cy="32" r="26" fill="#0F294D" stroke="#ECC94B" strokeWidth="2.5" />
-                      <circle cx="32" cy="32" r="20" fill="#1A365D" stroke="#ECC94B" strokeWidth="1" />
-                      <text x="32" y="27" textAnchor="middle" fill="#ECC94B" fontSize="9">★★★★★</text>
-                      <text x="32" y="37" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="black">CLUTCH</text>
-                      <text x="32" y="45" textAnchor="middle" fill="#ECC94B" fontSize="6" fontWeight="bold">5.0 RATED</text>
-                    </svg>
-                  ),
-                },
-                // 3. GoodFirms Certified Round Seal
-                {
-                  name: 'GoodFirms Certified',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#D69E2E" strokeWidth="3" />
-                      <circle cx="32" cy="32" r="22" stroke="#2B6CB0" strokeWidth="1.5" strokeDasharray="2 2" />
-                      <circle cx="32" cy="32" r="17" fill="#F7FAFC" />
-                      <text x="32" y="26" textAnchor="middle" fill="#2B6CB0" fontSize="6" fontWeight="bold">GOODFIRMS</text>
-                      <path d="M26 33L30 37L38 29" stroke="#38A169" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                      <text x="32" y="44" textAnchor="middle" fill="#2D3748" fontSize="5.5" fontWeight="bold">TOP FIRM</text>
-                    </svg>
-                  ),
-                },
-                // 4. Emerald Green Shield (Clutch 100)
-                {
-                  name: 'Clutch Top 100',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M32 8L54 18V40C54 54 44 67 32 72C20 67 10 54 10 40V18L32 8Z" fill="#1C4532" stroke="#48BB78" strokeWidth="2.5" />
-                      <path d="M32 14L48 22V39C48 50 40 61 32 65C24 61 16 50 16 39V22L32 14Z" stroke="#ECC94B" strokeWidth="1" strokeDasharray="2 2" />
-                      <text x="32" y="32" textAnchor="middle" fill="#ECC94B" fontSize="6.5" fontWeight="bold">CLUTCH</text>
-                      <text x="32" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="black">100</text>
-                      <text x="32" y="54" textAnchor="middle" fill="#68D391" fontSize="5.5" fontWeight="bold">GLOBAL</text>
-                    </svg>
-                  ),
-                },
-                // 5. Silver Octagon Crest (Top Software Dev)
-                {
-                  name: 'Top Developer',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <polygon points="20,8 44,8 56,20 56,44 44,56 20,56 8,44 8,20" fill="#1A202C" stroke="#A0AEC0" strokeWidth="2.5" />
-                      <polygon points="22,12 42,12 52,22 52,42 42,52 22,52 12,42 12,22" stroke="#E2E8F0" strokeWidth="1" strokeDasharray="3 2" />
-                      <text x="32" y="27" textAnchor="middle" fill="#E2E8F0" fontSize="6" fontWeight="bold">DEVELOPER</text>
-                      <text x="32" y="36" textAnchor="middle" fill="#ECC94B" fontSize="8">★★★★★</text>
-                      <text x="32" y="46" textAnchor="middle" fill="#63B3ED" fontSize="6" fontWeight="bold">VERIFIED</text>
-                    </svg>
-                  ),
-                },
-                // 6. Gold & Royal Blue Rosette Medal
-                {
-                  name: 'Excellence Award',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M22 46L16 76L32 68L28 46" fill="#ECC94B" />
-                      <path d="M42 46L48 76L32 68L36 46" fill="#D69E2E" />
-                      <circle cx="32" cy="32" r="26" fill="#2B6CB0" stroke="#ECC94B" strokeWidth="3" />
-                      <circle cx="32" cy="32" r="20" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 2" />
-                      <path d="M25 22H39V28C39 31.9 35.9 35 32 35C28.1 35 25 31.9 25 28V22Z" fill="#ECC94B" />
-                      <path d="M30 35H34V39H30V35Z" fill="#ECC94B" />
-                      <path d="M27 39H37V41H27V39Z" fill="#ECC94B" />
-                      <text x="32" y="47" textAnchor="middle" fill="#FFFFFF" fontSize="5" fontWeight="bold">HONOREE</text>
-                    </svg>
-                  ),
-                },
-                // 7. Blue Chevron Banner (Cloud Architecture)
-                {
-                  name: 'Cloud Architecture',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M10 10H54V54L32 72L10 54V10Z" fill="#1A365D" stroke="#3182CE" strokeWidth="2.5" />
-                      <path d="M16 16H48V50L32 63L16 50V16Z" stroke="#63B3ED" strokeWidth="1" strokeDasharray="2 2" />
-                      <text x="32" y="28" textAnchor="middle" fill="#63B3ED" fontSize="6.5" fontWeight="bold">AWS & GCP</text>
-                      <text x="32" y="38" textAnchor="middle" fill="#ECC94B" fontSize="7" fontWeight="black">DEVOPS</text>
-                      <text x="32" y="48" textAnchor="middle" fill="#FFFFFF" fontSize="6">CERTIFIED</text>
-                    </svg>
-                  ),
-                },
-                // 8. Dark Octagon Crest (100% IP & Code Ownership)
-                {
-                  name: '100% Ownership',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <polygon points="20,8 44,8 56,20 56,44 44,56 20,56 8,44 8,20" fill="#1A202C" stroke="#ECC94B" strokeWidth="2.5" />
-                      <circle cx="32" cy="32" r="16" stroke="#ECC94B" strokeWidth="1" />
-                      <text x="32" y="27" textAnchor="middle" fill="#ECC94B" fontSize="6" fontWeight="bold">CLIENT</text>
-                      <text x="32" y="36" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="black">100%</text>
-                      <text x="32" y="45" textAnchor="middle" fill="#ECC94B" fontSize="5.5" fontWeight="bold">OWNERSHIP</text>
-                    </svg>
-                  ),
-                },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110"
-                >
-                  <div className="drop-shadow-[0_8px_16px_rgba(0,0,0,0.4)]">
-                    {item.badge}
-                  </div>
-                  <span className="text-[10px] text-slate-300 font-semibold mt-1 opacity-80 group-hover:opacity-100 group-hover:text-[#E5A83B] transition-colors text-center max-w-[80px] leading-tight">
-                    {item.name}
-                  </span>
+                { title: '100% IP Ownership', sub: 'Code pushed directly to your GitHub organization.' },
+                { title: 'EST & GMT Overlap', sub: 'Synchronous daily standups & Slack access.' },
+                { title: 'Security Practices', sub: 'TLS 1.3, RBAC, parameterized queries & backups.' },
+                { title: 'Client References', sub: 'Real shipped projects & reference calls on request.' },
+              ].map((card) => (
+                <div key={card.title} className="p-4 rounded-xl bg-white/[0.05] border border-white/10">
+                  <div className="text-sm font-bold text-[#E5A83B] mb-1">{card.title}</div>
+                  <div className="text-xs text-slate-300 leading-relaxed">{card.sub}</div>
                 </div>
               ))}
             </div>
@@ -645,27 +494,27 @@ export default function GeoServicePageClient({ region, service }: GeoServicePage
               },
               {
                 icon: <Award className="w-6 h-6 text-[#FFD700]" />,
-                stat: 'Top 5%',
-                title: 'Senior Engineering Talent',
-                description: `Every developer on your project has 4+ years of production experience in TypeScript, React, Next.js, and cloud backends.`,
+                stat: 'Direct Access',
+                title: 'Experienced Product Engineers',
+                description: `Engineers assessed through live architecture discussions, system design, and TypeScript, React, Next.js, and backend PR reviews.`,
               },
               {
                 icon: <CheckCircle className="w-6 h-6 text-[#00C896]" />,
-                stat: 'Zero Contracts',
+                stat: 'Monthly Terms',
                 title: 'Month-to-Month Flexibility',
-                description: `Transparent flat monthly pricing or milestone-based sprints. Upgrade, pause, or cancel at any time with zero long-term commitment.`,
+                description: `Transparent flat monthly pricing or milestone-based sprints with clean repository handovers and clear exit terms.`,
               },
               {
                 icon: <Star className="w-6 h-6 text-[#FFD700]" />,
-                stat: '98%',
-                title: 'Client Satisfaction Rate',
-                description: `Consistently verified on Clutch and GoodFirms with 5-star ratings across communication, code quality, and delivery speed.`,
+                stat: '100% IP',
+                title: 'Full Source & Repo Ownership',
+                description: `Every commit lands directly in your organization's GitHub repository under mutual NDA and clear commercial IP terms.`,
               },
               {
                 icon: <Zap className="w-6 h-6 text-[#0047AB]" />,
-                stat: '2-Wk Sprints',
+                stat: 'Weekly Demos',
                 title: 'Continuous Velocity',
-                description: `Bi-weekly sprint demos where you review working software, inspect test results, and set priorities for upcoming releases.`,
+                description: `Weekly staging demos where you review working software, inspect automated test checks, and steer upcoming sprint priorities.`,
               },
             ].map((item, idx) => (
               <motion.div
@@ -686,47 +535,17 @@ export default function GeoServicePageClient({ region, service }: GeoServicePage
             ))}
           </div>
 
-          {/* Mini Review Cards (Clutch 5.0 Verified) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-            {[
-              {
-                source: 'Clutch 5.0 ★★★★★',
-                quote: 'BitWorks built our portal in 6 weeks with incredible speed and clean TypeScript code.',
-                author: region === 'us' ? 'Marcus Vance 🇺🇸' : 'Simon H. 🇬🇧',
-                role: region === 'us' ? 'CEO, Vance Logistics Chicago' : 'MD, Apex Capital London',
-              },
-              {
-                source: 'Clutch 5.0 ★★★★★',
-                quote: 'The timezone alignment was perfect. Standups felt like they were sitting in our office.',
-                author: region === 'us' ? 'David Chen 🇺🇸' : 'Emma Richardson 🇬🇧',
-                role: region === 'us' ? 'Product Lead, Austin Health' : 'Ops Director, Birmingham',
-              },
-              {
-                source: 'Clutch 5.0 ★★★★★',
-                quote: 'No agency in our city could match their delivery speed and engineering depth for the cost.',
-                author: region === 'us' ? 'Sarah Jenkins 🇺🇸' : 'Colin B. 🇬🇧',
-                role: region === 'us' ? 'Founder, Jenkins Retail NY' : 'Founder, Apex Logistics UK',
-              },
-              {
-                source: 'Clutch 5.0 ★★★★★',
-                quote: '100% code ownership from day one. Transparent, honest, and technically brilliant.',
-                author: region === 'us' ? 'Elena Rostova 🇺🇸' : 'David M. 🇬🇧',
-                role: region === 'us' ? 'CTO, NextGen SaaS Boston' : 'CTO, FinEdge UK',
-              },
-            ].map((review, idx) => (
-              <div key={idx} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm flex flex-col justify-between hover:border-[#0047AB]/30 transition-colors">
-                <div>
-                  <div className="text-xs font-bold text-[#FF9900] mb-2">{review.source}</div>
-                  <p className="text-xs text-gray-600 italic leading-relaxed mb-4">
-                    &ldquo;{review.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="border-t border-gray-100 pt-2">
-                  <div className="text-xs font-bold text-[#1C1C1C]">{review.author}</div>
-                  <div className="text-[11px] text-gray-500">{review.role}</div>
-                </div>
-              </div>
-            ))}
+          <div className="mt-8 bg-white rounded-xl p-6 border border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 className="text-base font-bold text-[#1C1C1C]">Looking for verifiable proof before booking?</h3>
+              <p className="text-sm text-gray-600">Inspect real shipped case studies across FinTech, PropTech, and HealthTech—or request direct reference contacts.</p>
+            </div>
+            <Link
+              href="/portfolio"
+              className="px-5 py-2.5 rounded-lg bg-[#0047AB] hover:bg-[#003A8A] text-white text-sm font-bold whitespace-nowrap transition-colors"
+            >
+              View Case Studies
+            </Link>
           </div>
         </div>
       </section>

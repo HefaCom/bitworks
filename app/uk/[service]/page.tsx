@@ -103,21 +103,15 @@ export default async function UKServicePage({ params }: Props) {
                 '@context': 'https://schema.org',
                 '@graph': [
                   {
-                    '@type': 'Product',
+                    '@type': 'Service',
                     name: `${hireData.headline} | BitWorks UK`,
                     description: hireData.metaDescription,
-                    brand: { '@type': 'Brand', name: 'BitWorks' },
-                    aggregateRating: {
-                      '@type': 'AggregateRating',
-                      ratingValue: hireData.schemaRating,
-                      reviewCount: hireData.schemaReviewCount,
-                      bestRating: '5',
-                    },
+                    provider: { '@type': 'Organization', name: 'BitWorks', url: 'https://www.bitworkske.com' },
                     offers: {
                       '@type': 'AggregateOffer',
                       priceCurrency: 'GBP',
-                      lowPrice: '1500',
-                      highPrice: '12000',
+                      lowPrice: '2500',
+                      highPrice: '6800',
                       priceSpecification: {
                         '@type': 'UnitPriceSpecification',
                         billingDuration: 'P1M',
@@ -166,7 +160,7 @@ export default async function UKServicePage({ params }: Props) {
                     url: 'https://www.bitworkske.com',
                     contactPoint: {
                       '@type': 'ContactPoint',
-                      telephone: '+442079460912',
+                      telephone: '+254707615535',
                       contactType: 'sales',
                       areaServed: 'GB',
                     },

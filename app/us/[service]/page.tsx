@@ -103,21 +103,15 @@ export default async function USServicePage({ params }: Props) {
                 '@context': 'https://schema.org',
                 '@graph': [
                   {
-                    '@type': 'Product',
+                    '@type': 'Service',
                     name: `${hireData.headline} | BitWorks US`,
                     description: hireData.metaDescription,
-                    brand: { '@type': 'Brand', name: 'BitWorks' },
-                    aggregateRating: {
-                      '@type': 'AggregateRating',
-                      ratingValue: hireData.schemaRating,
-                      reviewCount: hireData.schemaReviewCount,
-                      bestRating: '5',
-                    },
+                    provider: { '@type': 'Organization', name: 'BitWorks', url: 'https://www.bitworkske.com' },
                     offers: {
                       '@type': 'AggregateOffer',
                       priceCurrency: 'USD',
-                      lowPrice: '2000',
-                      highPrice: '15000',
+                      lowPrice: '3200',
+                      highPrice: '8500',
                       priceSpecification: {
                         '@type': 'UnitPriceSpecification',
                         billingDuration: 'P1M',
@@ -166,7 +160,7 @@ export default async function USServicePage({ params }: Props) {
                     url: 'https://www.bitworkske.com',
                     contactPoint: {
                       '@type': 'ContactPoint',
-                      telephone: '+14155552671',
+                      telephone: '+254707615535',
                       contactType: 'sales',
                       areaServed: 'US',
                     },

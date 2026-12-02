@@ -17,8 +17,8 @@ export interface Review {
  * In accordance with ground rules, no fabricated reviews are rendered.
  */
 export default function Reviews() {
-  // Real reviews array — populated once GBP is claimed and verified.
-  // {{TODO: HEZRON — connect once Google Business Profile reviews exist}}
+  // Real reviews array — populated once external profile reviews are verified and linked.
+  const gbpUrl = BUSINESS_INFO.socialProfiles.googleBusinessProfile;
   const reviews: Review[] = [];
 
   return (
@@ -67,7 +67,18 @@ export default function Reviews() {
             <p className="text-sm text-gray-600 mb-6">
               Our verified Google Business Profile review feed will appear here as reviews are submitted.
             </p>
-            {/* {{TODO: HEZRON — connect once GBP reviews exist}} */}
+            {gbpUrl && (
+              <div className="mb-4">
+                <a
+                  href={gbpUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-semibold text-[#0047AB] hover:underline"
+                >
+                  View Verified Google Business Profile →
+                </a>
+              </div>
+            )}
             <a
               href={`https://wa.me/254707615535?text=Hello%20BitWorks%2C%20I%20would%20like%20to%20request%20references`}
               target="_blank"

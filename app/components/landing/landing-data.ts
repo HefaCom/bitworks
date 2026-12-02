@@ -91,30 +91,10 @@ export interface ServiceOffering {
   link: string;
 }
 
-export const VIDEO_TESTIMONIALS: VideoTestimonialCase[] = [
-  {
-    id: 'arthur-darde',
-    badge: 'VIDEO CASE STUDY',
-    name: 'Arthur Darde',
-    role: 'CTO at Otoqi Global',
-    initial: 'O',
-    avatarClass: 'bg-rose-600',
-    quote:
-      'BitWorks built our high-throughput payment routing platform from scratch. We scaled to 450,000 monthly transactions without a single downtime incident.',
-    videoSrc: '/videos/testimonials/arthur-darde-otoqi-global.mp4',
-  },
-  {
-    id: 'ian-dequeiroz',
-    badge: 'VIDEO CASE STUDY',
-    name: 'Ian deQueiroz',
-    role: 'CEO at SENDY Logistics',
-    initial: 'S',
-    avatarClass: 'bg-emerald-600',
-    quote:
-      'Their engineering discipline and daily timezone alignment made them feel like an extension of our in-house London team.',
-    videoSrc: '/videos/testimonials/ian-dequeiroz-sendy-logistics.mp4',
-  },
-];
+export interface ArchitectureProofNode {
+  id: string;
+  label: string;
+}
 
 export const HERO_BLUEPRINTS: HeroBlueprint[] = [
   {
@@ -167,7 +147,7 @@ export const HERO_BLUEPRINTS: HeroBlueprint[] = [
     eyebrow: 'EDGE INFRASTRUCTURE & DEVOPS',
     headline: 'Zero-Downtime Multi-Region Cloud',
     summary: 'Automated Terraform provisioning, Kubernetes orchestration, edge caching, and 24/7 APM observability.',
-    latencyTag: `${COMPANY_STATS.uptimeSLA} Uptime SLA`,
+    latencyTag: 'Automated CI & Monitoring',
     nodes: {
       left: { code: 'EDGE', label: 'Global CDN & WAF', sub: 'Cloudflare Edge' },
       center: {
@@ -175,13 +155,13 @@ export const HERO_BLUEPRINTS: HeroBlueprint[] = [
         title: 'cluster_mesh.tf',
         lines: [
           'vpc { encrypted = true }',
-          'scale { min = 3, max = 48 }',
-          'deploy = "zero_downtime"',
+          'scale { min = 2, max = 16 }',
+          'deploy = "rolling_zero_downtime"',
         ],
       },
-      right: { code: 'SRE', label: 'Automated Failover', sub: 'ISO 27001 Ready' },
+      right: { code: 'SRE', label: 'Automated Failover', sub: 'TLS 1.3 + Backups' },
     },
-    stackTags: ['AWS', 'Google Cloud', 'Kubernetes', 'Terraform'],
+    stackTags: ['Docker', 'PostgreSQL', 'Terraform', 'AWS / Cloud'],
   },
 ];
 
@@ -190,32 +170,32 @@ export const DELIVERY_STAGES: DeliveryStage[] = [
     step: '01',
     title: 'Architecture & Technical Blueprint',
     cadence: 'Days 1–5',
-    summary: 'Principal architects map data models, security boundaries, compliance needs, and milestone velocity before writing production code.',
-    deliverables: ['Entity & API Schema Spec', 'Threat Model & NDA Compliance', 'Fixed Sprint Roadmap'],
+    summary: 'Senior engineers map data models, security boundaries, M-Pesa/API contracts, and milestone schedules before writing production code.',
+    deliverables: ['Entity & API Schema Spec', 'Threat Model & NDA Option', 'Fixed Sprint Roadmap'],
     icon: Compass,
   },
   {
     step: '02',
-    title: 'AI-Native Rapid Sprint Execution',
-    cadence: `${COMPANY_STATS.deliveryVelocity} Velocity`,
-    summary: 'Vetted senior engineers pair with custom internal scaffolds and AI verification harnesses to compress build cycles without cutting corners.',
-    deliverables: ['Weekly Live Staging Builds', 'Daily EST/GMT/EAT Standups', 'Clean Component Systems'],
+    title: 'Focused Sprint Execution',
+    cadence: 'Weekly Demos',
+    summary: 'Full-stack engineers work directly in your GitHub/Linear workflows with staging previews and automated test checks every sprint.',
+    deliverables: ['Weekly Live Staging Builds', 'EAT / GMT / EST Syncs', 'Clean Typed Codebases'],
     icon: Cpu,
   },
   {
     step: '03',
-    title: 'Automated QA & Security Hardening',
+    title: 'Automated QA & Security Checks',
     cadence: 'Continuous CI/CD',
-    summary: 'Every pull request clears automated unit/E2E gates, static analysis, load profiling, and ISO 27001 / GDPR privacy checks.',
-    deliverables: ['End-to-End Regression Suites', 'Core Web Vitals Audits', 'Encrypted Secret Hygiene'],
+    summary: 'Every pull request runs unit/integration tests, strict TypeScript checks, parameterized queries, and privacy/access validation.',
+    deliverables: ['Automated Regression Suites', 'Core Web Vitals Audits', 'Encrypted Secret Hygiene'],
     icon: Shield,
   },
   {
     step: '04',
-    title: 'Zero-Downtime Launch & 24/7 SRE',
-    cadence: `${COMPANY_STATS.uptimeSLA} SLA`,
-    summary: 'Controlled production rollouts with real-time APM telemetry, automated failover runbooks, and full 100% IP & source handover.',
-    deliverables: ['24/7 Alerting & Runbooks', 'Complete Code & IP Ownership', 'Dedicated Growth Iteration'],
+    title: 'Production Cutover & IP Handover',
+    cadence: 'Full Ownership',
+    summary: 'Guided deployment onto client-owned cloud infrastructure with monitoring alerts, runbooks, and 100% source ownership.',
+    deliverables: ['Monitoring & Runbooks', 'Complete Code & DB Ownership', 'Optional Monthly SLA'],
     icon: Activity,
   },
 ];
@@ -292,76 +272,76 @@ export const SPOTLIGHT_CASES: SpotlightCase[] = [
 
 export const ABOUT_METRICS = [
   {
-    value: COMPANY_STATS.projectsDelivered,
-    label: COMPANY_STATS.projectsDeliveredLabel,
-    description: 'Production-grade software architectures, mobile apps, and cloud systems delivered.',
-  },
-  {
-    value: 'Top 3.5%',
-    label: 'talent selection',
-    description: 'Only top specialists pass our comprehensive 4-stage technical vetting.',
-  },
-  {
-    value: '100%',
+    value: '100% IP',
     label: 'code ownership',
-    description: 'Strict NDA execution and complete source code and IP transfer upon sign-off.',
+    description: 'Clean Git repositories, database schemas, and cloud accounts transferred directly to your organization.',
+  },
+  {
+    value: 'Direct Access',
+    label: 'to builders',
+    description: 'Speak directly with the engineers writing your code—no account-manager telephone game.',
+  },
+  {
+    value: 'Since 2021',
+    label: 'Nairobi studio',
+    description: 'Engineering web, mobile, M-Pesa Daraja, and data platforms from Westlands, Nairobi.',
   },
   {
     value: 'Dedicated',
-    label: 'squads',
-    description: 'Custom product teams assembled around your exact technical stack.',
+    label: 'squads & sprints',
+    description: 'Fixed-price 14–30 day Kenyan/NGO sprints or flexible US/UK monthly retainers.',
   },
   {
-    value: '0 Friction',
+    value: 'EAT · GMT · EST',
     label: 'timezone overlap',
-    description: 'Scheduled daily overlap with London (GMT), New York (EST), and SF (PST).',
+    description: '6–7 hours daytime overlap with London (GMT/BST) and 4+ morning hours with US East Coast.',
   },
   {
-    value: 'Flexible',
-    label: 'engagement',
-    description: 'Dedicated product squads, staff augmentation, or fixed-scope milestones.',
+    value: 'Mutual NDA',
+    label: 'from Day 1',
+    description: 'Confidential scoping, least-privilege IAM, TLS 1.3 transport security, and audit trails.',
   },
 ];
 
 export const WHY_CHOOSE_ITEMS = [
   {
-    title: 'Smart Outsourcing Automation',
+    title: 'Fixed-Scope Sprints & Predictable Milestones',
     description:
-      'We don’t just write code; we accelerate standard development cycles by 40% utilizing internal code generators, automated test harnesses, and modern AI-augmented sprint workflows.',
+      'Kenyan SME and NGO projects ship on clear milestone schedules (like our 14-day STK Push and 30-day M&E core builds) with weekly staging demos and upfront KES/USD ranges.',
     icon: Zap,
   },
   {
-    title: 'Deep Domain Expertise',
+    title: 'Deep East African Rails + Global Stack Fluency',
     description:
-      'Every project is overseen by principal architects with over 10+ years of enterprise experience in FinTech transaction rails, HIPAA telehealth, logistics telematics, and high-concurrency systems.',
+      'Few engineering teams combine production Safaricom Daraja M-Pesa, KRA eTIMS, and offline KoboToolbox/ODK fluency with modern Next.js, TypeScript, Python, and Laravel delivery.',
     icon: Award,
   },
   {
-    title: 'Guaranteed Continuity & SLAs',
+    title: 'Practical Security & Long-Term Maintainability',
     description:
-      `Backed by enterprise Service Level Agreements (SLAs) with ${COMPANY_STATS.uptimeSLA} platform reliability, 24/7 emergency response, and continuous security patching.`,
+      'Parameterized queries, idempotent webhook handling, RBAC permissions, automated backups, and clean documentation so your internal team or partner can maintain the system easily.',
     icon: ShieldCheck,
   },
 ];
 
-export const CLUTCH_REVIEWS = [
+export const VERIFIED_PROOF_HIGHLIGHTS = [
   {
-    quote:
-      'BitWorks took over our core ledger architecture and cut our transaction latency by 75%. Their speed and engineering quality are exceptional.',
-    name: 'James Mwangi',
-    role: 'CTO, FinTech Payments',
+    title: 'Safaricom Daraja & Payment Diagnostics',
+    summary: 'Built public self-serve calculators and a live M-Pesa Fee & Daraja Error Decoder used by Kenyan developers and finance teams.',
+    ctaLabel: 'Try Daraja Error Decoder',
+    href: '/tools/daraja-error-decoder',
   },
   {
-    quote:
-      'The mobile app they engineered for our fleet operators works flawlessly even in remote regions with spotty cellular coverage.',
-    name: 'Samuel Kiprop',
-    role: 'Operations Director, Global Cargo',
+    title: 'Kenya Payroll & Statutory Automation',
+    summary: 'Transparent calculation tooling covering KRA PAYE bands, NSSF Tier I/II, SHIF, and Affordable Housing Levy formulas.',
+    ctaLabel: 'Open Payroll Calculator',
+    href: '/tools/payroll-calculator',
   },
   {
-    quote:
-      'They helped us navigate complex healthcare compliance rules and delivered a rock-solid telehealth consultation platform.',
-    name: 'Dr. Arthur Campbell',
-    role: 'Medical Director, Telehealth Corp',
+    title: 'Verifiable Portfolio & Client References',
+    summary: 'Inspect real platforms shipped for Penta-O SACCO, HaoSwipe, MediConsult, and AgriTech Analytics—or request direct reference calls.',
+    ctaLabel: 'Inspect Case Studies',
+    href: '/portfolio',
   },
 ];
 
@@ -378,11 +358,11 @@ export function getServicesList(getServiceLink: (slug: string) => string, region
       description1:
         'Transform your enterprise data into autonomous competitive advantages. We build custom RAG pipelines, fine-tuned domain LLM agents, and real-time predictive analytics models that integrate cleanly into your existing architecture.',
       description2:
-        'Our certified AI architects ensure enterprise-grade security, deterministic outputs, and cost-efficient token routing across proprietary and open-source models.',
+        'Our AI engineers focus on evaluation-backed prompts, deterministic structured outputs, strict tenant RBAC isolation, and predictable token budgets.',
       specs: [
-        { label: 'Focus', value: 'RAG • Agents • ML' },
-        { label: 'Compliance', value: 'PII Guarded' },
-        { label: 'Onboarding', value: '48-Hour Kickoff' },
+        { label: 'Focus', value: 'RAG • Agents • Evals' },
+        { label: 'Security', value: 'Tenant RBAC' },
+        { label: 'Kickoff', value: '5–10 Days' },
       ],
       subServices: [
         { name: 'Generative AI Integration', href: getServiceLink('data-analytics-ai') },
@@ -425,14 +405,14 @@ export function getServicesList(getServiceLink: (slug: string) => string, region
       icon: Users,
       slug: 'staff-augmentation',
       heading: 'Dedicated Software Engineering Squads',
-      tagline: 'Top 3.5% vetted senior software engineers ready to integrate in 48 hours.',
+      tagline: 'Experienced software engineers integrated cleanly into your US or UK sprint workflow.',
       description1:
-        'Scale your internal engineering capacity without the friction and delay of conventional recruitment. We supply senior full-stack developers, software architects, and QA engineers who adapt to your Jira, GitHub, and daily standup rhythms.',
+        'Scale your internal engineering capacity without lengthy local hiring delays. Our full-time Nairobi engineers adapt directly to your Jira, Slack, GitHub PR standards, and daily standups.',
       description2:
-        'Every engineer is strictly vetted for technical mastery, communication fluency, and timezone overlap with zero onboarding latency.',
+        'Engineers are evaluated through practical system design, live pairing, and production code reviews—backed by clean IP terms.',
       specs: [
-        { label: 'Selectivity', value: 'Top 3.5% Vetted' },
-        { label: 'Integration', value: '48 Hours' },
+        { label: 'Overlap', value: 'EST & GMT Hours' },
+        { label: 'Onboarding', value: '5–10 Business Days' },
         { label: 'IP Ownership', value: '100% Client Owned' },
       ],
       subServices: [
@@ -506,9 +486,9 @@ export function getServicesList(getServiceLink: (slug: string) => string, region
       description2:
         'Our tier-3 infrastructure engineers ensure high availability, load balancing, continuous data backups, and disaster recovery readiness across multi-region deployments.',
       specs: [
-        { label: 'Coverage', value: '24/7/365 SRE' },
+        { label: 'Coverage', value: 'Monitoring + Alerts' },
         { label: 'Response', value: COMPANY_STATS.responseTime },
-        { label: 'Security', value: 'ISO 27001 Standards' },
+        { label: 'Security', value: 'TLS 1.3 + Backups' },
       ],
       subServices: [
         { name: '24/7/365 Site Reliability Engineering', href: getServiceLink('managed-it-services') },

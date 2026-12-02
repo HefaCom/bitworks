@@ -31,15 +31,12 @@ import { useHydration } from '../hooks/useHydration';
 import { BUSINESS_INFO } from '../../lib/business-info';
 import { COMPANY_STATS } from '../../lib/company-stats';
 import {
-  AwsPartnerLogo,
-  GoogleCloudPartnerLogo,
-  StripePartnerLogo,
-  MicrosoftPartnerLogo,
-  Iso27001Logo,
-  GdprAuditLogo,
-  Soc2Type2Logo,
-  ClutchBadge,
-  UpworkBadge,
+  DarajaStackLogo,
+  KoboOdkStackLogo,
+  SecurityTlsBadge,
+  ClientIpBadge,
+  OdpcAwareBadge,
+  MutualNdaBadge,
 } from '../components/icons/PartnerLogos';
 import { CertificationsMarquee } from '../components/ui/CompanyMarquee';
 import HireModal, { HireModalContext } from '../components/programmatic/HireModal';
@@ -428,18 +425,19 @@ export default function ContactClient() {
                 </a>
               </div>
 
-              {/* International Hub Phone Callouts */}
-              {/* <div className="p-5 bg-slate-100 rounded-xl border border-slate-200 space-y-2">
+              {/* Direct Consultation & NDA Focus */}
+              <div className="p-5 bg-slate-100 rounded-xl border border-slate-200 space-y-2">
                 <div className="text-xs font-bold uppercase tracking-wider text-[#081836] flex items-center space-x-2">
                   <Globe className="w-4 h-4 text-[#0047AB]" />
-                  <span>International Client Desks</span>
+                  <span>Regional Hours (EAT · GMT · EST)</span>
                 </div>
-                <div className="text-xs text-slate-600 leading-relaxed">
-                  <strong>US Desk:</strong> <a href="tel:+14155552671" className="hover:underline text-[#0047AB] font-semibold">+254 707 615 535</a> (EST / PST Overlap)
-                  <br />
-                  <strong>UK Desk:</strong> <a href="tel:+442079460991" className="hover:underline text-[#0047AB] font-semibold">+254 707 615 535</a> (London GMT Overlap)
-                </div>
-              </div> */}
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Direct line: <a href={`tel:${BUSINESS_INFO.telephoneRaw}`} className="hover:underline text-[#0047AB] font-semibold">{BUSINESS_INFO.telephoneFormatted}</a> · Prefer self-serve scheduling?{' '}
+                  <Link href="/book-a-call" className="text-[#0047AB] font-semibold hover:underline">
+                    Book a 15- or 30-min call →
+                  </Link>
+                </p>
+              </div>
             </div>
 
             {/* Right: Signature Digiscorp Dark Navy Form Box (7 cols) */}
@@ -743,7 +741,7 @@ export default function ContactClient() {
                 <ul className="space-y-2 text-xs text-slate-700">
                   <li className="flex items-center space-x-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Top 3.5% rigorously vetted</span>
+                    <span>Practitioner-evaluated engineers</span>
                   </li>
                   <li className="flex items-center space-x-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />

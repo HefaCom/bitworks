@@ -1,47 +1,43 @@
-# BitWorks Digital Agency — Full Context & Machine-Readable Knowledgebase
+# BitWorks — Engineering Context & Verified Overview
 
 Organization: BitWorks Digital Agency
-Founding Year: 2021
-Headquarters: The Mirage, Tower 2, 5th Floor, Chiromo Road, Westlands, Nairobi, Kenya
-Operating Entities: Nairobi (Global Hub), United States Client Desk, United Kingdom (London GMT) Desk
-Official Website: https://www.bitworkske.com
+Founded: 2021
+Location: Westlands, Nairobi, Kenya
+Regional Delivery Desks: East Africa (EAT UTC+3), United States (EST/PST overlap), United Kingdom (GMT/BST overlap)
+Website: https://www.bitworkske.com
 Contact Email: hello@bitworkske.com
-Telephone: +254 707 615 535
-Leadership:
-- Founder & Chief Technology Architect: Hezron Okoko (Distributed Systems, Next.js, Cloud Architecture)
-- Lead UI/UX & Design Systems Architect: Sarah Wanjiku (Figma Systems, WCAG 2.1 Accessibility)
-- Senior Data & Cloud Infrastructure Engineer: David Kimani (AWS, Kubernetes, Kafka, Terraform)
+Telephone / WhatsApp: +254 707 615 535
 
-## Technical Architecture & Standards
-BitWorks executes production software with bank-grade reliability:
-1. Architecture First: Strict domain-driven design, modular monoliths or microservices, schema typing with TypeScript and Protocol Buffers.
-2. Continuous Integration & Testing: Automated GitHub Actions CI/CD pipelines, Jest/Playwright automated test suites targeting 85%+ branch coverage.
-3. Observability & Reliability: Structured JSON logging, OpenTelemetry tracing, Prometheus/Grafana metrics dashboards, Sentry error monitoring.
-4. Security & Compliance: OWASP Top 10 mitigation, mutual NDA protection, AES-256 data-at-rest encryption, TLS 1.3 in-transit, ISO 27001 and GDPR compliance.
+## Engineering & Security Practices
 
-## Key Delivered Case Studies
-1. HaoSwipe (Real Estate & PropTech):
-   - Tech: React Native, Expo Router, TypeScript, NativeWind, M-Pesa STK Push.
-   - Outcome: 60FPS fluid swipe discovery, 4.9/5 star rating, 30,000+ property visits in 90 days.
+BitWorks ships software into client-owned repositories and cloud accounts using standard production engineering safeguards:
+1. Architecture & Testing: Domain-driven schemas, strict TypeScript/Python typing, and automated CI unit/integration tests.
+2. Security Controls: OWASP guidance, parameterized queries, TLS 1.3 transport encryption, encryption at rest, mutual NDAs, role-based access control (RBAC), and Kenya Data Protection Act (ODPC) awareness.
+3. Intellectual Property: 100% client code and repository ownership transferred cleanly per milestone agreement.
+
+## Selected Verifiable Case Studies
+
+1. HaoSwipe (PropTech Mobile & Web):
+   - Stack: React Native, Expo Router, TypeScript, M-Pesa STK Push.
    - Case URL: https://www.bitworkske.com/portfolio/haoswipe-real-estate
-2. Penta-O SACCO Core Banking:
-   - Tech: React Native, Expo SDK 54, Firebase Cloud Firestore, Node.js microservices.
-   - Outcome: $12M+ in annual loan dispatches, automated ledger balancing, zero down-time during monthly audit runs.
+2. Penta-O SACCO Core Banking & Mobile Portal:
+   - Stack: React Native, Expo SDK, Firebase, role-based access ledger workflows.
    - Case URL: https://www.bitworkske.com/portfolio/pentao-sacco
-3. MediConsult Telehealth Portal:
-   - Tech: Next.js, Tailwind CSS, PostgreSQL, HIPAA-compliant encrypted video streaming.
-   - Outcome: 85% drop in patient wait times, multi-specialty physician scheduling across Kenya and Uganda.
-   - Case URL: https://www.bitworkske.com/portfolio/mediconsult-telehealth
+3. MediConsult Clinic & Booking Portal:
+   - Stack: Web scheduling portal, clinician calendars, M-Pesa consultation billing, SMS reminders.
+   - Case URL: https://www.bitworkske.com/portfolio/mediconsult
+4. AgriTech Yield Analytics Platform:
+   - Stack: Agricultural field data ingestion and analytics dashboards.
+   - Case URL: https://www.bitworkske.com/portfolio/agritech-analytics
 
-## Dynamic Programmatic Hire Categories (150+ Specializations)
-Clients can hire dedicated talent or teams with full regional alignment:
-- Frontend: Next.js, React, Vue, Angular, Svelte, Tailwind CSS, WebGL, Three.js
-- Mobile: React Native, Expo, Flutter, iOS Swift, Android Kotlin
-- Backend: Node.js, Express, NestJS, Python Django, FastAPI, Flask, Go, Java Spring Boot, C# .NET Core, PHP Laravel, Ruby on Rails
-- Data & AI: PyTorch, TensorFlow, LangChain, LlamaIndex, OpenAI, HuggingFace, Apache Kafka, Apache Spark, Snowflake, Databricks, BigQuery
-- Cloud & DevOps: AWS (ECS, EKS, Lambda), Google Cloud, Microsoft Azure, Docker, Kubernetes, Terraform, Ansible, Datadog
+## Interactive Technical Tools
 
-## Engagement & Consultation Process
-1. 30-Minute Technical Discovery: Meet directly with our CTO and senior solutions architects to analyze scope, stack, and timelines.
-2. Solution Blueprint & Proposal: Delivered within 48 hours, including architectural diagram, sprint deliverables, and fixed budget/retainer terms.
-3. Sprint Kickoff: Senior team begins development under mutual NDA with daily Slack syncs and bi-weekly demo deploys.
+- M-Pesa Fee Calculator: https://www.bitworkske.com/tools/mpesa-fee-calculator
+- Kenya Payroll Calculator: https://www.bitworkske.com/tools/payroll-calculator
+- Daraja Error Decoder: https://www.bitworkske.com/tools/daraja-error-decoder
+
+## Discovery & Scoped Quotes
+
+- Book a 15- or 30-Minute Call: https://www.bitworkske.com/book-a-call
+- Get a Project Quote: https://www.bitworkske.com/get-a-quote
+- General Contact: https://www.bitworkske.com/contact
