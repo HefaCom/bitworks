@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   ArrowRight,
+  ArrowUpRight,
   Mail,
-  ChevronRight,
   Lock,
   Shield,
   Phone,
@@ -14,22 +14,16 @@ import {
   MessageSquare,
   CheckCircle2,
   ShieldCheck,
+  Terminal,
 } from 'lucide-react';
 import Navigation from '../Navigation';
 import GeoNavigation from '../geo/GeoNavigation';
 import Footer from '../Footer';
 import { submitContactInquiry, DEFAULT_CONTACT_ERROR } from '@/lib/contact-client';
+import { trackEvent, captureAttributionParams, type SegmentType } from '@/lib/analytics';
 import { COMPANY_STATS } from '../../../lib/company-stats';
 import { getTechHireHref } from '../../utils/techHireLinks';
-import {
-  NextJsStackLogo,
-  DarajaStackLogo,
-  KoboOdkStackLogo,
-  PythonLaravelStackLogo,
-  SecurityTlsBadge,
-  ClientIpBadge,
-} from '../icons/PartnerLogos';
-import { CompanyMarquee, CertificationsMarquee } from '../ui/CompanyMarquee';
+import { CompanyMarquee } from '../ui/CompanyMarquee';
 import HeroArchitectureShowcase from './HeroArchitectureShowcase';
 import CaseShowcaseSection from './CaseShowcaseSection';
 import {
@@ -49,7 +43,6 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   const [activeServiceTab, setActiveServiceTab] = useState(0);
   const [activeDeliveryStep, setActiveDeliveryStep] = useState(0);
   const [activeTechCategory, setActiveTechCategory] = useState(0);
-  const [isHydrated, setIsHydrated] = useState(false);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -58,28 +51,38 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
     company: '',
     message: '',
     nda: false,
+    website_url: '',
   });
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [formError, setFormError] = useState('');
 
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formData.website_url) return;
     setFormStatus('submitting');
     setFormError('');
+
+    const attribution = captureAttributionParams();
+    const segment: SegmentType = region ? 'us_uk' : 'ke_sme';
     const result = await submitContactInquiry({
       name: formData.name,
       email: formData.email,
       phone: formData.phone,
       company: formData.company,
+      segment: region ? 'us_uk' : 'ke_sme',
+      currency: region === 'uk' ? 'GBP' : region === 'us' ? 'USD' : 'KES',
       message: `[Homepage Lead - Region: ${region || 'Global'}] (Company: ${formData.company}) ${formData.message} (NDA requested: ${formData.nda})`,
+      website_url: formData.website_url,
+      ...attribution,
     });
     if (result.ok) {
       setFormStatus('success');
-      setFormData({ name: '', email: '', phone: '', company: '', message: '', nda: false });
+      setFormData({ name: '', email: '', phone: '', company: '', message: '', nda: false, website_url: '' });
+      trackEvent('generate_lead', {
+        lead_source: 'homepage_brief',
+        segment,
+        source_page: region ? `/${region}` : '/',
+      });
     } else {
       setFormError(result.error || DEFAULT_CONTACT_ERROR);
       setFormStatus('error');
@@ -89,22 +92,23 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   const regionPrefix = region ? `/${region}` : '';
 
   const heroContent = {
-    badge: region === 'uk' ? 'UK / GMT Overlap Squads' : region === 'us' ? 'US / EST Overlap Squads' : 'Nairobi Software & Integration Studio',
-    headlineTop: region ? 'Dedicated Engineering' : 'Software, M-Pesa & M&E',
-    headlineAccent: region ? 'Squads From' : 'Systems Built in',
-    headlineBottom: region ? 'Nairobi to Your Stack' : 'Kenya for Growth',
+    badge:
+      region === 'uk'
+        ? 'UK / GMT Overlap Squads'
+        : region === 'us'
+          ? 'US / EST Overlap Squads'
+          : 'Nairobi Software & Integration Studio',
+    headlineLead: region ? 'Dedicated engineering squads ' : 'Production software, M-Pesa ',
+    headlineAccent: region ? 'shipped from Nairobi' : '& M&E systems',
+    headlineTail: region ? ' into your stack.' : ' engineered to scale.',
     subtitle:
       region === 'uk'
-        ? 'Dedicated React, Next.js, Laravel, Python, and AI engineers in Westlands, Nairobi with 6+ hours daily London GMT/BST overlap, transparent GBP rates, and direct GitHub ownership.'
+        ? 'Senior React, Next.js, Laravel, Python, and AI engineers in Nairobi working 6+ hours of daily London GMT/BST overlap with transparent GBP retainers and full source ownership.'
         : region === 'us'
-          ? 'Senior Next.js, Python, Go, Mobile, and AI engineers integrated directly into your Slack, Linear, and GitHub workflows with EST morning overlap and clean US IP terms.'
-          : 'Productized M-Pesa Daraja sprints, KRA eTIMS integrations, custom SACCO/SME web & mobile apps, and offline NGO M&E platforms—engineered in Westlands, Nairobi with upfront KES/USD pricing.',
-    secondarySubtitle:
-      region
-        ? 'Scale delivery capacity without recruiting delays, strict NDAs, and clean IP ownership from Day 1.'
-        : 'Serving Kenyan & East African SMEs, NGOs & donors (/ngo), and dedicated US (/us) & UK (/uk) product squads.',
+          ? 'Senior Next.js, Python, Go, Mobile, and AI engineers embedded directly into your Slack, Linear, and GitHub workflows with EST morning overlap and clean US IP terms.'
+          : 'Productized M-Pesa Daraja sprints, KRA eTIMS compliance APIs, custom SME & SACCO platforms, and offline NGO M&E pipelines—built in Westlands, Nairobi.',
     phone: '+254 707 615 535',
-    ctaBtn: region ? 'Book a 30-Min Engineering Call' : 'Get a Scoped Quote in 24h',
+    ctaBtn: region ? 'Book a 30-Min Discovery Call' : 'Get a Scoped Quote in 24h',
     ctaHref: region ? '/book-a-call' : '/get-a-quote',
   };
 
@@ -119,160 +123,128 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
   const activeStage = DELIVERY_STAGES[activeDeliveryStep] || DELIVERY_STAGES[0];
   const activeTech = TECH_CATEGORIES[activeTechCategory] || TECH_CATEGORIES[0];
 
-  const verifiedStandards = [
-    { label: 'Core Web Stack', badge: <NextJsStackLogo className="w-full justify-center" /> },
-    { label: 'Kenya Payments', badge: <DarajaStackLogo className="w-full justify-center" /> },
-    { label: 'NGO & M&E Data', badge: <KoboOdkStackLogo className="w-full justify-center" /> },
-    { label: 'API Engineering', badge: <PythonLaravelStackLogo className="w-full justify-center" /> },
-    { label: 'Encryption Controls', badge: <SecurityTlsBadge className="w-full justify-center" /> },
-    { label: 'Source Ownership', badge: <ClientIpBadge className="w-full justify-center" /> },
-  ];
-
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-slate-900 selection:bg-[#E5A83B]/25 selection:text-[#081836]">
-        {/* ═══════════════════════════════════════
-           1. Header Navigation
-           ═══════════════════════════════════════ */}
+      <div className="min-h-screen bg-white text-[#071124] selection:bg-[#00C896]/25 selection:text-[#071124]">
+        {/* 1. Navigation */}
         {region ? <GeoNavigation region={region} /> : <Navigation />}
 
-        {/* ═══════════════════════════════════════
-           2. Deep Midnight Studio Hero Canvas
-           ═══════════════════════════════════════ */}
-        <section className="pt-24 sm:pt-28 pb-10 sm:pb-14 bg-[#07162C] text-white relative overflow-hidden">
-          {/* Architectural grid + subtle atmospheric glow */}
+        {/* 2. Obsidian Studio Hero */}
+        <section className="pt-28 sm:pt-32 pb-12 sm:pb-16 bg-[#040914] text-white relative overflow-hidden">
+          {/* Architectural coordinate hairline grid + radial spotlights */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:48px_48px]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_100%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 right-0 w-[540px] h-[540px] rounded-full bg-[#0047AB]/25 blur-[130px]"
+            className="pointer-events-none absolute -top-32 right-0 w-[640px] h-[640px] rounded-full bg-[#0047AB]/25 blur-[140px]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 left-0 w-[420px] h-[420px] rounded-full bg-[#E5A83B]/10 blur-[120px]"
+            className="pointer-events-none absolute bottom-0 -left-24 w-[480px] h-[480px] rounded-full bg-[#00C896]/12 blur-[140px]"
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left Column: Immediate SSR Paint (no opacity: 0 delay blocking LCP) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Editorial Copy Column (Immediate SSR LCP Paint) */}
               <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[11px] font-mono font-bold text-[#E5A83B] tracking-wider uppercase mb-4">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-medium text-slate-200 mb-6">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00C896] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00C896]" />
+                  </span>
                   <span>{heroContent.badge}</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-white tracking-tight uppercase leading-[1.08] mb-4">
-                  {heroContent.headlineTop}{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E5A83B] to-[#F7D184]">
+                <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-white tracking-[-0.035em] leading-[1.06] mb-5">
+                  {heroContent.headlineLead}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00C896] via-[#6EE7B7] to-[#E5A83B]">
                     {heroContent.headlineAccent}
-                  </span>{' '}
-                  {heroContent.headlineBottom}
+                  </span>
+                  {heroContent.headlineTail}
                 </h1>
 
-                <p className="text-base sm:text-lg text-slate-200 leading-relaxed mb-3 max-w-xl">
+                <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-7 max-w-xl font-normal">
                   {heroContent.subtitle}
                 </p>
 
-                <p className="text-xs sm:text-sm text-slate-300 mb-6 max-w-xl">
-                  {heroContent.secondarySubtitle}
-                </p>
-
                 {/* Primary + Secondary CTAs */}
-                <div className="flex flex-wrap items-center gap-3 mb-7">
+                <div className="flex flex-wrap items-center gap-3.5 mb-8">
                   <Link
                     href={heroContent.ctaHref}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-[#E5A83B]/20 transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] hover:brightness-105 text-[#040914] font-bold text-sm tracking-tight shadow-[0_12px_32px_-8px_rgba(229,168,59,0.45)] transition-all hover:-translate-y-0.5 whitespace-nowrap"
                   >
-                    <Mail className="w-4 h-4" />
+                    <Mail className="w-4 h-4" aria-hidden="true" />
                     <span>{heroContent.ctaBtn}</span>
                   </Link>
 
                   <Link
                     href={region ? '/book-a-call' : '/pricing'}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 font-bold text-xs uppercase tracking-wider transition-all whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] text-white border border-white/[0.14] font-semibold text-sm transition-all whitespace-nowrap"
                   >
-                    <span>{region ? 'View Calendar Slots' : 'View KES / USD Pricing'}</span>
-                    <ArrowRight className="w-4 h-4 text-[#E5A83B]" />
+                    <span>{region ? 'View Calendar Slots' : '2026 KES / USD Pricing'}</span>
+                    <ArrowRight className="w-4 h-4 text-[#00C896]" aria-hidden="true" />
                   </Link>
-
-                  {!region && (
-                    <div className="w-full flex flex-wrap gap-3 text-xs pt-1">
-                      <Link href="/us" className="text-slate-300 hover:text-[#E5A83B] underline">
-                        Hiring US-Overlap Squads? → /us
-                      </Link>
-                      <span className="text-slate-600">·</span>
-                      <Link href="/uk" className="text-slate-300 hover:text-[#E5A83B] underline">
-                        UK GMT Teams → /uk
-                      </Link>
-                      <span className="text-slate-600">·</span>
-                      <Link href="/tools/daraja-error-decoder" className="text-slate-300 hover:text-[#E5A83B] underline">
-                        Daraja Error Decoder
-                      </Link>
-                    </div>
-                  )}
                 </div>
 
-                {/* Verifiable Operational Pillars Bar */}
-                <div className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-4 pt-5 border-t border-white/15">
-                  <div className="sm:pr-4 sm:border-r sm:border-white/15 whitespace-nowrap">
-                    <div className="text-xl sm:text-2xl font-black text-white leading-none mb-1">
+                {!region && (
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400 mb-8">
+                    <Link href="/us" className="hover:text-[#00C896] transition-colors inline-flex items-center gap-1">
+                      US-Overlap Teams <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </Link>
+                    <Link href="/uk" className="hover:text-[#00C896] transition-colors inline-flex items-center gap-1">
+                      UK GMT Teams <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </Link>
+                    <Link href="/tools/daraja-error-decoder" className="hover:text-[#E5A83B] transition-colors inline-flex items-center gap-1">
+                      Daraja Error Decoder <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </Link>
+                  </div>
+                )}
+
+                {/* Minimal Hairline Metrics Strip */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/[0.1]">
+                  <div>
+                    <div className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
                       {COMPANY_STATS.projectsDelivered}
                     </div>
-                    <div className="text-[11px] text-slate-300 font-medium">
-                      {COMPANY_STATS.projectsDeliveredLabel}
-                    </div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">{COMPANY_STATS.projectsDeliveredLabel}</div>
                   </div>
-
-                  <div className="sm:pr-4 sm:border-r sm:border-white/15 whitespace-nowrap">
-                    <div className="text-xl sm:text-2xl font-black text-white leading-none mb-1">
+                  <div>
+                    <div className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
                       {COMPANY_STATS.businessesServed}
                     </div>
-                    <div className="text-[11px] text-slate-300 font-medium">
-                      {COMPANY_STATS.businessesServedLabel}
-                    </div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">{COMPANY_STATS.businessesServedLabel}</div>
                   </div>
-
-                  <div className="sm:pr-4 sm:border-r sm:border-white/15 whitespace-nowrap">
-                    <div className="text-xl sm:text-2xl font-black text-white leading-none mb-1">
+                  <div>
+                    <div className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
                       {COMPANY_STATS.yearsOfExperience}
                     </div>
-                    <div className="text-[11px] text-slate-300 font-medium">
-                      {COMPANY_STATS.yearsOfExperienceLabel}
-                    </div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">{COMPANY_STATS.yearsOfExperienceLabel}</div>
                   </div>
-
-                  <Link
-                    href="/reviews"
-                    className="flex items-center space-x-2 group hover:opacity-90 transition-opacity whitespace-nowrap"
-                  >
-                    <div className="w-7 h-7 rounded-full bg-[#E5A83B] text-[#081836] flex items-center justify-center font-black text-xs shadow-sm shrink-0">
-                      <ShieldCheck className="w-4 h-4" />
+                  <Link href="/reviews" className="group block">
+                    <div className="text-xl sm:text-2xl font-extrabold text-[#00C896] tracking-tight group-hover:underline">
+                      100%
                     </div>
-                    <div>
-                      <div className="text-[11px] font-bold text-white">
-                        {COMPANY_STATS.clientRating}
-                      </div>
-                      <div className="text-[10px] text-slate-300 group-hover:underline">
-                        Inspect Work &amp; References
-                      </div>
-                    </div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">Code &amp; IP Ownership</div>
                   </Link>
                 </div>
               </div>
 
-              {/* Right Column: Interactive Architecture & Delivery Control Plane */}
+              {/* Right Column: Interactive Topology / Payload Canvas */}
               <div className="lg:col-span-6">
                 <HeroArchitectureShowcase />
               </div>
             </div>
 
-            {/* Clean Core Stack & Ecosystem Marquee */}
-            <div className="mt-12 sm:mt-14 pt-8 border-t border-white/10">
-              <div className="text-center mb-4">
-                <span className="text-[10px] sm:text-[11px] font-mono font-bold text-slate-300 uppercase tracking-widest">
-                  Core Engineering Platforms &amp; Payment Rails We Build On
+            {/* Quiet Platform Marquee Strip */}
+            <div className="mt-14 pt-8 border-t border-white/[0.08]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4">
+                <span className="text-[11px] font-mono text-slate-400 uppercase tracking-widest">
+                  Core Engineering Stack &amp; Payment Rails
+                </span>
+                <span className="text-[11px] text-slate-400">
+                  Safaricom Daraja • KRA eTIMS • KoboToolbox • AWS / Cloudflare
                 </span>
               </div>
               <CompanyMarquee variant="dark" speed="normal" />
@@ -280,129 +252,150 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════
-           3. Interactive Engineering Delivery Pipeline
-           ═══════════════════════════════════════ */}
-        <section className="py-14 sm:py-20 bg-white border-b border-slate-100">
+        {/* 3. Delivery Pipeline: Horizontal Connected Studio Rail */}
+        <section className="py-20 sm:py-28 bg-white border-b border-slate-200/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
-                <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-[#0047AB] mb-2">
-                  How BitWorks Ships Production Systems
+                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2.5">
+                  Delivery Cadence
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-[#081836] uppercase tracking-tight">
-                  From Scoped Blueprint to Clean Ownership
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
+                  From scoped blueprint to clean ownership
                 </h2>
               </div>
-              <a
-                href="#contact-form"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#081836] hover:bg-[#0047AB] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-colors self-start lg:self-auto"
+              <Link
+                href="/book-a-call"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white font-semibold text-xs tracking-wide transition-colors self-start lg:self-auto"
               >
-                <span>Start Discovery Call</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#E5A83B]" />
-              </a>
+                <span>Book Architecture Call</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
+              </Link>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              {/* 4 Step Cards Selector */}
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {DELIVERY_STAGES.map((stage, idx) => {
-                  const StageIcon = stage.icon;
-                  const active = idx === activeDeliveryStep;
-                  return (
-                    <button
-                      key={stage.step}
-                      type="button"
-                      onClick={() => setActiveDeliveryStep(idx)}
-                      className={`text-left p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
-                        active
-                          ? 'bg-[#081836] text-white border-[#081836] shadow-lg ring-2 ring-[#E5A83B]/40'
-                          : 'bg-[#F8FAFC] hover:bg-white text-[#081836] border-slate-200 hover:border-[#0047AB]/50'
-                      }`}
-                    >
+            {/* Horizontal Connected Progress Rail */}
+            <div
+              className="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200 mb-8"
+              role="tablist"
+              aria-label="Engineering delivery stages"
+            >
+              {DELIVERY_STAGES.map((stage, idx) => {
+                const StageIcon = stage.icon;
+                const active = idx === activeDeliveryStep;
+                return (
+                  <button
+                    key={stage.step}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveDeliveryStep(idx)}
+                    className={`relative text-left px-4 py-5 transition-colors cursor-pointer group ${
+                      active ? 'text-[#071124]' : 'text-slate-500 hover:text-[#071124]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <span
+                        className={`text-xs font-mono font-bold ${
+                          active ? 'text-[#0047AB]' : 'text-slate-400 group-hover:text-slate-600'
+                        }`}
+                      >
+                        {stage.step}
+                      </span>
+                      <StageIcon
+                        className={`w-4 h-4 transition-colors ${
+                          active ? 'text-[#00C896]' : 'text-slate-300 group-hover:text-slate-500'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="text-sm sm:text-base font-bold leading-snug">{stage.title}</div>
+                    <div className="text-[11px] font-mono text-slate-400 mt-1">{stage.cadence}</div>
+
+                    {active && (
+                      <motion.span
+                        layoutId="delivery-rail-bar"
+                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                        className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0047AB] to-[#00C896]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Stage Architectural Split Canvas */}
+            <div className="rounded-3xl bg-[#FAFBFD] border border-slate-200/80 p-6 sm:p-10">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeStage.step}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                >
+                  <div className="lg:col-span-6 space-y-3">
+                    <div className="flex items-center gap-3">
+                      <span className="text-5xl sm:text-6xl font-black tracking-tighter text-slate-200 select-none">
+                        {activeStage.step}
+                      </span>
                       <div>
-                        <div className="flex items-center justify-between gap-2 mb-3">
-                          <span
-                            className={`text-xs font-mono font-black px-2 py-0.5 rounded ${
-                              active ? 'bg-[#E5A83B] text-[#081836]' : 'bg-blue-50 text-[#0047AB]'
-                            }`}
-                          >
-                            STEP {stage.step}
-                          </span>
-                          <StageIcon className={`w-4 h-4 ${active ? 'text-[#E5A83B]' : 'text-slate-400'}`} />
-                        </div>
-                        <h3 className={`text-sm sm:text-base font-black mb-1 ${active ? 'text-white' : 'text-[#081836]'}`}>
-                          {stage.title}
+                        <span className="text-xs font-mono font-semibold text-[#0047AB] uppercase tracking-wider block">
+                          {activeStage.cadence}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-[#071124] tracking-tight">
+                          {activeStage.title}
                         </h3>
                       </div>
-                      <div className={`text-[11px] font-mono mt-3 ${active ? 'text-emerald-300' : 'text-slate-500'}`}>
-                        Cadence: {stage.cadence}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+                    </div>
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed pt-1">
+                      {activeStage.summary}
+                    </p>
+                  </div>
 
-              {/* Active Stage Deliverable Inspector */}
-              <div className="lg:col-span-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeStage.step}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2 }}
-                    className="space-y-4"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0047AB]">
-                        Phase {activeStage.step} • {activeStage.cadence}
-                      </span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                    </div>
-                    <h3 className="text-xl font-black text-[#081836]">{activeStage.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{activeStage.summary}</p>
-                    <div className="pt-3 border-t border-slate-200 space-y-2.5">
-                      <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
-                        Concrete Phase Deliverables
-                      </div>
-                      {activeStage.deliverables.map((item) => (
-                        <div
-                          key={item}
-                          className="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200/80 text-xs font-semibold text-[#081836]"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                          <span>{item}</span>
+                  <div className="lg:col-span-6 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+                    {activeStage.deliverables.map((item) => (
+                      <div key={item} className="py-3.5 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <CheckCircle2 className="w-4 h-4 text-[#00C896] shrink-0" aria-hidden="true" />
+                          <span className="text-sm font-semibold text-[#071124]">{item}</span>
                         </div>
-                      ))}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                        <span className="text-[11px] font-mono text-slate-400 uppercase hidden sm:inline">
+                          Verified artifact
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════
-           4. OUR SERVICES (Asymmetric Blueprint Explorer)
-           ═══════════════════════════════════════ */}
-        <section
-          id="services"
-          className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200 relative overflow-hidden"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="max-w-2xl mb-12">
-              <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-[#0047AB] mb-2">
-                Full-Lifecycle Capabilities
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#081836] uppercase tracking-tight">
-                Our Engineering Services
-              </h2>
+        {/* 4. Engineering Practices: Editorial Index + Obsidian Spec Sheet */}
+        <section id="services" className="py-20 sm:py-28 bg-[#FAFBFD] border-b border-slate-200/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2.5">
+                  Full-Lifecycle Capabilities
+                </span>
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
+                  Engineering practices built for reliability
+                </h2>
+              </div>
+              <Link
+                href="/get-a-quote"
+                className="text-xs font-bold text-[#0047AB] hover:underline inline-flex items-center gap-1"
+              >
+                <span>Open Interactive Estimator</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left Column: Numbered Service Selector */}
-              <div className="lg:col-span-5 space-y-2">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left Borderless Editorial Index */}
+              <div className="lg:col-span-5 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
                 {servicesList.map((srv, idx) => {
                   const isActive = activeServiceTab === idx;
                   const SrvIcon = srv.icon;
@@ -411,119 +404,117 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                       key={srv.id}
                       type="button"
                       onClick={() => setActiveServiceTab(idx)}
-                      className={`relative w-full text-left p-4 rounded-xl transition-all flex items-center justify-between group cursor-pointer ${
-                        isActive
-                          ? 'text-white font-extrabold shadow-lg'
-                          : 'bg-white hover:bg-slate-50 text-[#081836] border border-slate-200/90 font-bold'
-                      }`}
+                      className="relative w-full text-left py-4 px-3 flex items-center justify-between group cursor-pointer transition-colors hover:bg-white/70"
                     >
                       {isActive && (
                         <motion.span
-                          layoutId="service-active-indicator"
+                          layoutId="service-active-bar"
                           transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                          className="absolute inset-0 rounded-xl bg-[#081836] border-l-4 border-l-[#E5A83B]"
+                          className="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b from-[#0047AB] to-[#00C896]"
                         />
                       )}
-                      <div className="relative z-10 flex items-center space-x-3">
-                        <div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                            isActive ? 'bg-white/10 text-[#E5A83B]' : 'bg-slate-100 text-[#0047AB]'
+                      <div className="flex items-center gap-3.5 pl-2">
+                        <span
+                          className={`text-xs font-mono font-bold ${
+                            isActive ? 'text-[#0047AB]' : 'text-slate-400'
                           }`}
                         >
-                          <SrvIcon className="w-4 h-4" />
+                          {srv.number}
+                        </span>
+                        <div
+                          className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
+                            isActive ? 'bg-[#071124] text-[#00C896]' : 'bg-slate-100 text-slate-600'
+                          }`}
+                        >
+                          <SrvIcon className="w-4 h-4" aria-hidden="true" />
                         </div>
-                        <div>
-                          <span
-                            className={`text-[10px] font-mono block leading-none mb-0.5 ${
-                              isActive ? 'text-[#E5A83B]' : 'text-slate-400'
-                            }`}
-                          >
-                            {srv.number}
-                          </span>
-                          <span className="text-sm sm:text-base">{srv.title}</span>
-                        </div>
+                        <span
+                          className={`text-sm sm:text-base transition-colors ${
+                            isActive ? 'font-extrabold text-[#071124]' : 'font-semibold text-slate-700 group-hover:text-[#071124]'
+                          }`}
+                        >
+                          {srv.title}
+                        </span>
                       </div>
-                      <ChevronRight
-                        className={`relative z-10 w-5 h-5 flex-shrink-0 transition-transform ${
-                          isActive ? 'rotate-90 text-[#E5A83B]' : 'text-slate-400 group-hover:translate-x-1'
+                      <ArrowRight
+                        className={`w-4 h-4 shrink-0 transition-all ${
+                          isActive
+                            ? 'text-[#0047AB] translate-x-0.5'
+                            : 'text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5'
                         }`}
+                        aria-hidden="true"
                       />
                     </button>
                   );
                 })}
               </div>
 
-              {/* Right Column: Animated Capability Detail Card */}
-              <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm relative">
+              {/* Right Dark Studio Spec Panel */}
+              <div className="lg:col-span-7 rounded-3xl bg-[#050C1B] text-white p-7 sm:p-10 shadow-[0_30px_75px_-20px_rgba(5,12,27,0.5)] relative overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0047AB]/30 blur-[90px]"
+                />
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.id}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22 }}
+                    transition={{ duration: 0.2 }}
+                    className="relative z-10"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0047AB] bg-blue-50 px-2.5 py-1 rounded-md border border-blue-100">
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#00C896]">
                         Practice {activeService.number}
                       </span>
+                      <span className="text-[11px] font-mono text-slate-400">Production SLA</span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-black text-[#081836] mb-2">
+                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
                       {activeService.heading}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#0047AB] font-bold mb-5">
-                      {activeService.tagline}
-                    </p>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3.5">
-                      {activeService.description1}
-                    </p>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                      {activeService.description2}
-                    </p>
+                    <p className="text-sm font-semibold text-[#E5A83B] mb-4">{activeService.tagline}</p>
+                    <p className="text-sm text-slate-300 leading-relaxed mb-3">{activeService.description1}</p>
+                    <p className="text-sm text-slate-400 leading-relaxed mb-7">{activeService.description2}</p>
 
-                    {/* Architectural Spec Strip */}
-                    <div className="grid grid-cols-3 gap-3 mb-6">
+                    {/* Clean Hairline Spec Row */}
+                    <div className="grid grid-cols-3 divide-x divide-white/[0.1] border-y border-white/[0.1] py-4 mb-7">
                       {activeService.specs.map((sp) => (
-                        <div
-                          key={sp.label}
-                          className="p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/80"
-                        >
+                        <div key={sp.label} className="px-3 first:pl-0">
                           <div className="text-[10px] font-mono uppercase text-slate-400">{sp.label}</div>
-                          <div className="text-xs sm:text-sm font-black text-[#081836] mt-0.5">{sp.value}</div>
+                          <div className="text-sm font-bold text-white mt-0.5">{sp.value}</div>
                         </div>
                       ))}
                     </div>
 
-                    {/* Sub-services Grid */}
-                    <div className="border-t border-slate-200 pt-6 mb-8">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        {activeService.subServices.map((sub, sIdx) => (
-                          <Link
-                            key={sIdx}
-                            href={sub.href}
-                            className="flex items-center justify-between p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#0047AB] hover:bg-white text-xs font-semibold text-[#081836] hover:text-[#0047AB] transition-all group"
-                          >
-                            <span>{sub.name}</span>
-                            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0047AB] group-hover:translate-x-0.5 transition-transform" />
-                          </Link>
-                        ))}
-                      </div>
+                    {/* Sub-services Pills */}
+                    <div className="flex flex-wrap gap-2 mb-8">
+                      {activeService.subServices.map((sub, sIdx) => (
+                        <Link
+                          key={sIdx}
+                          href={sub.href}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-medium text-slate-200 hover:text-white transition-colors"
+                        >
+                          <span>{sub.name}</span>
+                          <ArrowUpRight className="w-3 h-3 text-[#00C896]" aria-hidden="true" />
+                        </Link>
+                      ))}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4">
                       <Link
                         href={activeService.link}
-                        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold text-xs uppercase tracking-wider transition-colors shadow-sm"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E5A83B] hover:bg-[#F3C969] text-[#040914] font-bold text-xs tracking-wide transition-colors"
                       >
                         <span>Explore Practice</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
                       <a
                         href="#contact-form"
-                        className="text-xs font-bold text-[#0047AB] hover:underline"
+                        className="text-xs font-semibold text-slate-300 hover:text-[#00C896] transition-colors"
                       >
-                        Schedule Engineering Discovery →
+                        Schedule Discovery →
                       </a>
                     </div>
                   </motion.div>
@@ -533,70 +524,57 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════
-           5. CASES (Interactive Spotlight + 3-Card Bento Grid)
-           ═══════════════════════════════════════ */}
+        {/* 5. Case Studies Gallery */}
         <CaseShowcaseSection />
 
-        {/* ═══════════════════════════════════════
-           6. STUDIO ETHOS, CERTIFIED AI SEAL & CLOUD PARTNERS (Deep Midnight #07162C)
-           ═══════════════════════════════════════ */}
-        <section className="py-16 sm:py-24 bg-[#07162C] text-white relative overflow-hidden">
+        {/* 6. Studio Manifesto & Architectural Standards (Zero 16-Box Clutter) */}
+        <section className="py-20 sm:py-28 bg-[#040914] text-white relative overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-full bg-[#0047AB]/20 blur-[120px]"
+            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full bg-[#0047AB]/20 blur-[130px]"
           />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              {/* Left Column: About BitWorks (6-tile bento) */}
-              <div className="lg:col-span-6">
-                <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-[#E5A83B] mb-2">
-                  Who Builds Your Systems
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight mb-8">
-                  About BitWorks
-                </h2>
-                <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              {/* Left 6 Cols: Editorial Statement + Clean Hairline Metrics */}
+              <div className="lg:col-span-6 space-y-8">
+                <div>
+                  <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#00C896] mb-3">
+                    Studio Manifesto
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-[-0.03em] leading-[1.08] mb-4">
+                    Zero vendor lock-in. Engineers talking directly to decision-makers.
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    Every codebase we write deploys into repositories and cloud environments under your organization&apos;s own control—hardened for Kenyan fintech, donor compliance, and global scale.
+                  </p>
+                </div>
+
+                {/* Borderless Typographic Grid (Hairline Top Rules Only) */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-7 pt-2">
                   {ABOUT_METRICS.map((item) => (
-                    <div
-                      key={item.label}
-                      className="p-5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.07] border border-white/10 hover:border-[#E5A83B]/40 transition-all"
-                    >
-                      <div className="text-2xl sm:text-3xl font-black text-[#E5A83B] mb-1">
-                        {item.value}
-                      </div>
-                      <div className="text-xs font-bold uppercase text-white mb-1">{item.label}</div>
-                      <p className="text-[11px] text-slate-300 leading-relaxed">{item.description}</p>
+                    <div key={item.label} className="border-t border-white/[0.12] pt-4">
+                      <div className="text-2xl font-extrabold text-[#E5A83B] tracking-tight">{item.value}</div>
+                      <div className="text-xs font-bold text-white mt-1">{item.label}</div>
+                      <p className="text-[11px] text-slate-400 leading-relaxed mt-1">{item.description}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Right Column: Why Choose Us */}
-              <div className="lg:col-span-6 space-y-5">
-                <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-[#E5A83B] mb-2">
-                  The Engineering Standard
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight mb-8">
-                  Why Choose Us
-                </h2>
-
-                {WHY_CHOOSE_ITEMS.map((item) => {
+              {/* Right 6 Cols: Numbered Architectural Guarantees */}
+              <div className="lg:col-span-6 divide-y divide-white/[0.1] border-t border-b border-white/[0.1]">
+                {WHY_CHOOSE_ITEMS.map((item, idx) => {
                   const IconComp = item.icon;
                   return (
-                    <div
-                      key={item.title}
-                      className="p-6 rounded-2xl bg-white/[0.05] border border-white/10 hover:border-[#E5A83B]/40 transition-colors flex items-start space-x-4"
-                    >
-                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0047AB] to-blue-700 flex items-center justify-center text-white flex-shrink-0 shadow-md">
-                        <IconComp className="w-5 h-5" />
+                    <div key={item.title} className="py-6 flex items-start gap-5">
+                      <div className="w-10 h-10 rounded-full bg-white/[0.06] border border-white/[0.12] flex items-center justify-center text-[#00C896] shrink-0 mt-0.5">
+                        <IconComp className="w-4 h-4" aria-hidden="true" />
                       </div>
                       <div>
-                        <h3 className="text-base sm:text-lg font-bold text-white mb-1.5">{item.title}</h3>
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                          {item.description}
-                        </p>
+                        <div className="text-[11px] font-mono text-slate-400 mb-1">0{idx + 1}</div>
+                        <h3 className="text-lg font-bold text-white tracking-tight mb-1.5">{item.title}</h3>
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{item.description}</p>
                       </div>
                     </div>
                   );
@@ -604,85 +582,45 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
               </div>
             </div>
 
-            {/* Engineering Controls & Ownership Banner (Zero Self-Issued Cert Seals) */}
-            <div className="mt-14 p-6 sm:p-10 rounded-3xl bg-gradient-to-r from-white/[0.07] via-[#0B234D] to-white/[0.05] border border-white/15 flex flex-col lg:flex-row items-center justify-between gap-8">
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                <div className="w-16 h-16 rounded-2xl bg-[#E5A83B]/15 border border-[#E5A83B]/40 flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-8 h-8 text-[#E5A83B]" />
-                </div>
-
+            {/* Clean Security & Ownership Strip */}
+            <div className="mt-16 pt-8 border-t border-white/[0.1] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="flex items-start gap-4 max-w-3xl">
+                <ShieldCheck className="w-6 h-6 text-[#00C896] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h3 className="text-lg sm:text-2xl font-black text-white uppercase tracking-tight mb-2 text-center sm:text-left">
-                    Honest Engineering Security &amp; Direct Code Ownership
+                  <h3 className="text-sm sm:text-base font-bold text-white">
+                    Security-hardened repos: TLS 1.3, parameterized queries, least-privilege RBAC &amp; ODPC awareness
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl text-center sm:text-left">
-                    Every repository uses TLS 1.3 in transit, encryption at rest, parameterized queries, least-privilege RBAC, and automated CI checks inside cloud accounts controlled directly by your organization.
+                  <p className="text-xs text-slate-400 mt-1">
+                    Full automated CI checks inside cloud accounts owned by your company from sprint one.
                   </p>
                 </div>
               </div>
-
               <Link
                 href="/about"
-                className="px-6 py-3.5 rounded-xl bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold text-xs uppercase tracking-wider whitespace-nowrap flex-shrink-0 shadow-lg transition-transform hover:scale-105"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.14] text-white text-xs font-semibold transition-colors whitespace-nowrap self-start lg:self-auto"
               >
-                Review Our Practices
+                <span>About Our Studio</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#E5A83B]" aria-hidden="true" />
               </Link>
-            </div>
-
-            {/* Verified Stack & Practice 6-Card Grid */}
-            <div className="mt-14">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                <div>
-                  <span className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-widest block">
-                    Core Platforms &amp; Implemented Security Controls
-                  </span>
-                </div>
-                <Link
-                  href="/about"
-                  className="text-xs font-bold text-[#E5A83B] hover:underline inline-flex items-center gap-1"
-                >
-                  <span>About Our Studio &amp; Team</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
-                {verifiedStandards.map((item) => (
-                  <div
-                    key={item.label}
-                    className="p-3 bg-white rounded-xl border border-slate-200/90 shadow-sm flex flex-col items-center justify-center text-center min-h-[84px]"
-                  >
-                    {item.badge}
-                  </div>
-                ))}
-              </div>
-
-              <CertificationsMarquee variant="dark" speed="normal" />
             </div>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════
-           7. TECH STACK MATRIX
-           ═══════════════════════════════════════ */}
-        <section
-          id="tech-stack"
-          className="py-16 sm:py-24 bg-[#F8FAFC] border-b border-slate-200 relative overflow-hidden"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        {/* 7. Tech Stack Ecosystem */}
+        <section id="tech-stack" className="py-20 sm:py-28 bg-[#FAFBFD] border-b border-slate-200/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div>
-                <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-[#0047AB] mb-2">
-                  Vetted Talent By Specialization
+                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2.5">
+                  Engineering Specialization
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#081836] uppercase tracking-tight">
-                  Tech Stack: Our Engineering Depth
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
+                  Proven modern stack, zero bloat
                 </h2>
               </div>
 
-              {/* Segmented Category Tabs */}
               <div
-                className="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 border border-slate-200"
+                className="inline-flex flex-wrap gap-1 p-1 rounded-full bg-slate-200/70 border border-slate-200"
                 role="tablist"
                 aria-label="Technology stack categories"
               >
@@ -695,15 +633,15 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTechCategory(idx)}
-                      className={`relative px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                        isActive ? 'text-white' : 'text-slate-700 hover:text-[#081836]'
+                      className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                        isActive ? 'text-white' : 'text-slate-600 hover:text-[#071124]'
                       }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="tech-cat-pill"
                           transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                          className="absolute inset-0 rounded-xl bg-[#081836] shadow-sm"
+                          className="absolute inset-0 rounded-full bg-[#071124] shadow-sm"
                         />
                       )}
                       <span className="relative z-10">{cat.name}</span>
@@ -722,359 +660,325 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                 transition={{ duration: 0.2 }}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
               >
-                <div className="lg:col-span-4 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                  <div>
-                    <span className="text-[11px] font-mono font-bold uppercase text-[#0047AB] block mb-2">
-                      Category Overview
-                    </span>
-                    <h3 className="text-xl font-black text-[#081836] mb-3">{activeTech.name}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-                      {activeTech.description}
-                    </p>
-                    <div className="mb-6 pt-4 border-t border-slate-100">
-                      <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block mb-2.5">
-                        FRAMEWORKS &amp; TOOLING
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {activeTech.frameworks.split(',').map((fw, fwIdx) => {
-                          const fwClean = fw.trim();
-                          const fwHref = getTechHireHref(fwClean, region);
-                          if (fwHref) {
-                            return (
-                              <Link
-                                key={fwIdx}
-                                href={fwHref}
-                                title={`Hire ${fwClean} Developers`}
-                                className="inline-block px-2.5 py-1 rounded-md bg-slate-100 hover:bg-[#0047AB] hover:text-white text-slate-700 text-[11px] font-mono transition-colors"
-                              >
-                                {fwClean}
-                              </Link>
-                            );
-                          }
-                          return (
-                            <span
-                              key={fwIdx}
-                              className="inline-block px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-[11px] font-mono"
-                            >
-                              {fwClean}
-                            </span>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                  <Link
-                    href={regionPrefix ? `${regionPrefix}/${activeTech.categorySlug}` : `/${activeTech.categorySlug}`}
-                    title={`Hire Dedicated ${activeTech.name} Developers`}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold text-xs uppercase tracking-wider transition-all hover:shadow-md"
-                  >
-                    <span>Hire {activeTech.name} Team</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-
-                <div className="lg:col-span-8">
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    {activeTech.techs.map((t) => {
-                      const href = regionPrefix ? `${regionPrefix}/${t.slug}` : `/${t.slug}`;
+                <div className="lg:col-span-4 space-y-5">
+                  <p className="text-sm text-slate-600 leading-relaxed">{activeTech.description}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {activeTech.frameworks.split(',').map((fw, fwIdx) => {
+                      const fwClean = fw.trim();
+                      const fwHref = getTechHireHref(fwClean, region);
+                      if (fwHref) {
+                        return (
+                          <Link
+                            key={fwIdx}
+                            href={fwHref}
+                            className="px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-[#0047AB] hover:text-[#0047AB] text-slate-700 text-xs font-mono transition-colors"
+                          >
+                            {fwClean}
+                          </Link>
+                        );
+                      }
                       return (
-                        <Link
-                          key={t.name}
-                          href={href}
-                          title={`Hire ${t.name} Developers`}
-                          className="p-5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-[#0047AB] hover:shadow-md transition-all flex flex-col justify-between group"
+                        <span
+                          key={fwIdx}
+                          className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-mono"
                         >
-                          <div>
-                            <div className="font-black text-[#081836] group-hover:text-[#0047AB] text-base mb-1 transition-colors flex items-center justify-between">
-                              <span>{t.name}</span>
-                              <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#0047AB] group-hover:translate-x-1 transition-transform" />
-                            </div>
-                            <div className="text-[11px] text-slate-500 font-medium">{t.role}</div>
-                          </div>
-                          <div className="mt-4 pt-2.5 border-t border-slate-100 flex items-center text-[10px] font-bold text-[#0047AB] uppercase tracking-wider group-hover:underline">
-                            <span>Hire {t.name} Talent →</span>
-                          </div>
-                        </Link>
+                          {fwClean}
+                        </span>
                       );
                     })}
                   </div>
+                  <Link
+                    href={regionPrefix ? `${regionPrefix}/${activeTech.categorySlug}` : `/${activeTech.categorySlug}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white font-semibold text-xs transition-colors"
+                  >
+                    <span>Hire {activeTech.name} Team</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                  {activeTech.techs.map((t) => {
+                    const href = regionPrefix ? `${regionPrefix}/${t.slug}` : `/${t.slug}`;
+                    return (
+                      <Link
+                        key={t.name}
+                        href={href}
+                        className="p-5 bg-white rounded-2xl border border-slate-200/70 shadow-[0_1px_2px_rgba(0,0,0,0.02),0_12px_28px_-18px_rgba(7,17,36,0.12)] hover:border-[#0047AB]/50 hover:shadow-[0_16px_36px_-14px_rgba(0,71,171,0.18)] transition-all flex flex-col justify-between group"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="font-bold text-[#071124] group-hover:text-[#0047AB] text-base transition-colors">
+                              {t.name}
+                            </div>
+                            <div className="text-xs text-slate-500 mt-1">{t.role}</div>
+                          </div>
+                          <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-[#0047AB] transition-colors shrink-0" aria-hidden="true" />
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
               </motion.div>
             </AnimatePresence>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════
-           8. VERIFIABLE ENGINEERING PROOF & PUBLIC TOOLS
-           ═══════════════════════════════════════ */}
-        <section className="py-16 sm:py-24 bg-white border-b border-slate-100">
+        {/* 8. Live Engineering Public Utilities */}
+        <section className="py-20 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl mb-12">
-              <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-[#0047AB] mb-2">
-                Show, Don&apos;t Claim
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#081836] uppercase tracking-tight">
-                Live Engineering Proof &amp; Public Utilities
-              </h2>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2">
+                  <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
+                  Open Developer &amp; Finance Utilities
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#071124] tracking-tight">
+                  Public engineering tools you can run right now
+                </h2>
+              </div>
+              <Link href="/tools" className="text-xs font-bold text-[#0047AB] hover:underline">
+                View All Tools →
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {VERIFIED_PROOF_HIGHLIGHTS.map((item) => (
-                <div
+              {VERIFIED_PROOF_HIGHLIGHTS.map((item, idx) => (
+                <Link
                   key={item.title}
-                  className="p-6 bg-[#F8FAFC] rounded-2xl border border-slate-200 flex flex-col justify-between hover:border-[#0047AB]/40 transition-colors"
+                  href={item.href}
+                  className="group p-6 rounded-2xl bg-[#FAFBFD] border border-slate-200/80 hover:border-[#071124] hover:bg-white transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <h3 className="text-base font-bold text-[#081836] mb-2">{item.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                      {item.summary}
-                    </p>
+                    <div className="text-[11px] font-mono text-slate-400 mb-2">0{idx + 1} / LIVE UTILITY</div>
+                    <h3 className="text-base font-bold text-[#071124] group-hover:text-[#0047AB] transition-colors mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">{item.summary}</p>
                   </div>
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0047AB] hover:underline"
-                  >
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#071124] group-hover:text-[#0047AB]">
                     <span>{item.ctaLabel}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                  </span>
+                </Link>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════
-           9. STUDIO CONSULTATION & NDA BRIEF (#contact-form)
-           ═══════════════════════════════════════ */}
+        {/* 9. Full-Bleed Obsidian Consultation Band */}
         <section
           id="contact-form"
-          className="py-16 sm:py-24 bg-gradient-to-b from-white to-[#F8FAFC] border-t border-slate-200"
+          className="py-20 sm:py-28 bg-[#040914] text-white border-t border-white/[0.08] relative overflow-hidden"
         >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="rounded-3xl bg-[#07162C] text-white border border-white/10 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-              {/* Left 5 Columns: Engagement Roadmap & Direct Channels */}
-              <div className="lg:col-span-5 p-8 sm:p-10 lg:p-12 bg-gradient-to-br from-[#0B234D] to-[#07162C] border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col justify-between space-y-8">
-                <div>
-                  <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-[#E5A83B] mb-2">
-                    Start A Conversation
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight mb-3">
-                    Tell Us About Your Project
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-8">
-                    Speak directly with a senior BitWorks solutions architect—no scripted sales layers.
-                  </p>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-1/4 w-[520px] h-[520px] rounded-full bg-[#0047AB]/20 blur-[140px]"
+          />
 
-                  {/* 3-Step Onboarding Expectations */}
-                  <div className="space-y-4">
-                    <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-[#E5A83B] text-[#081836] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-                        1
-                      </span>
-                      <div>
-                        <div className="text-xs font-bold text-white">Architect Response ({COMPANY_STATS.responseTime})</div>
-                        <div className="text-[11px] text-slate-300">We review your technical scope and match domain leads.</div>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-white/15 text-[#E5A83B] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-                        2
-                      </span>
-                      <div>
-                        <div className="text-xs font-bold text-white">Mutual NDA &amp; Architecture Brief (24h)</div>
-                        <div className="text-[11px] text-slate-300">Receive timeline milestones, pod composition, and transparent pricing.</div>
-                      </div>
-                    </div>
-                    <div className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-white/15 text-[#E5A83B] font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
-                        3
-                      </span>
-                      <div>
-                        <div className="text-xs font-bold text-white">Engineering Squad Kickoff (48h)</div>
-                        <div className="text-[11px] text-slate-300">Direct Slack/Jira integration with 100% IP &amp; source ownership.</div>
-                      </div>
-                    </div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Left 5 Cols */}
+            <div className="lg:col-span-5 space-y-8">
+              <div>
+                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#00C896] mb-3">
+                  Start A Conversation
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-[-0.03em] leading-[1.08] mb-4">
+                  Tell us what you are building
+                </h2>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  Speak directly with a Principal Engineer—receive technical feedback, timeline realism, and an honest estimate in 24 hours.
+                </p>
+              </div>
+
+              <div className="space-y-4 border-t border-white/[0.1] pt-6">
+                <div className="flex items-start gap-3.5">
+                  <span className="text-xs font-mono font-bold text-[#00C896] mt-0.5">01</span>
+                  <div>
+                    <div className="text-sm font-bold text-white">Architect Review ({COMPANY_STATS.responseTime})</div>
+                    <div className="text-xs text-slate-400">Direct matching with domain engineers—no sales gatekeepers.</div>
                   </div>
                 </div>
-
-                {/* Direct Contact Links */}
-                <div className="pt-6 border-t border-white/15 space-y-3">
-                  <div className="flex items-center space-x-2.5 text-xs text-slate-200">
-                    <Phone className="w-4 h-4 text-[#E5A83B]" />
-                    <span>
-                      <strong>Direct Line:</strong> {heroContent.phone}
-                    </span>
+                <div className="flex items-start gap-3.5">
+                  <span className="text-xs font-mono font-bold text-[#00C896] mt-0.5">02</span>
+                  <div>
+                    <div className="text-sm font-bold text-white">Mutual NDA &amp; Scoped Quote (24h)</div>
+                    <div className="text-xs text-slate-400">Transparent milestones in KES, USD, or GBP.</div>
                   </div>
-                  <div className="flex items-center space-x-2.5 text-xs text-slate-200">
-                    <Clock className="w-4 h-4 text-sky-400" />
-                    <span>
-                      <strong>Turnaround:</strong> NDA &amp; estimate within 24 hours
-                    </span>
+                </div>
+                <div className="flex items-start gap-3.5">
+                  <span className="text-xs font-mono font-bold text-[#00C896] mt-0.5">03</span>
+                  <div>
+                    <div className="text-sm font-bold text-white">Clean Repository Kickoff</div>
+                    <div className="text-xs text-slate-400">Slack/Linear integration and 100% client IP ownership.</div>
                   </div>
-                  <div className="flex items-center space-x-2.5 text-xs text-slate-200">
-                    <Shield className="w-4 h-4 text-emerald-400" />
-                    <span>
-                      <strong>Security:</strong> Mutual NDA, TLS 1.3 &amp; 100% Client IP
-                    </span>
-                  </div>
-
-                  <a
-                    href="https://wa.me/254707615535"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-bold transition-colors"
-                  >
-                    <MessageSquare className="w-4 h-4" />
-                    <span>Chat Directly on WhatsApp</span>
-                  </a>
                 </div>
               </div>
 
-              {/* Right 7 Columns: Consultation Brief Form */}
-              <form onSubmit={handleSubmit} className="lg:col-span-7 p-8 sm:p-10 lg:p-12 space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label
-                      htmlFor="lead-name"
-                      className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2"
-                    >
-                      Your Full Name *
-                    </label>
-                    <input
-                      id="lead-name"
-                      type="text"
-                      required
-                      placeholder="e.g. David Morrison"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-[#E5A83B]"
-                    />
-                  </div>
+              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-300">
+                <a
+                  href={`tel:${heroContent.phone.replace(/\s+/g, '')}`}
+                  onClick={() => trackEvent('tel_click', { location: 'homepage_brief' })}
+                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#E5A83B]" aria-hidden="true" />
+                  <span>{heroContent.phone}</span>
+                </a>
+                <span className="inline-flex items-center gap-1.5 text-slate-400">
+                  <Clock className="w-3.5 h-3.5 text-sky-400" aria-hidden="true" />
+                  24h estimate SLA
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-slate-400">
+                  <Shield className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
+                  Mutual NDA ready
+                </span>
+              </div>
 
-                  <div>
-                    <label
-                      htmlFor="lead-email"
-                      className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2"
-                    >
-                      Business Email *
-                    </label>
-                    <input
-                      id="lead-email"
-                      type="email"
-                      required
-                      placeholder="david@company.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-[#E5A83B]"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label
-                      htmlFor="lead-phone"
-                      className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2"
-                    >
-                      Phone / WhatsApp
-                    </label>
-                    <input
-                      id="lead-phone"
-                      type="tel"
-                      placeholder={heroContent.phone}
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-[#E5A83B]"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="lead-company"
-                      className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2"
-                    >
-                      Company Name
-                    </label>
-                    <input
-                      id="lead-company"
-                      type="text"
-                      placeholder="e.g. Acme FinTech Corp"
-                      value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-[#E5A83B]"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="lead-message"
-                    className="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-2"
-                  >
-                    Project Scope &amp; Requirements *
-                  </label>
-                  <textarea
-                    id="lead-message"
-                    required
-                    rows={4}
-                    placeholder="Tell us about your project goals, timeline, and stack..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.06] border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-[#E5A83B]"
-                  />
-                </div>
-
-                <div className="flex items-center space-x-3">
-                  <input
-                    type="checkbox"
-                    id="nda-checkbox"
-                    checked={formData.nda}
-                    onChange={(e) => setFormData({ ...formData, nda: e.target.checked })}
-                    className="w-4 h-4 rounded text-[#E5A83B] focus:ring-[#E5A83B] bg-white/10 border-white/20"
-                  />
-                  <label
-                    htmlFor="nda-checkbox"
-                    className="text-xs text-slate-300 flex items-center space-x-1.5 cursor-pointer"
-                  >
-                    <Lock className="w-3.5 h-3.5 text-[#E5A83B]" />
-                    <span>
-                      I would like a Non-Disclosure Agreement (NDA) executed before sharing project specs
-                    </span>
-                  </label>
-                </div>
-
-                {formStatus === 'success' && (
-                  <div className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500 text-emerald-300 text-sm font-semibold text-center">
-                    Thank you! Your project request has been submitted. A senior solutions architect will contact you within 24 hours.
-                  </div>
-                )}
-
-                {formStatus === 'error' && (
-                  <div className="p-4 rounded-xl bg-rose-500/20 border border-rose-500 text-rose-300 text-sm font-semibold text-center">
-                    {formError || DEFAULT_CONTACT_ERROR}
-                  </div>
-                )}
-
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                  <button
-                    type="submit"
-                    disabled={formStatus === 'submitting'}
-                    className="w-full sm:w-auto px-10 py-4 rounded-xl bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold text-sm uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 cursor-pointer"
-                  >
-                    {formStatus === 'submitting' ? 'Submitting...' : 'Send Project Brief'}
-                  </button>
-                  <span className="text-[11px] text-slate-400">
-                    Protected under mutual NDA confidentiality.
-                  </span>
-                </div>
-              </form>
+              <div>
+                <a
+                  href="https://wa.me/254707615535"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('whatsapp_click', { location: 'homepage_brief' })}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-semibold transition-colors"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>WhatsApp Nairobi Engineering Desk</span>
+                </a>
+              </div>
             </div>
+
+            {/* Right 7 Cols: Sleek Frosted Glass Brief Form */}
+            <form
+              onSubmit={handleSubmit}
+              className="lg:col-span-7 rounded-3xl bg-white/[0.03] border border-white/[0.1] p-6 sm:p-10 space-y-5 backdrop-blur-md"
+            >
+              <input
+                type="text"
+                name="website_url"
+                value={formData.website_url}
+                onChange={(e) => setFormData({ ...formData, website_url: e.target.value })}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="lead-name" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Full Name *
+                  </label>
+                  <input
+                    id="lead-name"
+                    type="text"
+                    required
+                    placeholder="Jane Wanjiku"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.12] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#00C896]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="lead-email" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Work Email *
+                  </label>
+                  <input
+                    id="lead-email"
+                    type="email"
+                    required
+                    placeholder="you@organization.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.12] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#00C896]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="lead-phone" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Phone / WhatsApp
+                  </label>
+                  <input
+                    id="lead-phone"
+                    type="tel"
+                    placeholder={heroContent.phone}
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.12] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#00C896]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="lead-company" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                    Company or Organization
+                  </label>
+                  <input
+                    id="lead-company"
+                    type="text"
+                    placeholder="Company or NGO name"
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.12] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#00C896]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="lead-message" className="block text-xs font-semibold text-slate-300 mb-1.5">
+                  Project Scope &amp; Goals *
+                </label>
+                <textarea
+                  id="lead-message"
+                  required
+                  rows={4}
+                  placeholder="Briefly describe your product, required integrations (Daraja, eTIMS, Kobo), timeline, or team size..."
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.12] text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#00C896]"
+                />
+              </div>
+
+              <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-300">
+                <input
+                  type="checkbox"
+                  id="nda-checkbox"
+                  checked={formData.nda}
+                  onChange={(e) => setFormData({ ...formData, nda: e.target.checked })}
+                  className="w-4 h-4 rounded text-[#00C896] focus:ring-[#00C896] bg-white/10 border-white/20"
+                />
+                <Lock className="w-3.5 h-3.5 text-[#E5A83B] shrink-0" aria-hidden="true" />
+                <span>Send a mutual NDA before sharing full technical specifications</span>
+              </label>
+
+              {formStatus === 'success' && (
+                <div className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm font-medium text-center">
+                  Brief received! Our Principal Architect will respond within 24 hours.
+                </div>
+              )}
+
+              {formStatus === 'error' && (
+                <div className="p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-sm font-medium text-center">
+                  {formError || DEFAULT_CONTACT_ERROR}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <button
+                  type="submit"
+                  disabled={formStatus === 'submitting'}
+                  className="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] hover:brightness-105 text-[#040914] font-bold text-sm shadow-lg transition-all disabled:opacity-50 cursor-pointer"
+                >
+                  {formStatus === 'submitting' ? 'Submitting...' : 'Send Project Brief'}
+                </button>
+                <Link href="/get-a-quote" className="text-xs font-semibold text-slate-300 hover:text-[#00C896]">
+                  Or use 4-step Quote Estimator →
+                </Link>
+              </div>
+            </form>
           </div>
         </section>
 
-        {/* ═══════════════════════════════════════
-           10. Footer
-           ═══════════════════════════════════════ */}
+        {/* 10. Footer */}
         <Footer />
       </div>
     </MotionConfig>

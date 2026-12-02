@@ -4,41 +4,38 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ExternalLink, Layers } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Layers } from 'lucide-react';
 import { SPOTLIGHT_CASES } from './landing-data';
 
 const SECONDARY_CARDS = [
   {
     id: 'haoswipe-real-estate',
     badge: 'PropTech • Kenya',
-    badgeColor: 'text-[#E5A83B]',
     image: '/images/marketing-ui-spotlight.png',
-    alt: 'HaoSwipe: Elite Real Estate Discovery Platform',
-    title: 'HaoSwipe: Elite Real Estate Discovery Platform',
+    alt: 'HaoSwipe: Real Estate Discovery Platform',
+    title: 'HaoSwipe: Real Estate Discovery Platform',
     summary:
-      'Interactive mobile marketplace redefining luxury property discovery in Kenya with 60 FPS cinematic tours, verified agent chat, and instant M-Pesa deposits.',
+      'Interactive mobile marketplace for Kenyan luxury property discovery with 60 FPS video tours, verified agent chat, and M-Pesa reservation flows.',
     metric: '60 FPS Native Tours',
   },
   {
     id: 'mediconsult',
     badge: 'HealthTech • Telehealth',
-    badgeColor: 'text-[#00C896]',
     image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
     alt: 'MediConsult: Digital Healthcare Booking Engine',
     title: 'MediConsult: Digital Healthcare Booking Engine',
     summary:
-      'Comprehensive clinic scheduling, automated Twilio SMS reminders, and instant M-Pesa billing reducing missed appointments by 60% and doubling bookings.',
+      'Clinic scheduling, automated SMS patient reminders, and instant M-Pesa consultation billing cutting missed appointments dramatically.',
     metric: '+200% Online Bookings',
   },
   {
     id: 'agritech-analytics',
     badge: 'AgriTech • Predictive AI',
-    badgeColor: 'text-[#4ADE80]',
     image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&q=80&w=800',
     alt: 'AgriTech Analytics: Supply Chain & Yield Forecasting',
     title: 'AgriTech Analytics: Supply Chain & Yield Forecasting',
     summary:
-      'Real-time supply chain telemetry, TensorFlow demand predictions, and weather data integration cutting post-harvest waste by 50% across farms.',
+      'Supply chain telemetry, demand forecasting, and localized agronomic weather pipelines reducing post-harvest crop loss across cooperatives.',
     metric: '50% Waste Reduction',
   },
 ];
@@ -48,25 +45,25 @@ export default function CaseShowcaseSection() {
   const current = SPOTLIGHT_CASES[selectedIdx] || SPOTLIGHT_CASES[0];
 
   return (
-    <section id="cases" className="py-16 sm:py-24 bg-white border-b border-slate-100">
+    <section id="cases" className="py-20 sm:py-28 bg-white border-b border-slate-200/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header + Interactive Case Switcher */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        {/* Editorial Header + Pill Tab Switcher */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-[#0047AB] mb-2">
-              <Layers className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-3">
+              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Selected Production Work</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#081836] uppercase tracking-tight">
-              Case Studies Built For Scale
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
+              Software shipped across fintech, healthcare &amp; field data
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2">
-              Explore live systems engineered across banking, real estate, telehealth, and predictive analytics.
+            <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+              Every build ships with production telemetry, automated reconciliation, and clean code ownership.
             </p>
           </div>
 
           <div
-            className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200 self-start lg:self-auto"
+            className="inline-flex flex-wrap gap-1 p-1 rounded-full bg-slate-100 border border-slate-200/80 self-start lg:self-auto"
             role="tablist"
             aria-label="Featured case studies"
           >
@@ -79,53 +76,52 @@ export default function CaseShowcaseSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedIdx(idx)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#081836] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-[#081836] hover:bg-white/70'
+                  className={`relative px-4 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                    active ? 'text-white' : 'text-slate-600 hover:text-[#071124]'
                   }`}
                 >
-                  {cs.label}
+                  {active && (
+                    <motion.span
+                      layoutId="case-tab-pill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 rounded-full bg-[#071124] shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{cs.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Interactive Featured Spotlight Card */}
-        <div className="bg-gradient-to-br from-[#F8FAFC] to-white border border-slate-200/90 rounded-3xl p-5 sm:p-8 lg:p-10 mb-10 shadow-sm overflow-hidden">
+        {/* Asymmetric Theater Spotlight (No Boxy Gray Borders) */}
+        <div className="mb-14">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
+              exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.24 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
             >
-              {/* Visual Stage (Device-Aware Framing — No Portrait Crop Clipping) */}
+              {/* Dark Studio Device Stage */}
               <div className="lg:col-span-6">
-                <div className="rounded-2xl bg-[#07162C] border border-slate-800 shadow-xl overflow-hidden">
-                  {/* Top Browser Chrome */}
-                  <div className="px-4 py-2.5 bg-[#0C2142] border-b border-white/10 flex items-center justify-between gap-2">
-                    <div className="flex items-center space-x-1.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                <div className="rounded-3xl bg-[#050C1B] border border-slate-800/80 shadow-[0_28px_70px_-20px_rgba(7,17,36,0.35)] overflow-hidden relative">
+                  <div className="px-5 py-3 bg-white/[0.03] border-b border-white/[0.07] flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-[11px] font-mono text-slate-300 truncate">
+                      <span className="w-2 h-2 rounded-full bg-[#00C896] shrink-0" />
+                      <span className="truncate">{current.urlBar}</span>
                     </div>
-                    <div className="text-[10px] sm:text-[11px] font-mono text-slate-300 bg-[#07162C] px-3 py-0.5 rounded border border-white/10 truncate max-w-[230px] sm:max-w-none">
-                      {current.urlBar}
-                    </div>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[9px] font-mono font-bold uppercase whitespace-nowrap">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-emerald-300 text-[10px] font-mono font-semibold uppercase whitespace-nowrap">
                       {current.badgeText}
                     </span>
                   </div>
 
                   {current.layout === 'dual-phone' && current.secondaryImage ? (
-                    <div className="relative p-6 sm:p-8 min-h-[340px] sm:min-h-[380px] flex items-center justify-center gap-4 sm:gap-6 bg-[radial-gradient(circle_at_top,_rgba(0,71,171,0.35),_rgba(7,22,44,1)_70%)]">
-                      {/* Primary Mobile Device Frame */}
-                      <div className="relative w-[140px] sm:w-[175px] aspect-[9/19.2] rounded-[24px] p-1.5 bg-slate-800 border-2 border-slate-600/80 shadow-2xl -rotate-2 hover:rotate-0 transition-transform duration-300">
-                        <div className="relative w-full h-full rounded-[18px] overflow-hidden bg-white">
+                    <div className="relative p-8 sm:p-10 min-h-[360px] sm:min-h-[400px] flex items-center justify-center gap-5 sm:gap-7 bg-[radial-gradient(circle_at_50%_20%,rgba(0,71,171,0.38),rgba(5,12,27,1)_72%)]">
+                      <div className="relative w-[142px] sm:w-[178px] aspect-[9/19.2] rounded-[28px] p-1.5 bg-slate-800/90 border border-white/15 shadow-2xl -rotate-2 hover:rotate-0 transition-transform duration-300">
+                        <div className="relative w-full h-full rounded-[22px] overflow-hidden bg-white">
                           <Image
                             src={current.primaryImage}
                             alt={current.primaryAlt}
@@ -136,9 +132,8 @@ export default function CaseShowcaseSection() {
                         </div>
                       </div>
 
-                      {/* Secondary Mobile Device Frame */}
-                      <div className="relative w-[132px] sm:w-[162px] aspect-[9/19.2] rounded-[24px] p-1.5 bg-slate-800 border-2 border-slate-600/80 shadow-2xl translate-y-4 rotate-2 hover:rotate-0 transition-transform duration-300">
-                        <div className="relative w-full h-full rounded-[18px] overflow-hidden bg-white">
+                      <div className="relative w-[134px] sm:w-[164px] aspect-[9/19.2] rounded-[28px] p-1.5 bg-slate-800/90 border border-white/15 shadow-2xl translate-y-5 rotate-2 hover:rotate-0 transition-transform duration-300">
+                        <div className="relative w-full h-full rounded-[22px] overflow-hidden bg-white">
                           <Image
                             src={current.secondaryImage}
                             alt={current.secondaryAlt || current.primaryAlt}
@@ -150,7 +145,7 @@ export default function CaseShowcaseSection() {
                       </div>
                     </div>
                   ) : (
-                    <div className="relative w-full h-[300px] sm:h-[360px] bg-slate-900">
+                    <div className="relative w-full h-[320px] sm:h-[380px] bg-slate-900">
                       <Image
                         src={current.primaryImage}
                         alt={current.primaryAlt}
@@ -158,129 +153,121 @@ export default function CaseShowcaseSection() {
                         className="object-cover object-center"
                         sizes="(min-width: 1024px) 580px, 100vw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#07162C]/85 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#050C1B]/80 via-transparent to-transparent" />
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* Project Narrative, Stack & Verified KPIs */}
-              <div className="lg:col-span-6 space-y-5">
+              {/* Open Editorial Spec Column (Zero Heavy Card Boxes) */}
+              <div className="lg:col-span-6 space-y-6">
                 <div>
-                  <span className="inline-block px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0047AB] text-[10px] font-mono font-bold uppercase tracking-wider mb-3">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] block mb-2">
                     {current.sector}
                   </span>
-                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#081836] tracking-tight leading-snug">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#071124] tracking-tight leading-snug">
                     {current.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2.5">
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed mt-3">
                     {current.summary}
                   </p>
                 </div>
 
-                {/* Tech Stack Chips */}
-                <div className="flex flex-wrap gap-1.5">
+                {/* Hairline Metric Grid */}
+                <div className="grid grid-cols-2 gap-6 py-5 border-y border-slate-200/80">
+                  {current.metrics.map((m) => (
+                    <div key={m.label}>
+                      <div className="text-[11px] text-slate-500 uppercase font-mono">{m.label}</div>
+                      <div className={`text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5 ${m.accentClass}`}>
+                        {m.value}
+                      </div>
+                      <div className="text-xs text-slate-600 mt-0.5">{m.sub}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tech Chips */}
+                <div className="flex flex-wrap gap-2">
                   {current.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-mono font-semibold text-slate-700"
+                      className="px-3 py-1 rounded-full bg-slate-100 text-xs font-medium text-slate-700"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                {/* Real Outcome KPI Tiles */}
-                <div className="grid grid-cols-2 gap-3">
-                  {current.metrics.map((m) => (
-                    <div
-                      key={m.label}
-                      className="p-3.5 rounded-xl bg-white border border-slate-200/90 shadow-xs"
-                    >
-                      <div className="text-[10px] text-slate-500 uppercase font-mono">{m.label}</div>
-                      <div className={`text-xl sm:text-2xl font-black mt-0.5 ${m.accentClass}`}>
-                        {m.value}
-                      </div>
-                      <div className="text-[11px] font-semibold text-slate-600 mt-0.5">{m.sub}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4 pt-1">
+                <div className="flex flex-wrap items-center gap-5 pt-1">
                   <Link
                     href={current.href}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0047AB] hover:bg-[#003A8A] text-white text-xs font-bold uppercase tracking-wider shadow-md transition-all hover:scale-[1.02]"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold tracking-wide transition-colors shadow-sm"
                   >
                     <span>Read Full Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
-                  <a
-                    href="#contact-form"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#081836] hover:text-[#0047AB] transition-colors"
+                  <Link
+                    href="/get-a-quote"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0047AB] hover:underline"
                   >
-                    <span>Build Something Similar</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                    <span>Scope Similar Build</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* 3 Secondary Project Cards */}
+        {/* Full-Bleed Scrim Trio (Creative Gallery Look) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {SECONDARY_CARDS.map((card) => (
-            <div
+            <Link
               key={card.id}
-              className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-[#0047AB] hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+              href={`/portfolio/${card.id}`}
+              className="group relative h-[350px] rounded-2xl overflow-hidden bg-[#071124] shadow-[0_18px_45px_-20px_rgba(7,17,36,0.4)] block"
             >
-              <div>
-                <div className="relative h-48 rounded-xl overflow-hidden mb-4 bg-slate-900 border border-slate-200">
-                  <Image
-                    src={card.image}
-                    alt={card.alt}
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#081836]/40 via-transparent to-transparent" />
-                  <div className="absolute top-3 left-3 z-10">
-                    <span
-                      className={`px-2.5 py-1 bg-[#081836]/90 backdrop-blur-md ${card.badgeColor} text-[10px] font-black uppercase tracking-wider rounded-md border border-white/10`}
-                    >
-                      {card.badge}
-                    </span>
-                  </div>
+              <Image
+                src={card.image}
+                alt={card.alt}
+                fill
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                sizes="(min-width: 768px) 33vw, 100vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#040914] via-[#040914]/70 to-[#040914]/15" />
+
+              <div className="relative z-10 h-full p-6 flex flex-col justify-between">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white">
+                    {card.badge}
+                  </span>
+                  <span className="w-9 h-9 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white group-hover:bg-[#E5A83B] group-hover:text-[#040914] transition-colors">
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </span>
                 </div>
-                <h4 className="text-base font-bold text-[#081836] mb-1.5 group-hover:text-[#0047AB] transition-colors">
-                  {card.title}
-                </h4>
-                <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                  {card.summary}
-                </p>
+
+                <div>
+                  <span className="inline-block text-[11px] font-mono font-semibold text-[#00C896] mb-1.5">
+                    {card.metric}
+                  </span>
+                  <h4 className="text-lg font-bold text-white leading-snug mb-1.5 group-hover:text-[#E5A83B] transition-colors">
+                    {card.title}
+                  </h4>
+                  <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">{card.summary}</p>
+                </div>
               </div>
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                <span className="text-[11px] font-bold text-emerald-600">{card.metric}</span>
-                <Link
-                  href={`/portfolio/${card.id}`}
-                  className="text-xs font-bold text-[#0047AB] group-hover:underline flex items-center gap-1"
-                >
-                  <span>READ CASE</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
+            </Link>
           ))}
         </div>
 
-        {/* Centered CTA */}
-        <div className="text-center">
+        {/* Clean Portfolio Archive Link */}
+        <div className="flex justify-center">
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold text-xs uppercase tracking-wider shadow-md transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-slate-300 hover:border-[#071124] hover:bg-[#071124] hover:text-white text-[#071124] font-bold text-xs tracking-wide transition-all"
           >
-            <span>Explore All Case Studies</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Explore Full Engineering Archive</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

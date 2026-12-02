@@ -48,61 +48,95 @@ export default function LandingPageClient({ service }: LandingPageClientProps) {
                 ]}
             />
 
-            {/* ── Hero Section ── */}
-            <section className={`pt-20 pb-16 bg-gradient-to-br ${service.color} text-white`}>
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7 }}
-                        className="text-center max-w-4xl mx-auto"
-                    >
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8">
-                            <Sparkles className="w-4 h-4" />
-                            <span className="text-sm font-semibold tracking-wide">Professional {service.title}</span>
-                        </div>
-                        <div className="mb-6">{service.icon}</div>
-                        <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-                            {service.title}
-                        </h1>
-                        <p className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed">
-                            {service.description}
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link
-                                href="/contact"
-                                className="group relative inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white text-[#1C1C1C] font-bold text-lg hover:bg-white/90 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 overflow-hidden"
-                            >
-                                <span className="relative z-10 flex items-center">
-                                    Get a Free Quote
-                                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                                </span>
-                                <div className="absolute inset-0 -translate-x-[100%] group-hover:translate-x-[100%] bg-gradient-to-r from-transparent via-[#0047AB]/10 to-transparent transition-transform duration-1000 ease-in-out skew-x-12" />
-                            </Link>
-                            <Link
-                                href="/portfolio"
-                                className="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white/10 backdrop-blur-sm text-white font-bold text-lg border border-white/20 hover:bg-white/20 transition-all duration-300"
-                            >
-                                View Our Work
-                            </Link>
+            {/* ── Sleek Studio Hero ── */}
+            <section className="relative pt-24 pb-20 bg-[#040914] text-white overflow-hidden">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_100%)]"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#0047AB]/25 blur-[130px]" />
+                <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-[420px] h-[420px] rounded-full bg-[#00C896]/12 blur-[120px]" />
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div className="lg:col-span-7">
+                            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] mb-6">
+                                <Sparkles className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
+                                <span className="text-xs font-medium tracking-wide text-slate-200">{service.title}</span>
+                            </div>
+
+                            <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold text-white tracking-[-0.035em] leading-[1.06] mb-5">
+                                {service.title}
+                            </h1>
+                            <p className="text-base sm:text-lg text-slate-300 mb-8 leading-relaxed max-w-2xl">
+                                {service.description}
+                            </p>
+
+                            <div className="flex flex-wrap gap-3.5">
+                                <Link
+                                    href="/get-a-quote"
+                                    className="group inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] hover:brightness-105 text-[#040914] font-bold text-sm shadow-[0_12px_30px_-8px_rgba(229,168,59,0.4)] transition-all hover:-translate-y-0.5"
+                                >
+                                    <span>Get a Scoped Quote</span>
+                                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                                </Link>
+                                <Link
+                                    href="/book-a-call"
+                                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white/[0.06] text-white font-semibold text-sm border border-white/[0.14] hover:bg-white/[0.12] transition-all"
+                                >
+                                    Book Discovery Call
+                                </Link>
+                            </div>
+
+                            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-8 pt-6 border-t border-white/[0.1] text-xs text-slate-300">
+                                <div className="flex items-center gap-2">
+                                    <CheckCircle className="w-4 h-4 text-[#00C896]" aria-hidden="true" />
+                                    <span>100% Client IP Ownership</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Shield className="w-4 h-4 text-[#00C896]" aria-hidden="true" />
+                                    <span>Mutual NDA Available</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Clock className="w-4 h-4 text-[#E5A83B]" aria-hidden="true" />
+                                    <span>24h Written Proposal SLA</span>
+                                </div>
+                            </div>
                         </div>
 
-                        {/* Trust Badges */}
-                        <div className="flex flex-wrap justify-center gap-4 md:gap-6 mt-8 text-sm text-white/80">
-                            <div className="flex items-center gap-2">
-                                <CheckCircle className="w-4 h-4 text-[#00C896]" />
-                                <span>Free Consultation</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <Shield className="w-4 h-4 text-[#00C896]" />
-                                <span>No Obligation</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <Clock className="w-4 h-4 text-[#00C896]" />
-                                <span>Response Within 2 Hours</span>
+                        <div className="lg:col-span-5">
+                            <div className="rounded-3xl bg-[#071124]/90 border border-white/[0.12] p-6 sm:p-8 shadow-2xl backdrop-blur-xl space-y-5">
+                                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#00C896]">Engineering Spec</span>
+                                    <span className="text-white/90">{service.icon}</span>
+                                </div>
+                                <div className="grid grid-cols-2 gap-4 py-1">
+                                    <div className="border-t border-white/[0.08] pt-3">
+                                        <div className="text-[10px] font-mono uppercase text-slate-400">Turnaround</div>
+                                        <div className="text-sm font-bold text-white mt-0.5">24h Architecture Scope</div>
+                                    </div>
+                                    <div className="border-t border-white/[0.08] pt-3">
+                                        <div className="text-[10px] font-mono uppercase text-slate-400">Currencies</div>
+                                        <div className="text-sm font-bold text-[#E5A83B] mt-0.5">KES / USD / GBP</div>
+                                    </div>
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                    {service.technologies.slice(0, 6).map((tech) => (
+                                        <span key={tech} className="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/[0.08] text-[11px] font-mono text-slate-200">
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+                                <Link
+                                    href="/portfolio"
+                                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#00C896] hover:underline pt-1"
+                                >
+                                    <span>Inspect Shipped Case Studies</span>
+                                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                </Link>
                             </div>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 

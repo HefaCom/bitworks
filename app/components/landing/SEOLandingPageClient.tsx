@@ -41,79 +41,98 @@ export default function SEOLandingPageClient({ data }: SEOLandingPageClientProps
             {/* Breadcrumbs */}
             <Breadcrumbs items={data.breadcrumbs} />
 
-            {/* ── Hero Section (Above the fold — emotional hook) ── */}
-            <section className={`relative pt-24 pb-20 overflow-hidden bg-gradient-to-br ${data.heroGradient}`}>
-                {/* Animated background elements */}
-                <div className="absolute inset-0">
-                    <div className="absolute top-20 left-10 w-72 h-72 bg-white/5 rounded-full blur-[80px] animate-pulse" />
-                    <div className="absolute bottom-10 right-10 w-96 h-96 bg-white/5 rounded-full blur-[100px]" />
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-[120px]" />
-                </div>
+            {/* ── Sleek Obsidian Studio Hero ── */}
+            <section className="relative pt-24 pb-20 overflow-hidden bg-[#040914] text-white">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_100%)]"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#0047AB]/25 blur-[130px]" />
+                <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-[420px] h-[420px] rounded-full bg-[#00C896]/12 blur-[120px]" />
 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7 }}
-                        className="text-center max-w-4xl mx-auto text-white"
-                    >
-                        {/* Eyebrow badge */}
-                        <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-8">
-                            <Sparkles className="w-4 h-4 text-[#FFD700]" />
-                            <span className="text-sm font-semibold tracking-wide">{data.eyebrow}</span>
-                        </div>
-
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                            {data.h1}
-                        </h1>
-
-                        <p className="text-xl md:text-2xl text-white/90 mb-10 leading-relaxed max-w-3xl mx-auto">
-                            {data.heroSubheadline}
-                        </p>
-
-                        {/* Dual CTAs */}
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <Link
-                                href="/contact"
-                                className="group relative inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white text-[#1C1C1C] font-bold text-lg hover:bg-white/90 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 overflow-hidden"
-                            >
-                                <span className="relative z-10 flex items-center">
-                                    {data.primaryCTA}
-                                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                                </span>
-                                <div className="absolute inset-0 -translate-x-[100%] group-hover:translate-x-[100%] bg-gradient-to-r from-transparent via-[#0047AB]/10 to-transparent transition-transform duration-1000 ease-in-out skew-x-12" />
-                            </Link>
-                            <a
-                                href={`https://wa.me/254707615535?text=${encodeURIComponent(data.whatsappMessage)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white/10 backdrop-blur-sm text-white font-bold text-lg border border-white/20 hover:bg-white/20 transition-all duration-300"
-                            >
-                                <MessageCircle className="w-5 h-5 mr-2" />
-                                {data.secondaryCTA}
-                            </a>
-                        </div>
-
-                        {/* Trust Badges */}
-                        <div className="flex flex-wrap justify-center gap-4 md:gap-6 mt-10 text-sm text-white/80">
-                            <div className="flex items-center gap-2">
-                                <CheckCircle className="w-4 h-4 text-[#00C896]" />
-                                <span>Free Consultation</span>
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <div className="lg:col-span-7 text-white">
+                            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] mb-6">
+                                <Sparkles className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
+                                <span className="text-xs font-medium tracking-wide text-slate-200">{data.eyebrow}</span>
                             </div>
-                            <div className="flex items-center gap-2">
-                                <Shield className="w-4 h-4 text-[#00C896]" />
-                                <span>No Obligation</span>
+
+                            <h1 className="text-4xl md:text-5xl lg:text-[52px] font-extrabold tracking-[-0.035em] leading-[1.06] mb-5">
+                                {data.h1}
+                            </h1>
+
+                            <p className="text-base sm:text-lg text-slate-300 mb-8 leading-relaxed max-w-2xl">
+                                {data.heroSubheadline}
+                            </p>
+
+                            <div className="flex flex-wrap gap-3.5">
+                                <Link
+                                    href="/get-a-quote"
+                                    className="group inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] hover:brightness-105 text-[#040914] font-bold text-sm shadow-[0_12px_30px_-8px_rgba(229,168,59,0.4)] transition-all hover:-translate-y-0.5"
+                                >
+                                    <span>{data.primaryCTA}</span>
+                                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                                </Link>
+                                <a
+                                    href={`https://wa.me/254707615535?text=${encodeURIComponent(data.whatsappMessage)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white/[0.06] text-white font-semibold text-sm border border-white/[0.14] hover:bg-white/[0.12] transition-all"
+                                >
+                                    <MessageCircle className="w-4 h-4 mr-2 text-[#00C896]" aria-hidden="true" />
+                                    {data.secondaryCTA}
+                                </a>
                             </div>
-                            <div className="flex items-center gap-2">
-                                <Clock className="w-4 h-4 text-[#00C896]" />
-                                <span>Response Within 2 Hours</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                                <Award className="w-4 h-4 text-[#FFD700]" />
-                                <span>87+ Projects Delivered</span>
+
+                            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-8 pt-6 border-t border-white/[0.1] text-xs text-slate-300">
+                                <div className="flex items-center gap-2">
+                                    <CheckCircle className="w-4 h-4 text-[#00C896]" aria-hidden="true" />
+                                    <span>100% Client IP Ownership</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Shield className="w-4 h-4 text-[#00C896]" aria-hidden="true" />
+                                    <span>Mutual NDA Available</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <Clock className="w-4 h-4 text-[#E5A83B]" aria-hidden="true" />
+                                    <span>24h Engineering Proposal</span>
+                                </div>
                             </div>
                         </div>
-                    </motion.div>
+
+                        <div className="lg:col-span-5">
+                            <div className="rounded-3xl bg-[#071124]/90 border border-white/[0.12] p-6 sm:p-8 shadow-2xl backdrop-blur-xl space-y-5">
+                                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#00C896]">Delivery Snapshot</span>
+                                    <span className="text-[11px] font-mono text-slate-400">Direct Nairobi Team</span>
+                                </div>
+                                <div className="space-y-3 text-sm text-slate-200">
+                                    <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
+                                        <span className="text-slate-400">Practice</span>
+                                        <span className="font-semibold text-white">{data.serviceTitle}</span>
+                                    </div>
+                                    <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
+                                        <span className="text-slate-400">Turnaround</span>
+                                        <span className="font-semibold text-[#E5A83B]">24h Scoping Brief</span>
+                                    </div>
+                                    <div className="flex items-center justify-between">
+                                        <span className="text-slate-400">Security</span>
+                                        <span className="font-semibold text-[#00C896]">TLS 1.3 + Clean Repo</span>
+                                    </div>
+                                </div>
+                                <div className="pt-2 flex flex-wrap gap-3">
+                                    <Link
+                                        href="/book-a-call"
+                                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/[0.12] text-xs font-bold text-white transition-colors"
+                                    >
+                                        <span>Book 15-Min Discovery Slot</span>
+                                        <ArrowRight className="w-3.5 h-3.5 text-[#E5A83B]" aria-hidden="true" />
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
