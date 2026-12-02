@@ -973,3 +973,9 @@ old_url,new_url,status_code,reason
 /us/services/web-development,/us/web-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
 /us/services/web-mobile-development,/us/web-mobile-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
 /us/services/workflow-automation,/us/workflow-automation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/ngo-donor-grant-tracking-multi-currency-ledger-kenya,/solutions/ngo-finance-multi-currency-kenya,301,Consolidate orphaned NGO custom landing into canonical NGO finance/donor ledger solution
+/charity-project-milestone-verification-portal-kenya,/solutions/ngo-me-software-kenya,301,Consolidate orphaned charity verification custom landing into canonical NGO M&E solution
+/relief-food-distribution-biometric-verification-kenya,/solutions/beneficiary-management-system-kenya,301,Consolidate orphaned relief distribution custom landing into canonical beneficiary management solution
+/volunteer-onboarding-background-check-app-kenya,/ngo,301,Consolidate orphaned volunteer onboarding custom landing into NGO hub
+/free-medical-camp-triage-registration-app-kenya,/solutions/offline-data-collection-app-kenya,301,Consolidate orphaned medical camp triage custom landing into offline field data collection solution
+/portfolio/aidtrack-nonprofit,,410,Retire unverified stock-photo nonprofit placeholder case study until real permitted NGO case exists
