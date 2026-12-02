@@ -253,14 +253,14 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
         </section>
 
         {/* 3. Delivery Pipeline: Horizontal Connected Studio Rail */}
-        <section className="py-20 sm:py-28 bg-white border-b border-slate-200/70">
+        <section className="py-14 sm:py-20 lg:py-24 bg-white border-b border-slate-200/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div className="max-w-2xl">
-                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2.5">
+                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2">
                   Delivery Cadence
                 </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
+                <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
                   From scoped blueprint to clean ownership
                 </h2>
               </div>
@@ -273,9 +273,9 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
               </Link>
             </div>
 
-            {/* Horizontal Connected Progress Rail */}
+            {/* Responsive Horizontal Connected Progress Rail */}
             <div
-              className="grid grid-cols-2 lg:grid-cols-4 border-b border-slate-200 mb-8"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y sm:border-t-0 sm:border-b border-slate-200 mb-6 sm:mb-8 divide-y sm:divide-y-0 divide-slate-200"
               role="tablist"
               aria-label="Engineering delivery stages"
             >
@@ -289,11 +289,11 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveDeliveryStep(idx)}
-                    className={`relative text-left px-4 py-5 transition-colors cursor-pointer group ${
-                      active ? 'text-[#071124]' : 'text-slate-500 hover:text-[#071124]'
+                    className={`relative text-left px-4 py-4 sm:py-5 transition-colors cursor-pointer group ${
+                      active ? 'bg-slate-50/80 lg:bg-transparent text-[#071124]' : 'text-slate-500 hover:text-[#071124]'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center justify-between mb-1.5">
                       <span
                         className={`text-xs font-mono font-bold ${
                           active ? 'text-[#0047AB]' : 'text-slate-400 group-hover:text-slate-600'
@@ -315,8 +315,11 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                       <motion.span
                         layoutId="delivery-rail-bar"
                         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0047AB] to-[#00C896]"
+                        className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0047AB] to-[#00C896] hidden lg:block"
                       />
+                    )}
+                    {active && (
+                      <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#0047AB] lg:hidden" />
                     )}
                   </button>
                 );
@@ -373,14 +376,14 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
         </section>
 
         {/* 4. Engineering Practices: Editorial Index + Obsidian Spec Sheet */}
-        <section id="services" className="py-20 sm:py-28 bg-[#FAFBFD] border-b border-slate-200/70">
+        <section id="services" className="py-14 sm:py-20 lg:py-24 bg-[#FAFBFD] border-b border-slate-200/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-12">
               <div className="max-w-2xl">
-                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2.5">
+                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2">
                   Full-Lifecycle Capabilities
                 </span>
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
+                <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
                   Engineering practices built for reliability
                 </h2>
               </div>
@@ -393,9 +396,32 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
               </Link>
             </div>
 
+            {/* Mobile/Tablet Horizontal Practice Selector Pill Strip (keeps dark Spec Sheet right below tap) */}
+            <div className="flex lg:hidden gap-2 overflow-x-auto pb-4 mb-4 hide-scrollbar" role="tablist" aria-label="Select engineering practice">
+              {servicesList.map((srv, idx) => {
+                const isActive = activeServiceTab === idx;
+                return (
+                  <button
+                    key={srv.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveServiceTab(idx)}
+                    className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors shrink-0 ${
+                      isActive
+                        ? 'bg-[#071124] text-white border-[#071124]'
+                        : 'bg-white text-slate-700 border-slate-200'
+                    }`}
+                  >
+                    {srv.number} {srv.title}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              {/* Left Borderless Editorial Index */}
-              <div className="lg:col-span-5 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+              {/* Desktop Left Borderless Editorial Index */}
+              <div className="hidden lg:block lg:col-span-5 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
                 {servicesList.map((srv, idx) => {
                   const isActive = activeServiceTab === idx;
                   const SrvIcon = srv.icon;

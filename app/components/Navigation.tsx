@@ -121,9 +121,10 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${(isHydrated && isScrolled) || isServicesHovered || isIndustriesHovered
-        ? 'bg-white shadow-md border-b border-gray-100'
-        : 'bg-white/95 backdrop-blur-md'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
+        (isHydrated && isScrolled) || isServicesHovered || isIndustriesHovered
+          ? 'bg-white/98 backdrop-blur-md shadow-sm border-slate-200'
+          : 'bg-white/95 backdrop-blur-md border-slate-200/60'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -201,25 +202,17 @@ export default function Navigation() {
           </div>
 
           {/* Desktop Right CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-3">
-            <a
-              href="tel:+254707615535"
-              onClick={() => trackEvent('tel_click', { location: 'navbar_desktop' })}
-              className="hidden lg:flex items-center space-x-1.5 text-xs font-semibold text-[#1C1C1C] hover:text-[#0047AB] transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#0047AB]" />
-              <span>+254 707 615 535</span>
-            </a>
+          <div className="hidden md:flex items-center space-x-2.5 shrink-0">
             <Link
               href="/book-a-call"
               onClick={() => trackEvent('book_call_click', { location: 'navbar_desktop' })}
-              className="border border-[#0047AB] text-[#0047AB] px-3.5 py-2 rounded-xl hover:bg-blue-50 transition-all font-bold text-xs"
+              className="border border-slate-300 text-[#071124] hover:border-[#0047AB] hover:text-[#0047AB] px-4 py-2 rounded-full transition-all font-semibold text-xs whitespace-nowrap"
             >
               Book a Call
             </Link>
             <Link
               href="/get-a-quote"
-              className="bg-[#0047AB] text-white px-5 py-2.5 rounded-xl hover:bg-[#003A8A] transition-all font-bold text-sm shadow-sm hover:shadow-md"
+              className="bg-[#071124] text-white px-5 py-2.5 rounded-full hover:bg-[#0047AB] transition-all font-semibold text-xs shadow-sm whitespace-nowrap"
             >
               Get a Quote
             </Link>

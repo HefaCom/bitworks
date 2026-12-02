@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import {
   Calendar,
   Clock,
@@ -13,6 +14,8 @@ import {
   FileText,
   AlertCircle,
   ExternalLink,
+  ChevronDown,
+  Video,
 } from 'lucide-react';
 import Navigation from '@/app/components/Navigation';
 import Footer from '@/app/components/Footer';
@@ -30,36 +33,36 @@ type CallLength = '15min' | '30min';
 
 const SEGMENT_LABELS: Record<BookingSegment, { label: string; currency: string; hint: string }> = {
   us_uk: {
-    label: 'US/UK Engineering Squad',
+    label: 'US / UK Engineering Squad',
     currency: 'USD',
-    hint: 'Dedicated senior developers & full-stack delivery pods (billed in USD/GBP)',
+    hint: 'Senior engineers & full-stack squads overlapping London GMT or US East EST.',
   },
   ke_sme: {
     label: 'Kenya Software / M-Pesa / eTIMS',
     currency: 'KES',
-    hint: 'Custom web platforms, mobile apps, Daraja & KRA eTIMS systems (KES/USD)',
+    hint: 'Custom platforms, mobile apps, Daraja webhooks & KRA eTIMS systems (KES/USD).',
   },
   ngo_me: {
     label: 'NGO & M&E System',
     currency: 'USD',
-    hint: 'Donor-ready Kobo/ODK pipelines, beneficiary registries & grant dashboards',
+    hint: 'Donor-ready Kobo/ODK pipelines, beneficiary registries & grant reporting.',
   },
 };
 
 const TIMEZONE_SLOTS: Record<TimezoneKey, { label: string; hours: string; slots: string[] }> = {
   EAT: {
-    label: 'EAT (Nairobi, UTC+3)',
-    hours: 'Mon–Fri, 08:30–18:00 EAT',
+    label: 'EAT · Nairobi (UTC+3)',
+    hours: '08:30–18:00 EAT',
     slots: ['09:30 EAT', '11:30 EAT', '14:30 EAT', '16:30 EAT'],
   },
   GMT: {
-    label: 'GMT/BST (London)',
-    hours: 'Mon–Fri, 07:00–16:00 GMT',
+    label: 'GMT / BST · London',
+    hours: '07:00–16:00 GMT',
     slots: ['08:00 GMT', '10:30 GMT', '13:30 GMT', '15:00 GMT'],
   },
   EST: {
-    label: 'EST/PST (US Remote)',
-    hours: 'Mon–Fri, 08:00–12:30 EST',
+    label: 'EST / PST · US Remote',
+    hours: '08:00–12:30 EST',
     slots: ['08:30 EST', '09:30 EST', '10:30 EST', '11:30 EST'],
   },
 };
@@ -106,8 +109,10 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [confirmed, setConfirmed] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const hasExternalCal = CAL_EMBED_BASE.startsWith('http://') || CAL_EMBED_BASE.startsWith('https://');
+  const selectedDateLabel = businessDates.find((b) => b.value === selectedDate)?.label || selectedDate;
 
   const handleSegmentChange = (next: BookingSegment) => {
     setSegment(next);
@@ -181,31 +186,40 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-[#1C1C1C]">
+    <div className="min-h-screen bg-[#FAFBFD] text-[#071124]">
       <Navigation />
 
-      {/* Compact Conversion Hero */}
-      <section className="pt-28 pb-12 bg-gradient-to-br from-[#0F274A] via-[#0A316B] to-[#0047AB] text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Obsidian Studio Hero */}
+      <section className="pt-28 sm:pt-32 pb-24 sm:pb-28 bg-[#040914] text-white relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_100%)]"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#0047AB]/25 blur-[130px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#00C896]/12 blur-[120px]" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-[#00C896] border border-white/15 mb-4">
-              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-              Direct Principal Engineer Session
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-bold leading-tight mb-4">
-              Book a 15- or 30-Minute Software Discovery Call
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-medium text-slate-200 mb-5">
+              <Calendar className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
+              <span>Direct Principal Engineer Discovery</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.035em] leading-[1.06] mb-4">
+              Book a 15- or 30-minute{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00C896] to-[#E5A83B]">
+                software discovery call
+              </span>
             </h1>
-            <p className="text-lg text-blue-100 leading-relaxed mb-6">
-              Speak directly with our Principal Architect &amp; Delivery Lead—zero scripted sales pitches.
-              Review technical architecture, M-Pesa/eTIMS integration, NGO M&amp;E scope, or dedicated squad availability.
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-7">
+              Speak directly with our Principal Architect &amp; Delivery Lead—zero scripted sales pitches. Scope M-Pesa/eTIMS builds, NGO M&amp;E systems, or US/UK developer squads.
             </p>
 
-            {/* Segment Selector Pills */}
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-blue-200">
-                Select your project focus
+            {/* Animated Segment Selector Pills */}
+            <div className="space-y-2.5">
+              <p className="text-[11px] font-mono uppercase tracking-widest text-slate-400">
+                Select engineering track
               </p>
-              <div className="flex flex-wrap gap-2.5" role="group" aria-label="Select project focus">
+              <div className="inline-flex flex-wrap gap-1.5 p-1 rounded-2xl bg-white/[0.04] border border-white/[0.1]" role="group" aria-label="Select project focus">
                 {(Object.keys(SEGMENT_LABELS) as BookingSegment[]).map((key) => {
                   const active = segment === key;
                   return (
@@ -214,34 +228,39 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                       type="button"
                       onClick={() => handleSegmentChange(key)}
                       aria-pressed={active}
-                      className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all border ${
-                        active
-                          ? 'bg-[#00C896] text-[#0F274A] border-[#00C896] shadow-md'
-                          : 'bg-white/10 text-white border-white/25 hover:bg-white/20'
+                      className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                        active ? 'text-[#040914] font-bold' : 'text-slate-300 hover:text-white'
                       }`}
                     >
-                      {SEGMENT_LABELS[key].label}
+                      {active && (
+                        <motion.span
+                          layoutId="book-segment-pill"
+                          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                          className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#00C896] to-[#6EE7B7]"
+                        />
+                      )}
+                      <span className="relative z-10">{SEGMENT_LABELS[key].label}</span>
                     </button>
                   );
                 })}
               </div>
-              <p className="text-sm text-blue-100/90 pt-1">{SEGMENT_LABELS[segment].hint}</p>
+              <p className="text-xs text-slate-300 pt-1">{SEGMENT_LABELS[segment].hint}</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Main Booking Console + What Happens on the Call */}
-      <section className="py-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left 7 cols: Interactive Scheduler */}
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      {/* Overlapping Executive Scheduling Console */}
+      <section className="-mt-14 pb-16 relative z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
+          {/* Left 7 cols: Scheduler Workbench */}
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 shadow-[0_24px_60px_-22px_rgba(4,9,20,0.2)] p-6 sm:p-9">
             {hasExternalCal ? (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                   <div>
-                    <h2 className="text-xl font-bold text-[#1C1C1C]">Live Engineering Calendar</h2>
-                    <p className="text-sm text-slate-600">Select your preferred slot below (timezone auto-detected).</p>
+                    <h2 className="text-xl font-extrabold text-[#071124]">Live Engineering Calendar</h2>
+                    <p className="text-xs sm:text-sm text-slate-600">Select your slot below (timezone auto-detected).</p>
                   </div>
                   <a
                     href={CAL_EMBED_BASE}
@@ -253,12 +272,12 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                         location: 'external_cal_link',
                       })
                     }
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0047AB] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0047AB] hover:underline"
                   >
-                    Open in new tab <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    Open in new tab <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
-                <div className="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
                   <iframe
                     src={CAL_EMBED_BASE}
                     title="BitWorks Technical Discovery Calendar"
@@ -268,103 +287,108 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                 </div>
               </div>
             ) : confirmed ? (
-              <div className="py-8 text-center space-y-5">
+              <div className="py-10 text-center space-y-5">
                 <div className="w-16 h-16 rounded-full bg-[#00C896]/15 text-[#008f6b] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
                 </div>
-                <h2 className="text-2xl font-bold text-[#1C1C1C]">Calendar Slot Request Confirmed</h2>
-                <p className="text-slate-600 max-w-md mx-auto">
-                  We have reserved your preferred window for{' '}
-                  <strong className="text-[#1C1C1C]">
-                    {selectedDate} at {selectedSlot} ({timezone})
-                  </strong>
-                  . Our Solutions Architect will send a Google Meet calendar invite to{' '}
-                  <strong className="text-[#1C1C1C]">{email}</strong> within 2 business hours.
+                <h2 className="text-2xl font-extrabold text-[#071124] tracking-tight">
+                  Calendar Slot Request Confirmed
+                </h2>
+                <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                  Reserved preference: <strong className="text-[#071124]">{selectedDateLabel} at {selectedSlot} ({timezone})</strong>. Our Solutions Architect will email a Google Meet invite to{' '}
+                  <strong className="text-[#071124]">{email}</strong> within 2 business hours.
                 </p>
                 {requestNda && (
-                  <p className="text-sm text-[#0047AB] bg-blue-50 border border-blue-100 rounded-lg px-4 py-2.5 inline-block">
-                    Mutual NDA queued: you will receive our pre-signed NDA prior to the meeting.
+                  <p className="text-xs text-[#0047AB] bg-blue-50 border border-blue-100 rounded-full px-4 py-2 inline-block font-semibold">
+                    Mutual NDA queued prior to session start.
                   </p>
                 )}
                 <div className="pt-4 flex flex-wrap justify-center gap-3">
                   <Link
                     href="/get-a-quote"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0047AB] text-white font-semibold hover:bg-[#003A8A] transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#071124] text-white text-xs font-bold hover:bg-[#0047AB] transition-colors"
                   >
-                    Also Generate Instant Estimate <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    Generate Instant Estimate <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </Link>
                   <button
                     type="button"
                     onClick={() => setConfirmed(false)}
-                    className="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+                    className="px-6 py-3 rounded-full border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 transition-colors cursor-pointer"
                   >
-                    Modify Time Slot
+                    Change Time Slot
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleBookingSubmit} className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
                   <div>
-                    <h2 className="text-xl font-bold text-[#1C1C1C]">Select Call Length &amp; Timezone</h2>
-                    <p className="text-sm text-slate-600">Free 100% technical scoping session—zero obligation.</p>
+                    <h2 className="text-xl font-extrabold text-[#071124] tracking-tight">
+                      Configure Discovery Slot
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">Free 100% engineering session · zero obligation</p>
                   </div>
-                  <div className="inline-flex rounded-lg bg-slate-100 p-1">
+                  <div className="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200/70">
                     {(['15min', '30min'] as CallLength[]).map((len) => (
                       <button
                         key={len}
                         type="button"
                         onClick={() => setCallLength(len)}
-                        className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                           callLength === len
-                            ? 'bg-white text-[#0047AB] shadow-sm'
-                            : 'text-slate-600 hover:text-slate-900'
+                            ? 'bg-[#071124] text-white shadow-xs'
+                            : 'text-slate-600 hover:text-[#071124]'
                         }`}
                       >
-                        {len === '15min' ? '15-min Fit Check' : '30-min Architecture Review'}
+                        {len === '15min' ? '15-min Fit Check' : '30-min Deep Scope'}
                       </button>
                     ))}
                   </div>
                 </div>
 
-                {/* Timezone Tabs */}
+                {/* Timezone Selection */}
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
-                    1. Choose Your Timezone Window
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {(Object.keys(TIMEZONE_SLOTS) as TimezoneKey[]).map((tz) => (
-                      <button
-                        key={tz}
-                        type="button"
-                        onClick={() => handleTimezoneChange(tz)}
-                        className={`p-3 rounded-xl border text-left transition-all ${
-                          timezone === tz
-                            ? 'border-[#0047AB] bg-blue-50/70 ring-1 ring-[#0047AB]'
-                            : 'border-slate-200 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center gap-1.5 text-sm font-bold text-[#1C1C1C]">
-                          <Globe className="w-4 h-4 text-[#0047AB]" aria-hidden="true" />
-                          {TIMEZONE_SLOTS[tz].label}
-                        </div>
-                        <div className="text-xs text-slate-600 mt-0.5">{TIMEZONE_SLOTS[tz].hours}</div>
-                      </button>
-                    ))}
+                  <span className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                    01 / Select Timezone Window
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {(Object.keys(TIMEZONE_SLOTS) as TimezoneKey[]).map((tz) => {
+                      const active = timezone === tz;
+                      return (
+                        <button
+                          key={tz}
+                          type="button"
+                          onClick={() => handleTimezoneChange(tz)}
+                          className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                            active
+                              ? 'border-[#071124] bg-[#071124] text-white shadow-sm'
+                              : 'border-slate-200 hover:border-slate-300 bg-[#FAFBFD]'
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5 text-xs font-bold">
+                            <Globe className={`w-3.5 h-3.5 ${active ? 'text-[#00C896]' : 'text-[#0047AB]'}`} aria-hidden="true" />
+                            <span>{TIMEZONE_SLOTS[tz].label}</span>
+                          </div>
+                          <div className={`text-[11px] font-mono mt-1 ${active ? 'text-slate-300' : 'text-slate-500'}`}>
+                            {TIMEZONE_SLOTS[tz].hours}
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Date + Slot Selection */}
+                {/* Day + Slot */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="booking-date" className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
-                      2. Preferred Business Day
+                    <label htmlFor="booking-date" className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                      02 / Preferred Business Day
                     </label>
                     <select
                       id="booking-date"
                       value={selectedDate}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                     >
                       {businessDates.map((d) => (
                         <option key={d.value} value={d.value}>
@@ -375,8 +399,8 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                   </div>
 
                   <div>
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
-                      3. Available {timezone} Slot
+                    <span className="block text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                      03 / {timezone} Slot
                     </span>
                     <div className="grid grid-cols-2 gap-2">
                       {TIMEZONE_SLOTS[timezone].slots.map((slot) => (
@@ -384,9 +408,9 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                           key={slot}
                           type="button"
                           onClick={() => setSelectedSlot(slot)}
-                          className={`px-3 py-2 rounded-lg text-xs font-semibold border transition-all ${
+                          className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                             selectedSlot === slot
-                              ? 'bg-[#0047AB] text-white border-[#0047AB]'
+                              ? 'bg-[#0047AB] text-white border-[#0047AB] shadow-xs'
                               : 'bg-white text-slate-700 border-slate-200 hover:border-[#0047AB]'
                           }`}
                         >
@@ -397,11 +421,11 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                   </div>
                 </div>
 
-                {/* Contact Info */}
-                <div className="grid sm:grid-cols-2 gap-4">
+                {/* Details */}
+                <div className="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
                   <div>
-                    <label htmlFor="call-name" className="block text-sm font-semibold text-slate-700 mb-1">
-                      Your Name *
+                    <label htmlFor="call-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Full Name *
                     </label>
                     <input
                       id="call-name"
@@ -410,11 +434,11 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Jane Wanjiku / David Smith"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="call-email" className="block text-sm font-semibold text-slate-700 mb-1">
+                    <label htmlFor="call-email" className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Work Email (Calendar Invite) *
                     </label>
                     <input
@@ -424,53 +448,53 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@organization.org"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                     />
                   </div>
                 </div>
 
-                <div>
-                  <label htmlFor="call-company" className="block text-sm font-semibold text-slate-700 mb-1">
-                    Company or Organization
-                  </label>
-                  <input
-                    id="call-company"
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Optional organization or startup name"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
-                  />
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="call-company" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Organization / Company
+                    </label>
+                    <input
+                      id="call-company"
+                      type="text"
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                      placeholder="Optional"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="call-notes" className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Discussion Focus (Optional)
+                    </label>
+                    <input
+                      id="call-notes"
+                      type="text"
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      placeholder="M-Pesa, eTIMS, Kobo M&E, React squad..."
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                    />
+                  </div>
                 </div>
 
-                <div>
-                  <label htmlFor="call-notes" className="block text-sm font-semibold text-slate-700 mb-1">
-                    What would you like to cover? (Optional)
-                  </label>
-                  <textarea
-                    id="call-notes"
-                    rows={3}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="e.g., M-Pesa Daraja + KRA eTIMS integration, NGO KoboToolbox M&E portal, or hiring a React/Node squad..."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
-                  />
-                </div>
-
-                {/* Mutual NDA Toggle */}
-                <label className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                {/* NDA Toggle */}
+                <label className="flex items-start gap-3 p-4 rounded-2xl bg-[#FAFBFD] border border-slate-200 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={requestNda}
                     onChange={(e) => setRequestNda(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0047AB] focus:ring-[#0047AB]"
+                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0047AB] focus:ring-[#0047AB]"
                   />
-                  <span className="text-sm text-slate-700">
-                    <strong className="font-semibold text-[#1C1C1C]">Send Mutual NDA First</strong> — check this if you would like our pre-signed mutual NDA before sharing architecture specs or an RFP TOR.
+                  <span className="text-xs sm:text-sm text-slate-700">
+                    <strong className="font-bold text-[#071124]">Send Mutual NDA First</strong> — check to receive our pre-signed confidentiality agreement prior to technical review.
                   </span>
                 </label>
 
-                {/* Honeypot */}
                 <input
                   type="text"
                   name="website_url"
@@ -483,7 +507,7 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                 />
 
                 {error && (
-                  <div className="flex items-center gap-2 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700" role="alert">
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700" role="alert">
                     <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{error}</span>
                   </div>
@@ -492,111 +516,118 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3.5 px-6 rounded-xl bg-[#0047AB] hover:bg-[#003A8A] disabled:opacity-60 text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2"
+                  className="w-full py-4 px-6 rounded-full bg-gradient-to-r from-[#071124] to-[#0047AB] hover:brightness-110 disabled:opacity-60 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  {submitting ? 'Confirming Calendar Request...' : 'Confirm Calendar Slot'}
-                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                  <span>{submitting ? 'Reserving Calendar Slot...' : 'Confirm Calendar Slot'}</span>
+                  <ArrowRight className="w-4 h-4 text-[#00C896]" aria-hidden="true" />
                 </button>
               </form>
             )}
           </div>
 
-          {/* Right 5 cols: What Happens + Proof + Async Alternative */}
+          {/* Right 5 cols: Obsidian Live Meeting Pass + Agenda */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-              <h2 className="text-lg font-bold text-[#1C1C1C] mb-4 flex items-center gap-2">
-                <Clock className="w-5 h-5 text-[#0047AB]" aria-hidden="true" />
-                What Happens on the Call
-              </h2>
-              <ol className="space-y-4">
-                <li className="flex gap-3">
-                  <span className="w-7 h-7 rounded-full bg-blue-50 text-[#0047AB] font-bold text-sm flex items-center justify-center shrink-0">
-                    1
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-sm text-[#1C1C1C]">Workflow &amp; Integration Clarification</h3>
-                    <p className="text-sm text-slate-600">
-                      We map your core user flows, compliance gates (ODPC, eTIMS, M-Pesa, donor reporting), and launch deadline.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex gap-3">
-                  <span className="w-7 h-7 rounded-full bg-blue-50 text-[#0047AB] font-bold text-sm flex items-center justify-center shrink-0">
-                    2
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-sm text-[#1C1C1C]">Honest Build vs. Buy Architecture Advice</h3>
-                    <p className="text-sm text-slate-600">
-                      We recommend the leanest reliable stack—avoiding unnecessary licensing or premature microservices.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex gap-3">
-                  <span className="w-7 h-7 rounded-full bg-blue-50 text-[#0047AB] font-bold text-sm flex items-center justify-center shrink-0">
-                    3
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-sm text-[#1C1C1C]">Written Estimate &amp; Timeline Within 24 Hours</h3>
-                    <p className="text-sm text-slate-600">
-                      Leave with a clear milestone plan and fixed or sprint-based quote in KES, USD, or GBP.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-            </div>
+            {/* Dark Meeting Pass Preview */}
+            <div className="rounded-3xl bg-[#050C1B] text-white border border-white/[0.12] p-7 shadow-[0_28px_70px_-20px_rgba(4,9,20,0.45)] space-y-5">
+              <div className="flex items-center justify-between border-b border-white/[0.1] pb-4">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#00C896]">
+                  <Video className="w-4 h-4" aria-hidden="true" />
+                  <span>SESSION BRIEF // GOOGLE MEET</span>
+                </div>
+                <span className="text-[11px] font-mono text-slate-400">
+                  {callLength === '15min' ? '15 MIN' : '30 MIN'}
+                </span>
+              </div>
 
-            <div className="bg-[#0F274A] text-white rounded-2xl p-6 space-y-4">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="w-6 h-6 text-[#00C896] shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <h2 className="text-base font-bold">Confidentiality &amp; Engineer-Led Guarantee</h2>
-                  <p className="text-sm text-blue-100 mt-1">
-                    You meet our Delivery &amp; Architecture leadership directly from Nairobi. Client IP stays 100% yours from day one under ODPC-aligned data practices.
-                  </p>
+              <div className="space-y-3 text-sm">
+                <div className="flex justify-between gap-2 border-b border-white/[0.06] pb-2.5">
+                  <span className="text-slate-400 text-xs">Track</span>
+                  <span className="font-semibold text-right text-xs text-white">{SEGMENT_LABELS[segment].label}</span>
+                </div>
+                <div className="flex justify-between gap-2 border-b border-white/[0.06] pb-2.5">
+                  <span className="text-slate-400 text-xs">Date &amp; Slot</span>
+                  <span className="font-bold text-[#E5A83B] text-xs">{selectedDateLabel} · {selectedSlot}</span>
+                </div>
+                <div className="flex justify-between gap-2 border-b border-white/[0.06] pb-2.5">
+                  <span className="text-slate-400 text-xs">With</span>
+                  <span className="font-semibold text-xs text-white">Principal Architect · Nairobi</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-400 text-xs">Pre-Call NDA</span>
+                  <span className={`font-mono text-xs ${requestNda ? 'text-[#00C896]' : 'text-slate-400'}`}>
+                    {requestNda ? 'MUTUAL NDA QUEUED' : 'OPTIONAL'}
+                  </span>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-3 text-xs pt-2 border-t border-white/15">
+
+              <div className="pt-3 border-t border-white/[0.1] flex flex-wrap gap-4 text-[11px] text-slate-300">
                 <Link href="/about" className="text-[#00C896] hover:underline font-semibold">
                   About Our Team →
                 </Link>
-                <Link href="/pricing" className="text-blue-100 hover:underline">
-                  View Pricing Tiers →
+                <Link href="/pricing" className="hover:text-white">
+                  2026 Pricing →
                 </Link>
-                <Link href="/privacy" className="text-blue-100 hover:underline">
-                  Privacy &amp; ODPC Policy →
+                <Link href="/privacy" className="hover:text-white">
+                  ODPC Privacy →
                 </Link>
               </div>
             </div>
 
-            {/* Async Alternative Bar */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
-              <h2 className="text-base font-bold text-[#1C1C1C] flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#0047AB]" aria-hidden="true" />
-                Prefer Async Scoping Without a Meeting?
-              </h2>
-              <p className="text-sm text-slate-600">
-                Use our 2-minute interactive scope wizard to receive an instant budget range and a 24-hour proposal, or message us directly on WhatsApp.
+            {/* 3-Step Agenda (Borderless Hairline List) */}
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-7 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB]">
+                <Clock className="w-4 h-4" aria-hidden="true" />
+                <span>Call Agenda</span>
+              </div>
+              <div className="divide-y divide-slate-200/70">
+                <div className="py-3 flex gap-3.5">
+                  <span className="text-xs font-mono font-bold text-[#0047AB] mt-0.5">01</span>
+                  <div>
+                    <div className="text-sm font-bold text-[#071124]">Workflow &amp; Integration Mapping</div>
+                    <p className="text-xs text-slate-600 mt-0.5">Review user roles, Daraja/eTIMS/Kobo requirements, and launch constraints.</p>
+                  </div>
+                </div>
+                <div className="py-3 flex gap-3.5">
+                  <span className="text-xs font-mono font-bold text-[#0047AB] mt-0.5">02</span>
+                  <div>
+                    <div className="text-sm font-bold text-[#071124]">Honest Build vs. Buy Tradeoffs</div>
+                    <p className="text-xs text-slate-600 mt-0.5">Cut bloat early with the leanest proven stack for your budget.</p>
+                  </div>
+                </div>
+                <div className="pt-3 flex gap-3.5">
+                  <span className="text-xs font-mono font-bold text-[#0047AB] mt-0.5">03</span>
+                  <div>
+                    <div className="text-sm font-bold text-[#071124]">Written Quote Within 24h</div>
+                    <p className="text-xs text-slate-600 mt-0.5">Receive milestone roadmap and clear pricing in KES, USD, or GBP.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Async Alternative Strip */}
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-3">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#071124]">
+                <FileText className="w-4 h-4 text-[#0047AB]" aria-hidden="true" />
+                <span>Prefer Async Scoping?</span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Generate an instant estimate band without a call or reach our Nairobi engineering desk on WhatsApp.
               </p>
-              <div className="flex flex-wrap gap-3 pt-1">
+              <div className="flex flex-wrap gap-2.5 pt-1">
                 <Link
                   href="/get-a-quote"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1C1C1C] text-white text-sm font-semibold hover:bg-slate-800 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#071124] text-white text-xs font-semibold hover:bg-[#0047AB] transition-colors"
                 >
-                  Get Async Quote Instead <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  Open Quote Estimator <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
                 <a
                   href="https://wa.me/254707615535"
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('whatsapp_click', {
-                      location: 'book_call_async_bar',
-                      source_page: '/book-a-call',
-                    })
-                  }
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#25D366]/15 text-[#128C7E] text-sm font-semibold hover:bg-[#25D366]/25 transition-colors"
+                  onClick={() => trackEvent('whatsapp_click', { location: 'book_call_async_bar', source_page: '/book-a-call' })}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#25D366]/15 text-[#128C7E] text-xs font-semibold hover:bg-[#25D366]/25 transition-colors"
                 >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp Nairobi Desk
+                  <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" /> WhatsApp Desk
                 </a>
               </div>
             </div>
@@ -604,17 +635,37 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="py-12 bg-white border-t border-slate-200">
+      {/* Accordion FAQs */}
+      <section className="py-16 bg-white border-t border-slate-200/80">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-[#1C1C1C] mb-6">Discovery Call Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            {faqs.map((item) => (
-              <div key={item.q} className="rounded-xl border border-slate-200 p-5">
-                <h3 className="font-bold text-base text-[#1C1C1C] mb-1.5">{item.q}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{item.a}</p>
-              </div>
-            ))}
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#071124] tracking-tight mb-8">
+            Discovery call FAQs
+          </h2>
+          <div className="divide-y divide-slate-200 border-y border-slate-200">
+            {faqs.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
+                  >
+                    <span className="font-bold text-base text-[#071124]">{item.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${
+                        isOpen ? 'rotate-180 text-[#0047AB]' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="pb-5 text-sm text-slate-600 leading-relaxed pr-8">{item.a}</p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

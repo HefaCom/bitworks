@@ -43,14 +43,14 @@ export function CompanyMarquee({
       <div
         className={`pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-28 md:w-36 z-10 ${
           isDark
-            ? 'bg-gradient-to-r from-[#07162c] via-[#07162c]/80 to-transparent'
+            ? 'bg-gradient-to-r from-[#040914] via-[#040914]/85 to-transparent'
             : 'bg-gradient-to-r from-white via-white/90 to-transparent'
         }`}
       />
       <div
         className={`pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-28 md:w-36 z-10 ${
           isDark
-            ? 'bg-gradient-to-l from-[#07162c] via-[#07162c]/80 to-transparent'
+            ? 'bg-gradient-to-l from-[#040914] via-[#040914]/85 to-transparent'
             : 'bg-gradient-to-l from-white via-white/90 to-transparent'
         }`}
       />
@@ -70,9 +70,9 @@ export function CompanyMarquee({
             {capabilities.map((item) => (
               <div
                 key={`stack-${trackIdx}-${item.id}`}
-                className={`flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl shrink-0 ${
+                className={`flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full shrink-0 ${
                   isDark
-                    ? 'bg-white/5 border border-white/10 text-white'
+                    ? 'bg-white/[0.03] border border-white/[0.08] text-white'
                     : 'bg-[#F8FAFC] border border-slate-200/80 text-slate-900 shadow-2xs'
                 }`}
               >
@@ -147,9 +147,9 @@ export function CertificationsMarquee({
             {controls.map((item) => (
               <div
                 key={`ctrl-${trackIdx}-${item.id}`}
-                className={`flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl shrink-0 ${
+                className={`flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full shrink-0 ${
                   isDark
-                    ? 'bg-white/5 border border-white/10 text-white'
+                    ? 'bg-white/[0.03] border border-white/[0.08] text-white'
                     : 'bg-[#F8FAFC] border border-slate-200/80 text-slate-900 shadow-2xs'
                 }`}
               >

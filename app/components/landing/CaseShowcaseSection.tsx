@@ -219,41 +219,46 @@ export default function CaseShowcaseSection() {
           </AnimatePresence>
         </div>
 
-        {/* Full-Bleed Scrim Trio (Creative Gallery Look) */}
+        {/* Clean Studio Gallery Trio (Zero Text-over-Text Collision) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           {SECONDARY_CARDS.map((card) => (
             <Link
               key={card.id}
               href={`/portfolio/${card.id}`}
-              className="group relative h-[350px] rounded-2xl overflow-hidden bg-[#071124] shadow-[0_18px_45px_-20px_rgba(7,17,36,0.4)] block"
+              className="group rounded-2xl overflow-hidden bg-[#060D1E] border border-slate-800/80 shadow-[0_18px_45px_-20px_rgba(7,17,36,0.35)] flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-[0_24px_55px_-18px_rgba(0,71,171,0.35)]"
             >
-              <Image
-                src={card.image}
-                alt={card.alt}
-                fill
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                sizes="(min-width: 768px) 33vw, 100vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#040914] via-[#040914]/70 to-[#040914]/15" />
-
-              <div className="relative z-10 h-full p-6 flex flex-col justify-between">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A162E]">
+                <Image
+                  src={card.image}
+                  alt={card.alt}
+                  fill
+                  className="object-cover object-right-top group-hover:scale-105 transition-transform duration-700"
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#060D1E] via-transparent to-black/25" />
+                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                  <span className="px-3 py-1 rounded-full bg-[#040914]/80 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white">
                     {card.badge}
                   </span>
-                  <span className="w-9 h-9 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white group-hover:bg-[#E5A83B] group-hover:text-[#040914] transition-colors">
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  <span className="w-8 h-8 rounded-full bg-[#040914]/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white group-hover:bg-[#E5A83B] group-hover:text-[#040914] transition-colors">
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
                 </div>
+              </div>
 
+              <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
                   <span className="inline-block text-[11px] font-mono font-semibold text-[#00C896] mb-1.5">
                     {card.metric}
                   </span>
-                  <h4 className="text-lg font-bold text-white leading-snug mb-1.5 group-hover:text-[#E5A83B] transition-colors">
+                  <h4 className="text-lg font-bold text-white leading-snug mb-2 group-hover:text-[#E5A83B] transition-colors">
                     {card.title}
                   </h4>
-                  <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">{card.summary}</p>
+                  <p className="text-xs text-slate-300 leading-relaxed">{card.summary}</p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-semibold text-slate-200 group-hover:text-[#00C896]">
+                  <span>Inspect Case Study</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </div>
               </div>
             </Link>

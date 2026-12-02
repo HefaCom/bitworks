@@ -2,18 +2,20 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
-  Building2,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   Globe2,
   Layers,
   Lock,
   MessageCircle,
   ShieldCheck,
   AlertCircle,
+  Sparkles,
 } from 'lucide-react';
 import Navigation from '@/app/components/Navigation';
 import Footer from '@/app/components/Footer';
@@ -53,14 +55,14 @@ const SEGMENTS: {
   {
     id: 'ngo_me',
     label: 'NGO / Donor Program',
-    description: 'KoboToolbox / ODK pipelines, beneficiary registries, and donor reporting portals.',
+    description: 'KoboToolbox / ODK pipelines, beneficiary registries & donor reporting portals.',
     defaultCurrency: 'USD',
     allowedCurrencies: ['USD', 'KES'],
   },
   {
     id: 'us_uk',
-    label: 'US/UK Engineering Squad',
-    description: 'Dedicated senior engineers or managed full-stack pods working GMT/EST overlap.',
+    label: 'US / UK Engineering Squad',
+    description: 'Dedicated senior engineers or managed full-stack pods working GMT / EST overlap.',
     defaultCurrency: 'USD',
     allowedCurrencies: ['USD', 'GBP'],
   },
@@ -69,14 +71,14 @@ const SEGMENTS: {
 const SCOPE_OPTIONS: ScopeOption[] = [
   {
     id: 'web-platform',
-    title: 'Conversion Website or SME Web Portal',
+    title: 'Conversion Website or SME Portal',
     subtitle: 'Next.js marketing site, client login, CMS, or booking workflow',
     usdRange: [950, 2800],
     weeks: '2–5 weeks',
   },
   {
     id: 'mpesa-etims',
-    title: 'M-Pesa Daraja & KRA eTIMS Integration',
+    title: 'M-Pesa Daraja & KRA eTIMS Sprint',
     subtitle: 'STK Push, C2B/B2C webhooks, automated tax invoicing & reconciliation',
     usdRange: [1200, 3800],
     weeks: '2–4 weeks',
@@ -90,24 +92,24 @@ const SCOPE_OPTIONS: ScopeOption[] = [
   },
   {
     id: 'mobile-app',
-    title: 'Cross-Platform Mobile App (iOS & Android)',
+    title: 'Mobile App (iOS & Android)',
     subtitle: 'Flutter/React Native app with offline sync, push alerts & payments',
     usdRange: [5500, 16500],
     weeks: '8–14 weeks',
   },
   {
     id: 'ngo-me',
-    title: 'NGO M&E System & Data Pipeline (30-Day Launch)',
+    title: 'NGO M&E System (30-Day Core)',
     subtitle: 'Kobo/ODK ingestion, beneficiary tracking, RBAC & donor dashboards',
     usdRange: [3800, 11500],
     weeks: '4–8 weeks',
   },
   {
     id: 'dedicated-squad',
-    title: 'Dedicated Developer / Engineering Pod (Monthly)',
-    subtitle: 'Senior React, Node/Python, or Flutter engineers embedded in your Slack/Jira',
+    title: 'Dedicated Engineering Pod (Monthly)',
+    subtitle: 'Senior React, Node/Python, or Flutter developers in your Slack/Jira',
     usdRange: [3500, 9500],
-    weeks: 'Ongoing monthly retainer',
+    weeks: 'Monthly retainer',
   },
 ];
 
@@ -127,7 +129,12 @@ const TIMELINES = [
   'Flexible / RFP Planning',
 ];
 
-function formatEstimate(usdRange: [number, number], extraCount: number, currency: CurrencyCode, segment: QuoteSegment): string {
+function formatEstimate(
+  usdRange: [number, number],
+  extraCount: number,
+  currency: CurrencyCode,
+  segment: QuoteSegment
+): string {
   const uplift = 1 + extraCount * 0.14;
   const urgencyMin = Math.round(usdRange[0] * uplift);
   const urgencyMax = Math.round(usdRange[1] * uplift);
@@ -169,8 +176,8 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  // Pre-fill from query params like ?service=mpesa, ?offer=me-30d, ?region=us, ?segment=us_uk
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -192,13 +199,15 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
         setSelectedIntegrations(['M-Pesa Daraja (STK / C2B / B2C)']);
       } else if (serviceParam.includes('mobile')) {
         setScopeId('mobile-app');
+      } else if (serviceParam.includes('web')) {
+        setScopeId('web-platform');
       } else if (serviceParam.includes('hire') || serviceParam.includes('squad')) {
         setSegment('us_uk');
         setCurrency('USD');
         setScopeId('dedicated-squad');
       }
     } catch {
-      // Ignore invalid URL query params
+      // Ignore query errors
     }
   }, []);
 
@@ -291,47 +300,59 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-[#1C1C1C]">
+    <div className="min-h-screen bg-[#FAFBFD] text-[#071124]">
       <Navigation />
 
-      {/* Header Banner */}
-      <section className="pt-28 pb-10 bg-gradient-to-br from-[#0F274A] via-[#0A316B] to-[#0047AB] text-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/10 text-[#00C896] border border-white/15 mb-4">
-            <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-            2-Minute Interactive Project Estimator
+      {/* Obsidian Studio Hero */}
+      <section className="pt-28 sm:pt-32 pb-24 sm:pb-28 bg-[#040914] text-white relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_100%)]"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-0 w-[540px] h-[540px] rounded-full bg-[#0047AB]/25 blur-[130px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#00C896]/12 blur-[120px]" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-medium text-slate-200 mb-5">
+              <Layers className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
+              <span>Interactive 2-Minute Engineering Estimator</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.035em] leading-[1.06] mb-4">
+              Get a scoped software quote{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00C896] to-[#E5A83B]">
+                in 24 hours
+              </span>
+            </h1>
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+              Configure your buyer profile, core architecture scope, and billing currency (KES, USD, or GBP) for an immediate planning range and a written milestone proposal.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold leading-tight mb-3">
-            Get a Scoped Software Quote in 24 Hours
-          </h1>
-          <p className="text-lg text-blue-100 max-w-3xl">
-            Configure your buyer profile, core system scope, and currency (KES, USD, or GBP) to see an instant budget range and receive a written engineering proposal within 24 hours.
-          </p>
         </div>
       </section>
 
-      {/* Main 4-Step Wizard + Live Estimate Sidebar */}
-      <section className="py-12">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
+      {/* Overlapping Scoping Workbench + Live Dark Proposal Pass */}
+      <section className="-mt-14 pb-16 relative z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
           {/* Left 8 cols */}
-          <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 shadow-[0_24px_60px_-22px_rgba(4,9,20,0.2)] p-6 sm:p-9">
             {submitted ? (
-              <div className="py-8 text-center space-y-5">
+              <div className="py-10 text-center space-y-5">
                 <div className="w-16 h-16 rounded-full bg-[#00C896]/15 text-[#008f6b] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
                 </div>
-                <h2 className="text-2xl font-bold text-[#1C1C1C]">Quote Request Received</h2>
-                <p className="text-slate-600 max-w-lg mx-auto">
-                  Thank you, <strong className="text-[#1C1C1C]">{name}</strong>. Our Nairobi engineering team has logged your scope for{' '}
-                  <strong className="text-[#1C1C1C]">{currentScope.title}</strong> ({estimatedBand}) and will send a structured written proposal to{' '}
-                  <strong className="text-[#1C1C1C]">{email}</strong> within 24 business hours.
+                <h2 className="text-2xl font-extrabold text-[#071124] tracking-tight">Quote Request Received</h2>
+                <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+                  Thank you, <strong className="text-[#071124]">{name}</strong>. Our engineering team has logged your scope for{' '}
+                  <strong className="text-[#071124]">{currentScope.title}</strong> ({estimatedBand}) and will send a written proposal to{' '}
+                  <strong className="text-[#071124]">{email}</strong> within 24 business hours.
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-3">
                   <Link
                     href="/book-a-call"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0047AB] text-white font-semibold hover:bg-[#003A8A] transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#071124] text-white text-xs font-bold hover:bg-[#0047AB] transition-colors"
                   >
-                    <Calendar className="w-4 h-4" aria-hidden="true" /> Book a 15-Min Walkthrough Slot
+                    <Calendar className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" /> Book 15-Min Walkthrough
                   </Link>
                   <a
                     href="https://wa.me/254707615535"
@@ -343,21 +364,21 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                         segment: segment as SegmentType,
                       })
                     }
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#25D366]/15 text-[#128C7E] font-semibold hover:bg-[#25D366]/25 transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366]/15 text-[#128C7E] text-xs font-bold hover:bg-[#25D366]/25 transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" /> Express WhatsApp Chat
+                    <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" /> Express WhatsApp
                   </a>
                 </div>
               </div>
             ) : (
               <div>
-                {/* Step Indicator */}
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                {/* Connected Step Progress Rail */}
+                <div className="grid grid-cols-4 border-b border-slate-200 mb-7">
                   {[
-                    { num: 1, label: 'Segment' },
-                    { num: 2, label: 'Scope' },
-                    { num: 3, label: 'Budget & Timeline' },
-                    { num: 4, label: 'Contact & NDA' },
+                    { num: 1, label: '01 Profile' },
+                    { num: 2, label: '02 Scope' },
+                    { num: 3, label: '03 Budget' },
+                    { num: 4, label: '04 Brief' },
                   ].map((item) => {
                     const active = step === item.num;
                     const done = step > item.num;
@@ -366,26 +387,18 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                         key={item.num}
                         type="button"
                         onClick={() => setStep(item.num as 1 | 2 | 3 | 4)}
-                        className="flex items-center gap-2 text-left"
+                        className={`relative pb-3.5 text-left sm:text-center text-xs font-bold transition-colors cursor-pointer ${
+                          active ? 'text-[#071124]' : done ? 'text-[#0047AB]' : 'text-slate-400 hover:text-slate-700'
+                        }`}
                       >
-                        <span
-                          className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center transition-colors ${
-                            active
-                              ? 'bg-[#0047AB] text-white'
-                              : done
-                                ? 'bg-[#00C896] text-[#0F274A]'
-                                : 'bg-slate-100 text-slate-500'
-                          }`}
-                        >
-                          {item.num}
-                        </span>
-                        <span
-                          className={`hidden sm:inline text-xs font-semibold ${
-                            active ? 'text-[#0047AB]' : 'text-slate-600'
-                          }`}
-                        >
-                          {item.label}
-                        </span>
+                        <span className="font-mono">{item.label}</span>
+                        {active && (
+                          <motion.span
+                            layoutId="quote-step-bar"
+                            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                            className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0047AB] to-[#00C896]"
+                          />
+                        )}
                       </button>
                     );
                   })}
@@ -393,11 +406,13 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
 
                 {/* Step 1: Buyer Segment */}
                 {step === 1 && (
-                  <div className="space-y-5">
+                  <div className="space-y-6">
                     <div>
-                      <h2 className="text-xl font-bold text-[#1C1C1C]">Step 1: Choose Your Buyer Segment</h2>
-                      <p className="text-sm text-slate-600 mt-1">
-                        We automatically align pricing currency, compliance standards, and engineering overlap to your organization.
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#071124] tracking-tight">
+                        Choose your organization profile
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                        Currency options, tax compliance rails, and timezone coverage automatically adapt to your segment.
                       </p>
                     </div>
                     <div className="grid gap-3">
@@ -408,16 +423,21 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                             key={seg.id}
                             type="button"
                             onClick={() => handleSelectSegment(seg.id)}
-                            className={`p-4 rounded-xl border text-left transition-all flex items-start gap-3 ${
+                            className={`p-5 rounded-2xl border text-left transition-all flex items-start gap-3.5 cursor-pointer ${
                               selected
-                                ? 'border-[#0047AB] bg-blue-50/70 ring-1 ring-[#0047AB]'
-                                : 'border-slate-200 hover:border-slate-300'
+                                ? 'border-[#071124] bg-[#071124] text-white shadow-md'
+                                : 'border-slate-200 hover:border-slate-300 bg-[#FAFBFD]'
                             }`}
                           >
-                            <Globe2 className="w-5 h-5 text-[#0047AB] mt-0.5 shrink-0" aria-hidden="true" />
+                            <Globe2
+                              className={`w-5 h-5 mt-0.5 shrink-0 ${selected ? 'text-[#00C896]' : 'text-[#0047AB]'}`}
+                              aria-hidden="true"
+                            />
                             <div>
-                              <div className="font-bold text-base text-[#1C1C1C]">{seg.label}</div>
-                              <div className="text-sm text-slate-600 mt-0.5">{seg.description}</div>
+                              <div className="font-bold text-base">{seg.label}</div>
+                              <div className={`text-xs sm:text-sm mt-0.5 ${selected ? 'text-slate-300' : 'text-slate-600'}`}>
+                                {seg.description}
+                              </div>
                             </div>
                           </button>
                         );
@@ -427,9 +447,9 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                       <button
                         type="button"
                         onClick={() => setStep(2)}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0047AB] text-white font-semibold hover:bg-[#003A8A] transition-colors"
+                        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#071124] text-white text-xs font-bold hover:bg-[#0047AB] transition-colors cursor-pointer"
                       >
-                        Next: Select Solution Scope <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        Next: Select Solution Scope <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -439,11 +459,14 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                 {step === 2 && (
                   <div className="space-y-6">
                     <div>
-                      <h2 className="text-xl font-bold text-[#1C1C1C]">Step 2: Solution Scope &amp; Core Integrations</h2>
-                      <p className="text-sm text-slate-600 mt-1">
-                        Select the primary build type plus any required payment, tax, or data integrations.
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#071124] tracking-tight">
+                        Solution scope &amp; core integrations
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                        Choose your primary deliverable and toggle any required payment, tax, or M&amp;E integrations.
                       </p>
                     </div>
+
                     <div className="grid sm:grid-cols-2 gap-3">
                       {SCOPE_OPTIONS.map((opt) => {
                         const selected = scopeId === opt.id;
@@ -452,22 +475,28 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                             key={opt.id}
                             type="button"
                             onClick={() => setScopeId(opt.id)}
-                            className={`p-4 rounded-xl border text-left transition-all ${
+                            className={`p-4 rounded-2xl border text-left transition-all cursor-pointer ${
                               selected
-                                ? 'border-[#0047AB] bg-blue-50/70 ring-1 ring-[#0047AB]'
-                                : 'border-slate-200 hover:border-slate-300'
+                                ? 'border-[#071124] bg-[#071124] text-white shadow-sm'
+                                : 'border-slate-200 hover:border-slate-300 bg-[#FAFBFD]'
                             }`}
                           >
-                            <div className="font-bold text-sm text-[#1C1C1C]">{opt.title}</div>
-                            <div className="text-xs text-slate-600 mt-1">{opt.subtitle}</div>
-                            <div className="text-xs font-semibold text-[#0047AB] mt-2">Typical delivery: {opt.weeks}</div>
+                            <div className="font-bold text-sm">{opt.title}</div>
+                            <div className={`text-xs mt-1 ${selected ? 'text-slate-300' : 'text-slate-600'}`}>
+                              {opt.subtitle}
+                            </div>
+                            <div className={`text-[11px] font-mono mt-2.5 ${selected ? 'text-[#00C896]' : 'text-[#0047AB]'}`}>
+                              Delivery: {opt.weeks}
+                            </div>
                           </button>
                         );
                       })}
                     </div>
 
                     <div>
-                      <p className="text-sm font-semibold text-slate-700 mb-2">Required Integrations (Optional)</p>
+                      <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                        Required Integrations (Optional)
+                      </p>
                       <div className="flex flex-wrap gap-2">
                         {INTEGRATIONS.map((item) => {
                           const active = selectedIntegrations.includes(item);
@@ -477,10 +506,10 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                               type="button"
                               onClick={() => toggleIntegration(item)}
                               aria-pressed={active}
-                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                                 active
                                   ? 'bg-[#0047AB] text-white border-[#0047AB]'
-                                  : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-[#0047AB]'
+                                  : 'bg-white text-slate-700 border-slate-200 hover:border-[#0047AB]'
                               }`}
                             >
                               {item}
@@ -494,16 +523,16 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                       <button
                         type="button"
                         onClick={() => setStep(1)}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer"
                       >
-                        <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back
+                        <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Back
                       </button>
                       <button
                         type="button"
                         onClick={() => setStep(3)}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0047AB] text-white font-semibold hover:bg-[#003A8A]"
+                        className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#071124] text-white text-xs font-bold hover:bg-[#0047AB] cursor-pointer"
                       >
-                        Next: Currency &amp; Timeline <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        Next: Currency &amp; Timeline <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -513,24 +542,28 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                 {step === 3 && (
                   <div className="space-y-6">
                     <div>
-                      <h2 className="text-xl font-bold text-[#1C1C1C]">Step 3: Billing Currency &amp; Target Launch Window</h2>
-                      <p className="text-sm text-slate-600 mt-1">
-                        Choose your invoicing currency ({currentSegmentConfig.allowedCurrencies.join(' or ')}) and launch target.
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#071124] tracking-tight">
+                        Billing currency &amp; launch window
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                        Select preferred invoicing currency ({currentSegmentConfig.allowedCurrencies.join(' or ')}) and target timeline.
                       </p>
                     </div>
 
                     <div>
-                      <p className="text-sm font-semibold text-slate-700 mb-2">Preferred Currency</p>
-                      <div className="flex gap-3">
+                      <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                        Preferred Currency
+                      </p>
+                      <div className="inline-flex gap-2">
                         {currentSegmentConfig.allowedCurrencies.map((cur) => (
                           <button
                             key={cur}
                             type="button"
                             onClick={() => setCurrency(cur)}
-                            className={`px-5 py-2.5 rounded-xl font-bold text-sm border transition-all ${
+                            className={`px-6 py-2.5 rounded-full font-bold text-xs border transition-all cursor-pointer ${
                               safeCurrency === cur
-                                ? 'bg-[#0047AB] text-white border-[#0047AB]'
-                                : 'bg-white text-slate-700 border-slate-200 hover:border-[#0047AB]'
+                                ? 'bg-[#071124] text-white border-[#071124]'
+                                : 'bg-white text-slate-700 border-slate-200 hover:border-[#071124]'
                             }`}
                           >
                             {cur}
@@ -540,17 +573,19 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                     </div>
 
                     <div>
-                      <p className="text-sm font-semibold text-slate-700 mb-2">Target Launch Window</p>
+                      <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+                        Target Launch Window
+                      </p>
                       <div className="grid grid-cols-2 gap-3">
                         {TIMELINES.map((win) => (
                           <button
                             key={win}
                             type="button"
                             onClick={() => setTimeline(win)}
-                            className={`p-3 rounded-xl border text-sm font-semibold text-left transition-all ${
+                            className={`p-3.5 rounded-2xl border text-xs sm:text-sm font-semibold text-left transition-all cursor-pointer ${
                               timeline === win
-                                ? 'border-[#0047AB] bg-blue-50/70 text-[#0047AB]'
-                                : 'border-slate-200 text-slate-700 hover:border-slate-300'
+                                ? 'border-[#071124] bg-[#071124] text-white'
+                                : 'border-slate-200 text-slate-700 hover:border-slate-300 bg-[#FAFBFD]'
                             }`}
                           >
                             {win}
@@ -559,30 +594,30 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="p-5 rounded-2xl bg-[#050C1B] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
-                        <span className="text-xs uppercase tracking-wider text-[#00C896] font-semibold">
-                          Instant Estimated Range ({safeCurrency})
+                        <span className="text-[10px] font-mono uppercase tracking-widest text-[#00C896]">
+                          Instant Estimated Band ({safeCurrency})
                         </span>
-                        <div className="text-2xl font-bold mt-0.5">{estimatedBand}</div>
+                        <div className="text-2xl font-extrabold text-[#E5A83B] mt-0.5">{estimatedBand}</div>
                       </div>
-                      <span className="text-xs text-slate-300">Typical timeline: {currentScope.weeks}</span>
+                      <span className="text-xs font-mono text-slate-300">Timeline: {currentScope.weeks}</span>
                     </div>
 
                     <div className="flex justify-between pt-2">
                       <button
                         type="button"
                         onClick={() => setStep(2)}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer"
                       >
-                        <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back
+                        <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Back
                       </button>
                       <button
                         type="button"
                         onClick={() => setStep(4)}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0047AB] text-white font-semibold hover:bg-[#003A8A]"
+                        className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#071124] text-white text-xs font-bold hover:bg-[#0047AB] cursor-pointer"
                       >
-                        Next: Receive Formal Proposal <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        Next: Send Formal Proposal <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -592,15 +627,17 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                 {step === 4 && (
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
-                      <h2 className="text-xl font-bold text-[#1C1C1C]">Step 4: Where Should We Send Your Proposal?</h2>
-                      <p className="text-sm text-slate-600 mt-1">
-                        Estimated budget <strong className="text-[#1C1C1C]">{estimatedBand}</strong> ({safeCurrency}) — reply guaranteed within 24 hours.
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#071124] tracking-tight">
+                        Where should we send your proposal?
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                        Scoped estimate: <strong className="text-[#071124]">{estimatedBand}</strong> ({safeCurrency}) · Architect reply within 24 hours.
                       </p>
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="quote-name" className="block text-sm font-semibold text-slate-700 mb-1">
+                        <label htmlFor="quote-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
                           Full Name *
                         </label>
                         <input
@@ -610,11 +647,11 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Your name"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                         />
                       </div>
                       <div>
-                        <label htmlFor="quote-email" className="block text-sm font-semibold text-slate-700 mb-1">
+                        <label htmlFor="quote-email" className="block text-xs font-semibold text-slate-700 mb-1.5">
                           Work Email *
                         </label>
                         <input
@@ -624,14 +661,14 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="name@company.com"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                         />
                       </div>
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="quote-phone" className="block text-sm font-semibold text-slate-700 mb-1">
+                        <label htmlFor="quote-phone" className="block text-xs font-semibold text-slate-700 mb-1.5">
                           Phone / WhatsApp (Optional)
                         </label>
                         <input
@@ -640,11 +677,11 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+254 / +44 / +1..."
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                         />
                       </div>
                       <div>
-                        <label htmlFor="quote-company" className="block text-sm font-semibold text-slate-700 mb-1">
+                        <label htmlFor="quote-company" className="block text-xs font-semibold text-slate-700 mb-1.5">
                           Organization / Business Name
                         </label>
                         <input
@@ -653,13 +690,13 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
                           placeholder="Company or NGO name"
-                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label htmlFor="quote-brief" className="block text-sm font-semibold text-slate-700 mb-1">
+                      <label htmlFor="quote-brief" className="block text-xs font-semibold text-slate-700 mb-1.5">
                         RFP / TOR / Specification Document Link (Optional)
                       </label>
                       <input
@@ -668,12 +705,12 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                         value={briefUrl}
                         onChange={(e) => setBriefUrl(e.target.value)}
                         placeholder="https://drive.google.com/... or Notion link"
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="quote-notes" className="block text-sm font-semibold text-slate-700 mb-1">
+                      <label htmlFor="quote-notes" className="block text-xs font-semibold text-slate-700 mb-1.5">
                         Additional Scope Notes
                       </label>
                       <textarea
@@ -681,24 +718,23 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                         rows={3}
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        placeholder="Key user roles, expected traffic, donor reporting cadence, or legacy system constraints..."
-                        className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
+                        placeholder="User workflows, expected traffic, donor reporting cadence, or legacy constraints..."
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                       />
                     </div>
 
-                    <label className="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                    <label className="flex items-start gap-3 p-4 rounded-2xl bg-[#FAFBFD] border border-slate-200 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={requestNda}
                         onChange={(e) => setRequestNda(e.target.checked)}
-                        className="mt-1 h-4 w-4 rounded border-slate-300 text-[#0047AB] focus:ring-[#0047AB]"
+                        className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0047AB] focus:ring-[#0047AB]"
                       />
-                      <span className="text-sm text-slate-700">
-                        <strong className="font-semibold text-[#1C1C1C]">Send Mutual NDA First</strong> — we execute confidentiality agreements before reviewing proprietary product or RFP details.
+                      <span className="text-xs sm:text-sm text-slate-700">
+                        <strong className="font-bold text-[#071124]">Send Mutual NDA First</strong> — execute confidentiality agreements before reviewing specs or RFPs.
                       </span>
                     </label>
 
-                    {/* Honeypot */}
                     <input
                       type="text"
                       name="website_url"
@@ -711,7 +747,7 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                     />
 
                     {error && (
-                      <div className="flex items-center gap-2 p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700" role="alert">
+                      <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700" role="alert">
                         <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>{error}</span>
                       </div>
@@ -721,17 +757,17 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                       <button
                         type="button"
                         onClick={() => setStep(3)}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50"
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer"
                       >
-                        <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back
+                        <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> Back
                       </button>
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0047AB] hover:bg-[#003A8A] disabled:opacity-60 text-white font-bold shadow-md transition-all"
+                        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#071124] to-[#0047AB] hover:brightness-110 disabled:opacity-60 text-white font-bold text-xs shadow-lg transition-all cursor-pointer"
                       >
-                        {submitting ? 'Submitting Quote Request...' : 'Submit Quote Request'}
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        <span>{submitting ? 'Submitting Quote Request...' : 'Submit Quote Request'}</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
                       </button>
                     </div>
                   </form>
@@ -740,53 +776,69 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
             )}
           </div>
 
-          {/* Right 4 cols: Live Preview + Trust */}
+          {/* Right 4 cols: Floating Obsidian Live Proposal Pass */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0047AB]">
-                <Building2 className="w-4 h-4" aria-hidden="true" />
-                Live Scope Summary
+            <div className="rounded-3xl bg-[#050C1B] text-white border border-white/[0.12] p-7 shadow-[0_28px_70px_-20px_rgba(4,9,20,0.45)] space-y-5">
+              <div className="flex items-center justify-between border-b border-white/[0.1] pb-4">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-[#00C896]">
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  Live Proposal Pass
+                </span>
+                <span className="text-[11px] font-mono text-slate-400">{safeCurrency}</span>
               </div>
+
               <div>
-                <div className="text-xs text-slate-500">Buyer Segment</div>
-                <div className="font-semibold text-sm text-[#1C1C1C]">{currentSegmentConfig.label}</div>
+                <div className="text-[10px] font-mono uppercase text-slate-400">Estimated Investment</div>
+                <div className="text-2xl font-extrabold text-[#E5A83B] tracking-tight mt-0.5">
+                  {estimatedBand}
+                </div>
               </div>
-              <div>
-                <div className="text-xs text-slate-500">Primary Build</div>
-                <div className="font-semibold text-sm text-[#1C1C1C]">{currentScope.title}</div>
+
+              <div className="space-y-3 pt-2 border-t border-white/[0.08] text-xs">
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-400">Segment</span>
+                  <span className="font-semibold text-white text-right">{currentSegmentConfig.label}</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-400">Primary Build</span>
+                  <span className="font-semibold text-white text-right">{currentScope.title}</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-400">Window</span>
+                  <span className="font-semibold text-white text-right">{timeline}</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-400">Integrations</span>
+                  <span className="font-mono text-[#00C896] text-right">
+                    {selectedIntegrations.length} added
+                  </span>
+                </div>
               </div>
-              <div>
-                <div className="text-xs text-slate-500">Estimated Investment ({safeCurrency})</div>
-                <div className="text-xl font-bold text-[#0047AB]">{estimatedBand}</div>
-              </div>
-              <div>
-                <div className="text-xs text-slate-500">Target Delivery Window</div>
-                <div className="font-semibold text-sm text-[#1C1C1C]">{timeline}</div>
-              </div>
-              <div className="pt-3 border-t border-slate-100">
+
+              <div className="pt-3 border-t border-white/[0.1]">
                 <Link
                   href="/book-a-call"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#0047AB] text-[#0047AB] text-sm font-semibold hover:bg-blue-50 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.14] text-white text-xs font-bold transition-colors"
                 >
-                  <Calendar className="w-4 h-4" aria-hidden="true" /> Book Call Directly
+                  <Calendar className="w-3.5 h-3.5 text-[#E5A83B]" aria-hidden="true" /> Book Call Directly
                 </Link>
               </div>
             </div>
 
-            <div className="bg-[#0F274A] text-white rounded-2xl p-6 space-y-3">
-              <div className="flex items-start gap-2.5">
+            <div className="bg-white rounded-3xl border border-slate-200/80 p-6 space-y-3">
+              <div className="flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-[#00C896] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-bold">24-Hour Engineering Turnaround</h2>
-                  <p className="text-xs text-blue-100 mt-1 leading-relaxed">
-                    Every estimate is reviewed by an architect. Protected under Kenya ODPC-aligned data practices—we never sell or share client inquiry data.
+                  <h2 className="text-sm font-bold text-[#071124]">24-Hour Architect Turnaround</h2>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    Reviewed by an engineering lead under Kenya ODPC-aligned data practices—we never share client briefs.
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 text-xs pt-2 border-t border-white/15">
-                <Lock className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
-                <Link href="/privacy" className="text-blue-100 hover:underline">
-                  Privacy Policy &amp; Data Protection →
+              <div className="flex items-center gap-2 text-xs pt-2 border-t border-slate-100">
+                <Lock className="w-3.5 h-3.5 text-[#0047AB]" aria-hidden="true" />
+                <Link href="/privacy" className="text-[#0047AB] font-semibold hover:underline">
+                  Privacy &amp; ODPC Protection →
                 </Link>
               </div>
             </div>
@@ -794,17 +846,37 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
         </div>
       </section>
 
-      {/* FAQs */}
-      <section className="py-12 bg-white border-t border-slate-200">
+      {/* Accordion FAQs */}
+      <section className="py-16 bg-white border-t border-slate-200/80">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-[#1C1C1C] mb-6">Software Quote &amp; Procurement FAQs</h2>
-          <div className="space-y-4">
-            {faqs.map((item) => (
-              <div key={item.q} className="rounded-xl border border-slate-200 p-5">
-                <h3 className="font-bold text-base text-[#1C1C1C] mb-1.5">{item.q}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{item.a}</p>
-              </div>
-            ))}
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#071124] tracking-tight mb-8">
+            Quote &amp; procurement FAQs
+          </h2>
+          <div className="divide-y divide-slate-200 border-y border-slate-200">
+            {faqs.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
+                  >
+                    <span className="font-bold text-base text-[#071124]">{item.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${
+                        isOpen ? 'rotate-180 text-[#0047AB]' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="pb-5 text-sm text-slate-600 leading-relaxed pr-8">{item.a}</p>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
