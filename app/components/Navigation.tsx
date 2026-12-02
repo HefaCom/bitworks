@@ -123,7 +123,7 @@ export default function Navigation() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
         (isHydrated && isScrolled) || isServicesHovered || isIndustriesHovered
-          ? 'bg-white/98 backdrop-blur-md shadow-sm border-slate-200'
+          ? 'bg-white shadow-sm border-slate-200'
           : 'bg-white/95 backdrop-blur-md border-slate-200/60'
         }`}
     >

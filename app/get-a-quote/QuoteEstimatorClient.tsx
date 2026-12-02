@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Calendar,
   CheckCircle2,
   ChevronDown,
@@ -34,6 +35,7 @@ interface ScopeOption {
   id: string;
   title: string;
   subtitle: string;
+  kesRange: [number, number];
   usdRange: [number, number];
   weeks: string;
 }
@@ -48,7 +50,7 @@ const SEGMENTS: {
   {
     id: 'ke_sme',
     label: 'Kenya / East Africa Business',
-    description: 'Websites, custom SaaS, mobile apps, M-Pesa Daraja & KRA eTIMS automation.',
+    description: 'Small business websites (from KSh 15k), custom SaaS, mobile/hybrid apps & M-Pesa/eTIMS.',
     defaultCurrency: 'KES',
     allowedCurrencies: ['KES', 'USD'],
   },
@@ -70,47 +72,76 @@ const SEGMENTS: {
 
 const SCOPE_OPTIONS: ScopeOption[] = [
   {
-    id: 'web-platform',
-    title: 'Conversion Website or SME Portal',
-    subtitle: 'Next.js marketing site, client login, CMS, or booking workflow',
-    usdRange: [950, 2800],
-    weeks: '2–5 weeks',
+    id: 'small-business',
+    title: 'Small Business or Portfolio Website',
+    subtitle: 'Plumbing, electricians, HVAC, groceries, clinics & personal portfolios (from KSh 15k / $150)',
+    kesRange: [15000, 95000],
+    usdRange: [150, 750],
+    weeks: '5–14 days',
   },
   {
     id: 'mpesa-etims',
     title: 'M-Pesa Daraja & KRA eTIMS Sprint',
-    subtitle: 'STK Push, C2B/B2C webhooks, automated tax invoicing & reconciliation',
-    usdRange: [1200, 3800],
-    weeks: '2–4 weeks',
+    subtitle: 'STK Push, C2B/B2C webhooks, automated tax invoicing & ledger reconciliation',
+    kesRange: [35000, 350000],
+    usdRange: [270, 2700],
+    weeks: '1–3 weeks',
   },
   {
-    id: 'custom-saas',
-    title: 'Custom Web Application / SaaS MVP',
-    subtitle: 'Full-stack React/Next.js + API backend, roles, billing & analytics',
-    usdRange: [4500, 14000],
-    weeks: '6–12 weeks',
+    id: 'custom-web',
+    title: 'Custom Web Application / SaaS (Web Only)',
+    subtitle: 'Next.js web portal, multi-user dashboards, APIs, billing & admin workflows',
+    kesRange: [180000, 1800000],
+    usdRange: [1400, 14000],
+    weeks: '4–12 weeks',
   },
   {
     id: 'mobile-app',
-    title: 'Mobile App (iOS & Android)',
-    subtitle: 'Flutter/React Native app with offline sync, push alerts & payments',
-    usdRange: [5500, 16500],
-    weeks: '8–14 weeks',
+    title: 'Mobile App Only (iOS & Android)',
+    subtitle: 'Flutter / React Native mobile app with offline sync, push alerts & store publishing',
+    kesRange: [350000, 2800000],
+    usdRange: [2700, 21500],
+    weeks: '6–14 weeks',
+  },
+  {
+    id: 'hybrid-platform',
+    title: 'Hybrid Platform (Web + Mobile Combined)',
+    subtitle: 'Unified API & database powering both an iOS/Android app AND full Web Admin Portal',
+    kesRange: [500000, 3800000],
+    usdRange: [3850, 29000],
+    weeks: '8–16 weeks',
   },
   {
     id: 'ngo-me',
     title: 'NGO M&E System (30-Day Core)',
     subtitle: 'Kobo/ODK ingestion, beneficiary tracking, RBAC & donor dashboards',
-    usdRange: [3800, 11500],
+    kesRange: [490000, 1950000],
+    usdRange: [3800, 15000],
     weeks: '4–8 weeks',
   },
   {
     id: 'dedicated-squad',
     title: 'Dedicated Engineering Pod (Monthly)',
-    subtitle: 'Senior React, Node/Python, or Flutter developers in your Slack/Jira',
+    subtitle: 'Senior React, Node/Python, or Flutter developers embedded in your Slack/Jira',
+    kesRange: [450000, 1230000],
     usdRange: [3500, 9500],
     weeks: 'Monthly retainer',
   },
+];
+
+const SMALL_BIZ_OPTIONS = [
+  { id: 'plumbing', label: 'Plumbing Services', href: '/website-design/plumbers' },
+  { id: 'electricians', label: 'Electricians', href: '/website-design/electricians' },
+  { id: 'hvac', label: 'HVAC & AC Repair', href: '/website-design/hvac-companies' },
+  { id: 'groceries', label: 'Groceries & Mini-Marts', href: '/website-design' },
+  { id: 'portfolio', label: 'Professional Portfolio / CV', href: '/website-design' },
+  { id: 'cleaning', label: 'Cleaning Company', href: '/website-design/cleaning-companies' },
+  { id: 'solar', label: 'Solar & Borehole', href: '/website-design/solar-companies' },
+  { id: 'real-estate', label: 'Real Estate', href: '/website-design/real-estate' },
+  { id: 'dental', label: 'Dental / Medical Clinic', href: '/website-design/dental-clinics' },
+  { id: 'restaurants', label: 'Hotel / Restaurant', href: '/website-design/restaurants' },
+  { id: 'schools', label: 'Private School', href: '/website-design/private-schools' },
+  { id: 'other', label: 'Other Local Trade / Shop', href: '/website-design' },
 ];
 
 const INTEGRATIONS = [
@@ -129,37 +160,42 @@ const TIMELINES = [
   'Flexible / RFP Planning',
 ];
 
-function formatEstimate(
-  usdRange: [number, number],
+function formatScopeEstimate(
+  scope: ScopeOption,
   extraCount: number,
   currency: CurrencyCode,
   segment: QuoteSegment
 ): string {
-  const uplift = 1 + extraCount * 0.14;
-  const urgencyMin = Math.round(usdRange[0] * uplift);
-  const urgencyMax = Math.round(usdRange[1] * uplift);
+  const uplift = 1 + extraCount * 0.1;
 
   if (currency === 'KES' && segment !== 'us_uk') {
-    const minKes = Math.round((urgencyMin * 129) / 5000) * 5000;
-    const maxKes = Math.round((urgencyMax * 129) / 5000) * 5000;
+    const minKes =
+      extraCount === 0
+        ? scope.kesRange[0]
+        : Math.round((scope.kesRange[0] * uplift) / 1000) * 1000;
+    const maxKes = Math.round((scope.kesRange[1] * uplift) / 5000) * 5000;
     return `KSh ${minKes.toLocaleString('en-US')} – KSh ${maxKes.toLocaleString('en-US')}`;
   }
 
   if (currency === 'GBP') {
-    const minGbp = Math.round((urgencyMin * 0.79) / 100) * 100;
-    const maxGbp = Math.round((urgencyMax * 0.79) / 100) * 100;
+    const minGbp = Math.round((scope.usdRange[0] * 0.79 * uplift) / 10) * 10;
+    const maxGbp = Math.round((scope.usdRange[1] * 0.79 * uplift) / 50) * 50;
     return `£${minGbp.toLocaleString('en-US')} – £${maxGbp.toLocaleString('en-US')}`;
   }
 
-  const minUsd = Math.round(urgencyMin / 100) * 100;
-  const maxUsd = Math.round(urgencyMax / 100) * 100;
+  const minUsd =
+    extraCount === 0
+      ? scope.usdRange[0]
+      : Math.round((scope.usdRange[0] * uplift) / 10) * 10;
+  const maxUsd = Math.round((scope.usdRange[1] * uplift) / 50) * 50;
   return `$${minUsd.toLocaleString('en-US')} – $${maxUsd.toLocaleString('en-US')}`;
 }
 
 export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [segment, setSegment] = useState<QuoteSegment>('ke_sme');
-  const [scopeId, setScopeId] = useState<string>('custom-saas');
+  const [scopeId, setScopeId] = useState<string>('small-business');
+  const [smallBizNiche, setSmallBizNiche] = useState<string>('plumbing');
   const [selectedIntegrations, setSelectedIntegrations] = useState<string[]>([]);
   const [currency, setCurrency] = useState<CurrencyCode>('KES');
   const [timeline, setTimeline] = useState<string>('1–3 months');
@@ -183,6 +219,7 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
       const params = new URLSearchParams(window.location.search);
       const regionParam = (params.get('region') || params.get('segment') || '').toLowerCase();
       const serviceParam = (params.get('service') || params.get('offer') || '').toLowerCase();
+      const nicheParam = (params.get('niche') || '').toLowerCase();
 
       if (regionParam === 'us' || regionParam === 'uk' || regionParam === 'us_uk') {
         setSegment('us_uk');
@@ -194,31 +231,40 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
         setScopeId('ngo-me');
       }
 
-      if (serviceParam.includes('mpesa') || serviceParam.includes('etims')) {
+      if (serviceParam.includes('small-business') || serviceParam.includes('portfolio')) {
+        setScopeId('small-business');
+        if (nicheParam && SMALL_BIZ_OPTIONS.some((n) => n.id === nicheParam)) {
+          setSmallBizNiche(nicheParam);
+        }
+        setStep(2);
+      } else if (serviceParam.includes('hybrid')) {
+        setScopeId('hybrid-platform');
+      } else if (serviceParam.includes('mpesa') || serviceParam.includes('etims')) {
         setScopeId('mpesa-etims');
         setSelectedIntegrations(['M-Pesa Daraja (STK / C2B / B2C)']);
       } else if (serviceParam.includes('mobile')) {
         setScopeId('mobile-app');
-      } else if (serviceParam.includes('web')) {
-        setScopeId('web-platform');
+      } else if (serviceParam.includes('web') || serviceParam.includes('saas')) {
+        setScopeId('custom-web');
       } else if (serviceParam.includes('hire') || serviceParam.includes('squad')) {
         setSegment('us_uk');
         setCurrency('USD');
         setScopeId('dedicated-squad');
       }
     } catch {
-      // Ignore query errors
+      // Ignore invalid query parameters
     }
   }, []);
 
   const currentSegmentConfig = SEGMENTS.find((s) => s.id === segment) || SEGMENTS[0];
   const currentScope = SCOPE_OPTIONS.find((s) => s.id === scopeId) || SCOPE_OPTIONS[0];
+  const currentNicheObj = SMALL_BIZ_OPTIONS.find((n) => n.id === smallBizNiche) || SMALL_BIZ_OPTIONS[0];
   const safeCurrency: CurrencyCode = currentSegmentConfig.allowedCurrencies.includes(currency)
     ? currency
     : currentSegmentConfig.defaultCurrency;
 
-  const estimatedBand = formatEstimate(
-    currentScope.usdRange,
+  const estimatedBand = formatScopeEstimate(
+    currentScope,
     selectedIntegrations.length,
     safeCurrency,
     segment
@@ -230,9 +276,9 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
     if (config && !config.allowedCurrencies.includes(currency)) {
       setCurrency(config.defaultCurrency);
     }
-    if (nextSegment === 'ngo_me' && scopeId === 'web-platform') {
+    if (nextSegment === 'ngo_me' && scopeId === 'small-business') {
       setScopeId('ngo-me');
-    } else if (nextSegment === 'us_uk' && scopeId === 'web-platform') {
+    } else if (nextSegment === 'us_uk' && scopeId === 'small-business') {
       setScopeId('dedicated-squad');
     }
   };
@@ -257,6 +303,7 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
     const compiledMessage = [
       `[Quote Estimator Submission]`,
       `Selected Scope: ${currentScope.title} (${currentScope.weeks})`,
+      scopeId === 'small-business' ? `Small Business Category: ${currentNicheObj.label}` : '',
       `Estimated Range Displayed: ${estimatedBand}`,
       `Integrations: ${selectedIntegrations.length ? selectedIntegrations.join(', ') : 'None selected'}`,
       `Mutual NDA First: ${requestNda ? 'Yes' : 'No'}`,
@@ -271,7 +318,10 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
       email: email.trim(),
       phone: phone.trim() || undefined,
       company: company.trim() || undefined,
-      service: currentScope.title,
+      service:
+        scopeId === 'small-business'
+          ? `${currentScope.title} (${currentNicheObj.label})`
+          : currentScope.title,
       budget: estimatedBand,
       currency: safeCurrency,
       segment,
@@ -325,7 +375,7 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
               </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Configure your buyer profile, core architecture scope, and billing currency (KES, USD, or GBP) for an immediate planning range and a written milestone proposal.
+              Scope small business websites (from KSh 15,000 / $150), dedicated web apps, native mobile apps, or combined Hybrid (Web + Mobile) platforms in KES, USD, or GBP.
             </p>
           </div>
         </div>
@@ -455,15 +505,15 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                   </div>
                 )}
 
-                {/* Step 2: Scope & Integrations */}
+                {/* Step 2: Scope, Small Business Type & Integrations */}
                 {step === 2 && (
                   <div className="space-y-6">
                     <div>
                       <h2 className="text-xl sm:text-2xl font-extrabold text-[#071124] tracking-tight">
-                        Solution scope &amp; core integrations
+                        Select build type (Web, Mobile, Hybrid or Small Business)
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                        Choose your primary deliverable and toggle any required payment, tax, or M&amp;E integrations.
+                        Choose a Small Business Website (from KSh 15k), Web-only, Mobile-only, or combined Hybrid (Web + Mobile) bundle.
                       </p>
                     </div>
 
@@ -485,13 +535,55 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                             <div className={`text-xs mt-1 ${selected ? 'text-slate-300' : 'text-slate-600'}`}>
                               {opt.subtitle}
                             </div>
-                            <div className={`text-[11px] font-mono mt-2.5 ${selected ? 'text-[#00C896]' : 'text-[#0047AB]'}`}>
-                              Delivery: {opt.weeks}
+                            <div className={`text-[11px] font-mono mt-2.5 flex items-center justify-between ${selected ? 'text-[#00C896]' : 'text-[#0047AB]'}`}>
+                              <span>{opt.weeks}</span>
+                              <span>
+                                {safeCurrency === 'KES'
+                                  ? `From KSh ${opt.kesRange[0].toLocaleString('en-US')}`
+                                  : `From $${opt.usdRange[0].toLocaleString('en-US')}`}
+                              </span>
                             </div>
                           </button>
                         );
                       })}
                     </div>
+
+                    {/* Conditional Small Business / Portfolio Selector */}
+                    {scopeId === 'small-business' && (
+                      <div className="rounded-2xl bg-[#FAFBFD] border border-slate-200 p-5 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-[#071124]">
+                            Select Small Business or Portfolio Category
+                          </span>
+                          <Link
+                            href={currentNicheObj.href}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#0047AB] hover:underline"
+                          >
+                            <span>View {currentNicheObj.label} Page</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </Link>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {SMALL_BIZ_OPTIONS.map((opt) => {
+                            const active = smallBizNiche === opt.id;
+                            return (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => setSmallBizNiche(opt.id)}
+                                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                                  active
+                                    ? 'bg-[#0047AB] text-white border-[#0047AB]'
+                                    : 'bg-white text-slate-700 border-slate-200 hover:border-[#0047AB]'
+                                }`}
+                              >
+                                {opt.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
 
                     <div>
                       <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
@@ -689,7 +781,7 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                           type="text"
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
-                          placeholder="Company or NGO name"
+                          placeholder="Company, trade business or NGO"
                           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                         />
                       </div>
@@ -697,7 +789,7 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
 
                     <div>
                       <label htmlFor="quote-brief" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                        RFP / TOR / Specification Document Link (Optional)
+                        RFP / TOR / Existing Website Link (Optional)
                       </label>
                       <input
                         id="quote-brief"
@@ -718,7 +810,7 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                         rows={3}
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
-                        placeholder="User workflows, expected traffic, donor reporting cadence, or legacy constraints..."
+                        placeholder="User workflows, expected traffic, donor reporting cadence, or trade services to feature..."
                         className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0047AB]"
                       />
                     </div>
@@ -803,6 +895,12 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                   <span className="text-slate-400">Primary Build</span>
                   <span className="font-semibold text-white text-right">{currentScope.title}</span>
                 </div>
+                {scopeId === 'small-business' && (
+                  <div className="flex justify-between gap-2">
+                    <span className="text-slate-400">Industry Focus</span>
+                    <span className="font-semibold text-[#00C896] text-right">{currentNicheObj.label}</span>
+                  </div>
+                )}
                 <div className="flex justify-between gap-2">
                   <span className="text-slate-400">Window</span>
                   <span className="font-semibold text-white text-right">{timeline}</span>

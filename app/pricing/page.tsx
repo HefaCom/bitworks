@@ -4,9 +4,9 @@ import PricingClient from './PricingClient';
 
 export const metadata: Metadata = buildPageMetadata({
   path: '/pricing',
-  title: 'Software Development Pricing in Kenya (2026) | BitWorks',
+  title: 'Software & Website Pricing in Kenya (2026) | BitWorks',
   description:
-    'Transparent 2026 pricing ranges in KES and USD for websites, mobile apps, M-Pesa integrations, KRA eTIMS sprints, NGO M&E systems, and developer squads.',
+    'Transparent 2026 pricing from KSh 15,000 ($150) small business & portfolio websites to custom web apps, mobile apps, hybrid platforms, M-Pesa & NGO systems.',
 });
 
 const PRICING_FAQS = [
@@ -58,21 +58,33 @@ export default function PricingPage() {
       itemListElement: [
         {
           '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: 'Small Business & Portfolio Websites (Plumbing, HVAC, Electricians, Groceries, Portfolios)' },
+          priceCurrency: 'KES',
+          price: '15000',
+        },
+        {
+          '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: 'M-Pesa Daraja Rescue & Webhook Integration' },
           priceCurrency: 'KES',
           price: '35000',
         },
         {
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: 'Conversion SME Website & E-Commerce' },
+          itemOffered: { '@type': 'Service', name: 'Custom Web Application & SaaS Platform' },
           priceCurrency: 'KES',
-          price: '45000',
+          price: '180000',
         },
         {
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: 'KRA eTIMS Compliance Integration' },
+          itemOffered: { '@type': 'Service', name: 'Native / Cross-Platform Mobile App (iOS & Android)' },
           priceCurrency: 'KES',
-          price: '75000',
+          price: '350000',
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: 'Hybrid Platform (Web App + Mobile App Combined)' },
+          priceCurrency: 'KES',
+          price: '500000',
         },
         {
           '@type': 'Offer',

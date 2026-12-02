@@ -47,7 +47,7 @@ export const BUSINESS_INFO = {
       closes: '13:00',
     },
   ],
-  priceRange: 'KSh 35,000 - KSh 7,800,000',
+  priceRange: 'KSh 15,000 - KSh 7,800,000',
   currenciesAccepted: 'KES, USD, GBP',
   paymentAccepted: 'Bank Transfer, M-Pesa, Paystack, Card, LPO (Verified Institutions)',
   areaServed: [
