@@ -1,0 +1,975 @@
+old_url,new_url,status_code,reason
+/automation-integration/kampala,/locations/software-company-kampala,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/automation-integration/kisumu,/locations/software-company-kisumu,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/automation-integration/mombasa,/locations/software-company-mombasa,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/automation-integration/nairobi,/locations/software-company-nairobi,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/blog/hotel-website-design-kenya-direct-bookings,/website-design/hotels,301,Already 301-redirecting; remove from sitemap.xml
+/blog/school-website-design-kenya-admissions-guide,/website-design/private-schools,301,Already 301-redirecting; remove from sitemap.xml
+/compare/payment-gateways/dpo-pay-kenya-vs-afya-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-amani-payments-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-apex-kenya-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-atlas-east-africa-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-baraka-soft-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-biashara-pro-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-bima-connect-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-boma-software-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-eldoret-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-elimu-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-harambee-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-imara-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-kazi-digital-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-kikao-saas-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-kilifi-digital-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-kilima-data-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-kipawa-solutions-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-kipepeo-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-kisumu-networks-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-kivuli-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-mara-fintech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-mkulima-os-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-mombasa-gate-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-mwanga-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-nairobi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-nakuru-saas-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-nyota-systems-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-pesa-secure-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-rift-valley-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-safari-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-savannah-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-shamba-systems-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-simba-hosting-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-taifa-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-thika-enterprise-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-tumaini-fintech-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-ujenzi-os-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-ushindi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-zenith-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/dpo-pay-kenya-vs-ziwa-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-afya-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-amani-payments-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-apex-kenya-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-atlas-east-africa-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-baraka-soft-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-biashara-pro-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-bima-connect-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-boma-software-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-eldoret-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-elimu-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-harambee-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-imara-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-kazi-digital-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-kikao-saas-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-kilifi-digital-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-kilima-data-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-kipawa-solutions-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-kipepeo-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-kisumu-networks-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-kivuli-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-mara-fintech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-mkulima-os-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-mombasa-gate-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-mwanga-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-nairobi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-nakuru-saas-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-nyota-systems-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-pesa-secure-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-rift-valley-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-safari-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-savannah-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-shamba-systems-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-simba-hosting-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-taifa-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-thika-enterprise-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-tumaini-fintech-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-ujenzi-os-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-ushindi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-zenith-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/flutterwave-kenya-vs-ziwa-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-afya-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-amani-payments-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-apex-kenya-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-atlas-east-africa-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-baraka-soft-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-biashara-pro-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-bima-connect-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-boma-software-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-eldoret-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-elimu-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-harambee-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-imara-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-kazi-digital-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-kikao-saas-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-kilifi-digital-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-kilima-data-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-kipawa-solutions-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-kipepeo-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-kisumu-networks-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-kivuli-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-mara-fintech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-mkulima-os-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-mombasa-gate-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-mwanga-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-nairobi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-nakuru-saas-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-nyota-systems-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-pesa-secure-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-rift-valley-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-safari-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-savannah-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-shamba-systems-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-simba-hosting-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-taifa-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-thika-enterprise-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-tumaini-fintech-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-ujenzi-os-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-ushindi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-zenith-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/kopo-kopo-vs-ziwa-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-afya-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-amani-payments-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-apex-kenya-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-atlas-east-africa-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-baraka-soft-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-biashara-pro-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-bima-connect-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-boma-software-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-eldoret-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-elimu-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-harambee-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-imara-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-kazi-digital-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-kikao-saas-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-kilifi-digital-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-kilima-data-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-kipawa-solutions-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-kipepeo-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-kisumu-networks-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-kivuli-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-mara-fintech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-mkulima-os-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-mombasa-gate-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-mwanga-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-nairobi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-nakuru-saas-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-nyota-systems-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-pesa-secure-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-rift-valley-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-safari-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-savannah-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-shamba-systems-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-simba-hosting-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-taifa-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-thika-enterprise-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-tumaini-fintech-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-ujenzi-os-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-ushindi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-zenith-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/paystack-kenya-vs-ziwa-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-afya-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-amani-payments-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-apex-kenya-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-atlas-east-africa-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-baraka-soft-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-biashara-pro-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-bima-connect-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-boma-software-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-eldoret-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-elimu-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-harambee-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-imara-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-kazi-digital-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-kikao-saas-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-kilifi-digital-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-kilima-data-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-kipawa-solutions-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-kipepeo-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-kisumu-networks-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-kivuli-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-mara-fintech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-mkulima-os-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-mombasa-gate-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-mwanga-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-nairobi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-nakuru-saas-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-nyota-systems-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-pesa-secure-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-rift-valley-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-safari-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-savannah-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-shamba-systems-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-simba-hosting-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-taifa-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-thika-enterprise-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-tumaini-fintech-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-ujenzi-os-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-ushindi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-zenith-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/pesapal-kenya-vs-ziwa-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-afya-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-amani-payments-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-apex-kenya-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-atlas-east-africa-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-baraka-soft-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-biashara-pro-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-bima-connect-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-boma-software-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-eldoret-systems-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-elimu-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-harambee-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-imara-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-kazi-digital-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-kikao-saas-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-kilifi-digital-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-kilima-data-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-kipawa-solutions-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-kipepeo-tech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-kisumu-networks-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-kivuli-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-mara-fintech-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-mkulima-os-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-mombasa-gate-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-mwanga-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-nairobi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-nakuru-saas-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-nyota-systems-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-pesa-secure-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-rift-valley-data-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-safari-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-savannah-cloud-cloud,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-shamba-systems-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-simba-hosting-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-taifa-cloud-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-thika-enterprise-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-tumaini-fintech-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-ujenzi-os-os,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-ushindi-tech-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-zenith-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compare/payment-gateways/tingg-cellulant-vs-ziwa-payments-pay,,410,Synthetic/invented vendor comparison — remove to eliminate scaled spam risk
+/compliance/cbk-compliance-guide-100,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-105,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-110,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-115,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-12,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-120,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-124,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-128,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-133,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-138,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-16,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-21,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-26,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-3,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-31,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-36,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-40,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-44,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-49,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-54,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-59,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-64,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-68,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-72,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-77,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-8,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-82,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-87,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-92,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/cbk-compliance-guide-96,/blog/cbk-psp-licence-requirements,301,Retire numbered CBK boilerplate stub; consolidate to CBK guide
+/compliance/county-government-compliance-guide-102,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-107,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-112,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-116,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-125,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-13,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-130,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-135,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-140,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-18,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-23,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-28,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-32,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-4,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-41,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-46,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-51,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-56,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-60,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-69,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-74,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-79,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-84,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-88,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/county-government-compliance-guide-97,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/kra-compliance-guide-1,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-10,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-104,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-109,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-113,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-119,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-122,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-127,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-132,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-137,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-15,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-20,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-25,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-29,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-35,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-38,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-43,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-48,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-53,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-57,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-63,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-66,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-7,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-71,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-76,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-81,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-85,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-91,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-94,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/kra-compliance-guide-99,/offers/etims-readiness-audit,301,Retire numbered KRA boilerplate stub; consolidate to eTIMS audit offer
+/compliance/ministry-of-ict-compliance-guide-101,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-106,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-11,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-111,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-117,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-123,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-129,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-134,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-139,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-17,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-22,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-27,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-33,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-39,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-45,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-5,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-50,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-55,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-61,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-67,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-73,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-78,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-83,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-89,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/ministry-of-ict-compliance-guide-95,,410,Retire generic County/Ministry numbered compliance boilerplate stub
+/compliance/odpc-compliance-guide-103,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-108,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-114,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-118,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-121,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-126,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-131,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-136,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-14,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-19,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-2,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-24,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-30,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-34,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-37,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-42,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-47,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-52,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-58,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-6,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-62,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-65,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-70,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-75,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-80,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-86,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-9,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-90,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-93,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/compliance/odpc-compliance-guide-98,/offers/dpa-compliance-package,301,Retire numbered ODPC boilerplate stub; consolidate to DPA compliance package
+/cost/ai-chatbot-whatsapp-automation-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/ai-chatbot-whatsapp-automation-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/ai-chatbot-whatsapp-automation-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/bulk-sms-gateway-setup-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/bulk-sms-gateway-setup-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/bulk-sms-gateway-setup-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/cloud-vps-server-hosting-cost-in-kenya-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/cloud-vps-server-hosting-cost-in-kenya-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/cloud-vps-server-hosting-cost-in-kenya-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/custom-erp-software-development-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/custom-erp-software-development-cost-sme,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/custom-erp-software-development-cost-standard,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/custom-mobile-app-development-cost-enterprise,/pricing/mobile-app,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/custom-mobile-app-development-cost-sme,/pricing/mobile-app,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/custom-mobile-app-development-cost-standard,/pricing/mobile-app,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/cybersecurity-vulnerability-assessment-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/cybersecurity-vulnerability-assessment-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/cybersecurity-vulnerability-assessment-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/data-protection-act-odpc-audit-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/data-protection-act-odpc-audit-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/data-protection-act-odpc-audit-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/devops-infrastructure-automation-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/devops-infrastructure-automation-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/devops-infrastructure-automation-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/e-commerce-website-development-cost-enterprise,/pricing/ecommerce-website,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/e-commerce-website-development-cost-sme,/pricing/ecommerce-website,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/e-commerce-website-development-cost-standard,/pricing/ecommerce-website,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/fintech-payment-gateway-license-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/fintech-payment-gateway-license-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/fintech-payment-gateway-license-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/hospital-management-information-system-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/hospital-management-information-system-cost-sme,/pricing/hospital-management-system,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/hospital-management-information-system-cost-standard,/pricing/hospital-management-system,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/hotel-booking-pos-software-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/hotel-booking-pos-software-cost-sme,/pricing/pos-system,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/hotel-booking-pos-software-cost-standard,/pricing/pos-system,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/kra-etims-vscu-integration-cost-enterprise,/pricing/etims-integration,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/kra-etims-vscu-integration-cost-sme,/pricing/etims-integration,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/kra-etims-vscu-integration-cost-standard,/pricing/etims-integration,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/matatu-digital-fare-collection-system-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/matatu-digital-fare-collection-system-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/matatu-digital-fare-collection-system-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/point-of-sale-hardware-software-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/point-of-sale-hardware-software-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/point-of-sale-hardware-software-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/real-estate-property-management-system-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/real-estate-property-management-system-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/real-estate-property-management-system-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/sacco-core-banking-software-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/sacco-core-banking-software-cost-sme,/pricing/sacco-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/sacco-core-banking-software-cost-standard,/pricing/sacco-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/safaricom-m-pesa-api-integration-cost-enterprise,/pricing/mpesa-integration,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/safaricom-m-pesa-api-integration-cost-sme,/pricing/mpesa-integration,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/safaricom-m-pesa-api-integration-cost-standard,/pricing/mpesa-integration,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/school-management-system-cost-in-kenya-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/school-management-system-cost-in-kenya-sme,/pricing/school-management-system,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/school-management-system-cost-in-kenya-standard,/pricing/school-management-system,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/seo-digital-marketing-retainer-cost-enterprise,/pricing/erp-software,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/seo-digital-marketing-retainer-cost-sme,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/cost/seo-digital-marketing-retainer-cost-standard,/pricing,301,Consolidate thin programmatic /cost/* tier into canonical /pricing/* buyer page
+/custom-software-development/kampala,/locations/software-company-kampala,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/custom-software-development/kisumu,/locations/software-company-kisumu,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/custom-software-development/mombasa,/locations/software-company-mombasa,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/custom-software-development/nairobi,/locations/software-company-nairobi,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/data-analytics-ai/kampala,/locations/software-company-kampala,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/data-analytics-ai/kisumu,/locations/software-company-kisumu,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/data-analytics-ai/mombasa,/locations/software-company-mombasa,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/data-analytics-ai/nairobi,/locations/software-company-nairobi,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/glossary/airtel-money-developer-api-financial-reconciliation-audit-trails,/glossary/airtel-money-developer-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/airtel-money-developer-api-performance-optimization-high-throughput,/glossary/airtel-money-developer-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/airtel-money-developer-api-production-failure-modes-edge-cases,/glossary/airtel-money-developer-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/b2b-payment-business-to-business-financial-reconciliation-audit-trails,/glossary/b2b-payment-business-to-business,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/b2b-payment-business-to-business-performance-optimization-high-throughput,/glossary/b2b-payment-business-to-business,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/b2b-payment-business-to-business-production-failure-modes-edge-cases,/glossary/b2b-payment-business-to-business,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/b2c-payout-business-to-customer-financial-reconciliation-audit-trails,/glossary/b2c-payout-business-to-customer,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/b2c-payout-business-to-customer-performance-optimization-high-throughput,/glossary/b2c-payout-business-to-customer,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/b2c-payout-business-to-customer-production-failure-modes-edge-cases,/glossary/b2c-payout-business-to-customer,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/buy-goods-till-number-financial-reconciliation-audit-trails,/glossary/buy-goods-till-number,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/buy-goods-till-number-performance-optimization-high-throughput,/glossary/buy-goods-till-number,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/buy-goods-till-number-production-failure-modes-edge-cases,/glossary/buy-goods-till-number,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/c2b-validation-webhook-financial-reconciliation-audit-trails,/glossary/c2b-validation-webhook,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/c2b-validation-webhook-performance-optimization-high-throughput,/glossary/c2b-validation-webhook,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/c2b-validation-webhook-production-failure-modes-edge-cases,/glossary/c2b-validation-webhook,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/card-tokenization-financial-reconciliation-audit-trails,/glossary/card-tokenization,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/card-tokenization-performance-optimization-high-throughput,/glossary/card-tokenization,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/card-tokenization-production-failure-modes-edge-cases,/glossary/card-tokenization,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/cbk-payment-service-provider-psp-financial-reconciliation-audit-trails,/glossary/cbk-payment-service-provider-psp,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/cbk-payment-service-provider-psp-performance-optimization-high-throughput,/glossary/cbk-payment-service-provider-psp,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/cbk-payment-service-provider-psp-production-failure-modes-edge-cases,/glossary/cbk-payment-service-provider-psp,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/circuit-breaker-pattern-in-fintech-financial-reconciliation-audit-trails,/glossary/circuit-breaker-pattern-in-fintech,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/circuit-breaker-pattern-in-fintech-performance-optimization-high-throughput,/glossary/circuit-breaker-pattern-in-fintech,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/circuit-breaker-pattern-in-fintech-production-failure-modes-edge-cases,/glossary/circuit-breaker-pattern-in-fintech,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/credit-reference-bureau-crb-api-financial-reconciliation-audit-trails,/glossary/credit-reference-bureau-crb-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/credit-reference-bureau-crb-api-performance-optimization-high-throughput,/glossary/credit-reference-bureau-crb-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/credit-reference-bureau-crb-api-production-failure-modes-edge-cases,/glossary/credit-reference-bureau-crb-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/daraja-2-0-rest-api-financial-reconciliation-audit-trails,/glossary/daraja-2-0-rest-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/daraja-2-0-rest-api-performance-optimization-high-throughput,/glossary/daraja-2-0-rest-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/daraja-2-0-rest-api-production-failure-modes-edge-cases,/glossary/daraja-2-0-rest-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/data-protection-officer-dpo-financial-reconciliation-audit-trails,/glossary/data-protection-officer-dpo,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/data-protection-officer-dpo-performance-optimization-high-throughput,/glossary/data-protection-officer-dpo,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/data-protection-officer-dpo-production-failure-modes-edge-cases,/glossary/data-protection-officer-dpo,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/etims-oscu-online-sales-control-unit-financial-reconciliation-audit-trails,/glossary/etims-oscu-online-sales-control-unit,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/etims-oscu-online-sales-control-unit-performance-optimization-high-throughput,/glossary/etims-oscu-online-sales-control-unit,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/etims-oscu-online-sales-control-unit-production-failure-modes-edge-cases,/glossary/etims-oscu-online-sales-control-unit,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/etims-vscu-virtual-sales-control-unit-financial-reconciliation-audit-trails,/glossary/etims-vscu-virtual-sales-control-unit,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/etims-vscu-virtual-sales-control-unit-performance-optimization-high-throughput,/glossary/etims-vscu-virtual-sales-control-unit,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/etims-vscu-virtual-sales-control-unit-production-failure-modes-edge-cases,/glossary/etims-vscu-virtual-sales-control-unit,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/idempotency-key-protocol-financial-reconciliation-audit-trails,/glossary/idempotency-key-protocol,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/idempotency-key-protocol-performance-optimization-high-throughput,/glossary/idempotency-key-protocol,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/idempotency-key-protocol-production-failure-modes-edge-cases,/glossary/idempotency-key-protocol,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/instant-payment-notification-ipn-financial-reconciliation-audit-trails,/glossary/instant-payment-notification-ipn,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/instant-payment-notification-ipn-performance-optimization-high-throughput,/glossary/instant-payment-notification-ipn,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/instant-payment-notification-ipn-production-failure-modes-edge-cases,/glossary/instant-payment-notification-ipn,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/iprs-integrated-population-registration-system-financial-reconciliation-audit-trails,/glossary/iprs-integrated-population-registration-system,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/iprs-integrated-population-registration-system-performance-optimization-high-throughput,/glossary/iprs-integrated-population-registration-system,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/iprs-integrated-population-registration-system-production-failure-modes-edge-cases,/glossary/iprs-integrated-population-registration-system,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kenya-internet-exchange-point-kixp-financial-reconciliation-audit-trails,/glossary/kenya-internet-exchange-point-kixp,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kenya-internet-exchange-point-kixp-performance-optimization-high-throughput,/glossary/kenya-internet-exchange-point-kixp,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kenya-internet-exchange-point-kixp-production-failure-modes-edge-cases,/glossary/kenya-internet-exchange-point-kixp,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kenya-national-pki-digital-certificate-financial-reconciliation-audit-trails,/glossary/kenya-national-pki-digital-certificate,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kenya-national-pki-digital-certificate-performance-optimization-high-throughput,/glossary/kenya-national-pki-digital-certificate,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kenya-national-pki-digital-certificate-production-failure-modes-edge-cases,/glossary/kenya-national-pki-digital-certificate,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kra-itax-electronic-pin-checker-financial-reconciliation-audit-trails,/glossary/kra-itax-electronic-pin-checker,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kra-itax-electronic-pin-checker-performance-optimization-high-throughput,/glossary/kra-itax-electronic-pin-checker,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kra-itax-electronic-pin-checker-production-failure-modes-edge-cases,/glossary/kra-itax-electronic-pin-checker,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kyc-verification-know-your-customer-financial-reconciliation-audit-trails,/glossary/kyc-verification-know-your-customer,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kyc-verification-know-your-customer-performance-optimization-high-throughput,/glossary/kyc-verification-know-your-customer,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/kyc-verification-know-your-customer-production-failure-modes-edge-cases,/glossary/kyc-verification-know-your-customer,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/m-pesa-globalpay-virtual-card-financial-reconciliation-audit-trails,/glossary/m-pesa-globalpay-virtual-card,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/m-pesa-globalpay-virtual-card-performance-optimization-high-throughput,/glossary/m-pesa-globalpay-virtual-card,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/m-pesa-globalpay-virtual-card-production-failure-modes-edge-cases,/glossary/m-pesa-globalpay-virtual-card,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/m-pesa-paybill-number-financial-reconciliation-audit-trails,/glossary/m-pesa-paybill-number,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/m-pesa-paybill-number-performance-optimization-high-throughput,/glossary/m-pesa-paybill-number,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/m-pesa-paybill-number-production-failure-modes-edge-cases,/glossary/m-pesa-paybill-number,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/paybill-reversal-api-financial-reconciliation-audit-trails,/glossary/paybill-reversal-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/paybill-reversal-api-performance-optimization-high-throughput,/glossary/paybill-reversal-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/paybill-reversal-api-production-failure-modes-edge-cases,/glossary/paybill-reversal-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/pesalink-inter-bank-switch-financial-reconciliation-audit-trails,/glossary/pesalink-inter-bank-switch,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/pesalink-inter-bank-switch-performance-optimization-high-throughput,/glossary/pesalink-inter-bank-switch,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/pesalink-inter-bank-switch-production-failure-modes-edge-cases,/glossary/pesalink-inter-bank-switch,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/pesapal-ipn-listener-financial-reconciliation-audit-trails,/glossary/pesapal-ipn-listener,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/pesapal-ipn-listener-performance-optimization-high-throughput,/glossary/pesapal-ipn-listener,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/pesapal-ipn-listener-production-failure-modes-edge-cases,/glossary/pesapal-ipn-listener,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/shortcode-url-registration-api-financial-reconciliation-audit-trails,/glossary/shortcode-url-registration-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/shortcode-url-registration-api-performance-optimization-high-throughput,/glossary/shortcode-url-registration-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/shortcode-url-registration-api-production-failure-modes-edge-cases,/glossary/shortcode-url-registration-api,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/sim-card-swap-fraud-detection-financial-reconciliation-audit-trails,/glossary/sim-card-swap-fraud-detection,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/sim-card-swap-fraud-detection-performance-optimization-high-throughput,/glossary/sim-card-swap-fraud-detection,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/sim-card-swap-fraud-detection-production-failure-modes-edge-cases,/glossary/sim-card-swap-fraud-detection,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/stk-push-lipa-na-m-pesa-online-financial-reconciliation-audit-trails,/glossary/stk-push-lipa-na-m-pesa-online,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/stk-push-lipa-na-m-pesa-online-performance-optimization-high-throughput,/glossary/stk-push-lipa-na-m-pesa-online,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/stk-push-lipa-na-m-pesa-online-production-failure-modes-edge-cases,/glossary/stk-push-lipa-na-m-pesa-online,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/two-factor-authentication-2fa-sms-gateway-financial-reconciliation-audit-trails,/glossary/two-factor-authentication-2fa-sms-gateway,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/two-factor-authentication-2fa-sms-gateway-performance-optimization-high-throughput,/glossary/two-factor-authentication-2fa-sms-gateway,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/two-factor-authentication-2fa-sms-gateway-production-failure-modes-edge-cases,/glossary/two-factor-authentication-2fa-sms-gateway,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/ussd-gateway-384-financial-reconciliation-audit-trails,/glossary/ussd-gateway-384,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/ussd-gateway-384-performance-optimization-high-throughput,/glossary/ussd-gateway-384,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/glossary/ussd-gateway-384-production-failure-modes-edge-cases,/glossary/ussd-gateway-384,301,Consolidate thin programmatic glossary suffix variant into base term (or /glossary)
+/influencer-campaign-systems/kampala,/locations/software-company-kampala,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/influencer-campaign-systems/kisumu,/locations/software-company-kisumu,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/influencer-campaign-systems/mombasa,/locations/software-company-mombasa,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/influencer-campaign-systems/nairobi,/locations/software-company-nairobi,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/seo-optimization/kampala,/locations/software-company-kampala,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/seo-optimization/kisumu,/locations/software-company-kisumu,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/seo-optimization/mombasa,/locations/software-company-mombasa,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/seo-optimization/nairobi,/locations/software-company-nairobi,301,Consolidate 14-word city-service swap into real location hub (or /services/* until Wave 4 built)
+/uk/abandoned-cart-recovery-whatsapp-bot-kenya,/abandoned-cart-recovery-whatsapp-bot-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/academic-certificate-verification-portal-kenya,/academic-certificate-verification-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/advocate-client-account-reconciliation-software-kenya,/advocate-client-account-reconciliation-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/agronomist-field-visit-report-app-kenya,/agronomist-field-visit-report-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/agrovet-input-credit-management-system-kenya,/agrovet-input-credit-management-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/airbnb-multi-calendar-sync-software-kenya,/airbnb-multi-calendar-sync-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/airport-taxi-transfer-booking-engine-fixed-rates-kenya,/airport-taxi-transfer-booking-engine-fixed-rates-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/ambulance-dispatch-fleet-tracking-kenya,/ambulance-dispatch-fleet-tracking-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/animal-feed-formulation-batch-costing-software-kenya,/animal-feed-formulation-batch-costing-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/applicant-tracking-system-recruitment-kenya,/applicant-tracking-system-recruitment-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/architect-client-review-drawing-approval-portal-kenya,/architect-client-review-drawing-approval-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/asset-finance-loan-management-system-nairobi,/asset-finance-loan-management-system-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/automated-fee-balance-sms-school-kenya,/automated-fee-balance-sms-school-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/automated-paybill-till-reconciliation-software-kenya,/automated-paybill-till-reconciliation-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/automated-rent-reminder-sms-kenya,/automated-rent-reminder-sms-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/b2b-wholesale-credit-limit-tracking-software-kenya,/b2b-wholesale-credit-limit-tracking-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/bar-stock-balancing-draft-meter-pos-kenya,/bar-stock-balancing-draft-meter-pos-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/barbershop-queue-management-app-nairobi,/barbershop-queue-management-app-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/breakdown-towing-service-dispatch-app-nairobi,/breakdown-towing-service-dispatch-app-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/bridal-makeup-artist-booking-deposit-escrow-kenya,/bridal-makeup-artist-booking-deposit-escrow-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/bus-seat-booking-system-seat-map-kenya,/bus-seat-booking-system-seat-map-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/camping-glamping-site-booking-engine-kenya,/camping-glamping-site-booking-engine-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/car-hire-booking-vehicle-damage-inspection-kenya,/car-hire-booking-vehicle-damage-inspection-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/caretaker-maintenance-ticket-tracking-system-kenya,/caretaker-maintenance-ticket-tracking-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/cashier-shift-handover-audit-log-software-kenya,/cashier-shift-handover-audit-log-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/centralized-retail-price-update-system-kenya,/centralized-retail-price-update-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/charity-project-milestone-verification-portal-kenya,/charity-project-milestone-verification-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/chronic-medication-refill-subscription-system-kenya,/chronic-medication-refill-subscription-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/church-attendance-tracking-visitor-follow-up-kenya,/church-attendance-tracking-visitor-follow-up-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/church-member-directory-cell-group-portal-kenya,/church-member-directory-cell-group-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/cleaning-service-site-inspection-quality-audit-app-kenya,/cleaning-service-site-inspection-quality-audit-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/clearing-forwarding-container-tracking-portal-kenya,/clearing-forwarding-container-tracking-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/cloud-kitchen-multi-brand-delivery-pos-kenya,/cloud-kitchen-multi-brand-delivery-pos-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/coffee-tea-factory-produce-collection-app-kenya,/coffee-tea-factory-produce-collection-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/cold-chain-temperature-logging-horticulture-kenya,/cold-chain-temperature-logging-horticulture-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/college-alumni-fundraising-portal-kenya,/college-alumni-fundraising-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/commercial-lease-management-software-kenya,/commercial-lease-management-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/company-secretarial-annual-return-due-date-tracker-kenya,/company-secretarial-annual-return-due-date-tracker-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/conference-room-boardroom-booking-software-kenya,/conference-room-boardroom-booking-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/consignor-stock-payout-settlement-tracker-kenya,/consignor-stock-payout-settlement-tracker-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/construction-site-casual-labor-daily-clock-in-app-kenya,/construction-site-casual-labor-daily-clock-in-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/contractor-bill-of-quantities-bq-expense-tracker-kenya,/contractor-bill-of-quantities-bq-expense-tracker-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/courier-parcel-tracking-system-waybill-kenya,/courier-parcel-tracking-system-waybill-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/crb-listing-integration-software-kenya,/crb-listing-integration-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/credit-scoring-micro-lending-api-kenya,/credit-scoring-micro-lending-api-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/cross-border-transit-goods-tracking-system-kenya,/cross-border-transit-goods-tracking-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/custom-ussd-code-developer-nairobi,/custom-ussd-code-developer-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/customer-loyalty-points-airtime-reward-pos-kenya,/customer-loyalty-points-airtime-reward-pos-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/customer-return-exchange-portal-kenya,/customer-return-exchange-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/dairy-cooperative-milk-intake-weighbridge-software-kenya,/dairy-cooperative-milk-intake-weighbridge-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/daycare-attendance-daily-activity-app-kenya,/daycare-attendance-daily-activity-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/debt-collection-agency-case-management-software-kenya,/debt-collection-agency-case-management-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/dental-clinic-patient-treatment-plan-software-kenya,/dental-clinic-patient-treatment-plan-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/diaspora-property-management-portal-kenya,/diaspora-property-management-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/digital-tenancy-agreement-e-signature-kenya,/digital-tenancy-agreement-e-signature-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/doctor-appointment-booking-system-kenya,/doctor-appointment-booking-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/doctor-locum-shift-scheduler-software-nairobi,/doctor-locum-shift-scheduler-software-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/dynamic-delivery-fee-calculator-google-maps-nairobi,/dynamic-delivery-fee-calculator-google-maps-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/ecommerce-product-review-verified-buyer-badge-kenya,/ecommerce-product-review-verified-buyer-badge-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/employee-leave-management-whatsapp-approval-kenya,/employee-leave-management-whatsapp-approval-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/escrow-payment-system-developer-kenya,/escrow-payment-system-developer-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/event-equipment-rental-inventory-loss-tracker-kenya,/event-equipment-rental-inventory-loss-tracker-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/event-ticket-sales-platform-qr-check-in-kenya,/event-ticket-sales-platform-qr-check-in-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/eviction-notice-legal-compliance-logger-kenya,/eviction-notice-legal-compliance-logger-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/expiry-date-tracking-software-retail-kenya,/expiry-date-tracking-software-retail-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/external-audit-working-papers-document-portal-kenya,/external-audit-working-papers-document-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/facility-preventive-maintenance-software-kenya,/facility-preventive-maintenance-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/farm-to-fork-traceability-qr-code-system-kenya,/farm-to-fork-traceability-qr-code-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/farmer-payment-payroll-loan-deductions-kenya,/farmer-payment-payroll-loan-deductions-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/fast-loading-ecommerce-website-developer-kenya,/fast-loading-ecommerce-website-developer-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/fish-farming-pond-water-quality-logger-kenya,/fish-farming-pond-water-quality-logger-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/fleet-maintenance-logbook-service-alerts-kenya,/fleet-maintenance-logbook-service-alerts-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/fmcg-van-sales-route-management-app-kenya,/fmcg-van-sales-route-management-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/food-costing-recipe-wastage-tracking-app-kenya,/food-costing-recipe-wastage-tracking-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/free-medical-camp-triage-registration-app-kenya,/free-medical-camp-triage-registration-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/fresh-produce-export-phytosanitary-document-vault-kenya,/fresh-produce-export-phytosanitary-document-vault-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/furnished-apartment-direct-booking-engine-nairobi,/furnished-apartment-direct-booking-engine-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/group-land-investment-share-distribution-portal-kenya,/group-land-investment-share-distribution-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/gym-membership-turnstile-biometric-access-kenya,/gym-membership-turnstile-biometric-access-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/happy-hour-automated-pricing-pos-kenya,/happy-hour-automated-pricing-pos-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/hardware-store-inventory-management-kenya,/hardware-store-inventory-management-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/high-traffic-flash-sale-website-developer-kenya,/high-traffic-flash-sale-website-developer-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/home-moving-company-quote-estimator-kenya,/home-moving-company-quote-estimator-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/hospital-bed-occupancy-management-system-kenya,/hospital-bed-occupancy-management-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/hotel-direct-booking-engine-avoid-ota-fees-kenya,/hotel-direct-booking-engine-avoid-ota-fees-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/influencer-affiliate-link-tracker-kenya,/influencer-affiliate-link-tracker-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/instant-emergency-loan-micro-disbursal-engine-kenya,/instant-emergency-loan-micro-disbursal-engine-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/insurance-agency-policy-renewal-reminder-engine-kenya,/insurance-agency-policy-renewal-reminder-engine-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/kitchen-display-system-kot-software-nairobi,/kitchen-display-system-kot-software-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/lab-results-whatsapp-delivery-system-kenya,/lab-results-whatsapp-delivery-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/land-selling-installment-tracking-software-kenya,/land-selling-installment-tracking-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/landlord-remittance-expense-tracking-app-nairobi,/landlord-remittance-expense-tracking-app-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/law-firm-matter-management-court-diary-kenya,/law-firm-matter-management-court-diary-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/legal-billable-hours-retainer-billing-portal-kenya,/legal-billable-hours-retainer-billing-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/lipa-mdogo-mdogo-bnpl-integration-kenya,/lipa-mdogo-mdogo-bnpl-integration-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/liquor-store-stock-reconciliation-software-kenya,/liquor-store-stock-reconciliation-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/livestock-vaccination-breeding-calendar-app-kenya,/livestock-vaccination-breeding-calendar-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/locked-savings-vault-penalty-rules-app-kenya,/locked-savings-vault-penalty-rules-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/merry-go-round-rotation-payout-automation-kenya,/merry-go-round-rotation-payout-automation-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/mobile-nurse-home-visit-booking-app-kenya,/mobile-nurse-home-visit-booking-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/multi-vendor-ecommerce-platform-developer-nairobi,/multi-vendor-ecommerce-platform-developer-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/nail-parlour-design-catalogue-booking-kenya,/nail-parlour-design-catalogue-booking-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/ngo-donor-grant-tracking-multi-currency-ledger-kenya,/ngo-donor-grant-tracking-multi-currency-ledger-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/nightclub-vip-table-reservation-minimum-spend-kenya,/nightclub-vip-table-reservation-minimum-spend-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/online-student-admission-portal-kenya,/online-student-admission-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/optical-clinic-frame-lens-inventory-pos-kenya,/optical-clinic-frame-lens-inventory-pos-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/pay-on-delivery-rider-reconciliation-system-kenya,/pay-on-delivery-rider-reconciliation-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/personal-trainer-session-package-depletion-app-kenya,/personal-trainer-session-package-depletion-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/physiotherapy-session-depletion-tracker-kenya,/physiotherapy-session-depletion-tracker-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/poultry-farm-egg-production-mortality-tracker-kenya,/poultry-farm-egg-production-mortality-tracker-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/pre-order-deposit-management-system-kenya,/pre-order-deposit-management-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/prepaid-water-kiosk-smart-card-system-kenya,/prepaid-water-kiosk-smart-card-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/private-tutor-marketplace-platform-kenya,/private-tutor-marketplace-platform-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/property-agent-commission-tracking-system-kenya,/property-agent-commission-tracking-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/qr-code-payment-system-lipa-fare-kenya,/qr-code-payment-system-lipa-fare-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/quarry-ballast-truck-weighbridge-ticketing-software-kenya,/quarry-ballast-truck-weighbridge-ticketing-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/radiology-pacs-imaging-referral-portal-kenya,/radiology-pacs-imaging-referral-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/real-estate-lead-management-crm-kenya,/real-estate-lead-management-crm-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/relief-food-distribution-biometric-verification-kenya,/relief-food-distribution-biometric-verification-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/restaurant-qr-code-digital-menu-ordering-kenya,/restaurant-qr-code-digital-menu-ordering-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/safari-itinerary-builder-software-kenya,/safari-itinerary-builder-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/salon-commission-tracking-chair-rental-split-kenya,/salon-commission-tracking-chair-rental-split-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/salon-retail-inventory-tracking-software-kenya,/salon-retail-inventory-tracking-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/school-bus-tracking-app-parents-kenya,/school-bus-tracking-app-parents-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/school-cashless-canteen-smart-card-system-kenya,/school-cashless-canteen-smart-card-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/school-library-management-barcode-system-kenya,/school-library-management-barcode-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/school-van-private-transport-route-optimizer-kenya,/school-van-private-transport-route-optimizer-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/sectional-property-buyer-portal-developer-kenya,/sectional-property-buyer-portal-developer-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/security-guard-patrol-tagging-shift-software-kenya,/security-guard-patrol-tagging-shift-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/service-charge-collection-app-gated-community-kenya,/service-charge-collection-app-gated-community-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/skincare-shade-finder-quiz-ecommerce-funnel-kenya,/skincare-shade-finder-quiz-ecommerce-funnel-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/smart-greenhouse-iot-dashboard-kenya,/smart-greenhouse-iot-dashboard-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/spa-appointment-booking-system-deposit-kenya,/spa-appointment-booking-system-deposit-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/spare-parts-catalogue-search-chassis-kenya,/spare-parts-catalogue-search-chassis-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/student-hostel-room-allocation-system-kenya,/student-hostel-room-allocation-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/subcontractor-milestone-retention-payment-system-kenya,/subcontractor-milestone-retention-payment-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/supermarket-multi-branch-inventory-sync-nairobi,/supermarket-multi-branch-inventory-sync-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/supplier-lpo-matching-accounts-payable-system-kenya,/supplier-lpo-matching-accounts-payable-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/table-banking-loan-calculation-software-kenya,/table-banking-loan-calculation-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/tailor-textile-measurement-app-kenya,/tailor-textile-measurement-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/tattoo-studio-consent-form-booking-software-kenya,/tattoo-studio-consent-form-booking-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/teacher-lesson-plan-scheme-work-tracker-kenya,/teacher-lesson-plan-scheme-work-tracker-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/tenant-onboarding-screening-portal-nairobi,/tenant-onboarding-screening-portal-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/tender-preparation-checklist-document-tracker-kenya,/tender-preparation-checklist-document-tracker-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/timetable-generator-software-kenya-high-schools,/timetable-generator-software-kenya-high-schools,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/tractor-farm-machinery-hire-scheduling-kenya,/tractor-farm-machinery-hire-scheduling-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/translation-transcription-agency-workflow-kenya,/translation-transcription-agency-workflow-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/tree-seedling-nursery-pre-order-system-kenya,/tree-seedling-nursery-pre-order-system-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/truck-trip-fuel-consumption-tracking-app-kenya,/truck-trip-fuel-consumption-tracking-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/tvet-college-exam-timetable-result-portal-kenya,/tvet-college-exam-timetable-result-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/upcountry-parcel-tracking-integration-kenya,/upcountry-parcel-tracking-integration-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/visitor-gate-pass-system-estate-nairobi,/visitor-gate-pass-system-estate-nairobi,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/volunteer-onboarding-background-check-app-kenya,/volunteer-onboarding-background-check-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/waiter-tip-pool-service-charge-split-app-kenya,/waiter-tip-pool-service-charge-split-app-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/warehouse-receipt-system-grain-silo-tracking-kenya,/warehouse-receipt-system-grain-silo-tracking-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/water-submeter-billing-software-kenya,/water-submeter-billing-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/wedding-venue-booking-catering-calculator-kenya,/wedding-venue-booking-catering-calculator-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/weighing-scale-barcode-integration-pos-kenya,/weighing-scale-barcode-integration-pos-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/welfare-association-benevolent-fund-software-kenya,/welfare-association-benevolent-fund-software-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/whatsapp-store-automated-checkout-kenya,/whatsapp-store-automated-checkout-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/yoga-pilates-studio-class-slot-booking-engine-kenya,/yoga-pilates-studio-class-slot-booking-engine-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/uk/youth-vocational-skills-class-registration-portal-kenya,/youth-vocational-skills-class-registration-portal-kenya,301,Kenya-specific page wrongly duplicated under /uk/; consolidate to root/Kenya URL
+/us/abandoned-cart-recovery-whatsapp-bot-kenya,/abandoned-cart-recovery-whatsapp-bot-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/academic-certificate-verification-portal-kenya,/academic-certificate-verification-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/advocate-client-account-reconciliation-software-kenya,/advocate-client-account-reconciliation-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/agronomist-field-visit-report-app-kenya,/agronomist-field-visit-report-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/agrovet-input-credit-management-system-kenya,/agrovet-input-credit-management-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/airbnb-multi-calendar-sync-software-kenya,/airbnb-multi-calendar-sync-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/airport-taxi-transfer-booking-engine-fixed-rates-kenya,/airport-taxi-transfer-booking-engine-fixed-rates-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/ambulance-dispatch-fleet-tracking-kenya,/ambulance-dispatch-fleet-tracking-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/animal-feed-formulation-batch-costing-software-kenya,/animal-feed-formulation-batch-costing-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/applicant-tracking-system-recruitment-kenya,/applicant-tracking-system-recruitment-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/architect-client-review-drawing-approval-portal-kenya,/architect-client-review-drawing-approval-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/asset-finance-loan-management-system-nairobi,/asset-finance-loan-management-system-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/automated-fee-balance-sms-school-kenya,/automated-fee-balance-sms-school-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/automated-paybill-till-reconciliation-software-kenya,/automated-paybill-till-reconciliation-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/automated-rent-reminder-sms-kenya,/automated-rent-reminder-sms-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/b2b-wholesale-credit-limit-tracking-software-kenya,/b2b-wholesale-credit-limit-tracking-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/bar-stock-balancing-draft-meter-pos-kenya,/bar-stock-balancing-draft-meter-pos-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/barbershop-queue-management-app-nairobi,/barbershop-queue-management-app-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/breakdown-towing-service-dispatch-app-nairobi,/breakdown-towing-service-dispatch-app-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/bridal-makeup-artist-booking-deposit-escrow-kenya,/bridal-makeup-artist-booking-deposit-escrow-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/bus-seat-booking-system-seat-map-kenya,/bus-seat-booking-system-seat-map-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/camping-glamping-site-booking-engine-kenya,/camping-glamping-site-booking-engine-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/car-hire-booking-vehicle-damage-inspection-kenya,/car-hire-booking-vehicle-damage-inspection-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/caretaker-maintenance-ticket-tracking-system-kenya,/caretaker-maintenance-ticket-tracking-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/cashier-shift-handover-audit-log-software-kenya,/cashier-shift-handover-audit-log-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/centralized-retail-price-update-system-kenya,/centralized-retail-price-update-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/charity-project-milestone-verification-portal-kenya,/charity-project-milestone-verification-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/chronic-medication-refill-subscription-system-kenya,/chronic-medication-refill-subscription-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/church-attendance-tracking-visitor-follow-up-kenya,/church-attendance-tracking-visitor-follow-up-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/church-member-directory-cell-group-portal-kenya,/church-member-directory-cell-group-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/cleaning-service-site-inspection-quality-audit-app-kenya,/cleaning-service-site-inspection-quality-audit-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/clearing-forwarding-container-tracking-portal-kenya,/clearing-forwarding-container-tracking-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/cloud-kitchen-multi-brand-delivery-pos-kenya,/cloud-kitchen-multi-brand-delivery-pos-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/coffee-tea-factory-produce-collection-app-kenya,/coffee-tea-factory-produce-collection-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/cold-chain-temperature-logging-horticulture-kenya,/cold-chain-temperature-logging-horticulture-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/college-alumni-fundraising-portal-kenya,/college-alumni-fundraising-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/commercial-lease-management-software-kenya,/commercial-lease-management-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/company-secretarial-annual-return-due-date-tracker-kenya,/company-secretarial-annual-return-due-date-tracker-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/conference-room-boardroom-booking-software-kenya,/conference-room-boardroom-booking-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/consignor-stock-payout-settlement-tracker-kenya,/consignor-stock-payout-settlement-tracker-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/construction-site-casual-labor-daily-clock-in-app-kenya,/construction-site-casual-labor-daily-clock-in-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/contractor-bill-of-quantities-bq-expense-tracker-kenya,/contractor-bill-of-quantities-bq-expense-tracker-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/courier-parcel-tracking-system-waybill-kenya,/courier-parcel-tracking-system-waybill-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/crb-listing-integration-software-kenya,/crb-listing-integration-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/credit-scoring-micro-lending-api-kenya,/credit-scoring-micro-lending-api-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/cross-border-transit-goods-tracking-system-kenya,/cross-border-transit-goods-tracking-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/custom-ussd-code-developer-nairobi,/custom-ussd-code-developer-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/customer-loyalty-points-airtime-reward-pos-kenya,/customer-loyalty-points-airtime-reward-pos-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/customer-return-exchange-portal-kenya,/customer-return-exchange-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/dairy-cooperative-milk-intake-weighbridge-software-kenya,/dairy-cooperative-milk-intake-weighbridge-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/daycare-attendance-daily-activity-app-kenya,/daycare-attendance-daily-activity-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/debt-collection-agency-case-management-software-kenya,/debt-collection-agency-case-management-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/dental-clinic-patient-treatment-plan-software-kenya,/dental-clinic-patient-treatment-plan-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/diaspora-property-management-portal-kenya,/diaspora-property-management-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/digital-tenancy-agreement-e-signature-kenya,/digital-tenancy-agreement-e-signature-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/doctor-appointment-booking-system-kenya,/doctor-appointment-booking-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/doctor-locum-shift-scheduler-software-nairobi,/doctor-locum-shift-scheduler-software-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/dynamic-delivery-fee-calculator-google-maps-nairobi,/dynamic-delivery-fee-calculator-google-maps-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/ecommerce-product-review-verified-buyer-badge-kenya,/ecommerce-product-review-verified-buyer-badge-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/employee-leave-management-whatsapp-approval-kenya,/employee-leave-management-whatsapp-approval-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/escrow-payment-system-developer-kenya,/escrow-payment-system-developer-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/event-equipment-rental-inventory-loss-tracker-kenya,/event-equipment-rental-inventory-loss-tracker-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/event-ticket-sales-platform-qr-check-in-kenya,/event-ticket-sales-platform-qr-check-in-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/eviction-notice-legal-compliance-logger-kenya,/eviction-notice-legal-compliance-logger-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/expiry-date-tracking-software-retail-kenya,/expiry-date-tracking-software-retail-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/external-audit-working-papers-document-portal-kenya,/external-audit-working-papers-document-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/facility-preventive-maintenance-software-kenya,/facility-preventive-maintenance-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/farm-to-fork-traceability-qr-code-system-kenya,/farm-to-fork-traceability-qr-code-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/farmer-payment-payroll-loan-deductions-kenya,/farmer-payment-payroll-loan-deductions-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/fast-loading-ecommerce-website-developer-kenya,/fast-loading-ecommerce-website-developer-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/fish-farming-pond-water-quality-logger-kenya,/fish-farming-pond-water-quality-logger-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/fleet-maintenance-logbook-service-alerts-kenya,/fleet-maintenance-logbook-service-alerts-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/fmcg-van-sales-route-management-app-kenya,/fmcg-van-sales-route-management-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/food-costing-recipe-wastage-tracking-app-kenya,/food-costing-recipe-wastage-tracking-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/free-medical-camp-triage-registration-app-kenya,/free-medical-camp-triage-registration-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/fresh-produce-export-phytosanitary-document-vault-kenya,/fresh-produce-export-phytosanitary-document-vault-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/furnished-apartment-direct-booking-engine-nairobi,/furnished-apartment-direct-booking-engine-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/group-land-investment-share-distribution-portal-kenya,/group-land-investment-share-distribution-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/gym-membership-turnstile-biometric-access-kenya,/gym-membership-turnstile-biometric-access-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/happy-hour-automated-pricing-pos-kenya,/happy-hour-automated-pricing-pos-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/hardware-store-inventory-management-kenya,/hardware-store-inventory-management-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/high-traffic-flash-sale-website-developer-kenya,/high-traffic-flash-sale-website-developer-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/home-moving-company-quote-estimator-kenya,/home-moving-company-quote-estimator-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/hospital-bed-occupancy-management-system-kenya,/hospital-bed-occupancy-management-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/hotel-direct-booking-engine-avoid-ota-fees-kenya,/hotel-direct-booking-engine-avoid-ota-fees-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/influencer-affiliate-link-tracker-kenya,/influencer-affiliate-link-tracker-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/instant-emergency-loan-micro-disbursal-engine-kenya,/instant-emergency-loan-micro-disbursal-engine-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/insurance-agency-policy-renewal-reminder-engine-kenya,/insurance-agency-policy-renewal-reminder-engine-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/kitchen-display-system-kot-software-nairobi,/kitchen-display-system-kot-software-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/lab-results-whatsapp-delivery-system-kenya,/lab-results-whatsapp-delivery-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/land-selling-installment-tracking-software-kenya,/land-selling-installment-tracking-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/landlord-remittance-expense-tracking-app-nairobi,/landlord-remittance-expense-tracking-app-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/law-firm-matter-management-court-diary-kenya,/law-firm-matter-management-court-diary-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/legal-billable-hours-retainer-billing-portal-kenya,/legal-billable-hours-retainer-billing-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/lipa-mdogo-mdogo-bnpl-integration-kenya,/lipa-mdogo-mdogo-bnpl-integration-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/liquor-store-stock-reconciliation-software-kenya,/liquor-store-stock-reconciliation-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/livestock-vaccination-breeding-calendar-app-kenya,/livestock-vaccination-breeding-calendar-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/locked-savings-vault-penalty-rules-app-kenya,/locked-savings-vault-penalty-rules-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/merry-go-round-rotation-payout-automation-kenya,/merry-go-round-rotation-payout-automation-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/mobile-nurse-home-visit-booking-app-kenya,/mobile-nurse-home-visit-booking-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/multi-vendor-ecommerce-platform-developer-nairobi,/multi-vendor-ecommerce-platform-developer-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/nail-parlour-design-catalogue-booking-kenya,/nail-parlour-design-catalogue-booking-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/ngo-donor-grant-tracking-multi-currency-ledger-kenya,/ngo-donor-grant-tracking-multi-currency-ledger-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/nightclub-vip-table-reservation-minimum-spend-kenya,/nightclub-vip-table-reservation-minimum-spend-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/online-student-admission-portal-kenya,/online-student-admission-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/optical-clinic-frame-lens-inventory-pos-kenya,/optical-clinic-frame-lens-inventory-pos-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/pay-on-delivery-rider-reconciliation-system-kenya,/pay-on-delivery-rider-reconciliation-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/personal-trainer-session-package-depletion-app-kenya,/personal-trainer-session-package-depletion-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/physiotherapy-session-depletion-tracker-kenya,/physiotherapy-session-depletion-tracker-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/poultry-farm-egg-production-mortality-tracker-kenya,/poultry-farm-egg-production-mortality-tracker-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/pre-order-deposit-management-system-kenya,/pre-order-deposit-management-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/prepaid-water-kiosk-smart-card-system-kenya,/prepaid-water-kiosk-smart-card-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/private-tutor-marketplace-platform-kenya,/private-tutor-marketplace-platform-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/property-agent-commission-tracking-system-kenya,/property-agent-commission-tracking-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/qr-code-payment-system-lipa-fare-kenya,/qr-code-payment-system-lipa-fare-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/quarry-ballast-truck-weighbridge-ticketing-software-kenya,/quarry-ballast-truck-weighbridge-ticketing-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/radiology-pacs-imaging-referral-portal-kenya,/radiology-pacs-imaging-referral-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/real-estate-lead-management-crm-kenya,/real-estate-lead-management-crm-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/relief-food-distribution-biometric-verification-kenya,/relief-food-distribution-biometric-verification-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/restaurant-qr-code-digital-menu-ordering-kenya,/restaurant-qr-code-digital-menu-ordering-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/safari-itinerary-builder-software-kenya,/safari-itinerary-builder-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/salon-commission-tracking-chair-rental-split-kenya,/salon-commission-tracking-chair-rental-split-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/salon-retail-inventory-tracking-software-kenya,/salon-retail-inventory-tracking-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/school-bus-tracking-app-parents-kenya,/school-bus-tracking-app-parents-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/school-cashless-canteen-smart-card-system-kenya,/school-cashless-canteen-smart-card-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/school-library-management-barcode-system-kenya,/school-library-management-barcode-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/school-van-private-transport-route-optimizer-kenya,/school-van-private-transport-route-optimizer-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/sectional-property-buyer-portal-developer-kenya,/sectional-property-buyer-portal-developer-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/security-guard-patrol-tagging-shift-software-kenya,/security-guard-patrol-tagging-shift-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/service-charge-collection-app-gated-community-kenya,/service-charge-collection-app-gated-community-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/skincare-shade-finder-quiz-ecommerce-funnel-kenya,/skincare-shade-finder-quiz-ecommerce-funnel-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/smart-greenhouse-iot-dashboard-kenya,/smart-greenhouse-iot-dashboard-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/spa-appointment-booking-system-deposit-kenya,/spa-appointment-booking-system-deposit-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/spare-parts-catalogue-search-chassis-kenya,/spare-parts-catalogue-search-chassis-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/student-hostel-room-allocation-system-kenya,/student-hostel-room-allocation-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/subcontractor-milestone-retention-payment-system-kenya,/subcontractor-milestone-retention-payment-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/supermarket-multi-branch-inventory-sync-nairobi,/supermarket-multi-branch-inventory-sync-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/supplier-lpo-matching-accounts-payable-system-kenya,/supplier-lpo-matching-accounts-payable-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/table-banking-loan-calculation-software-kenya,/table-banking-loan-calculation-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/tailor-textile-measurement-app-kenya,/tailor-textile-measurement-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/tattoo-studio-consent-form-booking-software-kenya,/tattoo-studio-consent-form-booking-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/teacher-lesson-plan-scheme-work-tracker-kenya,/teacher-lesson-plan-scheme-work-tracker-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/tenant-onboarding-screening-portal-nairobi,/tenant-onboarding-screening-portal-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/tender-preparation-checklist-document-tracker-kenya,/tender-preparation-checklist-document-tracker-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/timetable-generator-software-kenya-high-schools,/timetable-generator-software-kenya-high-schools,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/tractor-farm-machinery-hire-scheduling-kenya,/tractor-farm-machinery-hire-scheduling-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/translation-transcription-agency-workflow-kenya,/translation-transcription-agency-workflow-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/tree-seedling-nursery-pre-order-system-kenya,/tree-seedling-nursery-pre-order-system-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/truck-trip-fuel-consumption-tracking-app-kenya,/truck-trip-fuel-consumption-tracking-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/tvet-college-exam-timetable-result-portal-kenya,/tvet-college-exam-timetable-result-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/upcountry-parcel-tracking-integration-kenya,/upcountry-parcel-tracking-integration-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/visitor-gate-pass-system-estate-nairobi,/visitor-gate-pass-system-estate-nairobi,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/volunteer-onboarding-background-check-app-kenya,/volunteer-onboarding-background-check-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/waiter-tip-pool-service-charge-split-app-kenya,/waiter-tip-pool-service-charge-split-app-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/warehouse-receipt-system-grain-silo-tracking-kenya,/warehouse-receipt-system-grain-silo-tracking-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/water-submeter-billing-software-kenya,/water-submeter-billing-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/wedding-venue-booking-catering-calculator-kenya,/wedding-venue-booking-catering-calculator-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/weighing-scale-barcode-integration-pos-kenya,/weighing-scale-barcode-integration-pos-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/welfare-association-benevolent-fund-software-kenya,/welfare-association-benevolent-fund-software-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/whatsapp-store-automated-checkout-kenya,/whatsapp-store-automated-checkout-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/yoga-pilates-studio-class-slot-booking-engine-kenya,/yoga-pilates-studio-class-slot-booking-engine-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/us/youth-vocational-skills-class-registration-portal-kenya,/youth-vocational-skills-class-registration-portal-kenya,301,Kenya-specific page wrongly duplicated under /us/; consolidate to root/Kenya URL
+/professional-business-automation-experts-in-kenya,/services/ai-automation-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-business-automation-experts-in-nairobi,/services/ai-automation-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-data-analytics-ai-experts-in-kenya,/services/data-analytics-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-data-analytics-ai-experts-in-nairobi,/services/data-analytics-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-influencer-marketing-agencies-in-kenya,/services,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-influencer-marketing-agencies-in-nairobi,/services,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-mobile-app-developers-in-kenya,/services/mobile-app-development-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-mobile-app-developers-in-nairobi,/services/mobile-app-development-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-seo-digital-marketing-experts-in-kenya,/services/seo-services-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-seo-digital-marketing-experts-in-nairobi,/services/seo-services-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-web-developers-in-kenya,/services/website-development-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/professional-web-developers-in-nairobi,/services/website-development-kenya,301,Consolidate legacy /professional-*-in-* landing into canonical service page
+/uk/services/ai-automation,/uk/ai-automation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/ai-ml,/uk/ai-ml,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/ai-powered-automation,/uk/ai-powered-automation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/api-backend-systems,/uk/api-backend-systems,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/automation-integration,/uk/automation-integration,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/business-intelligence-dashboards,/uk/business-intelligence-dashboards,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/campaign-management-platform,/uk/campaign-management-platform,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/cloud-infrastructure-devops,/uk/cloud-infrastructure-devops,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/content-marketing,/uk/content-marketing,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/core-enterprise,/uk/core-enterprise,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/core-enterprise-systems,/uk/core-enterprise-systems,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/crm-erp-integration,/uk/crm-erp-integration,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/custom-api-development,/uk/custom-api-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/custom-software,/uk/custom-software,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/custom-software-development,/uk/custom-software-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/data-analytics-ai,/uk/data-analytics-ai,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/data-cloud,/uk/data-cloud,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/data-pipeline-engineering,/uk/data-pipeline-engineering,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/ecommerce-platforms,/uk/ecommerce-platforms,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/influencer-campaign-systems,/uk/influencer-campaign-systems,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/influencer-discovery,/uk/influencer-discovery,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/local-seo,/uk/local-seo,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/machine-learning-solutions,/uk/machine-learning-solutions,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/managed-it,/uk/managed-it,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/managed-it-services,/uk/managed-it-services,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/mobile-app,/uk/mobile-app,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/mobile-app-development,/uk/mobile-app-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/mobile-apps,/uk/mobile-apps,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/paid-advertising,/uk/paid-advertising,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/payment-automation,/uk/payment-automation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/performance-analytics,/uk/performance-analytics,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/predictive-analytics,/uk/predictive-analytics,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/seo-marketing,/uk/seo-marketing,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/seo-optimization,/uk/seo-optimization,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/staff-aug,/uk/staff-aug,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/staff-augmentation,/uk/staff-augmentation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/technical-seo,/uk/technical-seo,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/transformation-strategy,/uk/transformation-strategy,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/web-applications,/uk/web-applications,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/web-design,/uk/web-design,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/web-development,/uk/web-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/web-mobile-development,/uk/web-mobile-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/uk/services/workflow-automation,/uk/workflow-automation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/ai-automation,/us/ai-automation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/ai-ml,/us/ai-ml,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/ai-powered-automation,/us/ai-powered-automation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/api-backend-systems,/us/api-backend-systems,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/automation-integration,/us/automation-integration,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/business-intelligence-dashboards,/us/business-intelligence-dashboards,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/campaign-management-platform,/us/campaign-management-platform,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/cloud-infrastructure-devops,/us/cloud-infrastructure-devops,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/content-marketing,/us/content-marketing,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/core-enterprise,/us/core-enterprise,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/core-enterprise-systems,/us/core-enterprise-systems,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/crm-erp-integration,/us/crm-erp-integration,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/custom-api-development,/us/custom-api-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/custom-software,/us/custom-software,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/custom-software-development,/us/custom-software-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/data-analytics-ai,/us/data-analytics-ai,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/data-cloud,/us/data-cloud,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/data-pipeline-engineering,/us/data-pipeline-engineering,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/ecommerce-platforms,/us/ecommerce-platforms,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/influencer-campaign-systems,/us/influencer-campaign-systems,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/influencer-discovery,/us/influencer-discovery,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/local-seo,/us/local-seo,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/machine-learning-solutions,/us/machine-learning-solutions,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/managed-it,/us/managed-it,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/managed-it-services,/us/managed-it-services,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/mobile-app,/us/mobile-app,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/mobile-app-development,/us/mobile-app-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/mobile-apps,/us/mobile-apps,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/paid-advertising,/us/paid-advertising,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/payment-automation,/us/payment-automation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/performance-analytics,/us/performance-analytics,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/predictive-analytics,/us/predictive-analytics,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/seo-marketing,/us/seo-marketing,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/seo-optimization,/us/seo-optimization,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/staff-aug,/us/staff-aug,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/staff-augmentation,/us/staff-augmentation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/technical-seo,/us/technical-seo,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/transformation-strategy,/us/transformation-strategy,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/web-applications,/us/web-applications,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/web-design,/us/web-design,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/web-development,/us/web-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/web-mobile-development,/us/web-mobile-development,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
+/us/services/workflow-automation,/us/workflow-automation,301,Consolidate duplicate /{region}/services/{slug} path onto canonical /{region}/{slug}
