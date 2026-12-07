@@ -1,10 +1,10 @@
 // app/shop/[slug]/ProductDetailClient.tsx
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
-import { motion, MotionConfig } from 'framer-motion';
+import { motion, MotionConfig, AnimatePresence } from 'framer-motion';
 import {
   ShoppingBag,
   Code,
@@ -14,31 +14,32 @@ import {
   Cpu,
   ArrowRight,
   ArrowLeft,
+  ArrowUp,
   Sparkles,
   ChevronRight,
   ChevronLeft,
   ChevronDown,
   Layers,
-  HelpCircle,
-  Package,
   ShieldCheck,
   Zap,
   Lock,
   Terminal,
-  FileCode,
   Mail,
   ZoomIn,
   X,
-  Images,
+  Copy,
+  Check,
+  Eye,
+  FolderTree,
+  Play,
 } from 'lucide-react';
 import {
   DEFAULT_PRODUCT_COVER,
   getGeneralProductFaqs,
   parseDeliverablesList,
-  parseProductImages,
   resolveProductAnatomy,
   resolveProductFormatLabel,
-  resolveProductHighlights,
+  resolveProductGalleryImages,
   resolveProductSpecificFaqs,
 } from '@/lib/products-catalog';
 
@@ -56,20 +57,131 @@ function getCategoryIcon(category?: string) {
 function getSupportCopy(category?: string) {
   if (category === 'E-Books') {
     return {
-      title: 'Verified Implementation Support',
-      body: 'Need assistance applying our Google Business Profile verification or JSON-LD schema checklists? Reach us at hello@bitworkske.com.',
+      title: 'Implementation Verification Support',
+      body: 'Need assistance applying the Google Business Profile video checklist or JSON-LD snippets? Email hello@bitworkske.com with your order reference.',
     };
   }
   if (category === 'Business Templates') {
     return {
-      title: 'Workspace Onboarding Support',
-      body: 'Need help customizing your KRA tax rates, ledgers, or team permissions in Notion? Email hello@bitworkske.com for quick onboarding help.',
+      title: 'Workspace Onboarding Included',
+      body: 'Need help tailoring KRA Turnover Tax formulas, M-Pesa ledgers, or Notion workspace permissions? Reach our team at hello@bitworkske.com.',
     };
   }
   return {
-    title: 'BitWorks Engineering Guarantee',
-    body: 'Includes a 7-day setup support window for environment configuration and Safaricom M-Pesa API integration at hello@bitworkske.com.',
+    title: '7-Day Engineering Warranty',
+    body: 'Includes 7 days of setup troubleshooting for Daraja OAuth credentials, callback HTTPS headers, and production webhook deployment via hello@bitworkske.com.',
   };
+}
+
+interface InteractiveSampleModule {
+  id: string;
+  label: string;
+  title: string;
+  summary: string;
+  rows: { colA: string; colB: string; badge: string }[];
+  codeBlock?: string;
+}
+
+function getInteractivePreviewModules(category?: string): InteractiveSampleModule[] {
+  if (category === 'Business Templates') {
+    return [
+      {
+        id: 'ledger',
+        label: 'Sales & M-Pesa Ledger',
+        title: 'Automated KES Sales & Till Reconciliation View',
+        summary: 'Tracks gross sales, M-Pesa receipt references, customer balances, and automatic net settlement.',
+        rows: [
+          { colA: 'INV-2026-084 · Westlands Clinic', colB: 'KES 48,500', badge: 'MPESA • UJK91X' },
+          { colA: 'INV-2026-085 · Kilimani Logistics', colB: 'KES 125,000', badge: 'PAYBILL • MATCHED' },
+          { colA: 'INV-2026-086 · Rift Agri Co-op', colB: 'KES 32,000', badge: 'PENDING • 3 DAYS' },
+        ],
+      },
+      {
+        id: 'tax',
+        label: 'KRA VAT & Tax',
+        title: 'Monthly KRA Turnover Tax & 16% VAT Estimator',
+        summary: 'Formula-driven rollups separating VAT-able inflows, allowable expenses, and statutory provisioning.',
+        rows: [
+          { colA: 'Gross Taxable Revenue (Nov)', colB: 'KES 640,000', badge: 'VERIFIED' },
+          { colA: 'Input VAT Claimable (eTIMS)', colB: 'KES 34,200', badge: 'CALCULATED' },
+          { colA: 'Estimated Net Statutory Provision', colB: 'KES 68,200', badge: 'AUTO-ROLLUP' },
+        ],
+      },
+      {
+        id: 'crm',
+        label: 'Client CRM',
+        title: 'B2B Lead Pipeline & Follow-Up Tracker',
+        summary: 'Manage discovery calls, quotes dispatched, follow-up reminders, and conversion velocity.',
+        rows: [
+          { colA: 'Nairobi Freight Dispatch Portal', colB: 'KES 380,000', badge: 'PROPOSAL SENT' },
+          { colA: 'Eldoret Dairy SACCO App', colB: 'KES 520,000', badge: 'WON • ACTIVE' },
+          { colA: 'Mombasa Boutique Booking Site', colB: 'KES 95,000', badge: 'FOLLOW-UP DUE' },
+        ],
+      },
+    ];
+  }
+
+  if (category === 'E-Books') {
+    return [
+      {
+        id: 'verification',
+        label: '90s Verification',
+        title: 'Google Business Video Verification Playbook',
+        summary: 'Exact shot list that prevents Kenyan listing suspensions during live video verification.',
+        rows: [
+          { colA: '01 · Continuous Street Signage & Entrance Shot', colB: '0:00 – 0:25', badge: 'REQUIRED' },
+          { colA: '02 · Key Unlock / Branded Workspace Interior', colB: '0:25 – 0:55', badge: 'REQUIRED' },
+          { colA: '03 · Official Permit / KRA / Lease Match', colB: '0:55 – 1:25', badge: 'PASSED' },
+        ],
+      },
+      {
+        id: 'schema',
+        label: 'Local SEO Schema',
+        title: 'Nairobi LocalBusiness JSON-LD & Citations Pack',
+        summary: 'Copy-ready geo coordinates, opening hours schema, and high-authority Kenyan directories.',
+        rows: [
+          { colA: 'LocalBusiness + GeoCoordinates Schema', colB: 'JSON-LD', badge: 'COPY READY' },
+          { colA: 'Kenya Verified Business Directories List', colB: '45 Sites', badge: 'CSV SHEET' },
+          { colA: 'WhatsApp 5-Star Customer Review Script', colB: '3 Templates', badge: 'INCLUDED' },
+        ],
+      },
+    ];
+  }
+
+  return [
+    {
+      id: 'stk',
+      label: 'STK Push Route',
+      title: 'Type-Safe Daraja 3.0 OAuth + STK Push Trigger',
+      summary: 'Handles UTC+3 Africa/Nairobi timestamps, passkey hashing, and 5xx resilience cleanly.',
+      rows: [],
+      codeBlock: `// app/api/mpesa/stk-push/route.ts
+const token = await getCachedDarajaToken();
+const response = await darajaClient.stkPush({
+  shortCode: process.env.MPESA_SHORTCODE!,
+  transactionType: 'CustomerPayBillOnline',
+  amount: Math.round(order.totalKes),
+  phoneNumber: normalizeKenyanMsisdn(phone), // 2547XXXXXXXX
+  accountReference: order.invoiceNumber,
+  callbackUrl: \`\${process.env.APP_URL}/api/mpesa/webhook\`,
+});`,
+    },
+    {
+      id: 'webhook',
+      label: 'Idempotent Webhook',
+      title: 'Atomic MpesaReceiptNumber Deduplication Receiver',
+      summary: 'Acknowledges Safaricom within < 300ms while blocking duplicate order fulfillment on retries.',
+      rows: [],
+      codeBlock: `// app/api/mpesa/webhook/route.ts
+const { CheckoutRequestID, ResultCode, CallbackMetadata } = body.Body.stkCallback;
+await db.transaction(async (tx) => {
+  const existing = await tx.findPayment(CheckoutRequestID);
+  if (existing?.status === 'PAID') return; // Idempotency guard
+  await tx.markOrderPaid(CheckoutRequestID, extractReceipt(CallbackMetadata));
+});
+return NextResponse.json({ ResultCode: 0, ResultDesc: 'Accepted' });`,
+    },
+  ];
 }
 
 export default function ProductDetailClient({
@@ -77,28 +189,45 @@ export default function ProductDetailClient({
   initialRelatedProducts = [],
 }: ProductDetailClientProps) {
   const [backUrl, setBackUrl] = useState('/shop');
-  const parsedImages = parseProductImages(product?.images || product?.image_url);
-  const galleryImages = parsedImages.length > 0 ? parsedImages : [DEFAULT_PRODUCT_COVER];
-
+  const galleryImages = resolveProductGalleryImages(product);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [stageTab, setStageTab] = useState<'media' | 'interactive' | 'tree'>('media');
+  const [activePreviewModuleIdx, setActivePreviewModuleIdx] = useState(0);
+  const [copiedTree, setCopiedTree] = useState(false);
+
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [isHydrated, setIsHydrated] = useState(false);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+
   const [email, setEmail] = useState('');
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [error, setError] = useState('');
-  const [openFaq, setOpenFaq] = useState<string | null>(() =>
-    resolveProductSpecificFaqs(product || {}).length > 0 ? 'specific-0' : 'general-0'
+
+  const productFaqs = resolveProductSpecificFaqs(product || {});
+  const generalFaqs = getGeneralProductFaqs(product?.category);
+  const [faqTab, setFaqTab] = useState<'all' | 'specific' | 'general'>(
+    productFaqs.length > 0 ? 'specific' : 'general'
   );
+  const [openFaqKey, setOpenFaqKey] = useState<string | null>('faq-0');
+
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     setIsHydrated(true);
+    const onScroll = () => {
+      setShowStickyBar(window.scrollY > 560);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
     setActiveImageIndex(0);
     setLightboxOpen(false);
-    setOpenFaq(resolveProductSpecificFaqs(product || {}).length > 0 ? 'specific-0' : 'general-0');
+    setStageTab('media');
+    setActivePreviewModuleIdx(0);
+    setFaqTab(resolveProductSpecificFaqs(product || {}).length > 0 ? 'specific' : 'general');
+    setOpenFaqKey('faq-0');
   }, [product?.slug]);
 
   useEffect(() => {
@@ -133,9 +262,7 @@ export default function ProductDetailClient({
           setBackUrl(pathWithQuery);
           return;
         }
-      } catch {
-        // Ignore malformed referrer URLs
-      }
+      } catch { }
     }
     const saved = sessionStorage.getItem('shop_product_referrer');
     if (saved) setBackUrl(saved);
@@ -144,16 +271,16 @@ export default function ProductDetailClient({
   if (!product) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 pt-32 pb-24 space-y-4 max-w-md mx-auto">
-        <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center">
-          <ShoppingBag className="w-7 h-7 text-[#0047AB]" />
+        <div className="w-14 h-14 rounded-2xl bg-[#050C1B] text-[#E5A83B] flex items-center justify-center">
+          <ShoppingBag className="w-7 h-7" />
         </div>
-        <h1 className="text-2xl font-black text-[#081836] tracking-tight">Product Not Found</h1>
+        <h1 className="text-2xl font-extrabold text-[#071124] tracking-tight">Product Not Found</h1>
         <p className="text-xs text-slate-500 leading-relaxed">
-          The requested digital asset does not exist or has been archived from the public catalog.
+          The requested digital asset does not exist or has been archived from the catalog.
         </p>
         <Link
           href={backUrl}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0047AB] hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider transition-all"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white font-bold text-xs transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Catalog</span>
@@ -227,329 +354,387 @@ export default function ProductDetailClient({
     product.category
   );
   const anatomy = resolveProductAnatomy(product);
-  const productFaqs = resolveProductSpecificFaqs(product);
-  const generalFaqs = getGeneralProductFaqs(product.category);
-  const faqGroups = [
-    ...(productFaqs.length > 0
-      ? [
-          {
-            id: 'specific',
-            badge: 'Product-Specific SEO Q&A',
-            title: `${product.name} — Specific Questions`,
-            items: productFaqs,
-          },
-        ]
-      : []),
-    {
-      id: 'general',
-      badge: 'Platform & Storefront Policy',
-      title: 'General Delivery, Licensing & Billing FAQs',
-      items: generalFaqs,
-    },
-  ];
-  const highlights = resolveProductHighlights(product.category);
   const supportCopy = getSupportCopy(product.category);
+  const previewModules = getInteractivePreviewModules(product.category);
+  const currentPreviewModule = previewModules[activePreviewModuleIdx] || previewModules[0];
   const formattedPrice = Number(product.price || 0).toLocaleString();
 
-  const relatedGridClass =
-    initialRelatedProducts.length === 1
-      ? 'grid-cols-1 max-w-md'
-      : initialRelatedProducts.length === 2
-        ? 'grid-cols-1 sm:grid-cols-2'
-        : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+  const displayedFaqs =
+    faqTab === 'specific'
+      ? productFaqs
+      : faqTab === 'general'
+        ? generalFaqs
+        : [...productFaqs, ...generalFaqs];
+
+  const handleCopyTree = async () => {
+    try {
+      await navigator.clipboard.writeText(anatomy.fileStructure);
+      setCopiedTree(true);
+      setTimeout(() => setCopiedTree(false), 1800);
+    } catch { }
+  };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-[#E5A83B]/25 selection:text-[#081836]">
+      <div className="min-h-screen bg-[#FAFBFD] text-[#071124] font-sans selection:bg-[#E5A83B]/25 selection:text-[#071124]">
         {/* ═══════════════════════════════════════
-           1. MIDNIGHT STUDIO PRODUCT HERO HEADER
+           1. FLAGSHIP OBSIDIAN DIGITAL PRODUCT STAGE (ABOVE-THE-FOLD)
            ═══════════════════════════════════════ */}
-        <section className="relative pt-24 sm:pt-28 pb-8 sm:pb-12 bg-[#07162C] text-white overflow-hidden">
+        <section className="relative pt-24 sm:pt-28 pb-14 sm:pb-20 bg-[#040914] text-white overflow-hidden border-b border-white/[0.08]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:44px_44px]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff07_1px,transparent_1px),linear-gradient(to_bottom,#ffffff07_1px,transparent_1px)] bg-[size:56px_56px]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#0047AB]/25 blur-[120px]"
+            className="pointer-events-none absolute -top-28 -right-24 w-[520px] h-[520px] rounded-full bg-[#0047AB]/25 blur-[130px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-32 -left-24 w-[420px] h-[420px] rounded-full bg-[#00C896]/10 blur-[120px]"
           />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            {/* Compact Responsive Breadcrumb Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-6 pb-3.5 border-b border-white/10">
-              <nav
-                aria-label="Breadcrumb"
-                className="flex items-center space-x-1.5 sm:space-x-2 text-[11px] font-semibold text-slate-300 uppercase tracking-wider min-w-0"
-              >
-                <Link href="/" className="hover:text-[#E5A83B] transition-colors shrink-0">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
+            {/* Clean Breadcrumb Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+              <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-400">
+                <Link href="/" className="hover:text-white transition-colors">
                   Home
                 </Link>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                <Link href={backUrl} className="hover:text-[#E5A83B] transition-colors shrink-0">
+                <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+                <Link href={backUrl} className="hover:text-white transition-colors">
                   Shop
                 </Link>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                <span className="text-[#E5A83B] font-bold truncate max-w-[160px] sm:max-w-md">
+                <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+                <span className="text-[#E5A83B] font-semibold truncate max-w-[200px] sm:max-w-md">
                   {product.name}
                 </span>
               </nav>
 
               <Link
                 href={backUrl}
-                className="inline-flex items-center text-xs font-bold text-slate-300 hover:text-white transition-colors group shrink-0"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
               >
-                <ArrowLeft className="w-3.5 h-3.5 mr-1 group-hover:-translate-x-1 transition-transform" />
-                <span>All Products</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>All Digital Assets</span>
               </Link>
             </div>
 
-            {/* Hero Split: Product Identity & 4 Tailored Spec Highlights */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35 }}
-                className="lg:col-span-7 space-y-4 sm:space-y-5"
-              >
-                <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[11px] font-mono font-bold text-[#E5A83B] uppercase tracking-wider">
-                  <CategoryIcon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{product.category || 'Digital Asset'}</span>
-                  <span className="text-white/30">•</span>
-                  <span className="text-emerald-300">{formatLabel}</span>
-                </div>
+            {/* Balanced 12-Col Product Hero + Integrated Instant Checkout */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left 7 Cols: Title + Interactive Studio Stage */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="space-y-4">
+                  <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.12] text-xs font-mono text-slate-200">
+                    <CategoryIcon className="w-3.5 h-3.5 text-[#E5A83B]" />
+                    <span>{product.category || 'Digital Asset'}</span>
+                    <span className="text-white/25">·</span>
+                    <span className="text-[#00C896]">{formatLabel}</span>
+                  </div>
 
-                <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-black text-white tracking-tight leading-[1.12]">
-                  {product.name}
-                </h1>
+                  <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-white tracking-[-0.03em] leading-[1.1]">
+                    {product.name}
+                  </h1>
 
-                <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                  {product.short_description || product.description}
-                </p>
+                  <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                    {product.short_description || product.description}
+                  </p>
 
-                {/* Responsive CTA Actions (Full-width stacked cleanly on mobile, inline on sm+) */}
-                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                  <a
-                    href="#checkout-section"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#E5A83B] hover:bg-[#D4972A] text-[#081836] font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-[#E5A83B]/20 transition-all hover:scale-[1.02]"
-                  >
-                    <CreditCard className="w-4 h-4 shrink-0" />
-                    <span>Buy Instant Access • KSh {formattedPrice}</span>
-                  </a>
-
-                  <a
-                    href="#deliverables"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all"
-                  >
-                    <span>What&apos;s Included</span>
-                    <ArrowRight className="w-4 h-4 text-[#E5A83B]" />
-                  </a>
-                </div>
-              </motion.div>
-
-              {/* Right 5 Cols: 2x2 Category-Tailored Glass Cards */}
-              <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-3.5">
-                {highlights.map((tile) => (
-                  <div
-                    key={tile.label}
-                    className="rounded-2xl bg-white/[0.05] border border-white/10 p-3.5 sm:p-5 flex flex-col justify-between min-h-[115px] sm:min-h-[125px]"
-                  >
-                    <div className="text-xl sm:text-3xl font-black text-[#E5A83B] tracking-tight">
-                      {tile.value}
-                    </div>
+                  {/* Mobile-First Instant Price & Jump-to-Checkout Bar */}
+                  <div className="lg:hidden pt-1 flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/[0.06] border border-white/[0.12]">
                     <div>
-                      <div className="text-[10px] sm:text-[11px] font-bold text-white uppercase tracking-wider">
-                        {tile.label}
-                      </div>
-                      <p className="text-[11px] text-slate-300 mt-1 leading-snug">
-                        {tile.description}
-                      </p>
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
+                        One-Time License
+                      </span>
+                      <span className="text-xl font-extrabold font-mono text-white tabular-nums">
+                        KSh {formattedPrice}
+                      </span>
                     </div>
+                    <a
+                      href="#checkout-section"
+                      className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] text-[#050B18] text-xs font-extrabold shrink-0"
+                    >
+                      <CreditCard className="w-3.5 h-3.5" />
+                      <span>Instant Checkout</span>
+                    </a>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+                </div>
 
-        {/* ═══════════════════════════════════════
-           2. MAIN COMMERCE & TECHNICAL SPECIFICATION WORKSPACE
-           Grid reordering:
-           - Mobile (<lg): Gallery (order-1) -> Checkout Sidebar (order-2) -> Detailed Specs & FAQs (order-3)
-           - Desktop (lg+): Gallery (cols 1-8, row 1) + Specs (cols 1-8, row 2) | Sticky Checkout Sidebar (cols 9-12, rows 1-2)
-           ═══════════════════════════════════════ */}
-        <main className="bg-gradient-to-b from-[#F8FAFC] to-white border-b border-slate-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-6 sm:gap-8 lg:gap-10 items-start">
-              {/* SLOT 1: Multi-Image Interactive Gallery Stage */}
-              <div className="lg:col-span-8 lg:col-start-1 lg:row-start-1 order-1 min-w-0">
-                <div className="bg-white rounded-3xl border border-slate-200 p-3 sm:p-4 shadow-sm space-y-3">
-                  {/* Unobstructed Preview Image Stage (Touch Swipe + Lightbox + Carousel Controls) */}
+                {/* Bespoke #050C1B Interactive Product Workbench */}
+                <div className="rounded-3xl bg-[#050C1B] border border-white/[0.12] shadow-[0_30px_75px_-20px_rgba(0,0,0,0.65)] overflow-hidden">
                   <div
-                    onTouchStart={handleTouchStart}
-                    onTouchEnd={handleTouchEnd}
-                    className="aspect-[16/9] w-full rounded-2xl overflow-hidden bg-slate-900 relative border border-slate-200/80 group"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setLightboxOpen(true)}
-                      aria-label="Open full screen preview"
-                      className="block w-full h-full cursor-zoom-in focus:outline-none"
-                    >
-                      <img
-                        src={activeImage}
-                        alt={`${product.name} preview ${safeIndex + 1} of ${galleryImages.length}`}
-                        loading="eager"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.01]"
-                      />
-                    </button>
+                    aria-hidden="true"
+                    className="h-px w-full bg-gradient-to-r from-transparent via-[#00C896]/70 to-transparent"
+                  />
 
-                    {/* Subtle Zoom Button (Top Right, non-obstructive) */}
-                    <button
-                      type="button"
-                      onClick={() => setLightboxOpen(true)}
-                      aria-label="Zoom image"
-                      className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#07162C]/80 hover:bg-[#07162C] text-white border border-white/20 flex items-center justify-center backdrop-blur-md shadow-md transition-colors cursor-pointer"
-                    >
-                      <ZoomIn className="w-4 h-4" />
-                    </button>
-
-                    {/* Prev / Next Carousel Buttons (Shown cleanly when product has 2–6 images) */}
-                    {hasMultipleImages && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={showPrevImage}
-                          aria-label="Previous product image"
-                          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#07162C]/80 hover:bg-[#07162C] text-white border border-white/20 flex items-center justify-center backdrop-blur-md shadow-md transition-all cursor-pointer"
-                        >
-                          <ChevronLeft className="w-5 h-5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={showNextImage}
-                          aria-label="Next product image"
-                          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#07162C]/80 hover:bg-[#07162C] text-white border border-white/20 flex items-center justify-center backdrop-blur-md shadow-md transition-all cursor-pointer"
-                        >
-                          <ChevronRight className="w-5 h-5" />
-                        </button>
-                      </>
-                    )}
-                  </div>
-
-                  {/* Clean Metadata Bar BELOW Image (never covers screenshot typography!) */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#081836] bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg">
-                        <CategoryIcon className="w-3.5 h-3.5 text-[#0047AB]" />
-                        {formatLabel}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
-                        <CheckCircle2 className="w-3 h-3" />
-                        Commercial License Included
-                      </span>
-                    </div>
-
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-slate-500">
-                      <Images className="w-3.5 h-3.5 text-[#0047AB]" />
-                      <span>
-                        {safeIndex + 1} / {galleryImages.length} Preview
-                        {galleryImages.length === 1 ? '' : 's'}
-                      </span>
-                    </span>
-                  </div>
-
-                  {/* Responsive Multi-Image Thumbnail Strip */}
-                  {hasMultipleImages && (
-                    <div
-                      className="grid grid-cols-4 sm:grid-cols-6 gap-2.5 pt-1"
-                      role="tablist"
-                      aria-label="Product gallery thumbnails"
-                    >
-                      {galleryImages.map((imgUrl, idx) => {
-                        const isSelected = safeIndex === idx;
+                  {/* Stage Toolbar */}
+                  <div className="px-4 sm:px-5 py-3 border-b border-white/[0.08] bg-white/[0.02] flex flex-wrap items-center justify-between gap-3">
+                    <div className="inline-flex items-center p-1 rounded-xl bg-[#040914] border border-white/[0.08]" role="tablist">
+                      {[
+                        { id: 'media' as const, label: 'Preview', icon: Eye },
+                        { id: 'interactive' as const, label: 'Live', icon: Play },
+                        { id: 'tree' as const, label: 'Package ', icon: FolderTree },
+                      ].map((tab) => {
+                        const active = stageTab === tab.id;
+                        const TabIcon = tab.icon;
                         return (
                           <button
-                            key={imgUrl + idx}
+                            key={tab.id}
                             type="button"
                             role="tab"
-                            aria-selected={isSelected}
-                            onClick={() => setActiveImageIndex(idx)}
-                            aria-label={`View image ${idx + 1} of ${galleryImages.length}`}
-                            className={`aspect-video w-full rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                              isSelected
-                                ? 'border-[#0047AB] ring-2 ring-blue-500/20'
-                                : 'border-slate-200 opacity-75 hover:opacity-100'
-                            }`}
+                            aria-selected={active}
+                            onClick={() => setStageTab(tab.id)}
+                            className={`relative min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${active ? 'text-[#050B18] font-bold' : 'text-slate-300 hover:text-white'
+                              }`}
                           >
-                            <img
-                              src={imgUrl}
-                              alt={`${product.name} thumbnail ${idx + 1}`}
-                              className="w-full h-full object-cover"
-                            />
+                            {active && (
+                              <motion.span
+                                layoutId="product-stage-tab"
+                                transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                                className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#E5A83B] to-[#F3C969]"
+                              />
+                            )}
+                            <span className="relative z-10 inline-flex items-center gap-1.5">
+                              <TabIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                              <span>{tab.label}</span>
+                            </span>
                           </button>
                         );
                       })}
                     </div>
-                  )}
+
+                    {stageTab === 'media' && (
+                      <button
+                        type="button"
+                        onClick={() => setLightboxOpen(true)}
+                        className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-300 hover:text-white cursor-pointer"
+                      >
+                        <ZoomIn className="w-3.5 h-3.5 text-[#00C896]" />
+                        <span>Expand ({safeIndex + 1}/{galleryImages.length})</span>
+                      </button>
+                    )}
+
+                    {stageTab === 'tree' && (
+                      <button
+                        type="button"
+                        onClick={handleCopyTree}
+                        className="inline-flex items-center gap-1.5 text-[11px] font-mono text-slate-300 hover:text-white cursor-pointer"
+                      >
+                        {copiedTree ? (
+                          <>
+                            <Check className="w-3.5 h-3.5 text-[#00C896]" />
+                            <span className="text-[#00C896]">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5 text-[#E5A83B]" />
+                            <span>Copy Manifest</span>
+                          </>
+                        )}
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Stage Canvas */}
+                  <div className="p-4 sm:p-5">
+                    <AnimatePresence mode="wait">
+                      {stageTab === 'media' && (
+                        <motion.div
+                          key="media"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.16 }}
+                          className="space-y-3"
+                        >
+                          <div
+                            onTouchStart={handleTouchStart}
+                            onTouchEnd={handleTouchEnd}
+                            className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#040914] border border-white/[0.08] relative group"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => setLightboxOpen(true)}
+                              aria-label="Open full screen preview"
+                              className="block w-full h-full cursor-zoom-in focus:outline-none"
+                            >
+                              <img
+                                src={activeImage}
+                                alt={`${product.name} preview ${safeIndex + 1}`}
+                                loading="eager"
+                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                              />
+                            </button>
+
+                            {hasMultipleImages && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={showPrevImage}
+                                  aria-label="Previous preview"
+                                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#040914]/80 hover:bg-[#040914] text-white border border-white/20 flex items-center justify-center backdrop-blur-sm cursor-pointer"
+                                >
+                                  <ChevronLeft className="w-4 h-4" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={showNextImage}
+                                  aria-label="Next preview"
+                                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#040914]/80 hover:bg-[#040914] text-white border border-white/20 flex items-center justify-center backdrop-blur-sm cursor-pointer"
+                                >
+                                  <ChevronRight className="w-4 h-4" />
+                                </button>
+                              </>
+                            )}
+                          </div>
+
+                          {hasMultipleImages && (
+                            <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
+                              {galleryImages.map((imgUrl, idx) => (
+                                <button
+                                  key={imgUrl + idx}
+                                  type="button"
+                                  onClick={() => setActiveImageIndex(idx)}
+                                  className={`aspect-video rounded-xl overflow-hidden border transition-all cursor-pointer ${safeIndex === idx
+                                    ? 'border-[#E5A83B] ring-2 ring-[#E5A83B]/30'
+                                    : 'border-white/10 opacity-60 hover:opacity-100'
+                                    }`}
+                                >
+                                  <img
+                                    src={imgUrl}
+                                    alt={`${product.name} thumbnail ${idx + 1}`}
+                                    className="w-full h-full object-cover"
+                                  />
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </motion.div>
+                      )}
+
+                      {stageTab === 'interactive' && currentPreviewModule && (
+                        <motion.div
+                          key="interactive"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.16 }}
+                          className="space-y-4 min-h-[290px]"
+                        >
+                          <div className="flex flex-wrap gap-2">
+                            {previewModules.map((mod, idx) => (
+                              <button
+                                key={mod.id}
+                                type="button"
+                                onClick={() => setActivePreviewModuleIdx(idx)}
+                                className={`px-3 py-1 rounded-full text-[11px] font-mono font-bold border transition-colors cursor-pointer ${activePreviewModuleIdx === idx
+                                  ? 'bg-[#0047AB] text-white border-[#0047AB]'
+                                  : 'bg-white/[0.04] text-slate-300 border-white/[0.1] hover:border-white/30'
+                                  }`}
+                              >
+                                {mod.label}
+                              </button>
+                            ))}
+                          </div>
+
+                          <div className="p-4 sm:p-5 rounded-2xl bg-[#040914] border border-white/[0.08] space-y-4">
+                            <div>
+                              <h2 className="text-sm sm:text-base font-bold text-white">
+                                {currentPreviewModule.title}
+                              </h2>
+                              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                                {currentPreviewModule.summary}
+                              </p>
+                            </div>
+
+                            {currentPreviewModule.codeBlock ? (
+                              <pre className="p-4 rounded-xl bg-[#050C1B] border border-white/[0.08] font-mono text-[11px] text-sky-200 overflow-x-auto leading-relaxed">
+                                <code>{currentPreviewModule.codeBlock}</code>
+                              </pre>
+                            ) : (
+                              <div className="rounded-xl border border-white/[0.08] divide-y divide-white/[0.08] overflow-hidden">
+                                {currentPreviewModule.rows.map((row) => (
+                                  <div
+                                    key={row.colA}
+                                    className="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+                                  >
+                                    <span className="font-medium text-slate-200">{row.colA}</span>
+                                    <div className="flex items-center gap-3">
+                                      <span className="font-mono font-bold text-white">{row.colB}</span>
+                                      <span className="px-2 py-0.5 rounded bg-[#00C896]/15 text-[#00C896] border border-[#00C896]/25 font-mono text-[10px]">
+                                        {row.badge}
+                                      </span>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </motion.div>
+                      )}
+
+                      {stageTab === 'tree' && (
+                        <motion.div
+                          key="tree"
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.16 }}
+                          className="rounded-2xl bg-[#040914] border border-white/[0.08] p-5 min-h-[290px]"
+                        >
+                          <div className="text-[11px] font-mono font-bold text-[#E5A83B] mb-3">
+                            {anatomy.treeComment}
+                          </div>
+                          <pre className="font-mono text-xs text-slate-200 overflow-x-auto leading-relaxed">
+                            <code>{anatomy.fileStructure}</code>
+                          </pre>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 </div>
               </div>
 
-              {/* SLOT 2: Checkout Card & Support Sidebar
-                  - On mobile (<lg): Appears immediately below Product Gallery (order-2)
-                  - On desktop (lg+): Sticks seamlessly beside Gallery + Specifications */}
-              <aside
-                id="checkout-section"
-                className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24 order-2 space-y-5 scroll-mt-24 min-w-0"
-              >
-                <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-lg space-y-5 relative overflow-hidden">
-                  <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#0047AB] via-[#00C896] to-[#E5A83B]" />
-
-                  <div className="space-y-1 pt-1">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
-                      One-Time Investment
+              {/* Right 5 Cols: Primary Instant Purchase Stage Above the Fold */}
+              <aside id="checkout-section" className="lg:col-span-5 space-y-4 scroll-mt-24">
+                <div className="rounded-3xl bg-white text-[#071124] p-6 sm:p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] space-y-5">
+                  <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400 block">
+                        One-Time License
+                      </span>
+                      <div className="flex items-baseline gap-2 mt-1">
+                        <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#071124] tabular-nums">
+                          KSh {formattedPrice}
+                        </span>
+                        <span className="text-xs font-mono text-slate-400">KES</span>
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#00C896]" />
+                      Instant Access
                     </span>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-3xl sm:text-4xl font-black text-[#081836] tracking-tight">
-                        KSh {formattedPrice}
-                      </span>
-                      <span className="text-xs font-mono font-semibold text-slate-400">KES</span>
-                    </div>
-                    <div className="pt-2 flex flex-wrap items-center gap-2">
-                      <span className="inline-block px-2.5 py-1 bg-blue-50 border border-blue-200 text-[#0047AB] text-[10px] font-bold uppercase tracking-wider rounded-md">
-                        Instant Download
-                      </span>
-                      <span className="inline-block px-2.5 py-1 bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold uppercase tracking-wider rounded-md">
-                        Commercial License
-                      </span>
-                    </div>
                   </div>
 
-                  <div className="h-px bg-slate-100" />
-
-                  <dl className="space-y-2.5 text-xs">
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-slate-500 shrink-0">Format</dt>
-                      <dd className="font-bold text-[#081836] bg-slate-100 px-2.5 py-0.5 rounded-md text-[11px] text-right">
-                        {formatLabel}
-                      </dd>
+                  <dl className="divide-y divide-slate-100 text-xs">
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <dt className="text-slate-500">Package Format</dt>
+                      <dd className="font-bold text-[#071124]">{formatLabel}</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-slate-500 shrink-0">Delivery</dt>
-                      <dd className="font-bold text-emerald-700 flex items-center gap-1.5 text-[11px]">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                        Automated Email Dispatch
-                      </dd>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <dt className="text-slate-500">Fulfillment</dt>
+                      <dd className="font-semibold text-emerald-700">Automated Email Dispatch</dd>
                     </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-slate-500 shrink-0">Usage Rights</dt>
-                      <dd className="font-bold text-[#081836] text-[11px]">Unlimited Projects</dd>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <dt className="text-slate-500">Usage Rights</dt>
+                      <dd className="font-semibold text-[#071124]">Unlimited Client &amp; Business Use</dd>
                     </div>
                   </dl>
 
                   {error && (
                     <div
                       role="alert"
-                      className="text-xs text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl font-medium leading-relaxed"
+                      className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"
                     >
                       {error}
                     </div>
@@ -559,7 +744,7 @@ export default function ProductDetailClient({
                     <div className="space-y-1.5">
                       <label
                         htmlFor="checkout-email"
-                        className="text-[11px] font-bold text-[#081836] uppercase tracking-wider block"
+                        className="text-[11px] font-mono font-bold text-[#071124] uppercase tracking-wider block"
                       >
                         Delivery Email Address *
                       </label>
@@ -572,305 +757,353 @@ export default function ProductDetailClient({
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@company.co.ke"
                           required
-                          className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-3.5 py-3 text-sm text-[#081836] placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:ring-2 focus:ring-[#0047AB]/20 transition-all"
+                          className="w-full min-h-[46px] bg-[#FAFBFD] border border-slate-300 rounded-xl pl-10 pr-3.5 py-3 text-base sm:text-sm text-[#071124] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0047AB]"
                         />
                       </div>
-                      <span className="text-[10px] text-slate-500 block leading-normal">
-                        Receipt and instant download link are dispatched here immediately after payment.
-                      </span>
+                      <p className="text-[11px] text-slate-500">
+                        Access link and official Paystack receipt are delivered immediately after payment.
+                      </p>
                     </div>
 
                     <button
                       type="submit"
                       disabled={checkoutLoading}
-                      className="w-full py-3.5 bg-[#E5A83B] hover:bg-[#D4972A] text-[#081836] font-extrabold text-xs sm:text-sm tracking-wider uppercase rounded-xl shadow-md shadow-[#E5A83B]/20 transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full min-h-[48px] py-3.5 px-6 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] hover:brightness-105 text-[#050B18] font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {checkoutLoading ? (
                         <>
-                          <span className="w-4 h-4 rounded-full border-2 border-[#081836]/25 border-t-[#081836] animate-spin" />
-                          <span>Connecting Paystack...</span>
+                          <span className="w-4 h-4 rounded-full border-2 border-[#050B18]/25 border-t-[#050B18] animate-spin" />
+                          <span>Initializing Checkout…</span>
                         </>
                       ) : (
                         <>
                           <CreditCard className="w-4 h-4" />
-                          <span>Pay KSh {formattedPrice} Now</span>
+                          <span>Pay KSh {formattedPrice} · Instant Access</span>
                         </>
                       )}
                     </button>
                   </form>
 
-                  <div className="text-center space-y-1.5 pt-3 border-t border-slate-100">
-                    <p className="text-[11px] font-medium text-slate-600 flex items-center justify-center gap-1.5">
-                      <Cpu className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                      <span>M-Pesa STK Push, Visa &amp; Mastercard via Paystack</span>
-                    </p>
-                    <p className="text-[10px] text-slate-400 flex items-center justify-center gap-1.5">
-                      <Lock className="w-3 h-3 text-[#0047AB] shrink-0" />
-                      <span>256-Bit TLS Encrypted Transaction</span>
-                    </p>
+                  <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Cpu className="w-3.5 h-3.5 text-[#00C896]" />
+                      M-Pesa STK, Visa &amp; Mastercard
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Lock className="w-3 h-3 text-[#0047AB]" />
+                      256-Bit TLS
+                    </span>
                   </div>
                 </div>
 
-                <div className="relative bg-[#07162C] border border-white/10 rounded-3xl p-5 sm:p-6 text-white overflow-hidden shadow-md space-y-2.5">
-                  <div className="flex items-center gap-2 text-[#E5A83B]">
-                    <Sparkles className="w-4 h-4" />
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider">
-                      Included With Order
-                    </span>
+                {/* Compact Onboarding Guarantee Bar */}
+                <div className="rounded-2xl bg-white/[0.05] border border-white/[0.1] p-4 sm:p-5 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#E5A83B]">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{supportCopy.title}</span>
                   </div>
-                  <h3 className="text-sm font-black text-white">{supportCopy.title}</h3>
                   <p className="text-xs text-slate-300 leading-relaxed">{supportCopy.body}</p>
                 </div>
               </aside>
+            </div>
+          </div>
+        </section>
 
-              {/* SLOT 3: Responsive 2x2 / Inline Section Jump Bar + All Indexable Spec Content */}
-              <div className="lg:col-span-8 lg:col-start-1 lg:row-start-2 order-3 space-y-8 min-w-0">
-                {/* 2x2 Grid on narrow phones so all 4 links show without horizontal scroll clipping */}
-                <nav
-                  aria-label="Product specification sections"
-                  className="bg-white rounded-2xl border border-slate-200 p-2 shadow-xs grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5"
-                >
-                  {[
-                    { href: '#overview', label: 'Overview & Scope', icon: FileCode },
-                    { href: '#deliverables', label: "What's Included", icon: Package },
-                    { href: '#architecture', label: 'Architecture & Specs', icon: Terminal },
-                    { href: '#faqs', label: 'Delivery & FAQs', icon: HelpCircle },
-                  ].map((item) => {
-                    const NavIcon = item.icon;
-                    return (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold text-slate-700 bg-slate-50/70 sm:bg-transparent hover:bg-[#081836] hover:text-white transition-colors"
-                      >
-                        <NavIcon className="w-3.5 h-3.5 text-[#0047AB] shrink-0" />
-                        <span className="truncate">{item.label}</span>
-                      </a>
-                    );
-                  })}
-                </nav>
+        {/* ═══════════════════════════════════════
+           2. OVERVIEW & DELIVERABLES MATRIX (FULL-WIDTH 12-COL SPLIT)
+           ═══════════════════════════════════════ */}
+        <section id="overview" className="py-16 sm:py-20 border-b border-slate-200/80 scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left 5 Cols: Overview Prose & Commercial Guarantee */}
+              <div className="lg:col-span-5 space-y-6">
+                <div>
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#0047AB]">
+                    01 // Product Overview
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#071124] tracking-[-0.03em] mt-1.5">
+                    Built for Immediate Production Deployment
+                  </h2>
+                </div>
 
-                {/* SECTION A: Overview & Commercial Value */}
-                <section
-                  id="overview"
-                  className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-5 scroll-mt-24"
-                >
-                  <div className="pb-4 border-b border-slate-100">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0047AB]">
-                      Product Overview
-                    </span>
-                    <h2 className="text-lg sm:text-2xl font-black text-[#081836] mt-0.5">
-                      About {product.name}
-                    </h2>
-                  </div>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line">
+                  {product.description || product.short_description}
+                </p>
 
-                  <div className="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-line break-words">
-                    {product.description || product.short_description}
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                    <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-4 flex items-start gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                      <div>
-                        <h3 className="text-xs font-bold text-[#081836]">Unrestricted Commercial Rights</h3>
-                        <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
-                          Deploy across unlimited personal, client, or commercial projects with one payment.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-4 flex items-start gap-3">
-                      <Zap className="w-5 h-5 text-[#E5A83B] shrink-0 mt-0.5" />
-                      <div>
-                        <h3 className="text-xs font-bold text-[#081836]">Production-Verified Package</h3>
-                        <p className="text-[11px] text-slate-600 mt-0.5 leading-relaxed">
-                          Built and audited by BitWorks engineers for reliability in Kenyan &amp; global workflows.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                {/* SECTION B: Package Deliverables */}
-                <section
-                  id="deliverables"
-                  className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-5 scroll-mt-24"
-                >
-                  <div className="pb-4 border-b border-slate-100">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0047AB]">
-                      Included Assets
-                    </span>
-                    <h2 className="text-lg sm:text-2xl font-black text-[#081836] mt-0.5">
-                      What&apos;s Included Inside Your Package
-                    </h2>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {deliverables.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="p-4 bg-[#F8FAFC] border border-slate-200/90 rounded-2xl flex items-start gap-3"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#0047AB] shrink-0 mt-0.5" />
-                        <span className="text-xs sm:text-sm font-bold text-[#081836] leading-snug">
-                          {item}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-200/70 flex items-start gap-3">
-                    <ShieldCheck className="w-5 h-5 text-[#0047AB] shrink-0 mt-0.5" />
+                <div className="border-t border-slate-200 pt-5 space-y-4">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="w-4 h-4 text-[#00C896] shrink-0 mt-0.5" />
                     <div>
-                      <h3 className="text-xs font-bold text-[#081836]">Automated Tokenized Fulfillment</h3>
-                      <p className="text-[11px] text-slate-600 mt-1 leading-relaxed">
-                        Immediately upon Paystack confirmation, our order verification pipeline unlocks direct download access and dispatches a backup copy to your delivery email.
+                      <h3 className="text-xs font-bold text-[#071124]">Unrestricted Commercial License</h3>
+                      <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                        Deploy across unlimited internal, client, and commercial projects under one purchase.
                       </p>
                     </div>
                   </div>
-                </section>
-
-                {/* SECTION C: Architecture & Technical Specifications */}
-                <section
-                  id="architecture"
-                  className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-5 scroll-mt-24"
-                >
-                  <div className="pb-4 border-b border-slate-100">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0047AB]">
-                      {anatomy.eyebrow}
-                    </span>
-                    <h2 className="text-lg sm:text-2xl font-black text-[#081836] mt-0.5">
-                      {anatomy.heading}
-                    </h2>
-                  </div>
-
-                  <div className="bg-[#07162C] rounded-2xl p-4 sm:p-5 font-mono text-[10.5px] sm:text-xs text-slate-200 overflow-x-auto whitespace-pre border border-slate-800 shadow-inner leading-relaxed hide-scrollbar">
-                    <div className="text-[#E5A83B] font-bold mb-2">
-                      {anatomy.treeComment}
+                  <div className="flex items-start gap-3">
+                    <Zap className="w-4 h-4 text-[#E5A83B] shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="text-xs font-bold text-[#071124]">Kenyan Compliance &amp; Localization</h3>
+                      <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                        Audited by BitWorks engineers for KES ledgers, Daraja payment callbacks, and East African businesses.
+                      </p>
                     </div>
-                    {anatomy.fileStructure}
                   </div>
+                </div>
+              </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    {anatomy.specs.map((spec) => (
-                      <div
-                        key={spec.key}
-                        className="bg-[#F8FAFC] border border-slate-200 p-4 rounded-2xl"
-                      >
-                        <span className="text-[10px] text-slate-500 block font-mono uppercase tracking-wider">
-                          {spec.key}
-                        </span>
-                        <span className="font-bold text-[#081836] text-xs sm:text-sm mt-1 block break-words">
-                          {spec.value}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {/* SECTION D: Product-Specific & General FAQs */}
-                <section
-                  id="faqs"
-                  className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-xs space-y-6 scroll-mt-24"
-                >
-                  <div className="pb-4 border-b border-slate-100">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#0047AB]">
-                      Common Questions
+              {/* Right 7 Cols: Unified Architectural Deliverables Matrix */}
+              <div id="deliverables" className="lg:col-span-7 space-y-5 scroll-mt-20">
+                <div className="flex items-end justify-between border-b border-slate-200 pb-3">
+                  <div>
+                    <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#0047AB]">
+                      02 // Package Contents
                     </span>
-                    <h2 className="text-lg sm:text-2xl font-black text-[#081836] mt-0.5">
-                      Frequently Asked Questions
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-[#071124] tracking-[-0.02em] mt-0.5">
+                      What&apos;s Included Inside Your Download
                     </h2>
                   </div>
+                  <span className="text-xs font-mono font-bold text-slate-400">
+                    {deliverables.length} MODULES
+                  </span>
+                </div>
 
-                  <div className="space-y-6">
-                    {faqGroups.map((group) => (
-                      <div key={group.id} className="space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="text-xs sm:text-sm font-black text-[#081836] tracking-tight">
-                            {group.title}
-                          </h3>
-                          <span
-                            className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
-                              group.id === 'specific'
-                                ? 'bg-blue-50 text-[#0047AB] border-blue-200'
-                                : 'bg-slate-100 text-slate-600 border-slate-200'
-                            }`}
-                          >
-                            {group.badge}
-                          </span>
-                        </div>
+                <div className="rounded-2xl bg-white border border-slate-200/90 overflow-hidden grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0">
+                  {deliverables.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className={`p-5 flex items-start gap-3.5 border-slate-100 ${idx % 2 === 0 ? 'sm:border-r' : ''
+                        } ${idx < deliverables.length - 2 ? 'sm:border-b' : ''}`}
+                    >
+                      <span className="text-[11px] font-mono font-bold text-[#0047AB] pt-0.5 shrink-0">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-xs sm:text-sm font-semibold text-[#071124] leading-snug">
+                        {item}
+                      </span>
+                    </div>
+                  ))}
+                </div>
 
-                        <div className="space-y-3">
-                          {group.items.map((faq, idx) => {
-                            const key = `${group.id}-${idx}`;
-                            const isOpen = openFaq === key;
-                            const panelId = `product-faq-panel-${key}`;
-                            return (
-                              <div
-                                key={`${group.id}-${faq.q}`}
-                                className="border border-slate-200 rounded-2xl overflow-hidden bg-[#F8FAFC]"
-                              >
-                                <button
-                                  type="button"
-                                  aria-expanded={isOpen}
-                                  aria-controls={panelId}
-                                  onClick={() => setOpenFaq(isOpen ? null : key)}
-                                  className="w-full px-4 sm:px-5 py-3.5 sm:py-4 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-slate-100/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047AB]"
-                                >
-                                  <h4 className="text-xs sm:text-sm font-bold text-[#081836]">{faq.q}</h4>
-                                  <ChevronDown
-                                    className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
-                                      isOpen ? 'rotate-180 text-[#0047AB]' : ''
-                                    }`}
-                                  />
-                                </button>
-                                <div
-                                  id={panelId}
-                                  hidden={!isOpen}
-                                  className="px-4 sm:px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/80 pt-3.5 bg-white"
-                                >
-                                  {faq.a}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
+                <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex items-start gap-3">
+                  <ShieldCheck className="w-5 h-5 text-[#0047AB] shrink-0 mt-0.5" />
+                  <div className="space-y-2 text-xs text-slate-600 leading-relaxed">
+                    <p>
+                      <strong className="text-[#071124]">Automated Tokenized Fulfillment:</strong> Paystack confirmation automatically unlocks your direct download URL on the confirmation screen and delivers a backup link to your email inbox.
+                    </p>
+                    <p className="text-[11px]">
+                      Need help customizing or deploying this setup? Explore our{' '}
+                      <Link href="/offers/mpesa-stk-push-14-days" className="font-bold text-[#0047AB] hover:underline">
+                        14-day M-Pesa sprint
+                      </Link>
+                      , inspect payloads in the{' '}
+                      <Link href="/tools/daraja-error-decoder" className="font-bold text-[#0047AB] hover:underline">
+                        Daraja Error Decoder
+                      </Link>
+                      , or browse{' '}
+                      <Link href="/shop" className="font-bold text-[#0047AB] hover:underline">
+                        all digital kits
+                      </Link>
+                      .
+                    </p>
                   </div>
-                </section>
+                </div>
               </div>
             </div>
           </div>
-        </main>
+        </section>
 
         {/* ═══════════════════════════════════════
-           3. SSR RELATED DIGITAL ASSETS
+           3. TECHNICAL SPECIFICATIONS & FULFILLMENT FLOW (#050C1B BAND)
+           ═══════════════════════════════════════ */}
+        <section id="architecture" className="py-16 sm:py-20 bg-[#050C1B] text-white scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              {/* Left 6 Cols: Specifications Table */}
+              <div className="lg:col-span-6 space-y-6">
+                <div>
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#00C896]">
+                    03 // {anatomy.eyebrow}
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.03em] mt-1.5">
+                    {anatomy.heading}
+                  </h2>
+                </div>
+
+                <div className="rounded-2xl bg-[#040914] border border-white/[0.1] divide-y divide-white/[0.08]">
+                  {anatomy.specs.map((spec) => (
+                    <div key={spec.key} className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 shrink-0">
+                        {spec.key}
+                      </span>
+                      <span className="text-xs sm:text-sm font-semibold text-white sm:text-right">
+                        {spec.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right 6 Cols: 3-Step Instant Fulfillment Flow */}
+              <div className="lg:col-span-6 space-y-6">
+                <div>
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#E5A83B]">
+                    04 // Automated Delivery
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-[-0.03em] mt-1.5">
+                    From Checkout to Workspace in Seconds
+                  </h2>
+                </div>
+
+                <div className="space-y-3">
+                  {[
+                    {
+                      step: '01',
+                      title: 'M-Pesa STK Push or Card Payment',
+                      desc: 'Enter your delivery email above and authorize KSh payment cleanly via Paystack.',
+                    },
+                    {
+                      step: '02',
+                      title: 'Instant Signature Verification',
+                      desc: 'BitWorks verifies the Paystack transaction cryptographically and provisions access.',
+                    },
+                    {
+                      step: '03',
+                      title: 'Direct Download or 1-Click Clone',
+                      desc: 'Receive an immediate access button on screen plus a permanent copy sent to your inbox.',
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.step}
+                      className="p-4 sm:p-5 rounded-2xl bg-[#040914] border border-white/[0.08] flex items-start gap-4"
+                    >
+                      <span className="w-7 h-7 rounded-full bg-white/[0.06] border border-white/[0.12] text-[#E5A83B] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                        {item.step}
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-bold text-white">{item.title}</h3>
+                        <p className="text-xs text-slate-400 mt-1 leading-relaxed">{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════
+           4. STUDIO FAQ ACCORDION (CLEAN SPLIT)
+           ═══════════════════════════════════════ */}
+        <section id="faqs" className="py-16 sm:py-20 bg-white border-b border-slate-200/80 scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              <div className="lg:col-span-4 space-y-5">
+                <div>
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#0047AB]">
+                    05 // Common Questions
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#071124] tracking-[-0.03em] mt-1.5">
+                    Licensing &amp; Setup Answers
+                  </h2>
+                </div>
+
+                {productFaqs.length > 0 && (
+                  <div className="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-[#FAFBFD] border border-slate-200">
+                    {[
+                      { id: 'specific' as const, label: 'This Product' },
+                      { id: 'general' as const, label: 'Delivery & License' },
+                      { id: 'all' as const, label: 'All' },
+                    ].map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => {
+                          setFaqTab(tab.id);
+                          setOpenFaqKey('faq-0');
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${faqTab === tab.id
+                          ? 'bg-[#071124] text-white'
+                          : 'text-slate-600 hover:text-[#071124]'
+                          }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <a
+                  href="#checkout-section"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-[#0047AB] hover:underline"
+                >
+                  <span>Ready to purchase? Jump to instant checkout</span>
+                  <ArrowUp className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
+              <div className="lg:col-span-8">
+                <div className="border-y border-slate-200/80 divide-y divide-slate-200/80">
+                  {displayedFaqs.map((faq, idx) => {
+                    const key = `faq-${idx}`;
+                    const isOpen = openFaqKey === key;
+                    return (
+                      <div key={`${faqTab}-${faq.q}`}>
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenFaqKey(isOpen ? null : key)}
+                          className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                        >
+                          <h3 className="text-sm sm:text-base font-bold text-[#071124] group-hover:text-[#0047AB] transition-colors">
+                            {faq.q}
+                          </h3>
+                          <ChevronDown
+                            className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#0047AB]' : ''
+                              }`}
+                          />
+                        </button>
+                        {isOpen && (
+                          <div className="pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
+                            {faq.a}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════
+           5. RELATED DIGITAL ASSETS
            ═══════════════════════════════════════ */}
         {initialRelatedProducts.length > 0 && (
-          <section className="py-12 sm:py-16 bg-white">
+          <section className="py-16 sm:py-20 bg-[#FAFBFD]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <span className="text-[11px] font-mono font-bold text-[#0047AB] uppercase tracking-widest">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#0047AB]">
                     Resource Catalog
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#081836] tracking-tight uppercase mt-1">
+                  <h2 className="text-2xl font-extrabold text-[#071124] tracking-[-0.03em] mt-1">
                     More Production Kits &amp; Blueprints
                   </h2>
                 </div>
                 <Link
                   href="/shop"
-                  className="text-xs font-bold text-[#0047AB] hover:underline flex items-center gap-1 uppercase tracking-wider"
+                  className="text-xs font-bold text-[#0047AB] hover:underline inline-flex items-center gap-1"
                 >
                   <span>Browse Full Shop</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
-              <div className={`grid gap-6 ${relatedGridClass}`}>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {initialRelatedProducts.map((p) => {
-                  const pImages = parseProductImages(p.images || p.image_url);
+                  const pImages = resolveProductGalleryImages(p);
                   const pCover = pImages[0] || DEFAULT_PRODUCT_COVER;
                   const PIcon = getCategoryIcon(p.category);
 
@@ -878,39 +1111,39 @@ export default function ProductDetailClient({
                     <Link
                       key={p.slug || p.id}
                       href={`/shop/${p.slug}`}
-                      className="bg-white rounded-2xl border border-slate-200 hover:border-[#0047AB] overflow-hidden flex flex-col shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
+                      className="rounded-3xl bg-white border border-slate-200/90 hover:border-[#0047AB]/50 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-[0_20px_50px_-20px_rgba(7,17,36,0.18)] transition-all group"
                     >
-                      <div className="h-44 w-full overflow-hidden bg-slate-100 relative">
-                        <img
-                          src={pCover}
-                          alt={p.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur text-[10px] font-bold uppercase tracking-wider text-[#0047AB] border border-slate-200">
-                          <PIcon className="w-3 h-3 text-[#0047AB]" />
-                          {p.category}
-                        </span>
-                      </div>
+                      <div>
+                        <div className="h-48 w-full overflow-hidden bg-[#050C1B] relative">
+                          <img
+                            src={pCover}
+                            alt={p.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#050C1B]/85 backdrop-blur-sm text-[10px] font-mono text-white border border-white/[0.12]">
+                            <PIcon className="w-3 h-3 text-[#E5A83B]" />
+                            {p.category}
+                          </span>
+                        </div>
 
-                      <div className="p-5 flex flex-col justify-between flex-1">
-                        <div className="space-y-1.5">
-                          <h3 className="text-sm font-black text-[#081836] group-hover:text-[#0047AB] transition-colors line-clamp-1">
+                        <div className="p-6 space-y-2">
+                          <h3 className="text-base font-extrabold text-[#071124] group-hover:text-[#0047AB] transition-colors line-clamp-1">
                             {p.name}
                           </h3>
                           <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                             {p.short_description || p.description}
                           </p>
                         </div>
+                      </div>
 
-                        <div className="flex items-center justify-between border-t border-slate-100 pt-3.5 mt-4">
-                          <span className="text-sm font-black text-[#081836]">
-                            KSh {Number(p.price || 0).toLocaleString()}
-                          </span>
-                          <span className="text-xs font-bold text-[#0047AB] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            <span>View Specs</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </span>
-                        </div>
+                      <div className="px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                        <span className="text-sm font-extrabold font-mono text-[#071124]">
+                          KSh {Number(p.price || 0).toLocaleString()}
+                        </span>
+                        <span className="text-xs font-bold text-[#0047AB] inline-flex items-center gap-1">
+                          <span>Inspect Kit</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        </span>
                       </div>
                     </Link>
                   );
@@ -920,23 +1153,37 @@ export default function ProductDetailClient({
           </section>
         )}
 
-        {/* Fullscreen Multi-Image Gallery Lightbox Modal */}
+        {/* Compact Scroll-Aware Conversion Pill (offset from bottom-right WhatsApp button) */}
+        {isHydrated && showStickyBar && (
+          <div className="fixed bottom-5 left-4 right-20 sm:left-auto sm:right-24 z-40">
+            <a
+              href="#checkout-section"
+              className="flex items-center justify-between sm:justify-start gap-3 px-4 py-2 rounded-full bg-[#050C1B] text-white border border-white/[0.15] shadow-2xl hover:bg-[#071124] transition-all"
+            >
+              <span className="text-xs font-bold truncate max-w-[160px] sm:max-w-[200px]">
+                {product.name}
+              </span>
+              <span className="min-h-[34px] inline-flex items-center px-3.5 py-1 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] text-[#050B18] text-xs font-extrabold shrink-0">
+                Buy · KSh {formattedPrice}
+              </span>
+            </a>
+          </div>
+        )}
+
+        {/* Fullscreen Lightbox Modal */}
         {isHydrated &&
           lightboxOpen &&
           createPortal(
             <div
               role="dialog"
               aria-modal="true"
-              aria-label={`${product.name} image gallery`}
+              aria-label={`${product.name} preview gallery`}
               onClick={() => setLightboxOpen(false)}
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
-              className="fixed inset-0 z-[9999] bg-[#07162C]/95 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6"
+              className="fixed inset-0 z-[9999] bg-[#040914]/95 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-6"
             >
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-5xl space-y-4"
-              >
+              <div onClick={(e) => e.stopPropagation()} className="relative w-full max-w-5xl space-y-4">
                 <div className="flex items-center justify-between text-white">
                   <div className="text-xs sm:text-sm font-bold truncate pr-4">
                     {product.name}{' '}
@@ -947,7 +1194,7 @@ export default function ProductDetailClient({
                   <button
                     type="button"
                     onClick={() => setLightboxOpen(false)}
-                    aria-label="Close image preview"
+                    aria-label="Close gallery"
                     className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-5 h-5" />
@@ -957,10 +1204,9 @@ export default function ProductDetailClient({
                 <div className="relative rounded-2xl overflow-hidden bg-black border border-white/15 aspect-video flex items-center justify-center">
                   <img
                     src={activeImage}
-                    alt={`${product.name} enlarged view ${safeIndex + 1}`}
+                    alt={`${product.name} enlarged view`}
                     className="max-h-[75vh] w-full h-full object-contain"
                   />
-
                   {hasMultipleImages && (
                     <>
                       <button
@@ -982,24 +1228,6 @@ export default function ProductDetailClient({
                     </>
                   )}
                 </div>
-
-                {hasMultipleImages && (
-                  <div className="flex items-center justify-center gap-2 overflow-x-auto pb-1">
-                    {galleryImages.map((imgUrl, idx) => (
-                      <button
-                        key={imgUrl + idx}
-                        type="button"
-                        onClick={() => setActiveImageIndex(idx)}
-                        aria-label={`Select image ${idx + 1}`}
-                        className={`w-20 aspect-video rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer ${
-                          safeIndex === idx ? 'border-[#E5A83B]' : 'border-white/20 opacity-60 hover:opacity-100'
-                        }`}
-                      >
-                        <img src={imgUrl} alt="" className="w-full h-full object-cover" />
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
             </div>,
             document.body

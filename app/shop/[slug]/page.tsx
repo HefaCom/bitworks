@@ -4,10 +4,10 @@ import { notFound } from 'next/navigation';
 import { runQuery } from '@/lib/cloudflare-db';
 import {
   DEFAULT_PRODUCTS,
-  DEFAULT_PRODUCT_COVER,
   FALLBACK_PRODUCTS_MAP,
+  normalizeProductRecord,
   parseDeliverablesList,
-  parseProductImages,
+  resolveProductGalleryImages,
   resolveAllProductFaqs,
 } from '@/lib/products-catalog';
 import ProductDetailClient from './ProductDetailClient';
@@ -31,7 +31,7 @@ async function getProduct(slug: string) {
         const hasJsonContent = (v: unknown) =>
           typeof v === 'string' && v.trim().length > 0 && v.trim() !== '[]' && v.trim() !== '{}';
         const hasText = (v: unknown) => typeof v === 'string' && v.trim().length > 0;
-        return {
+        return normalizeProductRecord({
           ...fallback,
           ...dbProd,
           images: hasJsonContent(dbProd.images) ? dbProd.images : fallback.images,
@@ -45,14 +45,15 @@ async function getProduct(slug: string) {
             ? dbProd.file_structure
             : fallback.file_structure,
           faqs: hasJsonContent(dbProd.faqs) ? dbProd.faqs : fallback.faqs,
-        };
+        });
       }
       return null;
     }
   } catch (err) {
     console.error('Failed to query product from database:', err);
   }
-  return FALLBACK_PRODUCTS_MAP[slug] || null;
+  const fallbackOnly = FALLBACK_PRODUCTS_MAP[slug];
+  return fallbackOnly ? normalizeProductRecord(fallbackOnly) : null;
 }
 
 async function getRelatedProducts(currentSlug: string) {
@@ -70,7 +71,7 @@ async function getRelatedProducts(currentSlug: string) {
     pool = DEFAULT_PRODUCTS.filter((p) => p.slug !== currentSlug);
   }
 
-  return pool.slice(0, 3);
+  return pool.slice(0, 3).map(normalizeProductRecord);
 }
 
 export async function generateStaticParams() {
@@ -104,9 +105,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = `https://www.bitworkske.com/shop/${product.slug}`;
-  const imagesList = parseProductImages(product.images || product.image_url);
-  const ogImage = imagesList[0] || 'https://www.bitworkske.com/images/og/og-default.jpg';
-  const title = product.meta_title || `${product.name} | BitWorks Digital Shop`;
+  const imagesList = resolveProductGalleryImages(product);
+  const rawOg = imagesList[0] || '/images/og/og-default.jpg';
+  const ogImage = rawOg.startsWith('http') ? rawOg : `https://www.bitworkske.com${rawOg}`;
+  const formattedKes = Number(product.price || 0).toLocaleString();
+  const title = product.meta_title || `${product.name} (KSh ${formattedKes}) | BitWorks Shop`;
   const description =
     product.meta_description || product.short_description || product.description;
 
@@ -116,9 +119,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: [
       product.name,
       product.category || 'Digital Product',
-      'BitWorks Shop',
-      'M-Pesa Integration',
-      'Kenya developer tools',
+      'BitWorks Shop Kenya',
+      'M-Pesa Integration Kenya',
+      'KRA eTIMS & Tax Ledger',
+      'Kenyan Software Boilerplates',
     ],
     alternates: {
       canonical: canonicalUrl,
@@ -158,94 +162,73 @@ export default async function ProductPage({ params }: PageProps) {
 
   const relatedProducts = await getRelatedProducts(product.slug);
   const canonicalUrl = `https://www.bitworkske.com/shop/${product.slug}`;
-  const parsedImages = parseProductImages(product.images || product.image_url);
-  const productImages = parsedImages.length > 0 ? parsedImages : [DEFAULT_PRODUCT_COVER];
+  const productImages = resolveProductGalleryImages(product);
+  const schemaImages = productImages.map((img) =>
+    img.startsWith('http') ? img : `https://www.bitworkske.com${img}`
+  );
   const faqs = resolveAllProductFaqs(product);
   const deliverables = parseDeliverablesList(product.deliverables || product.features, product.category);
 
-  const productSchema = {
+  const combinedSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    description: product.short_description || product.description,
-    image: productImages,
-    sku: product.slug,
-    category: product.category || 'Digital Software Asset',
-    brand: {
-      '@type': 'Brand',
-      name: 'BitWorks',
-    },
-    additionalProperty: deliverables.slice(0, 5).map((item) => ({
-      '@type': 'PropertyValue',
-      name: 'Included Deliverable',
-      value: item,
-    })),
-    offers: {
-      '@type': 'Offer',
-      url: canonicalUrl,
-      priceCurrency: 'KES',
-      price: Number(product.price || 0),
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      seller: {
-        '@type': 'Organization',
-        name: 'BitWorks',
-        url: 'https://www.bitworkske.com',
-      },
-    },
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
+    '@graph': [
       {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://www.bitworkske.com',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Digital Shop',
-        item: 'https://www.bitworkske.com/shop',
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
+        '@type': 'Product',
         name: product.name,
-        item: canonicalUrl,
+        description: product.short_description || product.description,
+        image: schemaImages,
+        sku: product.slug,
+        category: product.category || 'Digital Software Asset',
+        brand: {
+          '@type': 'Brand',
+          name: 'BitWorks',
+        },
+        additionalProperty: deliverables.slice(0, 5).map((item) => ({
+          '@type': 'PropertyValue',
+          name: 'Included Deliverable',
+          value: item,
+        })),
+        offers: {
+          '@type': 'Offer',
+          url: canonicalUrl,
+          priceCurrency: 'KES',
+          price: Number(product.price || 0),
+          availability: 'https://schema.org/InStock',
+          itemCondition: 'https://schema.org/NewCondition',
+          seller: {
+            '@type': 'Organization',
+            name: 'BitWorks',
+            url: 'https://www.bitworkske.com',
+          },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.bitworkske.com' },
+          { '@type': 'ListItem', position: 2, name: 'Digital Shop', item: 'https://www.bitworkske.com/shop' },
+          { '@type': 'ListItem', position: 3, name: product.name, item: canonicalUrl },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.a,
+          },
+        })),
       },
     ],
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a,
-      },
-    })),
-  };
-
   return (
-    <div className="min-h-screen bg-white font-sans text-slate-900">
+    <div className="min-h-screen bg-[#FAFBFD] font-sans text-[#071124]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(combinedSchema) }}
       />
       <Navigation />
       <ProductDetailClient product={product} initialRelatedProducts={relatedProducts} />

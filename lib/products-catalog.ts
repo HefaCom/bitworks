@@ -58,7 +58,7 @@ export const DEFAULT_PRODUCTS: DigitalProduct[] = [
     file_url: 'https://bitworkske.com/downloads/mpesa-boilerplate.zip',
     category: 'Developer Kits',
     images: JSON.stringify([
-      'https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=800&auto=format&fit=crop&q=80',
+      '/images/blog_hero/mpesa-daraja-api-integration.jpg',
     ]),
     status: 'published',
     featured: 1,
@@ -120,7 +120,8 @@ export const DEFAULT_PRODUCTS: DigitalProduct[] = [
     file_url: 'https://notion.so/templates/sme-growth-os',
     category: 'Business Templates',
     images: JSON.stringify([
-      'https://images.unsplash.com/photo-1616469829581-73993eb86b02?w=800&auto=format&fit=crop&q=80',
+      '/images/blog_hero/business-intelligence-dashboard.jpg',
+      '/images/blog_hero/business-process-automation-smes.jpg',
     ]),
     status: 'published',
     featured: 1,
@@ -182,7 +183,7 @@ export const DEFAULT_PRODUCTS: DigitalProduct[] = [
     file_url: 'https://bitworkske.com/downloads/local-seo-blueprint.pdf',
     category: 'E-Books',
     images: JSON.stringify([
-      'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=800&auto=format&fit=crop&q=80',
+      '/images/blog_hero/google-business-profile-kenya.jpg',
     ]),
     status: 'published',
     featured: 0,
@@ -335,7 +336,40 @@ export function getProductActionLabel(category?: string, fileUrl?: string): stri
 }
 
 export const DEFAULT_PRODUCT_COVER =
-  'https://images.unsplash.com/photo-1563013544-824ae1d704d3?w=1200&auto=format&fit=crop&q=80';
+  '/images/blog_hero/business-intelligence-dashboard.jpg';
+
+const LEGACY_PLACEHOLDER_PATTERNS = [
+  'images.unsplash.com/photo-1616469829581-73993eb86b02',
+  'images.unsplash.com/photo-1563013544-824ae1d704d3',
+  'images.unsplash.com/photo-1432888498266-38ffec3eaf0a',
+  'haoswipe.workers.dev/api/media/file/img-1784271586188',
+];
+
+export function isLegacyPlaceholderImage(url: string): boolean {
+  const lower = (url || '').toLowerCase();
+  return LEGACY_PLACEHOLDER_PATTERNS.some((pat) => lower.includes(pat));
+}
+
+export function resolveProductGalleryImages(product: Partial<DigitalProduct> & { image_url?: string }): string[] {
+  const rawList = parseProductImages(product?.images || product?.image_url);
+  const customValid = rawList.filter((u) => !isLegacyPlaceholderImage(u));
+  if (customValid.length > 0) return customValid;
+
+  const fallback = product?.slug ? FALLBACK_PRODUCTS_MAP[product.slug] : undefined;
+  const fallbackImgs = fallback ? parseProductImages(fallback.images) : [];
+  if (fallbackImgs.length > 0) return fallbackImgs;
+
+  return [DEFAULT_PRODUCT_COVER];
+}
+
+export function normalizeProductRecord<T extends Partial<DigitalProduct> & { image_url?: string }>(
+  item: T
+): T {
+  return {
+    ...item,
+    images: JSON.stringify(resolveProductGalleryImages(item)),
+  };
+}
 
 export function parseProductImages(imagesRaw: unknown): string[] {
   if (Array.isArray(imagesRaw)) {
