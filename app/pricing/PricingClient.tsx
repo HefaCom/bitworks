@@ -837,27 +837,36 @@ export default function PricingClient({ faqs }: { faqs: FaqItem[] }) {
             </div>
           </div>
 
-          {/* Utility Cross-Links Strip */}
-          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+          {/* Dedicated Category Pricing Guides */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-4">
+            <div className="flex items-center gap-2.5">
               <Wrench className="w-5 h-5 text-[#0047AB] shrink-0" aria-hidden="true" />
-              <p className="text-sm font-medium text-slate-700">
-                Inspect industry website templates, calculate Safaricom tariffs, or review shipped apps.
-              </p>
+              <h2 className="text-base font-extrabold text-[#071124]">
+                Detailed Line-Item Cost Guides &amp; Budget Tools
+              </h2>
             </div>
-            <div className="flex flex-wrap gap-4 text-xs font-bold shrink-0">
-              <Link href="/website-design" className="text-[#0047AB] hover:underline">
-                Small Biz Directory →
-              </Link>
-              <Link href="/tools/mpesa-fee-calculator" className="text-[#071124] hover:text-[#0047AB]">
-                M-Pesa Calculator →
-              </Link>
-              <Link href="/cost" className="text-[#071124] hover:text-[#0047AB]">
-                Cost Survey Hub →
-              </Link>
-              <Link href="/portfolio" className="text-[#071124] hover:text-[#0047AB]">
-                Portfolio →
-              </Link>
+            <div className="flex flex-wrap gap-2.5 text-xs font-bold">
+              {[
+                { label: 'Website Cost Guide', href: '/pricing/website' },
+                { label: 'E-Commerce Cost', href: '/pricing/ecommerce-website' },
+                { label: 'Mobile App Pricing', href: '/pricing/mobile-app' },
+                { label: 'Hybrid Web + Mobile', href: '/pricing/hybrid-platform' },
+                { label: 'M-Pesa Integration Cost', href: '/pricing/mpesa-integration' },
+                { label: 'KRA eTIMS Cost', href: '/pricing/etims-integration' },
+                { label: 'NGO M&E System Cost', href: '/pricing/me-system' },
+                { label: 'USD / GBP Squad Rates', href: '/pricing/hire-developers-usd' },
+                { label: 'SACCO Software Cost', href: '/pricing/sacco-system' },
+                { label: 'App Cost Estimator', href: '/tools/app-cost-estimator' },
+                { label: 'M-Pesa Fee Calculator', href: '/tools/mpesa-fee-calculator' },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="px-3.5 py-2 rounded-full bg-slate-50 hover:bg-blue-50 text-[#071124] hover:text-[#0047AB] border border-slate-200 transition-colors"
+                >
+                  {item.label} →
+                </Link>
+              ))}
             </div>
           </div>
         </div>

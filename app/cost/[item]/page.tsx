@@ -77,7 +77,7 @@ export default async function CostLeafPage({ params }: Props) {
         <div className="bg-white p-8 sm:p-12 rounded-3xl border border-gray-200 shadow-sm mb-10">
           <div className="flex flex-wrap gap-2 mb-4 items-center">
             <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
-              Survey Year: {cost.surveyYear} (n={cost.sampleSize})
+              {cost.surveyYear} Kenya Benchmark Guide
             </span>
             <span className="px-3.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
               Currency: {cost.currency}

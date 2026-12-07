@@ -2,6 +2,8 @@ import {
   runAllSeoGates,
   computeJaccardSimilarity,
   checkDuplicateMetadata,
+  checkMetadataLengths,
+  checkUnverifiedClaims,
   checkContentSimilarity,
   checkThinContent,
   checkStaleness,
@@ -98,6 +100,26 @@ function runTests() {
   };
   const staleResult = checkStaleness([staleEntity], 180, 365);
   assert('Gate flags hard staleness failure if > 365 days', !staleResult.passed && staleResult.offendingSlugs.some(s => s.includes('stale-page')));
+
+  // Test 6: Gate flags truncated '...' titles
+  const truncResult = checkMetadataLengths([
+    {
+      ...staleEntity,
+      slug: 'trunc-test',
+      title: 'How to Integrate Safaricom Daraja STK Push API in Next...',
+    } as any,
+  ]);
+  assert('Gate rejects truncated ... titles', !truncResult.passed);
+
+  // Test 7: Gate flags unverified ISO/SOC2 claims
+  const claimResult = checkUnverifiedClaims([
+    {
+      ...staleEntity,
+      slug: 'claim-test',
+      bodyMarkdown: 'Backed by ISO 27001 and SOC 2 compliance certifications.',
+    },
+  ]);
+  assert('Gate flags unverified compliance claims', !claimResult.passed);
 
   console.log(`\nResults: ${passedTests}/${totalTests} unit tests passed.`);
   if (passedTests === totalTests) {

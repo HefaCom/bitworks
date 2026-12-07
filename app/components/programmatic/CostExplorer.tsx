@@ -153,7 +153,7 @@ export default function CostExplorer({ initialCostPages }: CostExplorerProps) {
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-100">
-                  Survey {c.surveyYear} (n={c.sampleSize})
+                  {c.surveyYear} Cost Guide
                 </span>
                 <span className="text-xs font-bold text-gray-500 font-mono">
                   {c.currency}

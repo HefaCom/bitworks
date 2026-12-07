@@ -95,18 +95,8 @@ export default function Hero() {
               variants={fadeInUp}
               className="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 mx-auto lg:mx-0"
             >
-              <div className="flex -space-x-2">
-                {[
-                  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100",
-                  "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=100&h=100",
-                  "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&q=80&w=100&h=100"
-                ].map((src, i) => (
-                  <div key={i} className="w-5 h-5 rounded-full border border-[#0A0F1C] bg-gray-600 overflow-hidden">
-                    <img src={src} alt="User Avatar" className="w-full h-full object-cover" />
-                  </div>
-                ))}
-              </div>
-              <span className="text-white/60 text-xs font-medium tracking-wide">Trusted by {COMPANY_STATS.businessesServed} Innovators</span>
+              <span className="w-2 h-2 rounded-full bg-[#00C896]" aria-hidden="true" />
+              <span className="text-white/75 text-xs font-medium tracking-wide">Trusted by {COMPANY_STATS.businessesServed} Teams &amp; Organizations</span>
             </motion.div>
 
             {/* Main Headline */}

@@ -113,7 +113,7 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
   const regionPrefix = region ? `/${region}` : '';
   const countryLabel = region === 'us' ? 'United States' : region === 'uk' ? 'United Kingdom' : 'Global';
   const phoneDisplay = region === 'us' ? '+254 707 615 535' : region === 'uk' ? '+254 707 615 535' : '+254 707 615 535';
-  const phoneTel = region === 'us' ? '+14155552671' : region === 'uk' ? '+442079460991' : '+254707615535';
+  const phoneTel = '+254707615535';
 
   const getGeoLink = (path: string) => {
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
@@ -319,7 +319,7 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
         {
           title: 'Security, Penetration Testing & Compliance Audits',
           href: getGeoLink('/compliance'),
-          description: 'Thorough vulnerability scanning, OWASP top-10 audits, and preparation for ISO 27001, SOC 2, HIPAA, and GDPR certifications.',
+          description: 'Thorough vulnerability scanning, OWASP top-10 security audits, role-based access hardening, and architecture alignment with client compliance policies.',
           badge: 'Compliance',
         },
         {
@@ -471,7 +471,7 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
       num: '05',
       title: 'Bank-Grade Security & Compliance',
       description:
-        'Enterprise data encryption at rest and in transit, ISO 27001 readiness, and strict adherence to GDPR, HIPAA, and PCI-DSS data standards.',
+        'Enterprise data encryption at rest and in transit, RBAC controls, and strict adherence to GDPR, ODPC, and secure architecture standards.',
     },
     {
       num: '06',
@@ -585,7 +585,7 @@ export default function ServicesDirectoryClient({ region }: ServicesDirectoryCli
       question: 'How does BitWorks ensure code quality, intellectual property, and data security?',
       answer: (
         <>
-          We operate under zero-trust engineering standards. You retain 100% exclusive intellectual property (IP) and copyright ownership over all source code, deployment scripts, and architecture assets. Our infrastructure adheres to bank-grade encryption, ISO 27001 readiness, and regional standards including GDPR in Europe and HIPAA in the US. You can review our security benchmarks in our{' '}
+          We operate under strict mutual NDAs and least-privilege engineering controls. You retain 100% exclusive intellectual property (IP) and copyright ownership over all source code, deployment scripts, and architecture assets. Our infrastructure applies TLS 1.3 encryption in transit, encrypted backups, and regional EU/US/Kenya cloud residency options. You can review our technical posture in our{' '}
           <Link href={getGeoLink('/compliance')} className="text-[#0047AB] font-bold hover:underline">
             Security & Compliance Center
           </Link>

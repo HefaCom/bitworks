@@ -45,9 +45,9 @@ const LEGACY_301_MAP: Record<string, string> = {
   '/uk/contact': '/contact',
   '/us/portfolio': '/portfolio',
   '/uk/portfolio': '/portfolio',
-  '/portfolio/haoswipe-real-estate-mobile-app': '/portfolio/haoswipe-real-estate',
-  '/portfolio/mediconsult-telehealth': '/portfolio/mediconsult',
-  '/compliance/kra-etims-onboarding-kenya': '/services/automation-integration',
+  '/portfolio/haoswipe-real-estate-mobile-app': '/case-studies/haoswipe-real-estate-app',
+  '/portfolio/mediconsult-telehealth': '/case-studies/mediconsult-clinic-booking',
+  '/compliance/kra-etims-onboarding-kenya': '/offers/etims-integration-sprint',
 };
 
 const BUSINESS_KEYWORD_MAP: Array<{ match: RegExp; target: string }> = [

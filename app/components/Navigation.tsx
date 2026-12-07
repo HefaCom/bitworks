@@ -109,6 +109,7 @@ export default function Navigation() {
     // { name: 'Home', href: getGeoHref('/') },
     { name: 'Services', href: getGeoHref('/services'), hasDropdown: true },
     { name: 'Industries', href: getGeoHref('/industries'), hasIndustriesDropdown: true },
+    { name: 'NGOs & M&E', href: '/ngo' },
     { name: 'Portfolio', href: '/portfolio' },
     { name: 'Tools', href: '/tools' },
     { name: 'Pricing', href: '/pricing' },
@@ -144,7 +145,7 @@ export default function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-7">
+          <div className="hidden md:flex items-center space-x-5 lg:space-x-6">
             {navItems.map((item) => (
               <div key={item.name} className="relative">
                 {item.hasDropdown ? (
@@ -371,19 +372,35 @@ export default function Navigation() {
               ))}
             </div>
 
-            {/* Dedicated Business Websites Callout */}
-            <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between bg-slate-50 p-4 rounded-xl">
+            {/* Dedicated Business Websites & NGO Callout */}
+            <div className="mt-6 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4 bg-slate-50 p-4 rounded-xl">
               <div>
-                <span className="text-xs font-bold text-[#E5A83B] uppercase tracking-wider block">Dedicated Industry Landing Pages</span>
-                <span className="text-sm font-bold text-[#081836]">Website Design for Plumbers, Dentists, Hotels, Schools & 10+ Local Businesses</span>
+                <span className="text-xs font-bold text-[#E5A83B] uppercase tracking-wider block">Solutions &amp; Sector Hubs</span>
+                <span className="text-sm font-bold text-[#081836]">NGOs &amp; M&amp;E Programs, Fixed-Price Sprints &amp; 15+ Local Business Sites</span>
               </div>
-              <Link
-                href={getGeoHref('/website-design')}
-                className="px-4 py-2 rounded-lg bg-[#0047AB] text-white font-bold text-xs hover:bg-[#003A8A] transition-colors flex items-center space-x-1"
-              >
-                <span>Browse Business Websites</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/ngo"
+                  className="px-4 py-2 rounded-lg bg-[#071124] text-white font-bold text-xs hover:bg-[#0047AB] transition-colors flex items-center space-x-1"
+                >
+                  <span>NGOs &amp; M&amp;E Hub</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/offers"
+                  className="px-4 py-2 rounded-lg bg-white border border-slate-200 text-[#071124] font-bold text-xs hover:border-[#0047AB] transition-colors flex items-center space-x-1"
+                >
+                  <span>Fixed Sprints</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href={getGeoHref('/website-design')}
+                  className="px-4 py-2 rounded-lg bg-[#0047AB] text-white font-bold text-xs hover:bg-[#003A8A] transition-colors flex items-center space-x-1"
+                >
+                  <span>Business Websites</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -545,6 +562,22 @@ export default function Navigation() {
                   </div>
                 )}
               </div>
+
+              {/* NGOs & M&E */}
+              <Link
+                href="/ngo"
+                onClick={() => setIsOpen(false)}
+                className="block px-4 py-3 text-sm font-bold text-[#0047AB] bg-blue-50/60 hover:bg-blue-50 rounded-xl"
+              >
+                NGOs &amp; M&amp;E Solutions
+              </Link>
+              <Link
+                href="/offers"
+                onClick={() => setIsOpen(false)}
+                className="block px-4 py-3 text-sm font-bold text-[#1C1C1C] hover:bg-gray-50 rounded-xl"
+              >
+                Fixed-Price Sprints &amp; Offers
+              </Link>
 
               {/* Portfolio */}
               <Link

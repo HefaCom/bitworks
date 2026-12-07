@@ -7,6 +7,8 @@ import Footer from '../../components/Footer';
 import { getGeoService, getAllGeoServiceSlugs } from '../../data/geoServices';
 import { getHireDeveloperData, getHireDeveloperSlugs } from '../../data/hire-developers/registry';
 import { getCustomLandingData, getUsUkEligibleSlugs } from '../../data/custom-landings/registry';
+import { getInternationalSquadPage, getAllInternationalSquadSlugs } from '../../../lib/international-squads-data';
+import InternationalSquadPageView from '../../components/studio/InternationalSquadPageView';
 import { buildOgMetadata, resolveCategoryFromLabel } from '../../../lib/og-images';
 
 interface Props {
@@ -14,14 +16,47 @@ interface Props {
 }
 
 export async function generateStaticParams() {
+  const squadSlugs = getAllInternationalSquadSlugs('us').map((service) => ({ service }));
   const geoSlugs = getAllGeoServiceSlugs().map((service) => ({ service }));
   const hireSlugs = getHireDeveloperSlugs().map((service) => ({ service }));
   const customSlugs = getUsUkEligibleSlugs().map((service) => ({ service }));
-  return [...geoSlugs, ...hireSlugs, ...customSlugs];
+  const merged = new Map<string, { service: string }>();
+  for (const item of [...squadSlugs, ...geoSlugs, ...hireSlugs, ...customSlugs]) {
+    merged.set(item.service, item);
+  }
+  return Array.from(merged.values());
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { service: slug } = await params;
+
+  const squadPage = getInternationalSquadPage('us', slug);
+  if (squadPage) {
+    const reciprocalUk = getInternationalSquadPage('uk', slug);
+    return {
+      title: squadPage.title,
+      description: squadPage.metaDescription,
+      ...buildOgMetadata({
+        title: squadPage.title,
+        description: squadPage.metaDescription,
+        url: `https://www.bitworkske.com/us/${squadPage.slug}`,
+        locale: 'en_US',
+      }),
+      alternates: {
+        canonical: `https://www.bitworkske.com/us/${squadPage.slug}`,
+        ...(reciprocalUk
+          ? {
+              languages: {
+                'en-US': `https://www.bitworkske.com/us/${squadPage.slug}`,
+                'en-GB': `https://www.bitworkske.com/uk/${squadPage.slug}`,
+                'x-default': `https://www.bitworkske.com/us/${squadPage.slug}`,
+              },
+            }
+          : {}),
+      },
+    };
+  }
+
   const service = getGeoService('us', slug);
   if (service) {
     return {
@@ -35,6 +70,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       }),
       alternates: {
         canonical: `https://www.bitworkske.com/us/${service.slug}`,
+        languages: {
+          'en-US': `https://www.bitworkske.com/us/${service.slug}`,
+          'en-GB': `https://www.bitworkske.com/uk/${service.slug}`,
+          'x-default': `https://www.bitworkske.com/us/${service.slug}`,
+        },
       },
     };
   }
@@ -89,6 +129,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function USServicePage({ params }: Props) {
   const { service: slug } = await params;
+
+  const squadPage = getInternationalSquadPage('us', slug);
+  if (squadPage) {
+    return <InternationalSquadPageView page={squadPage} />;
+  }
+
   const service = getGeoService('us', slug);
 
   if (!service) {

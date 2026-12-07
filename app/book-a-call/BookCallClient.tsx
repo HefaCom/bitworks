@@ -190,7 +190,7 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
       <Navigation />
 
       {/* Obsidian Studio Hero */}
-      <section className="pt-28 sm:pt-32 pb-24 sm:pb-28 bg-[#040914] text-white relative overflow-hidden">
+      <section className="pt-28 sm:pt-32 pb-24 sm:pb-28 bg-[#040914] text-white relative overflow-hidden border-b border-white/[0.08]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_100%)]"
@@ -200,13 +200,17 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-medium text-slate-200 mb-5">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] text-xs font-medium text-slate-200 mb-5">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00C896] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00C896]" />
+              </span>
               <Calendar className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
               <span>Direct Principal Engineer Discovery</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-[-0.035em] leading-[1.06] mb-4">
               Book a 15- or 30-minute{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00C896] to-[#E5A83B]">
+              <span className="text-[#E5A83B]">
                 software discovery call
               </span>
             </h1>

@@ -56,7 +56,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "matatu-transport-ticketing",
     "industryName": "Matatu & Public Transport Digital Ticketing",
-    "title": "Matatu & Public Transport Digital Ticketing: Kenya Tech B...",
+    "title": "Matatu & Public Transport Digital Ticketing: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for matatu & public transport digital ticketing in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Matatu & Public Transport Digital Ticketing: Kenya Engineering Blueprint",
     "primaryKeyword": "matatu transport ticketing kenya",
@@ -108,7 +108,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "agritech-digital-marketplaces",
     "industryName": "Agritech & Produce Aggregation Marketplaces",
-    "title": "Agritech & Produce Aggregation Marketplaces: Kenya Tech B...",
+    "title": "Agritech & Produce Aggregation Marketplaces: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for agritech & produce aggregation marketplaces in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Agritech & Produce Aggregation Marketplaces: Kenya Engineering Blueprint",
     "primaryKeyword": "agritech digital marketplaces kenya",
@@ -160,7 +160,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "healthcare-clinic-management",
     "industryName": "Hospital & Healthcare Clinic Management Systems",
-    "title": "Hospital & Healthcare Clinic Management Systems: Kenya Te...",
+    "title": "Hospital & Healthcare Clinic Management Systems: Kenya",
     "metaDescription": "Technical architecture blueprint for hospital & healthcare clinic management systems in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Hospital & Healthcare Clinic Management Systems: Kenya Engineering Blueprint",
     "primaryKeyword": "healthcare clinic management kenya",
@@ -212,7 +212,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "real-estate-property-management",
     "industryName": "Real Estate & Rental Property Management Platforms",
-    "title": "Real Estate & Rental Property Management Platforms: Kenya...",
+    "title": "Real Estate & Rental Property Management Platforms",
     "metaDescription": "Technical architecture blueprint for real estate & rental property management platforms in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Real Estate & Rental Property Management Platforms: Kenya Engineering Blueprint",
     "primaryKeyword": "real estate property management kenya",
@@ -264,7 +264,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "ecommerce-retail-marketplaces",
     "industryName": "Multi-Vendor E-Commerce & Retail Marketplaces",
-    "title": "Multi-Vendor E-Commerce & Retail Marketplaces: Kenya Tech...",
+    "title": "Multi-Vendor E-Commerce & Retail Marketplaces: Kenya",
     "metaDescription": "Technical architecture blueprint for multi-vendor e-commerce & retail marketplaces in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Multi-Vendor E-Commerce & Retail Marketplaces: Kenya Engineering Blueprint",
     "primaryKeyword": "ecommerce retail marketplaces kenya",
@@ -316,7 +316,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "microfinance-lending-apps",
     "industryName": "Digital Microfinance & Mobile Lending Platforms",
-    "title": "Digital Microfinance & Mobile Lending Platforms: Kenya Te...",
+    "title": "Digital Microfinance & Mobile Lending Platforms: Kenya",
     "metaDescription": "Technical architecture blueprint for digital microfinance & mobile lending platforms in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Digital Microfinance & Mobile Lending Platforms: Kenya Engineering Blueprint",
     "primaryKeyword": "microfinance lending apps kenya",
@@ -368,7 +368,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "hotel-hospitality-booking",
     "industryName": "Hotel, Safari Lodge & Tourism Booking Portals",
-    "title": "Hotel, Safari Lodge & Tourism Booking Portals: Kenya Tech...",
+    "title": "Hotel, Safari Lodge & Tourism Booking Portals: Kenya",
     "metaDescription": "Technical architecture blueprint for hotel, safari lodge & tourism booking portals in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Hotel, Safari Lodge & Tourism Booking Portals: Kenya Engineering Blueprint",
     "primaryKeyword": "hotel hospitality booking kenya",
@@ -420,7 +420,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "school-education-management",
     "industryName": "School & University Management ERPs (CBC Compliant)",
-    "title": "School & University Management ERPs (CBC Compliant): Keny...",
+    "title": "School & University Management ERPs (CBC Compliant)",
     "metaDescription": "Technical architecture blueprint for school & university management erps (cbc compliant) in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "School & University Management ERPs (CBC Compliant): Kenya Engineering Blueprint",
     "primaryKeyword": "school education management kenya",
@@ -472,7 +472,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "freight-logistics-dispatch",
     "industryName": "Freight Forwarding & Fleet Logistics Dispatch Platforms",
-    "title": "Freight Forwarding & Fleet Logistics Dispatch Platforms: ...",
+    "title": "Freight Forwarding & Fleet Logistics Dispatch Platforms",
     "metaDescription": "Technical architecture blueprint for freight forwarding & fleet logistics dispatch platforms in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Freight Forwarding & Fleet Logistics Dispatch Platforms: Kenya Engineering Blueprint",
     "primaryKeyword": "freight logistics dispatch kenya",
@@ -524,7 +524,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "legal-practice-management",
     "industryName": "Law Firm & Legal Practice Management Systems",
-    "title": "Law Firm & Legal Practice Management Systems: Kenya Tech ...",
+    "title": "Law Firm & Legal Practice Management Systems: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for law firm & legal practice management systems in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Law Firm & Legal Practice Management Systems: Kenya Engineering Blueprint",
     "primaryKeyword": "legal practice management kenya",
@@ -576,7 +576,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "solar-cleantech-iot",
     "industryName": "Pay-As-You-Go Solar & CleanTech IoT Systems",
-    "title": "Pay-As-You-Go Solar & CleanTech IoT Systems: Kenya Tech B...",
+    "title": "Pay-As-You-Go Solar & CleanTech IoT Systems: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for pay-as-you-go solar & cleantech iot systems in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Pay-As-You-Go Solar & CleanTech IoT Systems: Kenya Engineering Blueprint",
     "primaryKeyword": "solar cleantech iot kenya",
@@ -628,7 +628,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "manufacturing-inventory-erp",
     "industryName": "Manufacturing ERP & Supply Chain Management",
-    "title": "Manufacturing ERP & Supply Chain Management: Kenya Tech B...",
+    "title": "Manufacturing ERP & Supply Chain Management: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for manufacturing erp & supply chain management in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Manufacturing ERP & Supply Chain Management: Kenya Engineering Blueprint",
     "primaryKeyword": "manufacturing inventory erp kenya",
@@ -680,7 +680,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "security-guarding-patrol",
     "industryName": "Private Security Patrol & Guard Management Platforms",
-    "title": "Private Security Patrol & Guard Management Platforms: Ken...",
+    "title": "Private Security Patrol & Guard Management Platforms",
     "metaDescription": "Technical architecture blueprint for private security patrol & guard management platforms in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Private Security Patrol & Guard Management Platforms: Kenya Engineering Blueprint",
     "primaryKeyword": "security guarding patrol kenya",
@@ -732,7 +732,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "insurance-broker-telematics",
     "industryName": "Insurance Brokerage & Motor Telematics Systems",
-    "title": "Insurance Brokerage & Motor Telematics Systems: Kenya Tec...",
+    "title": "Insurance Brokerage & Motor Telematics Systems: Kenya",
     "metaDescription": "Technical architecture blueprint for insurance brokerage & motor telematics systems in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Insurance Brokerage & Motor Telematics Systems: Kenya Engineering Blueprint",
     "primaryKeyword": "insurance broker telematics kenya",
@@ -784,7 +784,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "media-digital-publishing",
     "industryName": "Digital Media & Paywalled Content Platforms",
-    "title": "Digital Media & Paywalled Content Platforms: Kenya Tech B...",
+    "title": "Digital Media & Paywalled Content Platforms: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for digital media & paywalled content platforms in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Digital Media & Paywalled Content Platforms: Kenya Engineering Blueprint",
     "primaryKeyword": "media digital publishing kenya",
@@ -836,7 +836,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "waste-management-recycling",
     "industryName": "Municipal Waste Collection & Recycling Portals",
-    "title": "Municipal Waste Collection & Recycling Portals: Kenya Tec...",
+    "title": "Municipal Waste Collection & Recycling Portals: Kenya",
     "metaDescription": "Technical architecture blueprint for municipal waste collection & recycling portals in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Municipal Waste Collection & Recycling Portals: Kenya Engineering Blueprint",
     "primaryKeyword": "waste management recycling kenya",
@@ -888,7 +888,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "gym-fitness-membership",
     "industryName": "Gym, Spa & Fitness Club Membership Software",
-    "title": "Gym, Spa & Fitness Club Membership Software: Kenya Tech B...",
+    "title": "Gym, Spa & Fitness Club Membership Software: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for gym, spa & fitness club membership software in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Gym, Spa & Fitness Club Membership Software: Kenya Engineering Blueprint",
     "primaryKeyword": "gym fitness membership kenya",
@@ -940,7 +940,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "faith-church-tithe-systems",
     "industryName": "Faith-Based & Church Tithe Digital Giving Systems",
-    "title": "Faith-Based & Church Tithe Digital Giving Systems: Kenya ...",
+    "title": "Faith-Based & Church Tithe Digital Giving Systems: Kenya",
     "metaDescription": "Technical architecture blueprint for faith-based & church tithe digital giving systems in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Faith-Based & Church Tithe Digital Giving Systems: Kenya Engineering Blueprint",
     "primaryKeyword": "faith church tithe systems kenya",
@@ -992,7 +992,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "pharmacy-inventory-pos",
     "industryName": "Retail Pharmacy POS & Drug Inventory Systems",
-    "title": "Retail Pharmacy POS & Drug Inventory Systems: Kenya Tech ...",
+    "title": "Retail Pharmacy POS & Drug Inventory Systems: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for retail pharmacy pos & drug inventory systems in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Retail Pharmacy POS & Drug Inventory Systems: Kenya Engineering Blueprint",
     "primaryKeyword": "pharmacy inventory pos kenya",
@@ -1044,7 +1044,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "event-ticketing-access",
     "industryName": "Concert & Event Digital Ticketing with QR Access",
-    "title": "Concert & Event Digital Ticketing with QR Access: Kenya T...",
+    "title": "Concert & Event Digital Ticketing with QR Access: Kenya",
     "metaDescription": "Technical architecture blueprint for concert & event digital ticketing with qr access in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Concert & Event Digital Ticketing with QR Access: Kenya Engineering Blueprint",
     "primaryKeyword": "event ticketing access kenya",
@@ -1096,7 +1096,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "car-hire-rental-fleet",
     "industryName": "Car Hire & Vehicle Rental Fleet Systems",
-    "title": "Car Hire & Vehicle Rental Fleet Systems: Kenya Tech Bluep...",
+    "title": "Car Hire & Vehicle Rental Fleet Systems: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for car hire & vehicle rental fleet systems in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Car Hire & Vehicle Rental Fleet Systems: Kenya Engineering Blueprint",
     "primaryKeyword": "car hire rental fleet kenya",
@@ -1148,7 +1148,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "hardware-pos-construction",
     "industryName": "Hardware Store & Building Materials POS",
-    "title": "Hardware Store & Building Materials POS: Kenya Tech Bluep...",
+    "title": "Hardware Store & Building Materials POS: Kenya Tech",
     "metaDescription": "Technical architecture blueprint for hardware store & building materials pos in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Hardware Store & Building Materials POS: Kenya Engineering Blueprint",
     "primaryKeyword": "hardware pos construction kenya",
@@ -1200,7 +1200,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "restaurant-cloud-kitchen",
     "industryName": "Restaurant Cloud Kitchen Order Management System",
-    "title": "Restaurant Cloud Kitchen Order Management System: Kenya T...",
+    "title": "Restaurant Cloud Kitchen Order Management System: Kenya",
     "metaDescription": "Technical architecture blueprint for restaurant cloud kitchen order management system in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "Restaurant Cloud Kitchen Order Management System: Kenya Engineering Blueprint",
     "primaryKeyword": "restaurant cloud kitchen kenya",
@@ -1252,7 +1252,7 @@ export const industrySolutions: IndustrySolution[] = [
   {
     "slug": "cleaning-home-services",
     "industryName": "On-Demand Home Cleaning & Artisans Marketplace",
-    "title": "On-Demand Home Cleaning & Artisans Marketplace: Kenya Tec...",
+    "title": "On-Demand Home Cleaning & Artisans Marketplace: Kenya",
     "metaDescription": "Technical architecture blueprint for on-demand home cleaning & artisans marketplace in Kenya. Stack, workflows, payment rails, and compliance.",
     "h1": "On-Demand Home Cleaning & Artisans Marketplace: Kenya Engineering Blueprint",
     "primaryKeyword": "cleaning home services kenya",

@@ -173,7 +173,7 @@ export const industryEnhancements: Record<string, IndustryEnhancement> = {
     techStack: ['Next.js Commerce', 'Go Backend', 'Redis Cache', 'PostgreSQL'],
     compliance: {
       ke: 'KRA eTIMS Integrated',
-      us: 'PCI-DSS Level 1 & SOC 2',
+      us: 'Stripe Tokenization & RBAC',
       uk: 'UK GDPR & PCI-DSS Compliant',
     },
     outcome: {

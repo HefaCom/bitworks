@@ -58,31 +58,69 @@ export function checkDuplicateMetadata(entities: BaseSeoEntity[]): GateResult {
 }
 
 /**
- * 2. Length Gate (Title < 65, Description 110-160 chars)
+ * 2. Length & No-Truncation Gate (Title <= 65, zero '...' cutoffs, Description 100-165 chars)
  */
 export function checkMetadataLengths(entities: BaseSeoEntity[]): GateResult {
   const violations: string[] = [];
 
   for (const entity of entities) {
-    if (entity.title.length > 65) {
-      violations.push(`${entity.slug}: Title too long (${entity.title.length} chars, max 65)`);
+    const title = (entity.title || '').trim();
+    const desc = (entity.metaDescription || '').trim();
+    if (title.endsWith('...') || title.endsWith('…')) {
+      violations.push(`${entity.slug}: Title truncated with '...'`);
     }
-    if (entity.title.length < 10) {
-      violations.push(`${entity.slug}: Title too short (${entity.title.length} chars, min 10)`);
+    if (desc.endsWith('...') || desc.endsWith('…')) {
+      violations.push(`${entity.slug}: Description truncated with '...'`);
     }
-    if (entity.metaDescription.length > 165) {
-      violations.push(`${entity.slug}: Description too long (${entity.metaDescription.length} chars, max 165)`);
+    if (title.length > 65) {
+      violations.push(`${entity.slug}: Title too long (${title.length} chars, max 65)`);
     }
-    if (entity.metaDescription.length < 100) {
-      violations.push(`${entity.slug}: Description too short (${entity.metaDescription.length} chars, min 100)`);
+    if (title.length < 10) {
+      violations.push(`${entity.slug}: Title too short (${title.length} chars, min 10)`);
+    }
+    if (desc.length > 165) {
+      violations.push(`${entity.slug}: Description too long (${desc.length} chars, max 165)`);
+    }
+    if (desc.length < 100) {
+      violations.push(`${entity.slug}: Description too short (${desc.length} chars, min 100)`);
     }
   }
 
   return {
     passed: violations.length === 0,
-    gateName: 'Metadata Length Gate',
-    message: violations.length === 0 ? 'All titles and descriptions satisfy length constraints.' : violations.join('; '),
+    gateName: 'Metadata Length & Truncation Gate',
+    message: violations.length === 0 ? 'All titles and descriptions satisfy length and non-truncation constraints.' : violations.join('; '),
     offendingSlugs: violations,
+  };
+}
+
+/**
+ * 2b. Unverified Claims & Broken GitHub Blocklist Gate
+ */
+const BLOCKED_CLAIM_PATTERNS: { pattern: RegExp; label: string }[] = [
+  { pattern: /\bISO\s*27001\b/i, label: 'Unverified ISO 27001 reference' },
+  { pattern: /\bSOC\s*2\b/i, label: 'Unverified SOC 2 reference' },
+  { pattern: /\bGDPR Audited\b/i, label: 'Unverified GDPR Audited reference' },
+  { pattern: /\bPayStack Nairobi\b|\bShopEasy Kenya\b/i, label: 'Synthetic testimonial' },
+  { pattern: /github\.com\/HefaCom\//i, label: 'Broken HefaCom GitHub 404 URL' },
+];
+
+export function checkUnverifiedClaims(entities: any[]): GateResult {
+  const hits: string[] = [];
+  for (const entity of entities) {
+    const text = extractEntityFullText(entity);
+    for (const rule of BLOCKED_CLAIM_PATTERNS) {
+      if (rule.pattern.test(text)) {
+        hits.push(`${entity.slug || 'unknown'}: ${rule.label}`);
+        break;
+      }
+    }
+  }
+  return {
+    passed: hits.length === 0,
+    gateName: 'Truthfulness & Link Hygiene Gate',
+    message: hits.length === 0 ? 'Zero unverified claims or broken GitHub starter URLs detected.' : hits.join('; '),
+    offendingSlugs: hits,
   };
 }
 
@@ -258,6 +296,7 @@ export function runAllSeoGates(entities: BaseSeoEntity[]): ComprehensiveAuditRep
   const results: GateResult[] = [
     checkDuplicateMetadata(entities),
     checkMetadataLengths(entities),
+    checkUnverifiedClaims(entities),
     checkContentSimilarity(entities),
     checkThinContent(entities, 200), // seed data threshold (configurable)
     checkStaleness(entities),

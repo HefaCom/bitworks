@@ -333,7 +333,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "matatu-digital-fare-collection-system-cost-standard",
-    "title": "Matatu Digital Fare Collection System Cost (Standard Setu...",
+    "title": "Matatu Digital Fare Collection System Cost (Standard",
     "metaDescription": "Cost benchmark for matatu digital fare collection system cost in Kenya (Standard Setup). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "Matatu Digital Fare Collection System Cost in Kenya: Standard Setup (2026 Survey)",
     "primaryKeyword": "matatu digital fare collection system cost kenya",
@@ -465,8 +465,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "hospital-management-information-system-cost-standard",
-    "title": "Hospital Management Information System Cost (Standard Set...",
-    "metaDescription": "Cost benchmark for hospital management information system cost in Kenya (Standard Setup). Verified price ranges in KES, line-item budgets, and agency ra...",
+    "title": "Hospital Management Information System Cost (Standard",
+    "metaDescription": "Cost benchmark for hospital management information system cost in Kenya (Standard Setup). Verified price ranges in KES, line-item budgets, and agency.",
     "h1": "Hospital Management Information System Cost in Kenya: Standard Setup (2026 Survey)",
     "primaryKeyword": "hospital management information system cost kenya",
     "intent": "commercial",
@@ -531,8 +531,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "real-estate-property-management-system-cost-standard",
-    "title": "Real Estate Property Management System Cost (Standard Set...",
-    "metaDescription": "Cost benchmark for real estate property management system cost in Kenya (Standard Setup). Verified price ranges in KES, line-item budgets, and agency ra...",
+    "title": "Real Estate Property Management System Cost (Standard",
+    "metaDescription": "Cost benchmark for real estate property management system cost in Kenya (Standard Setup). Verified price ranges in KES, line-item budgets, and agency.",
     "h1": "Real Estate Property Management System Cost in Kenya: Standard Setup (2026 Survey)",
     "primaryKeyword": "real estate property management system cost kenya",
     "intent": "commercial",
@@ -993,7 +993,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "devops-infrastructure-automation-cost-standard",
-    "title": "DevOps & Infrastructure Automation Cost (Standard Setup 2...",
+    "title": "DevOps & Infrastructure Automation Cost (Standard Setup",
     "metaDescription": "Cost benchmark for devops & infrastructure automation cost in Kenya (Standard Setup). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "DevOps & Infrastructure Automation Cost in Kenya: Standard Setup (2026 Survey)",
     "primaryKeyword": "devops & infrastructure automation cost kenya",
@@ -1059,8 +1059,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "cybersecurity-vulnerability-assessment-cost-standard",
-    "title": "Cybersecurity Vulnerability Assessment Cost (Standard Set...",
-    "metaDescription": "Cost benchmark for cybersecurity vulnerability assessment cost in Kenya (Standard Setup). Verified price ranges in KES, line-item budgets, and agency ra...",
+    "title": "Cybersecurity Vulnerability Assessment Cost (Standard",
+    "metaDescription": "Cost benchmark for cybersecurity vulnerability assessment cost in Kenya (Standard Setup). Verified price ranges in KES, line-item budgets, and agency.",
     "h1": "Cybersecurity Vulnerability Assessment Cost in Kenya: Standard Setup (2026 Survey)",
     "primaryKeyword": "cybersecurity vulnerability assessment cost kenya",
     "intent": "commercial",
@@ -1455,7 +1455,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "safaricom-m-pesa-api-integration-cost-sme",
-    "title": "Safaricom M-Pesa API Integration Cost (SME Customization ...",
+    "title": "Safaricom M-Pesa API Integration Cost (SME Customization",
     "metaDescription": "Cost benchmark for safaricom m-pesa api integration cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "Safaricom M-Pesa API Integration Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "safaricom m-pesa api integration cost kenya",
@@ -1653,8 +1653,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "matatu-digital-fare-collection-system-cost-sme",
-    "title": "Matatu Digital Fare Collection System Cost (SME Customiza...",
-    "metaDescription": "Cost benchmark for matatu digital fare collection system cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency ...",
+    "title": "Matatu Digital Fare Collection System Cost (SME",
+    "metaDescription": "Cost benchmark for matatu digital fare collection system cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency.",
     "h1": "Matatu Digital Fare Collection System Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "matatu digital fare collection system cost kenya",
     "intent": "commercial",
@@ -1719,7 +1719,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "custom-erp-software-development-cost-sme",
-    "title": "Custom ERP Software Development Cost (SME Customization 2...",
+    "title": "Custom ERP Software Development Cost (SME Customization",
     "metaDescription": "Cost benchmark for custom erp software development cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "Custom ERP Software Development Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "custom erp software development cost kenya",
@@ -1785,8 +1785,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "hospital-management-information-system-cost-sme",
-    "title": "Hospital Management Information System Cost (SME Customiz...",
-    "metaDescription": "Cost benchmark for hospital management information system cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency...",
+    "title": "Hospital Management Information System Cost (SME",
+    "metaDescription": "Cost benchmark for hospital management information system cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and.",
     "h1": "Hospital Management Information System Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "hospital management information system cost kenya",
     "intent": "commercial",
@@ -1851,8 +1851,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "real-estate-property-management-system-cost-sme",
-    "title": "Real Estate Property Management System Cost (SME Customiz...",
-    "metaDescription": "Cost benchmark for real estate property management system cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency...",
+    "title": "Real Estate Property Management System Cost (SME",
+    "metaDescription": "Cost benchmark for real estate property management system cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and.",
     "h1": "Real Estate Property Management System Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "real estate property management system cost kenya",
     "intent": "commercial",
@@ -1983,7 +1983,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "school-management-system-cost-in-kenya-sme",
-    "title": "School Management System Cost in Kenya (SME Customization...",
+    "title": "School Management System Cost in Kenya (SME",
     "metaDescription": "Cost benchmark for school management system cost in kenya in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "School Management System Cost in Kenya in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "school management system cost in kenya kenya",
@@ -2115,7 +2115,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "fintech-payment-gateway-license-cost-sme",
-    "title": "Fintech Payment Gateway License Cost (SME Customization 2...",
+    "title": "Fintech Payment Gateway License Cost (SME Customization",
     "metaDescription": "Cost benchmark for fintech payment gateway license cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "Fintech Payment Gateway License Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "fintech payment gateway license cost kenya",
@@ -2181,7 +2181,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "cloud-vps-server-hosting-cost-in-kenya-sme",
-    "title": "Cloud VPS Server Hosting Cost in Kenya (SME Customization...",
+    "title": "Cloud VPS Server Hosting Cost in Kenya (SME",
     "metaDescription": "Cost benchmark for cloud vps server hosting cost in kenya in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "Cloud VPS Server Hosting Cost in Kenya in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "cloud vps server hosting cost in kenya kenya",
@@ -2247,7 +2247,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "seo-digital-marketing-retainer-cost-sme",
-    "title": "SEO & Digital Marketing Retainer Cost (SME Customization ...",
+    "title": "SEO & Digital Marketing Retainer Cost (SME Customization",
     "metaDescription": "Cost benchmark for seo & digital marketing retainer cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "SEO & Digital Marketing Retainer Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "seo & digital marketing retainer cost kenya",
@@ -2313,7 +2313,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "devops-infrastructure-automation-cost-sme",
-    "title": "DevOps & Infrastructure Automation Cost (SME Customizatio...",
+    "title": "DevOps & Infrastructure Automation Cost (SME",
     "metaDescription": "Cost benchmark for devops & infrastructure automation cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "DevOps & Infrastructure Automation Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "devops & infrastructure automation cost kenya",
@@ -2379,8 +2379,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "cybersecurity-vulnerability-assessment-cost-sme",
-    "title": "Cybersecurity Vulnerability Assessment Cost (SME Customiz...",
-    "metaDescription": "Cost benchmark for cybersecurity vulnerability assessment cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency...",
+    "title": "Cybersecurity Vulnerability Assessment Cost (SME",
+    "metaDescription": "Cost benchmark for cybersecurity vulnerability assessment cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and.",
     "h1": "Cybersecurity Vulnerability Assessment Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "cybersecurity vulnerability assessment cost kenya",
     "intent": "commercial",
@@ -2511,7 +2511,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "ai-chatbot-whatsapp-automation-cost-sme",
-    "title": "AI Chatbot & WhatsApp Automation Cost (SME Customization ...",
+    "title": "AI Chatbot & WhatsApp Automation Cost (SME Customization",
     "metaDescription": "Cost benchmark for ai chatbot & whatsapp automation cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "AI Chatbot & WhatsApp Automation Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "ai chatbot & whatsapp automation cost kenya",
@@ -2577,7 +2577,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "point-of-sale-hardware-software-cost-sme",
-    "title": "Point of Sale Hardware & Software Cost (SME Customization...",
+    "title": "Point of Sale Hardware & Software Cost (SME",
     "metaDescription": "Cost benchmark for point of sale hardware & software cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "Point of Sale Hardware & Software Cost in Kenya: SME Customization (2026 Survey)",
     "primaryKeyword": "point of sale hardware & software cost kenya",
@@ -2693,7 +2693,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -2759,7 +2759,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -2775,7 +2775,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "safaricom-m-pesa-api-integration-cost-enterprise",
-    "title": "Safaricom M-Pesa API Integration Cost (Enterprise Scale 2...",
+    "title": "Safaricom M-Pesa API Integration Cost (Enterprise Scale",
     "metaDescription": "Cost benchmark for safaricom m-pesa api integration cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "Safaricom M-Pesa API Integration Cost in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "safaricom m-pesa api integration cost kenya",
@@ -2825,7 +2825,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -2891,7 +2891,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -2957,7 +2957,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -2973,8 +2973,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "matatu-digital-fare-collection-system-cost-enterprise",
-    "title": "Matatu Digital Fare Collection System Cost (Enterprise Sc...",
-    "metaDescription": "Cost benchmark for matatu digital fare collection system cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency r...",
+    "title": "Matatu Digital Fare Collection System Cost (Enterprise",
+    "metaDescription": "Cost benchmark for matatu digital fare collection system cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency.",
     "h1": "Matatu Digital Fare Collection System Cost in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "matatu digital fare collection system cost kenya",
     "intent": "commercial",
@@ -3023,7 +3023,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3089,7 +3089,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3105,8 +3105,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "hospital-management-information-system-cost-enterprise",
-    "title": "Hospital Management Information System Cost (Enterprise S...",
-    "metaDescription": "Cost benchmark for hospital management information system cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency ...",
+    "title": "Hospital Management Information System Cost (Enterprise",
+    "metaDescription": "Cost benchmark for hospital management information system cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency.",
     "h1": "Hospital Management Information System Cost in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "hospital management information system cost kenya",
     "intent": "commercial",
@@ -3155,7 +3155,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3171,8 +3171,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "real-estate-property-management-system-cost-enterprise",
-    "title": "Real Estate Property Management System Cost (Enterprise S...",
-    "metaDescription": "Cost benchmark for real estate property management system cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency ...",
+    "title": "Real Estate Property Management System Cost (Enterprise",
+    "metaDescription": "Cost benchmark for real estate property management system cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency.",
     "h1": "Real Estate Property Management System Cost in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "real estate property management system cost kenya",
     "intent": "commercial",
@@ -3221,7 +3221,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3287,7 +3287,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3303,7 +3303,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "school-management-system-cost-in-kenya-enterprise",
-    "title": "School Management System Cost in Kenya (Enterprise Scale ...",
+    "title": "School Management System Cost in Kenya (Enterprise Scale",
     "metaDescription": "Cost benchmark for school management system cost in kenya in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "School Management System Cost in Kenya in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "school management system cost in kenya kenya",
@@ -3353,7 +3353,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3419,7 +3419,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3485,7 +3485,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3501,7 +3501,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "cloud-vps-server-hosting-cost-in-kenya-enterprise",
-    "title": "Cloud VPS Server Hosting Cost in Kenya (Enterprise Scale ...",
+    "title": "Cloud VPS Server Hosting Cost in Kenya (Enterprise Scale",
     "metaDescription": "Cost benchmark for cloud vps server hosting cost in kenya in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "Cloud VPS Server Hosting Cost in Kenya in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "cloud vps server hosting cost in kenya kenya",
@@ -3551,7 +3551,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3567,7 +3567,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "seo-digital-marketing-retainer-cost-enterprise",
-    "title": "SEO & Digital Marketing Retainer Cost (Enterprise Scale 2...",
+    "title": "SEO & Digital Marketing Retainer Cost (Enterprise Scale",
     "metaDescription": "Cost benchmark for seo & digital marketing retainer cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "SEO & Digital Marketing Retainer Cost in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "seo & digital marketing retainer cost kenya",
@@ -3617,7 +3617,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3633,7 +3633,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "devops-infrastructure-automation-cost-enterprise",
-    "title": "DevOps & Infrastructure Automation Cost (Enterprise Scale...",
+    "title": "DevOps & Infrastructure Automation Cost (Enterprise",
     "metaDescription": "Cost benchmark for devops & infrastructure automation cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "DevOps & Infrastructure Automation Cost in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "devops & infrastructure automation cost kenya",
@@ -3683,7 +3683,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3699,8 +3699,8 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "cybersecurity-vulnerability-assessment-cost-enterprise",
-    "title": "Cybersecurity Vulnerability Assessment Cost (Enterprise S...",
-    "metaDescription": "Cost benchmark for cybersecurity vulnerability assessment cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency ...",
+    "title": "Cybersecurity Vulnerability Assessment Cost (Enterprise",
+    "metaDescription": "Cost benchmark for cybersecurity vulnerability assessment cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency.",
     "h1": "Cybersecurity Vulnerability Assessment Cost in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "cybersecurity vulnerability assessment cost kenya",
     "intent": "commercial",
@@ -3749,7 +3749,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3815,7 +3815,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3831,7 +3831,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "ai-chatbot-whatsapp-automation-cost-enterprise",
-    "title": "AI Chatbot & WhatsApp Automation Cost (Enterprise Scale 2...",
+    "title": "AI Chatbot & WhatsApp Automation Cost (Enterprise Scale",
     "metaDescription": "Cost benchmark for ai chatbot & whatsapp automation cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "AI Chatbot & WhatsApp Automation Cost in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "ai chatbot & whatsapp automation cost kenya",
@@ -3881,7 +3881,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [
@@ -3897,7 +3897,7 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "point-of-sale-hardware-software-cost-enterprise",
-    "title": "Point of Sale Hardware & Software Cost (Enterprise Scale ...",
+    "title": "Point of Sale Hardware & Software Cost (Enterprise Scale",
     "metaDescription": "Cost benchmark for point of sale hardware & software cost in Kenya (Enterprise Scale). Verified price ranges in KES, line-item budgets, and agency rates.",
     "h1": "Point of Sale Hardware & Software Cost in Kenya: Enterprise Scale (2026 Survey)",
     "primaryKeyword": "point of sale hardware & software cost kenya",
@@ -3947,7 +3947,7 @@ export const costPages: CostData[] = [
     ],
     "hiddenCostsToAvoid": [
       "Dedicated enterprise 24/7 technical account management and DevOps on-call retainers.",
-      "Third-party penetration testing and SOC 2 / ISO 27001 cybersecurity certification fees.",
+      "Third-party penetration testing and RBAC & audit logging / TLS 1.3 & RBAC cybersecurity certification fees.",
       "Unplanned scope expansion without formal change order documentation."
     ],
     "faq": [

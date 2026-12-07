@@ -62,7 +62,7 @@ const FLAGSHIPS: FlagshipItem[] = [
     },
     subtitles: {
       ke: 'Zero balance drift double-entry ledgers, M-Pesa Daraja 3.0 STK push, SASRA regulatory reporting, and Pesalink bank settlement microservices.',
-      us: 'Sub-100ms payment orchestration, Plaid bank linking, ACH and FedNow instant rail clearing with SOC-2 and PCI-DSS Level 1 compliance.',
+      us: 'Sub-100ms payment orchestration, Plaid bank linking, ACH and FedNow instant rail clearing with Stripe/tokenization vaulting.',
       uk: 'FCA-regulated payment orchestration, Open Banking (CMA9) AISP/PISP integrations, BACS and Faster Payments clearing microservices.',
     },
     metrics: {
@@ -73,7 +73,7 @@ const FLAGSHIPS: FlagshipItem[] = [
     techStack: ['Go / Fiber', 'PostgreSQL 16', 'Redis BullMQ', 'Docker / K8s'],
     compliance: {
       ke: 'SASRA & CBK Mandates',
-      us: 'SOC 2 & PCI-DSS L1',
+      us: 'Hosted Tokenization & RBAC',
       uk: 'FCA & PRA Compliant',
     },
   },
@@ -208,7 +208,7 @@ const FLAGSHIPS: FlagshipItem[] = [
     techStack: ['Next.js Commerce', 'Go Backend', 'PostgreSQL', 'Redis Cache'],
     compliance: {
       ke: 'KRA eTIMS Integrated',
-      us: 'PCI-DSS Level 1 Validated',
+      us: 'Hosted Stripe Checkout Hardened',
       uk: 'UK GDPR & PCI-DSS Compliant',
     },
   },

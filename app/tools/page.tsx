@@ -1,127 +1,173 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Navigation from '../components/Navigation';
-import Footer from '../components/Footer';
-import { Calculator, DollarSign, Terminal, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+import {
+  Calculator,
+  DollarSign,
+  Terminal,
+  ShieldCheck,
+  ArrowRight,
+  Sparkles,
+  Receipt,
+  Layers,
+  ClipboardCheck,
+} from 'lucide-react';
+import { buildPageMetadata } from '@/lib/seo';
+import Navigation from '@/app/components/Navigation';
+import Footer from '@/app/components/Footer';
+import StudioPageHero from '@/app/components/studio/StudioPageHero';
+import DeviceStageFrame from '@/app/components/studio/DeviceStageFrame';
 
-export const metadata: Metadata = {
-  title: 'Free Kenyan Developer & Business Calculators | BitWorks',
-  description: 'Free interactive developer and business tools: M-Pesa transaction fee calculator, KRA PAYE/SHIF payroll calculator, and Safaricom Daraja API error decoder.',
-  openGraph: {
-    title: 'Free Kenyan Developer & Business Calculators | BitWorks',
-    description: 'Free interactive developer and business tools: M-Pesa fee calculator, payroll tax estimator, and Daraja error decoder.',
-    type: 'website',
-    url: 'https://www.bitworkske.com/tools',
-  },
-  alternates: {
-    canonical: 'https://www.bitworkske.com/tools',
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: '/tools',
+  title: 'Free Kenya Software, Tax & M&E Calculators | BitWorks',
+  description:
+    'Free interactive developer, M&E, payroll, eTIMS VAT, and M-Pesa fee calculators engineered by BitWorks for Kenya businesses and NGO teams.',
+});
 
 const tools = [
   {
     slug: 'mpesa-fee-calculator',
-    name: 'M-Pesa Transaction Fee Calculator',
-    description: 'Calculate official Safaricom M-Pesa charges for Send Money, Agent Withdrawal, ATM, and Paybill/Till merchant tariffs with embeddable widget code.',
-    icon: <Calculator className="w-8 h-8 text-[#00C896]" />,
-    tag: 'Fintech Tool',
+    name: 'M-Pesa Transaction Fee Calculator (2026)',
+    description:
+      'Compute Safaricom P2P Send Money, Agent/ATM withdrawals, 0.5% Buy Goods Till, Paybill C2B, and monthly B2C disbursement batch costs.',
+    icon: Calculator,
+    tag: 'FinTech & Payments',
     href: '/tools/mpesa-fee-calculator',
   },
   {
     slug: 'payroll-calculator',
     name: 'Kenyan Payroll & Tax Calculator (PAYE, NSSF, SHIF)',
-    description: 'Calculate 2026 KRA PAYE tax bands, NSSF Tier 1 & 2, SHIF (2.75%), Affordable Housing Levy (1.5%), and itemized net salary breakdowns.',
-    icon: <DollarSign className="w-8 h-8 text-[#FFD700]" />,
+    description:
+      'Calculate 2026 KRA PAYE bands, NSSF Tier I/II, SHIF (2.75%), Affordable Housing Levy (1.5%), and export clean payslip CSVs.',
+    icon: DollarSign,
     tag: 'Tax & HR Tool',
     href: '/tools/payroll-calculator',
   },
   {
     slug: 'daraja-error-decoder',
     name: 'Safaricom Daraja API Error Decoder',
-    description: 'Paste raw error codes or JSON responses from M-Pesa Daraja APIs to instantly diagnose the root cause and get step-by-step code fixes.',
-    icon: <Terminal className="w-8 h-8 text-blue-500" />,
-    tag: 'Developer Tool',
+    description:
+      'Search 420+ Safaricom Daraja, KRA eTIMS, and Kenyan gateway codes to get plain-English root causes, retry rules & working JSON/code fixes.',
+    icon: Terminal,
+    tag: 'Developer Utility',
     href: '/tools/daraja-error-decoder',
+  },
+  {
+    slug: 'sample-size-calculator',
+    name: 'NGO Survey Sample Size Calculator (Cochran + DEFF)',
+    description:
+      'Statistically defensible M&E survey sample size planning incorporating Finite Population Correction, Design Effect (DEFF), and attrition margins.',
+    icon: ClipboardCheck,
+    tag: 'NGO & M&E Planning',
+    href: '/tools/sample-size-calculator',
+  },
+  {
+    slug: 'ngo-data-readiness-assessment',
+    name: 'NGO M&E Data Readiness Assessment (5-Min Score)',
+    description:
+      'Score program data maturity across ASAL offline capture, DQA audit lineage, duplicate beneficiaries, M-Pesa CVA, and Kenya ODPC privacy.',
+    icon: ShieldCheck,
+    tag: 'NGO Compliance Diagnostic',
+    href: '/tools/ngo-data-readiness-assessment',
+  },
+  {
+    slug: 'etims-vat-calculator',
+    name: 'KRA eTIMS VAT & Invoice Line Calculator',
+    description:
+      'Model Tax Categories A–E inclusive/exclusive VAT splits, discounts, taxable `taxblAmt`, and KRA eTIMS JSON payload totals.',
+    icon: Receipt,
+    tag: 'KRA Fiscal Math',
+    href: '/tools/etims-vat-calculator',
+  },
+  {
+    slug: 'app-cost-estimator',
+    name: 'Website, Mobile & Hybrid App Cost Estimator',
+    description:
+      'Estimate KES & USD ranges across KES 15k trade sites, corporate portals, mobile apps, and combined Hybrid Web + Mobile systems.',
+    icon: Layers,
+    tag: 'Budget Planning',
+    href: '/tools/app-cost-estimator',
   },
 ];
 
 export default function ToolsHubPage() {
   return (
-    <div className="min-h-screen bg-gray-50 mt-16">
+    <div className="min-h-screen bg-[#FAFBFD] text-[#071124]">
       <Navigation />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 text-[#0047AB] mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> Free Interactive Utilities
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
-            Free Developer & Business Calculators for Kenya
-          </h1>
-          <p className="text-lg text-gray-600 leading-relaxed">
-            Engineered by BitWorks to solve daily payment, payroll tax, and API integration bottlenecks. Free to use and embed on your website.
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {tools.map((t) => (
-            <div
-              key={t.slug}
-              className="bg-white p-8 rounded-3xl border border-gray-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
-            >
-              <div>
-                <div className="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  {t.icon}
-                </div>
-                <span className="text-xs font-bold text-gray-400 uppercase tracking-wide">
-                  {t.tag}
-                </span>
-                <h2 className="text-xl font-bold text-gray-900 mt-1 mb-3 group-hover:text-[#0047AB] transition-colors">
-                  {t.name}
-                </h2>
-                <p className="text-sm text-gray-600 leading-relaxed mb-6">
-                  {t.description}
-                </p>
-              </div>
+      <StudioPageHero
+        variant="obsidian"
+        specCode="WORKBENCH // 7 UTILITIES"
+        breadcrumbs={[{ label: 'Free Tools & Calculators' }]}
+        eyebrow="7 Live Engineering & Compliance Utilities · KES 0 Forever"
+        eyebrowIcon={<Sparkles className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />}
+        title="Free Developer, Finance &amp; M&amp;E"
+        accentWord="Calculators"
+        subtitle="Built by BitWorks engineers to eliminate guesswork around Safaricom M-Pesa tariffs, Kenyan statutory payroll deductions, Daraja debugging, eTIMS math, and NGO baseline sampling."
+        primaryCta={{ label: 'Request Free 48-Hr Site Audit', href: '/free-technical-audit' }}
+        secondaryCta={{ label: 'Explore Fixed-Price Sprints', href: '/offers' }}
+      />
 
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 bg-white border border-slate-200 rounded-2xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-slate-200">
+          {tools.map((t, idx) => {
+            const Icon = t.icon;
+            return (
               <Link
+                key={t.slug}
                 href={t.href}
-                className="w-full py-3 px-6 bg-[#0047AB] text-white rounded-full font-bold text-sm hover:bg-[#003A8A] transition-colors flex items-center justify-center space-x-2"
+                className="group p-6 sm:p-7 hover:bg-[#F5F8FC] transition-colors flex flex-col justify-between border-b border-slate-200"
               >
-                <span>Launch Calculator</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="text-[11px] font-mono font-bold text-[#0047AB]">
+                      UTIL // {String(idx + 1).padStart(2, '0')} · {t.tag.toUpperCase()}
+                    </span>
+                    <Icon className="w-4 h-4 text-slate-400 group-hover:text-[#0047AB] transition-colors" aria-hidden="true" />
+                  </div>
+                  <h2 className="text-lg font-extrabold text-[#071124] mb-2 group-hover:text-[#0047AB] transition-colors tracking-tight">
+                    {t.name}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">{t.description}</p>
+                </div>
+
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#0047AB]">
+                  <span>Launch Utility</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                </span>
               </Link>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Embed / Backlink Magnet Callout */}
-        <section className="mt-20 p-8 sm:p-12 bg-gradient-to-br from-[#0047AB] to-[#002D6B] rounded-3xl text-white shadow-xl">
-          <div className="max-w-3xl">
-            <span className="text-[#FFD700] text-xs font-bold uppercase tracking-wider">
-              Webmaster & Developer Embeds
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-bold mt-2 mb-4">
-              Embed These Free Calculators on Your Blog or Web App
-            </h3>
-            <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6">
-              All BitWorks tools come with clean, responsive iframe widget codes. Add financial utility to your website visitors at zero maintenance cost.
-            </p>
-            <div className="flex flex-wrap gap-4">
+        <DeviceStageFrame pathLabel="automation.sprints / production" badge="Fixed Pricing">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                Book Fixed-Price M-Pesa, eTIMS &amp; NGO Data Sprints
+              </h2>
+              <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+                Move cleanly from calculator modeling straight into verified STK Push checkouts, Paybill invoice matching,
+                Kobo-to-SQL warehouses, or full custom software.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
               <Link
-                href="/contact"
-                className="bg-[#FFD700] text-[#1C1C1C] px-6 py-3 rounded-full font-bold text-sm hover:bg-[#E6C200] transition-colors"
+                href="/offers"
+                className="px-6 py-3 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] hover:brightness-105 text-[#040914] font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-[0_10px_28px_-8px_rgba(229,168,59,0.4)] transition-all"
               >
-                Request Custom Widget API
+                <span>Explore Sprints</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/build"
-                className="border border-white/30 text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-white/10 transition-colors"
+                href="/get-a-quote"
+                className="px-6 py-3 rounded-full bg-white/[0.05] border border-white/[0.14] text-white font-semibold text-xs sm:text-sm hover:bg-white/[0.1] transition-colors"
               >
-                Explore API Playbooks
+                Get Scoped Quote
               </Link>
             </div>
           </div>
-        </section>
+        </DeviceStageFrame>
       </main>
       <Footer />
     </div>

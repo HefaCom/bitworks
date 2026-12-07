@@ -21,7 +21,7 @@ const SECONDARY_CARDS = [
   {
     id: 'mediconsult',
     badge: 'HealthTech • Telehealth',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800',
+    image: '/images/cases/mediconsult-ui.jpg',
     alt: 'MediConsult: Digital Healthcare Booking Engine',
     title: 'MediConsult: Digital Healthcare Booking Engine',
     summary:
@@ -31,7 +31,7 @@ const SECONDARY_CARDS = [
   {
     id: 'agritech-analytics',
     badge: 'AgriTech • Predictive AI',
-    image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&q=80&w=800',
+    image: '/images/og/og-agriculture.jpg',
     alt: 'AgriTech Analytics: Supply Chain & Yield Forecasting',
     title: 'AgriTech Analytics: Supply Chain & Yield Forecasting',
     summary:

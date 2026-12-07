@@ -46,7 +46,7 @@ export type Stack = z.infer<typeof StackSchema>;
 export const PlaybookSchema = BaseSeoEntitySchema.extend({
   railId: z.string(),
   stackId: z.string(),
-  repoUrl: z.string().url(),
+  repoUrl: z.string().url().optional(),
   codeSnippet: z.string().min(100),
   webhookHandlerCode: z.string().min(50),
   sandboxSteps: z.array(z.string()).min(3),

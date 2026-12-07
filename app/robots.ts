@@ -1,4 +1,4 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -23,13 +23,16 @@ export default function robots(): MetadataRoute.Robots {
           'Yandex',
           'YouBot',
           'TelegramBot',
-          'gemini'
+          'gemini',
         ],
         allow: ['/', '/llms.txt', '/llms-full.txt'],
         disallow: ['/private/', '/admin/', '/api/'],
       },
     ],
-    sitemap: 'https://www.bitworkske.com/sitemap.xml',
+    sitemap: [
+      'https://www.bitworkske.com/sitemap-index.xml',
+      'https://www.bitworkske.com/sitemap.xml',
+    ],
     host: 'https://www.bitworkske.com',
   };
 }

@@ -260,7 +260,7 @@ export const projects: Project[] = [
         category: 'Healthcare',
         description: 'Online medical booking system with M-Pesa integration and SMS alerts',
         longDescription: 'A comprehensive healthcare platform that digitized appointment scheduling for a growing medical practice in Nairobi. The system includes patient management, automated reminders, and seamless payment processing.',
-        images: ['https://www.mediconsulteg.com/img/carousel-2.jpg'],
+        images: ['/images/cases/mediconsult-ui.jpg'],
         technologies: ['React', 'Node.js', 'MongoDB', 'M-Pesa API', 'Twilio SMS', 'Firebase'],
         features: [
             'Online appointment booking',
@@ -307,7 +307,7 @@ export const projects: Project[] = [
         category: 'Agriculture',
         description: 'Real-time supply chain analytics and demand prediction system',
         longDescription: 'An advanced analytics platform that helps agricultural businesses optimize their supply chain operations through data-driven insights and predictive modeling.',
-        images: ['https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-agriculture.jpg'],
         technologies: ['Python', 'TensorFlow', 'React', 'PostgreSQL', 'Docker', 'AWS'],
         features: [
             'Real-time supply chain monitoring',
@@ -354,7 +354,7 @@ export const projects: Project[] = [
         category: 'Marketing',
         description: 'End-to-end influencer campaign management and payment platform',
         longDescription: 'A comprehensive platform that streamlines influencer marketing campaigns from discovery to payment, helping brands manage relationships and track performance effectively.',
-        images: ['https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/marketing-showcase.png'],
         technologies: ['React', 'Node.js', 'Stripe', 'Social APIs', 'MongoDB', 'AWS'],
         features: [
             'Influencer discovery and matching',
@@ -401,7 +401,7 @@ export const projects: Project[] = [
         category: 'FinTech',
         description: 'Secure mobile banking application with biometric authentication',
         longDescription: 'A robust mobile banking solution that enables secure financial transactions with advanced security features and seamless user experience.',
-        images: ['https://d1tzxux72fvryy.cloudfront.net/M87920126cb176d6696b42d7c0cba37a91714978424766/preview/M87920126cb176d6696b42d7c0cba37a91714978424766.png'],
+        images: ['/images/dashboard.png'],
         technologies: ['React Native', 'Node.js', 'PostgreSQL', 'Biometric Auth', 'Encryption', 'AWS'],
         features: [
             'Biometric authentication',
@@ -447,7 +447,7 @@ export const projects: Project[] = [
         category: 'SACCO',
         description: 'Savings, loans, and dividend management with M-Pesa and audit trails',
         longDescription: 'End-to-end SACCO platform enabling member onboarding, savings accounts, loan workflows, dividends, and statements. Integrated with M-Pesa STK, reconciliations, and role-based approvals.',
-        images: ['https://images.unsplash.com/photo-1554224155-1696413565d3?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-saccos.jpg'],
         technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'M-Pesa', 'Redis', 'AWS'],
         features: [
             'Member onboarding and KYC',
@@ -491,7 +491,7 @@ export const projects: Project[] = [
         category: 'E-commerce',
         description: 'High-performance storefront with payments and fulfillment tracking',
         longDescription: 'A modern e-commerce stack with fast product discovery, seamless checkout, and fulfillment visibility. Built for Core Web Vitals and SEO.',
-        images: ['https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-ecommerce.jpg'],
         technologies: ['Next.js', 'Stripe', 'Algolia', 'PostgreSQL', 'Vercel'],
         features: [
             'Faceted search and recommendations',
@@ -534,7 +534,7 @@ export const projects: Project[] = [
         category: 'Education',
         description: 'Learning management with quizzes, cohorts, and certificates',
         longDescription: 'Delivered a scalable LMS supporting course authoring, cohorts, progress tracking, quizzes, and certificate issuance with anti-cheat controls.',
-        images: ['https://images.unsplash.com/photo-1501504905953-f87540b3bb5d?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-education.jpg'],
         technologies: ['React', 'Node.js', 'MongoDB', 'Firebase Auth', 'Cloud Run'],
         features: [
             'Course authoring and SCORM-like structure',
@@ -577,7 +577,7 @@ export const projects: Project[] = [
         category: 'Logistics',
         description: 'Fleet tracking, routing, and proof-of-delivery system',
         longDescription: 'Built a logistics platform with live fleet tracking, route optimization, and mobile proof-of-delivery with driver and dispatcher apps.',
-        images: ['https://images.unsplash.com/photo-1586528116311-ad86d7c7af83?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-logistics.jpg'],
         technologies: ['React Native', 'NestJS', 'PostgreSQL', 'Mapbox', 'Redis'],
         features: [
             'Live tracking and geofencing',
@@ -620,7 +620,7 @@ export const projects: Project[] = [
         category: 'Hospitality',
         description: 'Booking engine with channel manager integrations',
         longDescription: 'Custom booking engine integrated with major OTAs, dynamic pricing, housekeeping, and guest messaging.',
-        images: ['https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-hospitality.jpg'],
         technologies: ['Next.js', 'Node.js', 'MySQL', 'Stripe', 'Twilio'],
         features: [
             'OTA channel manager',
@@ -663,7 +663,7 @@ export const projects: Project[] = [
         category: 'Real Estate',
         description: 'Lead routing, listings, and site builder for agents',
         longDescription: 'A CRM and site builder for real estate teams—manage listings, capture leads, route to agents, and build branded mini-sites.',
-        images: ['https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-realestate.jpg'],
         technologies: ['Next.js', 'Node.js', 'Elasticsearch', 'PostgreSQL', 'AWS'],
         features: [
             'Listings and site builder',
@@ -706,7 +706,7 @@ export const projects: Project[] = [
         category: 'Media',
         description: 'Headless CMS with live publishing and A/B testing',
         longDescription: 'Headless content platform with editorial workflows, live publishing, experiments, and analytics.',
-        images: ['https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-professional.jpg'],
         technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'Redis', 'Kafka'],
         features: [
             'Editorial workflows',
@@ -749,7 +749,7 @@ export const projects: Project[] = [
         category: 'Nonprofit',
         description: 'Donor portals, program tracking, and transparency reports',
         longDescription: 'Transparency-first platform for nonprofits with donor portals, program KPIs, and automated reporting.',
-        images: ['https://images.unsplash.com/photo-1532629345422-7515f3d16bb8?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-nonprofit.jpg'],
         technologies: ['Next.js', 'Hasura', 'PostgreSQL', 'Cloud Functions'],
         features: [
             'Donor portal and receipts',
@@ -792,7 +792,7 @@ export const projects: Project[] = [
         category: 'Government',
         description: 'Citizen services with payments, queues, and notifications',
         longDescription: 'A citizen portal for service applications, queue management, and digital notifications, with accessibility and audit logs.',
-        images: ['https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-default.jpg'],
         technologies: ['Next.js', 'Node.js', 'Keycloak', 'PostgreSQL', 'Kubernetes'],
         features: [
             'Service applications and status',
@@ -835,7 +835,7 @@ export const projects: Project[] = [
         category: 'Energy',
         description: 'IoT-based energy monitoring and anomaly detection',
         longDescription: 'Monitoring platform for industrial energy use with sensors, anomaly detection, and cost optimization recommendations.',
-        images: ['https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=800'],
+        images: ['/images/og/og-construction.jpg'],
         technologies: ['React', 'Go', 'TimescaleDB', 'MQTT', 'Grafana'],
         features: [
             'Sensor ingestion and storage',

@@ -97,7 +97,7 @@ export function generatePlaybookSchema(playbook: Playbook) {
         '@id': `${url}#code`,
         programmingLanguage: playbook.stackId,
         codeSampleType: 'full snippet',
-        codeRepository: playbook.repoUrl,
+        ...(playbook.repoUrl ? { codeRepository: playbook.repoUrl } : { url }),
         text: playbook.codeSnippet,
       },
       {
@@ -197,6 +197,14 @@ export function generateComparisonSchema(comp: Comparison) {
           acceptedAnswer: { '@type': 'Answer', text: f.answer },
         })),
       },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Comparisons', item: `${BASE_URL}/compare` },
+          { '@type': 'ListItem', position: 3, name: comp.h1, item: url },
+        ],
+      },
     ],
   };
 }
@@ -261,6 +269,14 @@ export function generateComplianceSchema(comp: ComplianceGuide) {
           name: f.question,
           acceptedAnswer: { '@type': 'Answer', text: f.answer },
         })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Comparisons', item: `${BASE_URL}/compare` },
+          { '@type': 'ListItem', position: 3, name: comp.h1, item: url },
+        ],
       },
     ],
   };

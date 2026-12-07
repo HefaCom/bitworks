@@ -101,12 +101,17 @@ export default function Footer() {
   ];
 
   const quickLinks = [
-    { name: 'About Us', href: '/about' },
-    { name: 'Services', href: '/services' },
+    { name: 'NGO & M&E Software', href: '/ngo' },
+    { name: 'Fixed-Price Sprints', href: '/offers' },
+    { name: 'Solutions Directory', href: '/solutions' },
+    { name: 'Free 48-Hr Audit', href: '/free-technical-audit' },
+    { name: 'Outcomes & Reviews', href: '/reviews' },
+    { name: 'Kenya Locations', href: '/locations' },
     { name: 'Websites by Industry', href: '/website-design' },
     { name: 'Portfolio', href: '/portfolio' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Contact', href: '/contact' }
+    { name: 'Blog & Guides', href: '/blog' },
+    { name: 'About Us', href: '/about' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   const socialLinks = [

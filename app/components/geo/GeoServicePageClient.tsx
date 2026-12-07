@@ -922,7 +922,7 @@ export default function GeoServicePageClient({ region, service }: GeoServicePage
       </section>
 
       {/* ═══════════════════════════════════════
-         13. Testimonials
+         13. Engineering Outcomes & Proof
          ═══════════════════════════════════════ */}
       <section id="testimonials" className="py-16 bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -933,78 +933,56 @@ export default function GeoServicePageClient({ region, service }: GeoServicePage
             viewport={{ once: true }}
             className="text-2xl md:text-3xl font-bold text-[#1C1C1C] mb-4"
           >
-            TESTIMONIALS & PROOF
+            VERIFIED DELIVERY &amp; ARCHITECTURE PROOF
           </motion.h2>
           <p className="text-gray-600 mb-10 max-w-2xl">
-            What business owners and founders say about our {service.title.toLowerCase()} collaboration.
+            Inspect our production work, transparent SLAs, and client-owned engineering workflow directly before booking.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Primary proof testimonial */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              viewport={{ once: true }}
-              className="bg-gray-50 rounded-xl p-6 border border-gray-100"
-            >
-              <div className="flex items-center space-x-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 text-[#FFD700] fill-current" />
-                ))}
+            <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0047AB]">
+                <ShieldCheck className="w-4 h-4 text-[#00C896]" />
+                <span>Direct Ownership &amp; Seniority Guarantee</span>
               </div>
-              <div className="relative mb-6">
-                <Quote className="w-8 h-8 text-gray-200 absolute -top-1 -left-1" />
-                <p className="text-gray-700 leading-relaxed text-sm pl-6 italic">
-                  &ldquo;{service.proof.testimonial.quote}&rdquo;
-                </p>
+              <h3 className="text-lg font-extrabold text-[#1C1C1C]">
+                100% Source IP, Mutual NDA &amp; Direct GitHub PR Collaboration
+              </h3>
+              <p className="text-gray-600 leading-relaxed text-sm">
+                Every {countryName} engagement runs directly inside your GitHub/GitLab repositories, Slack workspace, and
+                linear/Jira boards under clean work-for-hire IP ownership with zero intermediary bloat.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link href="/about/how-we-work" className="text-xs font-bold text-[#0047AB] hover:underline">
+                  Inspect Engineering Workflow →
+                </Link>
+                <Link href="/about/security-and-compliance" className="text-xs font-bold text-[#1C1C1C] hover:underline">
+                  Security &amp; ODPC/GDPR Controls →
+                </Link>
               </div>
-              <div className="flex items-center space-x-3 pt-4 border-t border-gray-200">
-                <div className="w-10 h-10 bg-[#0047AB] rounded-full flex items-center justify-center text-white text-sm font-bold">
-                  {service.proof.testimonial.author.split(' ').map((n) => n[0]).join('')}
-                </div>
-                <div>
-                  <div className="font-semibold text-[#1C1C1C] text-sm">{service.proof.testimonial.author}</div>
-                  <div className="text-xs text-gray-500">
-                    {service.proof.testimonial.role}, {service.proof.testimonial.company}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+            </div>
 
-            {/* Regional Clutch verification testimonial */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="bg-gray-50 rounded-xl p-6 border border-gray-100"
-            >
-              <div className="flex items-center space-x-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 text-[#FFD700] fill-current" />
-                ))}
+            <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 space-y-4">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
+                <Award className="w-4 h-4 text-[#00C896]" />
+                <span>Production Portfolio &amp; Benchmarks</span>
               </div>
-              <div className="relative mb-6">
-                <Quote className="w-8 h-8 text-gray-200 absolute -top-1 -left-1" />
-                <p className="text-gray-700 leading-relaxed text-sm pl-6 italic">
-                  &ldquo;BitWorks gave us direct senior engineer access with zero fluff. Every sprint was on time, our code was fully documented, and our application handles thousands of daily users with zero lag.&rdquo;
-                </p>
+              <h3 className="text-lg font-extrabold text-[#1C1C1C]">
+                Production FinTech, PropTech, HealthTech &amp; Analytics Deployments
+              </h3>
+              <p className="text-gray-600 leading-relaxed text-sm">
+                Explore live case studies covering atomic financial ledgers, high-concurrency consumer mobile apps,
+                clinical scheduling, and automated cloud telemetry.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <Link href="/reviews" className="text-xs font-bold text-[#0047AB] hover:underline">
+                  View Verified Outcomes &amp; References Policy →
+                </Link>
+                <Link href="/pricing/hire-developers-usd" className="text-xs font-bold text-[#1C1C1C] hover:underline">
+                  Compare Monthly USD/GBP Squad Rates →
+                </Link>
               </div>
-              <div className="flex items-center space-x-3 pt-4 border-t border-gray-200">
-                <div className="w-10 h-10 bg-[#00C896] rounded-full flex items-center justify-center text-white text-sm font-bold">
-                  {region === 'us' ? 'AR' : 'JW'}
-                </div>
-                <div>
-                  <div className="font-semibold text-[#1C1C1C] text-sm">
-                    {region === 'us' ? 'Alex Rivera' : 'James Wood'}
-                  </div>
-                  <div className="text-xs text-gray-500">
-                    {region === 'us' ? 'VP of Technology, Meridian SaaS (San Francisco CA)' : 'Head of Digital, Horizon Media (Manchester UK)'}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

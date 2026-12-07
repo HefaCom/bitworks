@@ -1117,7 +1117,7 @@ export const services: Service[] = [
         pricing: {
             basic: { name: 'Cloud Starter', price: 'KSh 75,000/mo', features: ['Single cloud VPC setup', 'Docker containerization', 'Basic CI/CD pipeline', 'Weekly backups', 'Email support'] },
             professional: { name: 'Cloud Scale', price: 'KSh 150,000/mo', features: ['Kubernetes cluster management', 'Multi-environment IaC (Terraform)', 'Zero-downtime CI/CD', '24/7 Datadog monitoring', 'Cost optimization review', 'Priority SLA support'], popular: true },
-            enterprise: { name: 'Enterprise SRE', price: 'KSh 280,000/mo', features: ['Multi-region active-active failover', 'Full FinOps cost governance', 'Sub-15min emergency response SLA', 'SOC 2 & ISO 27001 hardening', 'Dedicated SRE lead'] },
+            enterprise: { name: 'Enterprise SRE', price: 'KSh 280,000/mo', features: ['Multi-region active-active failover', 'Full FinOps cost governance', 'Sub-15min emergency response SLA', 'Zero-trust & OWASP IAM hardening', 'Dedicated SRE lead'] },
         },
         process: [
             { step: '01', title: 'Infrastructure Audit', description: 'We evaluate your current hosting topology, security gaps, and billing inefficiencies.', details: ['Architecture map creation', 'Security and IAM review', 'Cost leak identification'], icon: <FileSearch className="w-8 h-8" /> },
@@ -1232,7 +1232,7 @@ export const services: Service[] = [
             'Cloud-native transformation & database re-architecting',
             'API enablement & enterprise system integrations (ERP/CRM)',
             'Technical debt reduction & automated test suite backfilling',
-            'Regulatory security & compliance alignment (ISO 27001 / SOC 2)',
+            'OWASP ASVS, RBAC & Kenya ODPC/GDPR privacy architecture',
             'CTO-as-a-Service & executive technology advisory',
             'Change management & engineering team upskilling',
         ],
@@ -1247,7 +1247,7 @@ export const services: Service[] = [
         subServices: [
             { id: 'legacy-monolith-migration', title: 'Legacy Monolith Modernization', description: 'Phased decomposition into maintainable, scalable microservices.', icon: <Server className="w-8 h-8" /> },
             { id: 'enterprise-architecture', title: 'Enterprise Architecture Roadmapping', description: 'Future-proof technology blueprints and stack selection advisory.', icon: <Layers className="w-8 h-8" /> },
-            { id: 'security-compliance-modernization', title: 'Security & Compliance Auditing', description: 'ISO 27001, GDPR, and SOC 2 architectural hardening.', icon: <Shield className="w-8 h-8" /> },
+            { id: 'security-compliance-modernization', title: 'Security & Privacy Architecture', description: 'OWASP top-10, RBAC, TLS 1.3 & regional privacy hardening.', icon: <Shield className="w-8 h-8" /> },
             { id: 'cto-advisory', title: 'Fractional CTO & Tech Strategy', description: 'Senior executive guidance on product scalability and tech hiring.', icon: <Briefcase className="w-8 h-8" /> },
         ],
         expertise: [
@@ -1426,6 +1426,363 @@ export const services: Service[] = [
             nairobi: { headline: 'Enterprise Systems in Nairobi', intro: 'Engineering core systems for East Africa\'s leading enterprises.', localExample: 'Built core SACCO ledger processing $40M+ in transactions annually.' },
         },
     },
+
+    /* ═══════════════════════════════════════════
+       Wave 1 & Wave 2 Kenya Service Pillars
+       ═══════════════════════════════════════════ */
+    {
+        id: 'mpesa-integration-kenya',
+        title: 'M-Pesa Integration Kenya',
+        description: 'Production Safaricom Daraja STK Push, C2B Paybill validation, B2C bulk disbursements, and automated ledger reconciliation built for reliability.',
+        longDescription: 'BitWorks engineers mission-critical Safaricom Daraja 2.0/3.0 integrations across Next.js, Laravel, Django, WooCommerce, Shopify, and mobile apps in Kenya. From 14-day Express STK Push checkouts to SACCO-grade B2C payouts and idempotent callback recovery queues, every transaction reconciles to the shilling without orphaned receipts.',
+        icon: <Zap className="w-12 h-12" />,
+        features: [
+            'Lipa na M-Pesa Online (Express STK Push) with ResultCode handling',
+            'C2B Paybill Validation & Confirmation webhooks with TransID deduplication',
+            'Automated B2C Salary, Refund & NGO CVA bulk disbursements',
+            'Daraja OAuth 2.0 caching & RSA PKCS#1 SecurityCredential generation',
+            'Automated STK Push Query cron fallback on telco timeouts',
+            'Buy Goods Till & Paybill reconciliation dashboards',
+            'QuickBooks, Xero, Odoo & custom ERP sync connectors',
+            'Full Safaricom Portal Go-Live test-case completion & smoke verification',
+        ],
+        technologies: ['Safaricom Daraja API', 'Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Laravel', 'Python', 'React Native'],
+        color: 'from-emerald-600 to-teal-700',
+        bgColor: 'bg-emerald-50',
+        heroStats: [
+            { value: '14 Days', label: 'fixed-price Express STK Push launch sprint' },
+            { value: '99.98%', label: 'callback recovery via STK Query fallback queuing' },
+            { value: 'KES 65k', label: 'starting fixed sprint price ($500 USD equivalent)' },
+        ],
+        expertise: [
+            {
+                title: 'STK Push & Express Checkout',
+                description: 'Seamless 1-tap USSD PIN prompts triggered directly inside mobile apps, WooCommerce stores, and SaaS portals with full ResultCode 1032/1037/1 handling.',
+                bullets: [
+                    'Idempotent payment locking preventing double-tap duplicate prompts',
+                    'Async callback persistence + automatic STK Query status recovery',
+                    'Customer-friendly retry prompts & manual Paybill fallback UI',
+                ],
+            },
+            {
+                title: 'C2B Paybill & B2C Disbursements',
+                description: 'Automate high-volume Paybill collections and dual-approved Business-to-Customer payouts for SACCOs, schools, lenders, and NGO CVA relief.',
+                bullets: [
+                    'Fuzzy BillRefNumber matching into member, tenant, or student ledgers',
+                    'Suspense queue workflow for mistyped account references',
+                    'RSA certificate SecurityCredential automation for B2C disbursements',
+                ],
+            },
+        ],
+        industries: sharedIndustries,
+        testimonials: sharedTestimonials,
+        pricing: {
+            basic: {
+                name: 'STK Push Sprint',
+                price: 'KES 65,000 – 120,000',
+                features: ['7–14 calendar days turnaround', 'Express STK Push + OAuth caching', 'Callback verification + Query cron', 'Daraja Production go-live sign-off'],
+            },
+            professional: {
+                name: 'Paybill + Auto-Reconcile',
+                price: 'KES 150,000 – 280,000',
+                popular: true,
+                features: ['2–3 weeks delivery', 'C2B Paybill Validation & Confirmation', 'Fuzzy invoice/account ref matcher', 'Suspense Queue portal + CSV export'],
+            },
+            enterprise: {
+                name: 'Multi-Rail Fintech / ERP',
+                price: 'KES 350,000 – 750,000',
+                features: ['4–6 weeks delivery', 'B2C bulk payouts + Maker-Checker', 'Multi-branch Till/Paybill middleware', 'ERP/SACCO atomic double-entry ledger'],
+            },
+        },
+        process: [
+            { step: '01', title: 'Shortcode & Portal Audit', description: 'Verify Business Till/Paybill, M-Pesa Portal Admin role, and HTTPS webhook TLS requirements.', details: ['Portal OTP alignment', 'API product permissions', 'Callback URL TLS validation'], icon: <FileSearch className="w-8 h-8" /> },
+            { step: '02', title: 'Sandbox & Fault Hardening', description: 'Implement STK/C2B/B2C endpoints, queue retries, and idempotency keys.', details: ['OAuth token rotation cache', 'ResultCode state machine', 'Duplicate TransID protection'], icon: <Code className="w-8 h-8" /> },
+            { step: '03', title: 'Safaricom Go-Live & Smoke QA', description: 'Complete Daraja test cases, switch live certificates, and run real KES 1–10 verification.', details: ['Production cert cutover', 'KES 1 live order validation', '30-day warranty'], icon: <Shield className="w-8 h-8" /> },
+        ],
+        faqs: [
+            { question: 'How long does Safaricom Daraja production approval take once code is ready?', answer: 'Typically 24 to 72 business hours after completing Safaricom developer portal test cases and approving the short-code owner OTP prompt.' },
+            { question: 'What is the difference between STK Push and C2B Paybill integration?', answer: 'STK Push actively prompts a customer on your website or app to enter their M-Pesa PIN, whereas C2B Paybill passively notifies your server whenever someone manually sends money to your Paybill via Sim Toolkit or the M-Pesa App.' },
+            { question: 'How do you prevent lost orders when Safaricom callbacks time out?', answer: 'Every checkout writes a unique CheckoutRequestID lock and triggers an automated STK Push Query check 45 seconds later if no callback arrived.' },
+            { question: 'Can you integrate M-Pesa into WooCommerce, Shopify, Laravel, or custom ERPs?', answer: 'Yes. We integrate cleanly into custom Node/Next.js, Laravel, Django, WordPress/WooCommerce, and standalone REST middleware services.' },
+            { question: 'Who owns the source code and Safaricom portal credentials after launch?', answer: 'Your organization owns 100% of the repository, callback infrastructure, and Safaricom Business Portal administration permanently.' },
+        ],
+        seo: {
+            title: 'M-Pesa Integration Kenya: STK, C2B & B2C | BitWorks',
+            description: 'Production Safaricom Daraja M-Pesa integration in Kenya: STK Push, C2B Paybill, B2C payouts, callback security, and 14-day go-live sprints.',
+            keywords: ['m-pesa integration kenya', 'safaricom daraja api integration', 'stk push integration', 'mpesa c2b b2c kenya'],
+        },
+        painPoints: [
+            { problem: 'Customers paying via M-Pesa while orders stay marked unpaid due to dropped callbacks', solution: 'Idempotent callback receivers backed by automated Daraja STK Query fallback jobs guarantee 100% receipt capture.' },
+            { problem: 'Finance teams spending hours manually matching Paybill SMS logs in Excel', solution: 'Real-time C2B matching links TransID receipts straight to invoices and catches typos in a Suspense Queue.' },
+        ],
+        nearMeKeywords: ['m-pesa api developer nairobi', 'daraja integration company kenya', 'stk push developers kenya'],
+        relatedServiceIds: ['custom-software-development-kenya', 'mobile-app-development-kenya', 'automation-integration'],
+        cityContent: {
+            nairobi: { headline: 'Safaricom Daraja Engineering in Nairobi', intro: 'Fixed-price 14-day STK Push & enterprise Paybill integrations engineered in Westlands.', localExample: 'Powering instant automated M-Pesa deposits and loan reconciliation for Kenyan SACCOs and marketplaces.' },
+        },
+    },
+    {
+        id: 'custom-software-development-kenya',
+        title: 'Custom Software Development in Kenya',
+        description: 'Bespoke web platforms, SACCO core ledgers, logistics ERPs, and M-Pesa + KRA eTIMS systems engineered in Nairobi with full IP ownership.',
+        longDescription: 'Off-the-shelf foreign SaaS tools charge steep per-seat USD bills while still forcing manual Excel workarounds for Safaricom M-Pesa reconciliation, KRA eTIMS fiscalization, and low-bandwidth field collection. BitWorks builds resilient custom software tailored cleanly around East African operations with fixed milestone contracts and clean source ownership.',
+        icon: <Cpu className="w-12 h-12" />,
+        features: [
+            'Bespoke enterprise ERPs, CRMs & SACCO member banking portals',
+            'Native Safaricom Daraja M-Pesa & bank host-to-host rail integration',
+            'KRA eTIMS OSCU & VSCU automated fiscal invoicing & QR generation',
+            'Offline-tolerant field dashboards & SMS/WhatsApp operational alerts',
+            '100% source code, database & cloud account IP ownership',
+            'ODPC Kenya data privacy & role-based audit trail compliance',
+        ],
+        technologies: ['Next.js', 'TypeScript', 'Node.js', 'Go', 'Python', 'PostgreSQL', 'Redis', 'Docker', 'AWS'],
+        color: 'from-[#0047AB] to-[#003A8A]',
+        bgColor: 'bg-blue-50',
+        heroStats: [
+            { value: '100% IP', label: 'full source code & cloud ownership in your repo' },
+            { value: 'KES 850k', label: 'starting Phase-1 MVP system ($6,540 USD)' },
+            { value: '6–10 Wks', label: 'typical sprint timeline to production launch' },
+        ],
+        expertise: [
+            {
+                title: 'Kenya Operational Workflows',
+                description: 'Systems architected specifically around M-Pesa C2B/B2C rails, KRA eTIMS fiscal signatures, county distribution branches, and reliable SMS alerts.',
+                bullets: [
+                    'Eliminate per-user monthly USD SaaS seat multipliers',
+                    'Reconcile M-Pesa and bank collections automatically',
+                    'Protect critical operations with offline retry queues',
+                ],
+            },
+            {
+                title: 'Core Ledgers, HealthTech & AgriTech',
+                description: 'Production architectures modeled on live deployments including Penta-O SACCO, MediConsult outpatient workflows, and AgriTech forecasting.',
+                bullets: [
+                    'ACID double-entry database constraints for zero balance drift',
+                    'Strict RBAC permission segregation under Kenya ODPC standards',
+                    'Clean REST/GraphQL APIs connecting existing ERPs',
+                ],
+            },
+        ],
+        industries: sharedIndustries,
+        testimonials: sharedTestimonials,
+        pricing: {
+            basic: {
+                name: 'Architecture Blueprint',
+                price: 'KES 150,000 – 300,000',
+                features: ['1–2 weeks sprint', 'System schema & API contract design', 'UI/UX interactive wireframes', 'Fixed Phase-1 implementation quote'],
+            },
+            professional: {
+                name: 'Phase-1 Core System',
+                price: 'KES 850,000 – 2,200,000',
+                popular: true,
+                features: ['6–10 weeks delivery', 'Full web portal + database ledger', 'M-Pesa Daraja & eTIMS integration', 'Full source code IP handover'],
+            },
+            enterprise: {
+                name: 'Multi-Module Enterprise',
+                price: 'KES 2,500,000 – 6,500,000+',
+                features: ['10–18 weeks delivery', 'Multi-branch ERP / Core Banking / Mobile', 'Legacy data migration & QA suite', 'Dedicated post-launch SLA team'],
+            },
+        },
+        process: [
+            { step: '01', title: 'Discovery & Data Mapping', description: 'Map business rules, legacy Excel/ERP schemas, and compliance boundaries.', details: ['Entity & ledger architecture', 'M-Pesa/eTIMS integration spec', 'Fixed milestone roadmap'], icon: <FileSearch className="w-8 h-8" /> },
+            { step: '02', title: 'Iterative Weekly Sprints', description: 'Weekly staging builds deployed so stakeholders inspect live working software early.', details: ['Automated test suites', 'Weekly demo check-ins', 'Staging feedback integration'], icon: <Code className="w-8 h-8" /> },
+            { step: '03', title: 'Migration & Production SLA', description: 'Clean historical data import, staff training, and structured cloud handover.', details: ['Zero-drift balance audits', 'ODPC access hardening', 'Post-launch maintenance SLA'], icon: <Shield className="w-8 h-8" /> },
+        ],
+        faqs: [
+            { question: 'When should a Kenyan company choose custom software over Odoo, Zoho, or QuickBooks?', answer: 'When unique commission/lending formulas, complex multi-branch approvals, native M-Pesa/eTIMS workflows, or scaling per-user USD SaaS seats exceed what generic software tolerates cleanly.' },
+            { question: 'Who retains the source code, database, and AWS/cloud accounts?', answer: 'You do. BitWorks commits code directly to your GitHub/GitLab repository and deploys inside AWS, DigitalOcean, or local cloud servers under your organization billing.' },
+            { question: 'How do you migrate data cleanly from legacy Excel sheets or older ERPs?', answer: 'We build deterministic ETL migration scripts with automated discrepancy checks, reconciling totals down to the shilling before retiring spreadsheets.' },
+            { question: 'Do you support M-Pesa, bank APIs, and KRA eTIMS inside bespoke builds?', answer: 'Yes—Safaricom Daraja, Pesapal, KCB/Equity host APIs, and KRA eTIMS OSCU/VSCU are first-class modules in our Kenyan engineering builds.' },
+            { question: 'What SLA maintenance packages are available after go-live?', answer: 'After your included 30-day hypercare warranty, optional monthly retainers cover proactive monitoring, security patching, and continuous feature sprints.' },
+        ],
+        seo: {
+            title: 'Custom Software Development in Kenya | BitWorks',
+            description: 'Bespoke web, ERP, SACCO, logistics, and M-Pesa/eTIMS software engineered in Nairobi. Clean IP ownership, fixed milestone sprints, and production SLAs.',
+            keywords: ['custom software development kenya', 'bespoke software company nairobi', 'erp crm development kenya'],
+        },
+        painPoints: [
+            { problem: 'Paying thousands of dollars annually in per-seat SaaS rent for software that still requires Excel workarounds', solution: 'Own bespoke software tailored cleanly around Kenyan tax, Paybill, and multi-branch rules with zero per-seat fees.' },
+        ],
+        nearMeKeywords: ['custom software company nairobi', 'enterprise software developers kenya'],
+        relatedServiceIds: ['mpesa-integration-kenya', 'mobile-app-development-kenya', 'website-development-kenya'],
+        cityContent: {
+            nairobi: { headline: 'Custom Software Engineering in Nairobi', intro: 'Senior engineers in Westlands building core operational platforms for mid-market East African companies.', localExample: 'Engineered Penta-O SACCO Core Ledger, MediConsult HealthTech, and HaoSwipe real estate platforms.' },
+        },
+    },
+    {
+        id: 'mobile-app-development-kenya',
+        title: 'Mobile App Development Kenya (iOS & Android)',
+        description: 'iOS, Android, and Flutter/React Native apps engineered in Kenya with M-Pesa STK checkout, offline SQLite sync, GPS tracking, and full Play/App Store release.',
+        longDescription: 'Kenyan mobile products fail when built exclusively on fast office Wi-Fi using flagship iPhones. BitWorks optimizes Flutter and React Native apps specifically for entry-level Android devices (2–4 GB RAM), compact APK downloads over mobile data, resilient SQLite offline synchronization, Africa’s Talking / Firebase OTP onboarding, and seamless M-Pesa Express payments.',
+        icon: <Smartphone className="w-12 h-12" />,
+        features: [
+            'Single cross-platform Flutter or React Native codebase for iOS & Android',
+            'Offline-first SQLite / WatermelonDB local caching for rural 3G/4G reliability',
+            'Compact APK/AAB bundle optimization tuned for entry Android phones',
+            'Native M-Pesa STK Push checkout + Africa’s Talking SMS OTP verification',
+            'Real-time rider/agent GPS telemetry & background geolocation sync',
+            'End-to-end Google Play Closed Testing & Apple App Store release management',
+        ],
+        technologies: ['Flutter', 'React Native', 'Kotlin', 'Swift', 'SQLite', 'TypeScript', 'Firebase', 'Daraja API'],
+        color: 'from-indigo-600 to-blue-700',
+        bgColor: 'bg-indigo-50',
+        heroStats: [
+            { value: 'KES 550k', label: 'starting focused Android + iOS MVP ($4,230)' },
+            { value: 'Offline 1st', label: 'SQLite local persistence across 3G dropouts' },
+            { value: '100% Store', label: 'published directly under your org developer accounts' },
+        ],
+        expertise: [
+            {
+                title: 'Flutter vs React Native Selection',
+                description: 'Candid architectural selection between Flutter (ultra-consistent animations and offline agent apps) and React Native (shared TypeScript teams with web portals).',
+                bullets: [
+                    'Cut development timeline and QA cost versus maintaining two separate repos',
+                    'Strict profiling on budget 2–4 GB RAM Android handsets',
+                    'Clean native Swift/Kotlin bridges for biometrics and Bluetooth thermal printers',
+                ],
+            },
+            {
+                title: 'Kenya Payment & Store Compliance',
+                description: 'Navigate Google Play 14-day closed testing rules for new organizational developer accounts and Apple digital-vs-physical goods billing cleanly.',
+                bullets: [
+                    'Seamless in-app M-Pesa STK Push for physical goods, bookings & SACCO deposits',
+                    'Full Google Play & App Store Connect submission management',
+                ],
+            },
+        ],
+        industries: sharedIndustries,
+        testimonials: sharedTestimonials,
+        pricing: {
+            basic: {
+                name: 'Focused MVP App',
+                price: 'KES 550,000 – 950,000',
+                features: ['5–8 weeks delivery', 'iOS + Android unified codebase', 'Clean core workflow + M-Pesa STK', 'Play Store & App Store release'],
+            },
+            professional: {
+                name: 'Commercial App + Admin Portal',
+                price: 'KES 1,100,000 – 2,200,000',
+                popular: true,
+                features: ['8–14 weeks delivery', 'Customer mobile app + Web Admin Console', 'Offline SQLite sync + Push notifications', 'GPS tracking & automated analytics'],
+            },
+            enterprise: {
+                name: 'Multi-Role Ecosystem Suite',
+                price: 'KES 2,500,000+',
+                features: ['14–20 weeks delivery', 'Buyer + Rider/Driver + Merchant apps', 'High-throughput WebSockets & SLA', 'Dedicated mobile & backend squad'],
+            },
+        },
+        process: [
+            { step: '01', title: 'UX Flows & Tech Stack Lock', description: 'Define offline state machines, device targets, and clickable Figma mobile screens.', details: ['iOS/Android UX review', 'Offline SQLite schema', 'Store billing review'], icon: <FileSearch className="w-8 h-8" /> },
+            { step: '02', title: 'Mobile & API Sprints', description: 'Weekly TestFlight & Android APK builds tested on real Kenyan handsets.', details: ['STK Push integration', 'OTP auth flows', 'Low-RAM performance checks'], icon: <Smartphone className="w-8 h-8" /> },
+            { step: '03', title: 'Play Store & App Store Release', description: 'Navigate closed tester checklists and push clean production bundles under your developer account.', details: ['Store metadata optimization', 'Crashlytics observability', '30-day warranty'], icon: <Shield className="w-8 h-8" /> },
+        ],
+        faqs: [
+            { question: 'Do we get both Android and iOS apps from a single Flutter or React Native build?', answer: 'Yes—both frameworks compile natively onto Android and iOS from one unified codebase, saving up to 40% over building separate Kotlin and Swift apps.' },
+            { question: 'How do you ensure apps work smoothly on entry-level Android phones and weak mobile data?', answer: 'We aggressively trim APK bundle sizes, store critical read tables locally inside encrypted SQLite, and profile scrolling frames on mid-range Android devices.' },
+            { question: 'Will BitWorks publish the app under our own Google Play and Apple Developer accounts?', answer: 'Always. You retain 100% ownership of store listings, certificates, keystores, and user reviews from day one.' },
+            { question: 'Can mobile apps include live rider/agent GPS tracking and M-Pesa STK Push?', answer: 'Yes—both real-time driver/field-agent location streams and seamless in-app Daraja STK Push prompts are standard capabilities.' },
+            { question: 'How are mobile OS updates and maintenance handled post-launch?', answer: 'Optional quarterly/monthly maintenance plans cover React Native/Flutter SDK bumps, Play Store target-SDK policy updates, and crash monitoring.' },
+        ],
+        seo: {
+            title: 'Mobile App Development Kenya: iOS & Android | BitWorks',
+            description: 'iOS, Android, and Flutter mobile apps engineered in Kenya with M-Pesa STK checkout, offline SQLite sync, GPS tracking, and full Play/App Store release.',
+            keywords: ['mobile app development kenya', 'android developer nairobi', 'flutter app development kenya', 'react native kenya'],
+        },
+        painPoints: [
+            { problem: 'Apps crashing or stalling on budget Kenyan Android devices over unreliable rural data', solution: 'Offline-first local persistence and slim native binaries keep UX responsive everywhere.' },
+        ],
+        nearMeKeywords: ['mobile app company nairobi', 'flutter app developers kenya'],
+        relatedServiceIds: ['custom-software-development-kenya', 'mpesa-integration-kenya', 'website-development-kenya'],
+        cityContent: {
+            nairobi: { headline: 'Mobile App Studio in Nairobi', intro: 'Building production iOS & Android products like HaoSwipe and MediConsult across Kenya.', localExample: 'Engineered HaoSwipe real estate mobile app and Penta-O SACCO self-service mobile portals.' },
+        },
+    },
+    {
+        id: 'website-development-kenya',
+        title: 'Website Development Kenya: Fast & M-Pesa Ready',
+        description: 'High-speed corporate, service, booking, and e-commerce websites engineered in Kenya on Next.js with Core Web Vitals speed, WhatsApp funnels, and M-Pesa checkout.',
+        longDescription: 'Most Kenyan business websites quietly bleed qualified buyers due to 6-second bloated WordPress themes, missing mobile WhatsApp tracking, broken canonical tags, and clunky checkout steps. BitWorks engineers razor-fast Next.js websites (alongside honest WordPress/Shopify builds when client teams prefer self-managed plugin stores) tuned for Google Core Web Vitals and direct lead conversion.',
+        icon: <Globe className="w-12 h-12" />,
+        features: [
+            'Sub-2.5s Mobile Core Web Vitals (LCP) & modern responsive studio UI',
+            'Technical SEO architecture: clean canonicals, structured JSON-LD schema & Search Console setup',
+            'Direct WhatsApp, Click-to-Call & GA4 conversion funnel instrumentation',
+            'Optional M-Pesa STK Push checkout or online booking calendar flows',
+            'Zero ranking drop 301-redirect preservation when redesigning legacy sites',
+            'Full registrar, `.co.ke`/`.com` DNS, SSL & hosting ownership',
+        ],
+        technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WordPress', 'Shopify', 'GA4', 'Daraja API'],
+        color: 'from-[#0047AB] to-[#00C896]',
+        bgColor: 'bg-slate-50',
+        heroStats: [
+            { value: '< 2.5s', label: 'target mobile LCP & Core Web Vitals speed' },
+            { value: 'KES 15k+', label: 'starter SME websites up to bespoke Next.js portals' },
+            { value: '2–4 Wks', label: 'launch sprint with GA4 & Search Console live' },
+        ],
+        expertise: [
+            {
+                title: 'Next.js vs WordPress Trade-Offs (Honest Guidance)',
+                description: 'We recommend Next.js for maximum speed, custom M-Pesa portals, and ironclad security—and WordPress/Shopify cleanly if non-technical teams manage heavy plugin blogs or catalogs daily.',
+                bullets: [
+                    'No slow bloated page-builder plugins hurting mobile conversion',
+                    'Built-in schema markup (`LocalBusiness`, `Service`, `Product`, `FAQPage`)',
+                    'Automated sitemap generation & Search Console index checks',
+                ],
+            },
+            {
+                title: 'Conversion-First SME & Portfolio Funnels',
+                description: 'Tailored architectures from KES 15,000+ starter sites for trades & solo practitioners to KES 180k–350k+ growth portals.',
+                bullets: [
+                    'Dedicated pricing guides linked directly at `/pricing/website`',
+                    'Free 48-hour manual engineering teardown via `/free-technical-audit`',
+                ],
+            },
+        ],
+        industries: sharedIndustries,
+        testimonials: sharedTestimonials,
+        pricing: {
+            basic: {
+                name: 'Starter SME / Portfolio',
+                price: 'KES 15,000 – 45,000',
+                features: ['Fast mobile-first landing & core pages', 'WhatsApp & Google Maps setup', 'Clean SSL + `.co.ke` DNS setup', '1–2 weeks turnaround'],
+            },
+            professional: {
+                name: 'Corporate Lead-Gen Site',
+                price: 'KES 85,000 – 150,000',
+                popular: true,
+                features: ['2 weeks delivery', 'Next.js Core Web Vitals speed', 'Technical SEO schema + GA4 tracking', 'CMS blog & quote/booking forms'],
+            },
+            enterprise: {
+                name: 'Growth Portal / E-Commerce',
+                price: 'KES 180,000 – 350,000+',
+                features: ['3–4 weeks delivery', 'M-Pesa STK Push & Card checkout', 'Custom customer portal & filters', 'Zero-loss SEO migration'],
+            },
+        },
+        process: [
+            { step: '01', title: 'Messaging & Funnel Audit', description: 'Map buyer questions, local search keywords, and conversion paths.', details: ['Conversion copy structure', 'Existing SEO redirect mapping', 'Design direction'], icon: <FileSearch className="w-8 h-8" /> },
+            { step: '02', title: 'High-Speed Build', description: 'Build lightweight server-rendered pages with optimized media and schema.', details: ['Mobile thumb-zone testing', 'GA4 lead tracking', 'M-Pesa/Form validation'], icon: <Code className="w-8 h-8" /> },
+            { step: '03', title: 'CWV QA & Google Indexing', description: 'Verify Lighthouse speed, self-canonicals, and live Search Console indexing.', details: ['301 redirect audit', 'XML sitemap verification', '30-day warranty'], icon: <Shield className="w-8 h-8" /> },
+        ],
+        faqs: [
+            { question: 'Do you build on Next.js, WordPress, or Shopify for Kenyan businesses?', answer: 'Yes—we recommend Next.js for maximum speed, custom M-Pesa booking flows, and zero plugin vulnerability, while offering clean WordPress or Shopify setups when non-technical marketing staff run daily updates.' },
+            { question: 'Is mobile optimization, WhatsApp click tracking, and Google Search Console setup included?', answer: 'Yes. Every corporate build includes GA4 event instrumentation (`whatsapp_click`, `tel_click`, `generate_lead`), verified sitemaps, and Search Console verification.' },
+            { question: 'Can you redesign our slow existing website without losing our current Google rankings?', answer: 'Yes—we export every existing indexed URL first and ship strict 1-to-1 HTTP 301 redirect rules so link equity transfers safely.' },
+            { question: 'Do we get full registrar, hosting, and CMS admin logins?', answer: 'Yes. Domains stay registered in your name with zero agency hostage practices.' },
+            { question: 'Can M-Pesa STK Push or customer appointment booking be built straight into the website?', answer: 'Yes—direct Daraja STK Push deposits, online quote builders, and calendar scheduling plug right into the site.' },
+        ],
+        seo: {
+            title: 'Website Development Kenya: Fast & M-Pesa Ready | BitWorks',
+            description: 'High-speed corporate, e-commerce, and booking websites in Kenya. Built on Next.js with Core Web Vitals speed, WhatsApp funnels, and M-Pesa checkout.',
+            keywords: ['website development kenya', 'web design company nairobi', 'next.js web development kenya'],
+        },
+        painPoints: [
+            { problem: 'Slow template websites losing mobile buyers before the hero image loads', solution: 'Server-rendered Next.js pages target <2.5s mobile LCP with crisp WhatsApp and M-Pesa conversion funnels.' },
+        ],
+        nearMeKeywords: ['web design nairobi', 'website developers kenya'],
+        relatedServiceIds: ['mpesa-integration-kenya', 'custom-software-development-kenya', 'seo-optimization'],
+        cityContent: {
+            nairobi: { headline: 'Website Development in Nairobi', intro: 'Studio-crafted conversion websites built for Kenyan businesses and organizations.', localExample: 'Delivered sub-2.5s web platforms paired cleanly with M-Pesa & booking funnels across Kenya.' },
+        },
+    },
 ];
 
 /* ────────────────────────────────────────────
@@ -1445,6 +1802,8 @@ export function getServiceById(id: string): Service | undefined {
         'managed-it': 'managed-it-services',
         'mobile-app': 'mobile-app-development',
         'mobile-apps': 'mobile-app-development',
+        'mobile-development': 'mobile-app-development-kenya',
+        'mpesa-integration': 'mpesa-integration-kenya',
         'core-enterprise': 'core-enterprise-systems',
         'custom-software': 'custom-software-development',
         'web-design': 'web-applications',

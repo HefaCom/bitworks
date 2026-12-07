@@ -786,8 +786,8 @@ const usServices: Record<string, GeoServiceData> = {
     title: 'Cloud Infrastructure & DevOps',
     tagline: 'Enterprise cloud architecture, zero-downtime CI/CD pipelines, and SRE operations.',
     metaTitle: 'Cloud Infrastructure & DevOps Services USA | BitWorks',
-    metaDescription: 'Enterprise AWS and Google Cloud architecture, Kubernetes orchestration, and automated CI/CD pipelines for US companies. SOC 2 compliant practices and US timezone alignment.',
-    keywords: ['cloud infrastructure USA', 'AWS consulting United States', 'DevOps engineers USA', 'Kubernetes consulting', 'cloud security SOC 2', 'cloud cost optimization'],
+    metaDescription: 'Enterprise AWS and Google Cloud architecture, Kubernetes orchestration, and automated CI/CD pipelines for US companies. Hardened security practices and US timezone alignment.',
+    keywords: ['cloud infrastructure USA', 'AWS consulting United States', 'DevOps engineers USA', 'Kubernetes consulting', 'cloud security architecture', 'cloud cost optimization'],
     pricing: {
       tagline: 'Transparent monthly retainers or project-based infrastructure builds. Zero long-term lock-in.',
       starter: {
@@ -827,7 +827,7 @@ const usServices: Record<string, GeoServiceData> = {
         features: [
           'Everything in Dedicated DevOps',
           'Active-active multi-region failover architecture',
-          'SOC 2 Type II & HIPAA compliance automation',
+          'Automated IAM & audit log hardening',
           'Dedicated Senior Cloud Architect assigned',
           '99.999% uptime guarantee with financial SLA',
           'Chaos engineering & automated disaster drills',
@@ -849,7 +849,7 @@ const usServices: Record<string, GeoServiceData> = {
       { title: 'Ballooning AWS / GCP Invoices', body: 'Over-provisioned instances, idle staging clusters, and unattached disks drain budgets without delivering value. We audit and right-size environments to cut cloud spend by up to 35%.' },
       { title: 'Manual, Error-Prone Deployments', body: 'Deployments that require manual SSH, database script executions, or late-night maintenance windows cause costly outages. We implement automated zero-downtime CI/CD workflows.' },
       { title: 'Kubernetes Complexity & Maintenance Burden', body: 'Managing Kubernetes clusters in-house burns valuable product engineering hours. We architect, monitor, and patch production EKS/GKE environments with zero operational friction.' },
-      { title: 'Compliance & Security Gaps', body: 'Security compliance requirements (SOC 2, HIPAA) delay enterprise deals. We codify least-privilege IAM, encrypted networking, and automated compliance scanning directly into Terraform.' },
+      { title: 'Compliance & Security Gaps', body: 'Manual permission management slows down enterprise procurement reviews. We codify least-privilege IAM, encrypted networking, and automated vulnerability scanning directly into Terraform.' },
       { title: 'Slow Emergency Outage Recovery', body: 'When systems crash, teams scramble with missing logs and unclear runbooks. Our SRE protocols establish automated failovers and 15-minute emergency recovery SLAs.' },
     ],
     whatYouGet: [
@@ -893,7 +893,7 @@ const usServices: Record<string, GeoServiceData> = {
       {
         title: 'DevSecOps & Compliance Automation',
         description: 'Shifting security left with automated static code analysis, container vulnerability scanning, and compliance controls.',
-        bullets: ['Trivy and Snyk container vulnerability scanners in CI', 'SOC 2 Type II and HIPAA infrastructure baseline audits', 'Automated TLS certificate issuance and KMS secrets rotation', 'Immutable audit logging via AWS CloudTrail and GCP Audit'],
+        bullets: ['Trivy and Snyk container vulnerability scanners in CI', 'OWASP & least-privilege IAM baseline audits', 'Automated TLS certificate issuance and KMS secrets rotation', 'Immutable audit logging via AWS CloudTrail and GCP Audit'],
       },
       {
         title: 'Observability & SRE Incident Management',
@@ -1301,7 +1301,7 @@ const usServices: Record<string, GeoServiceData> = {
       {
         title: 'Disaster Recovery & Business Continuity',
         description: 'Guaranteeing minimal Recovery Time Objective (RTO) and Recovery Point Objective (RPO).',
-        bullets: ['Cross-region snapshot replication and cold storage archiving', 'Automated sandbox restoration tests to verify database integrity', 'Documented disaster recovery runbooks and team escalation trees', 'Compliance reporting for SOC 2 and insurance audits'],
+        bullets: ['Cross-region snapshot replication and cold storage archiving', 'Automated sandbox restoration tests to verify database integrity', 'Documented disaster recovery runbooks and team escalation trees', 'Audit-ready backup logs and operational recovery reports'],
       },
     ],
     industries: [

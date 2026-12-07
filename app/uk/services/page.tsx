@@ -37,9 +37,9 @@ export default function UKServicesPage() {
           'Software engineering, cloud infrastructure, and AI solutions tailored for UK enterprises with full London GMT overlap and GDPR compliance.',
         provider: {
           '@type': 'Organization',
-          name: 'BitWorks UK',
+          name: 'BitWorks Software Limited',
           url: 'https://www.bitworkske.com',
-          telephone: '+442079460991',
+          telephone: '+254707615535',
         },
         areaServed: {
           '@type': 'Country',

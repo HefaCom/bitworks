@@ -302,15 +302,34 @@ export function getInternalLinksForPage(
     });
   }
 
-  // 6. Commercial Conversion Link (Slot 6 - /services/*)
+  // 6. Commercial Conversion Link (Slot 6 - /offers/*, /pricing/*, /ngo, /get-a-quote)
+  const conversionTargets = [
+    { href: '/offers/mpesa-stk-push-14-days', anchorText: 'M-Pesa STK Push Integration Sprint (14 Days)' },
+    { href: '/offers/etims-integration-sprint', anchorText: 'KRA eTIMS Integration Sprint for POS & ERP' },
+    { href: '/pricing', anchorText: '2026 Kenya Software & App Pricing Index' },
+    { href: '/ngo', anchorText: 'NGO M&E Systems & KoboToolbox Pipelines' },
+    { href: '/get-a-quote', anchorText: 'Calculate Instant Software Development Quote' },
+    { href: '/book-a-call', anchorText: 'Book a 15- or 30-Min Architecture Discovery Call' },
+  ];
   const serviceTarget = canonicalServices[h % canonicalServices.length];
-  links.push({
-    slot: 6,
-    slotName: 'Commercial Conversion',
-    href: `/services/${serviceTarget.id}`,
-    anchorText: `Professional ${serviceTarget.title} by BitWorks`,
-    relationshipContext: 'Direct engineering and deployment consultation',
-  });
+  if (h % 2 === 0) {
+    const conv = conversionTargets[h % conversionTargets.length];
+    links.push({
+      slot: 6,
+      slotName: 'Commercial Conversion',
+      href: conv.href,
+      anchorText: conv.anchorText,
+      relationshipContext: 'Fixed-scope sprint, transparent pricing, and direct engineering quote',
+    });
+  } else {
+    links.push({
+      slot: 6,
+      slotName: 'Commercial Conversion',
+      href: `/services/${serviceTarget.id}`,
+      anchorText: `Professional ${serviceTarget.title} by BitWorks`,
+      relationshipContext: 'Direct engineering and deployment consultation',
+    });
+  }
 
   return links;
 }

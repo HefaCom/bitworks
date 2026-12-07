@@ -258,7 +258,7 @@ export const SPOTLIGHT_CASES: SpotlightCase[] = [
     badgeText: '+200% Bookings',
     href: '/portfolio/mediconsult',
     layout: 'hero-frame',
-    primaryImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=1200',
+    primaryImage: '/images/cases/mediconsult-ui.jpg',
     primaryAlt: 'MediConsult healthcare digital scheduling and patient management portal',
     techStack: ['React', 'Node.js', 'M-Pesa API', 'Twilio SMS'],
     metrics: [
