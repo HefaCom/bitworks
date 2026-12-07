@@ -1,14 +1,10 @@
-// app/admin/blog/[id]/page.tsx
 'use client';
 
 import React from 'react';
-import BlogForm from '../../components/BlogForm';
+import { ADMIN_ROUTES } from '@/lib/admin-routes';
+import AdminCanonicalRedirect from '../../components/AdminCanonicalRedirect';
 
-interface PostPageProps {
-  params: Promise<{ id: string }>;
-}
-
-export default function DirectBlogPostEdit({ params }: PostPageProps) {
-  const resolvedParams = React.use(params);
-  return <BlogForm postId={resolvedParams.id} />;
+export default function LegacyBlogPostRedirect({ params }: { params: Promise<{ id: string }> }) {
+  const resolved = React.use(params);
+  return <AdminCanonicalRedirect to={ADMIN_ROUTES.blogEdit(resolved.id)} label="canonical blog editor" />;
 }

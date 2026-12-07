@@ -3,30 +3,21 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { 
-  ShoppingBag, 
-  Plus, 
-  Edit2, 
-  Trash2, 
-  Search, 
-  DollarSign, 
-  Layers,
-  ExternalLink,
-  Eye,
-  EyeOff
-} from 'lucide-react';
+import { ShoppingBag, Plus, Edit2, Trash2, Search, DollarSign, Layers, ExternalLink } from 'lucide-react';
 import { fetchFromApi } from '@/lib/api-client';
+import { ADMIN_ROUTES } from '@/lib/admin-routes';
+import AdminPageHeader from '../components/AdminPageHeader';
 
 const parseProductImages = (imagesStr: string): string[] => {
   if (!imagesStr) return [];
   try {
     const parsed = JSON.parse(imagesStr);
     if (Array.isArray(parsed)) return parsed.filter(Boolean);
-  } catch (e) {}
+  } catch {}
   return imagesStr.split(',').map((s) => s.trim()).filter(Boolean);
 };
 
-export default function AdminProductsList() {
+export default function AdminProductsListPage() {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -54,9 +45,7 @@ export default function AdminProductsList() {
 
   const handleDelete = async (id: number) => {
     try {
-      const res = await fetchFromApi(`/api/admin/products?id=${id}`, {
-        method: 'DELETE',
-      });
+      const res = await fetchFromApi(`/api/admin/products?id=${id}`, { method: 'DELETE' });
       if (res.success) {
         setProducts((prev) => prev.filter((p) => p.id !== id));
         setDeleteConfirmId(null);
@@ -70,13 +59,9 @@ export default function AdminProductsList() {
     const newStatus = product.status === 'draft' ? 'published' : 'draft';
     try {
       setProducts((prev) => prev.map((p) => (p.id === product.id ? { ...p, status: newStatus } : p)));
-      
       const res = await fetchFromApi('/api/admin/products', {
         method: 'PUT',
-        body: JSON.stringify({
-          ...product,
-          status: newStatus,
-        }),
+        body: JSON.stringify({ ...product, status: newStatus }),
       });
       if (!res.success) {
         setProducts((prev) => prev.map((p) => (p.id === product.id ? { ...p, status: product.status } : p)));
@@ -89,8 +74,8 @@ export default function AdminProductsList() {
 
   const searchFiltered = products.filter(
     (product) =>
-      product.name.toLowerCase().includes(search.toLowerCase()) ||
-      product.category.toLowerCase().includes(search.toLowerCase())
+      (product.name || '').toLowerCase().includes(search.toLowerCase()) ||
+      (product.category || '').toLowerCase().includes(search.toLowerCase())
   );
 
   const tabFiltered = searchFiltered.filter((product) => {
@@ -99,186 +84,208 @@ export default function AdminProductsList() {
     return true;
   });
 
-  const allCount = searchFiltered.length;
-  const publishedCount = searchFiltered.filter((p) => p.status !== 'draft').length;
-  const draftCount = searchFiltered.filter((p) => p.status === 'draft').length;
+  const avgPrice = products.length
+    ? Math.round(products.reduce((sum, p) => sum + (Number(p.price) || 0), 0) / products.length)
+    : 0;
 
   return (
-    <div className="space-y-6 font-sans">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] tracking-tight">Shop Products Manager</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Manage digital boilerplates, e-books, Notion templates, and store pricing.
-          </p>
+    <div className="space-y-8">
+      <AdminPageHeader
+        eyebrow="Digital Storefront"
+        title="Shop Products Manager"
+        subtitle="Configure digital boilerplates, Notion operating systems, licensing FAQs, pricing in KES, and gallery previews."
+        actions={
+          <Link
+            href={ADMIN_ROUTES.productNew}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold transition-colors"
+          >
+            <Plus className="w-3.5 h-3.5 text-[#E5A83B]" />
+            <span>Add Product</span>
+          </Link>
+        }
+      />
+
+      {/* Unified Metrics Strip */}
+      <div className="rounded-2xl bg-white border border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80">
+        <div className="p-5 flex items-center justify-between">
+          <div>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">
+              Catalog Size
+            </span>
+            <p className="text-2xl font-extrabold text-[#071124] mt-1 font-mono">{products.length}</p>
+          </div>
+          <ShoppingBag className="w-5 h-5 text-slate-300" />
         </div>
-        <Link 
-          href="/admin/products/new"
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0047AB] hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-colors shrink-0 shadow-xs"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          Add New Product
-        </Link>
+
+        <div className="p-5 flex items-center justify-between">
+          <div>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">
+              Average Ticket
+            </span>
+            <p className="text-2xl font-extrabold text-emerald-700 mt-1 font-mono">
+              KES {avgPrice.toLocaleString()}
+            </p>
+          </div>
+          <DollarSign className="w-5 h-5 text-slate-300" />
+        </div>
+
+        <div className="p-5 flex items-center justify-between">
+          <div>
+            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">
+              Active Categories
+            </span>
+            <p className="text-2xl font-extrabold text-[#0047AB] mt-1 font-mono">
+              {new Set(products.map((p) => p.category)).size}
+            </p>
+          </div>
+          <Layers className="w-5 h-5 text-slate-300" />
+        </div>
       </div>
 
-      {/* Summary KPI row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex items-center gap-4">
-          <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#0047AB] flex items-center justify-center">
-            <ShoppingBag className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Catalog Size</span>
-            <span className="text-lg font-black text-[#0B1B3D]">{products.length} Products</span>
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex items-center gap-4">
-          <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-            <DollarSign className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Average Price</span>
-            <span className="text-lg font-black text-[#0B1B3D]">
-              KES {products.length ? Math.round(products.reduce((sum, p) => sum + (Number(p.price) || 0), 0) / products.length).toLocaleString() : 0}
-            </span>
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex items-center gap-4">
-          <div className="w-10 h-10 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center">
-            <Layers className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Categories</span>
-            <span className="text-lg font-black text-[#0B1B3D]">
-              {new Set(products.map((p) => p.category)).size} Active
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Control Row: Tabs & Search */}
-      <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
-        {/* Status filters */}
-        <div className="flex items-center gap-1">
+      {/* Controls */}
+      <div className="rounded-2xl bg-white border border-slate-200/80 p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="inline-flex p-1 rounded-xl bg-[#FAFBFD] border border-slate-200/80 self-start">
           {[
-            { id: 'all', label: 'All', count: allCount },
-            { id: 'published', label: 'Published', count: publishedCount },
-            { id: 'draft', label: 'Drafts', count: draftCount },
+            { id: 'all' as const, label: 'All', count: searchFiltered.length },
+            { id: 'published' as const, label: 'Published', count: searchFiltered.filter((p) => p.status !== 'draft').length },
+            { id: 'draft' as const, label: 'Drafts', count: searchFiltered.filter((p) => p.status === 'draft').length },
           ].map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1.5
-                ${activeTab === tab.id 
-                  ? 'bg-blue-50 text-[#0047AB] border border-blue-200' 
-                  : 'text-slate-600 hover:text-slate-900'}`}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                activeTab === tab.id
+                  ? 'bg-[#071124] text-white'
+                  : 'text-slate-600 hover:text-[#071124]'
+              }`}
             >
-              <span>{tab.label}</span>
-              <span className="text-[10px] font-mono opacity-70">({tab.count})</span>
+              {tab.label} ({tab.count})
             </button>
           ))}
         </div>
 
-        {/* Search */}
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search products..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg py-2 pl-9 pr-4 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:bg-white transition-all"
+            placeholder="Search catalog…"
+            className="w-full bg-[#FAFBFD] border border-slate-200 rounded-xl pl-9 pr-3.5 py-2 text-xs text-[#071124] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0047AB]"
           />
         </div>
       </div>
 
       {/* Products Table */}
-      {loading ? (
-        <div className="h-64 flex flex-col items-center justify-center space-y-3">
-          <div className="w-8 h-8 rounded-full border-3 border-slate-200 border-t-3 border-t-[#0047AB] animate-spin" />
-          <p className="text-xs text-slate-500 font-medium">Loading products...</p>
-        </div>
-      ) : tabFiltered.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-16 text-center text-slate-500 text-xs shadow-xs">
-          No digital products found matching your current filter.
-        </div>
-      ) : (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+      <div className="rounded-2xl bg-white border border-slate-200/80 overflow-hidden">
+        {loading ? (
+          <div className="h-60 flex flex-col items-center justify-center gap-3">
+            <div className="w-7 h-7 rounded-full border-2 border-slate-200 border-t-[#071124] animate-spin" />
+            <span className="text-xs font-mono text-slate-500">Loading products…</span>
+          </div>
+        ) : tabFiltered.length === 0 ? (
+          <div className="p-16 text-center text-xs text-slate-500">
+            No digital products match the current filter.
+          </div>
+        ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-[#FAFBFD] border-b border-slate-200/80 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="py-3 px-4">Product Details</th>
-                  <th className="py-3 px-4">Category</th>
-                  <th className="py-3 px-4">Price</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3.5 px-5">Product Details</th>
+                  <th className="py-3.5 px-5">Category</th>
+                  <th className="py-3.5 px-5">Price</th>
+                  <th className="py-3.5 px-5">Status</th>
+                  <th className="py-3.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {tabFiltered.map((product) => {
-                  const images = parseProductImages(product.images || product.image_url);
-                  const thumb = images[0] || 'https://placehold.co/100x100.png';
+                  const imgs = parseProductImages(product.images || product.image_url);
+                  const thumb = imgs[0] || '/images/dashboard.png';
 
                   return (
-                    <tr key={product.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4">
+                    <tr key={product.id} className="hover:bg-[#FAFBFD] transition-colors">
+                      <td className="py-3.5 px-5">
                         <div className="flex items-center gap-3">
-                          <img 
-                            src={thumb} 
-                            alt={product.name} 
-                            className="w-12 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-slate-100" 
+                          <img
+                            src={thumb}
+                            alt={product.name}
+                            className="w-12 h-9 rounded-lg object-cover border border-slate-200 shrink-0 bg-[#050C1B]"
                           />
                           <div className="min-w-0">
-                            <h4 className="font-bold text-slate-900 truncate max-w-sm">{product.name}</h4>
-                            <p className="text-[11px] text-slate-400 font-mono">/shop/{product.slug}</p>
+                            <Link
+                              href={ADMIN_ROUTES.productEdit(product.id)}
+                              className="font-bold text-[#071124] hover:text-[#0047AB] truncate block max-w-sm"
+                            >
+                              {product.name}
+                            </Link>
+                            <div className="text-[11px] font-mono text-slate-400">/shop/{product.slug}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-4 font-medium text-slate-700">
-                        {product.category}
-                      </td>
-                      <td className="py-3 px-4 font-bold text-slate-900">
+                      <td className="py-3.5 px-5 font-medium text-slate-700">{product.category}</td>
+                      <td className="py-3.5 px-5 font-mono font-bold text-[#071124]">
                         KES {Number(product.price).toLocaleString()}
                       </td>
-                      <td className="py-3 px-4 whitespace-nowrap">
+                      <td className="py-3.5 px-5 whitespace-nowrap">
                         <button
+                          type="button"
                           onClick={() => toggleStatus(product)}
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border cursor-pointer
-                            ${product.status !== 'draft'
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
-                              : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}`}
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border cursor-pointer ${
+                            product.status !== 'draft'
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              : 'bg-slate-100 text-slate-600 border-slate-200'
+                          }`}
                         >
                           {product.status || 'published'}
                         </button>
                       </td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-2">
+                      <td className="py-3.5 px-5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1.5">
                           <Link
                             href={`/shop/${product.slug}`}
                             target="_blank"
-                            className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors"
-                            title="View on Live Store"
+                            className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124]"
+                            title="View Live Storefront"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </Link>
                           <Link
-                            href={`/admin/products/edit/${product.id}`}
-                            className="p-1.5 rounded-md hover:bg-blue-50 text-slate-500 hover:text-[#0047AB] transition-colors"
+                            href={ADMIN_ROUTES.productEdit(product.id)}
+                            className="p-1.5 rounded-lg hover:bg-blue-50 text-slate-500 hover:text-[#0047AB]"
                             title="Edit Product"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </Link>
-                          <button
-                            onClick={() => handleDelete(product.id)}
-                            className="p-1.5 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
-                            title="Delete Product"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          {deleteConfirmId === product.id ? (
+                            <span className="inline-flex items-center gap-1 pl-1">
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(product.id)}
+                                className="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold cursor-pointer"
+                              >
+                                Delete
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setDeleteConfirmId(null)}
+                                className="px-2 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] cursor-pointer"
+                              >
+                                Cancel
+                              </button>
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setDeleteConfirmId(product.id)}
+                              className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 cursor-pointer"
+                              title="Delete Product"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -287,8 +294,8 @@ export default function AdminProductsList() {
               </tbody>
             </table>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

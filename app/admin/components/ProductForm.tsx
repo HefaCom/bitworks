@@ -1,12 +1,12 @@
 // app/admin/components/ProductForm.tsx
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { 
-  ArrowLeft, 
-  Save, 
-  Upload, 
+import Link from 'next/link';
+import {
+  Save,
+  Upload,
   ShoppingBag,
   FileText,
   DollarSign,
@@ -19,9 +19,13 @@ import {
   Plus,
   Layers,
   HelpCircle,
-  Wand2
+  Wand2,
+  ExternalLink,
+  CheckCircle2,
+  AlertCircle,
 } from 'lucide-react';
 import { fetchFromApi } from '@/lib/api-client';
+import { ADMIN_ROUTES } from '@/lib/admin-routes';
 import {
   ProductFaq,
   ProductTechSpec,
@@ -32,6 +36,8 @@ import {
   resolveProductSpecificFaqs,
   suggestProductSeoFaqs,
 } from '@/lib/products-catalog';
+import AdminPageHeader from './AdminPageHeader';
+import MediaPickerModal, { type GalleryMediaItem } from './MediaPickerModal';
 
 interface ProductFormProps {
   productId?: string;
@@ -42,18 +48,16 @@ const parseProductImages = (imagesStr: string): string[] => {
   try {
     const parsed = JSON.parse(imagesStr);
     if (Array.isArray(parsed)) return parsed;
-  } catch (e) {}
-  // Fallback to comma separated
-  return imagesStr.split(',').map(s => s.trim()).filter(Boolean);
+  } catch {}
+  return imagesStr.split(',').map((s) => s.trim()).filter(Boolean);
 };
 
 export default function ProductForm({ productId }: ProductFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [fetching, setFetching] = useState(!!productId);
+  const [fetching, setFetching] = useState(Boolean(productId));
   const [dbId, setDbId] = useState<number | string | null>(null);
-  
-  // Form states
+
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
   const [price, setPrice] = useState('');
@@ -69,99 +73,106 @@ export default function ProductForm({ productId }: ProductFormProps) {
   const [techSpecs, setTechSpecs] = useState<ProductTechSpec[]>([]);
   const [fileStructure, setFileStructure] = useState('');
   const [faqs, setFaqs] = useState<ProductFaq[]>([]);
-  
-  const [uploading, setUploading] = useState(false);
-  const [message, setMessage] = useState('');
 
-  // Media Gallery Modal states
+  const [uploading, setUploading] = useState(false);
+  const [message, setMessage] = useState<{ text: string; tone?: 'ok' | 'err' } | null>(null);
   const [galleryOpen, setGalleryOpen] = useState(false);
-  const [galleryImages, setGalleryImages] = useState<any[]>([]);
-  const [loadingGallery, setLoadingGallery] = useState(false);
-  const [galleryTab, setGalleryTab] = useState<'upload' | 'library'>('library');
-  const [selectedGalleryUrl, setSelectedGalleryUrl] = useState('');
   const [selectedImageSlot, setSelectedImageSlot] = useState<number | null>(null);
 
-  // Fetch product data if editing
+  const showNotice = (text: string, tone: 'ok' | 'err' = 'ok') => {
+    setMessage({ text, tone });
+    setTimeout(() => setMessage(null), 3500);
+  };
+
+  // Pre-fill Cover Slot 1 if navigated from /admin/media?image=...
   useEffect(() => {
-    if (productId) {
-      fetchFromApi<any>(`/api/admin/products?id=${encodeURIComponent(productId)}`)
-        .then(resData => {
-          if (resData.success && resData.data) {
-            const p = resData.data;
-            setDbId(p.id);
-            setName(p.name || '');
-            setSlug(p.slug || '');
-            setPrice(p.price !== undefined ? p.price.toString() : '');
-            setDescription(p.description || '');
-            setShortDescription(p.short_description || '');
-            setMetaTitle(p.meta_title || '');
-            setMetaDescription(p.meta_description || '');
-            setFileUrl(p.file_url || '');
-            setCategory(p.category || 'Developer Kits');
-
-            // Parse and pad images
-            const parsedImages = parseProductImages(p.images || p.image_url);
-            const paddedImages = [...parsedImages];
-            while (paddedImages.length < 6) {
-              paddedImages.push('');
-            }
-            setImages(paddedImages);
-            setStatus(p.status || 'published');
-
-            const fallback = p.slug ? FALLBACK_PRODUCTS_MAP[p.slug] : undefined;
-            const hasDbDeliverables = typeof p.deliverables === 'string' && p.deliverables.trim().length > 0;
-            if (hasDbDeliverables && p.deliverables.trim() === '[]') {
-              setDeliverables([]);
-            } else if (hasDbDeliverables) {
-              setDeliverables(parseDeliverablesList(p.deliverables, p.category));
-            } else if (fallback?.deliverables) {
-              setDeliverables(parseDeliverablesList(fallback.deliverables, p.category));
-            }
-
-            const dbSpecs = parseProductTechSpecs(p.tech_stack);
-            if (dbSpecs.length > 0) {
-              setTechSpecs(dbSpecs);
-            } else if (fallback?.tech_stack) {
-              setTechSpecs(parseProductTechSpecs(fallback.tech_stack));
-            }
-
-            if (typeof p.file_structure === 'string' && p.file_structure.trim()) {
-              setFileStructure(p.file_structure.trim());
-            } else if (fallback?.file_structure) {
-              setFileStructure(fallback.file_structure.trim());
-            }
-
-            const hasDbFaqs =
-              typeof p.faqs === 'string' && p.faqs.trim().length > 0 && p.faqs.trim() !== '[]';
-            setFaqs(
-              hasDbFaqs
-                ? resolveProductSpecificFaqs(p)
-                : resolveProductSpecificFaqs({ ...(fallback || {}), ...p, faqs: fallback?.faqs })
-            );
-          }
-          setFetching(false);
-        })
-        .catch(err => {
-          console.error('Failed to fetch product:', err);
-          setFetching(false);
-        });
+    if (productId || typeof window === 'undefined') return;
+    const preset = new URLSearchParams(window.location.search).get('image');
+    if (preset) {
+      setImages((prev) => {
+        const next = [...prev];
+        next[0] = preset;
+        return next;
+      });
     }
   }, [productId]);
 
-  // Auto-generate slug from name
+  useEffect(() => {
+    if (!productId) return;
+    fetchFromApi<any>(`/api/admin/products?id=${encodeURIComponent(productId)}`)
+      .then((resData) => {
+        if (resData.success && resData.data) {
+          const p = resData.data;
+          setDbId(p.id);
+          setName(p.name || '');
+          setSlug(p.slug || '');
+          setPrice(p.price !== undefined ? p.price.toString() : '');
+          setDescription(p.description || '');
+          setShortDescription(p.short_description || '');
+          setMetaTitle(p.meta_title || '');
+          setMetaDescription(p.meta_description || '');
+          setFileUrl(p.file_url || '');
+          setCategory(p.category || 'Developer Kits');
+
+          const parsedImages = parseProductImages(p.images || p.image_url);
+          const paddedImages = [...parsedImages];
+          while (paddedImages.length < 6) {
+            paddedImages.push('');
+          }
+          setImages(paddedImages);
+          setStatus(p.status || 'published');
+
+          const fallback = p.slug ? FALLBACK_PRODUCTS_MAP[p.slug] : undefined;
+          const hasDbDeliverables = typeof p.deliverables === 'string' && p.deliverables.trim().length > 0;
+          if (hasDbDeliverables && p.deliverables.trim() === '[]') {
+            setDeliverables([]);
+          } else if (hasDbDeliverables) {
+            setDeliverables(parseDeliverablesList(p.deliverables, p.category));
+          } else if (fallback?.deliverables) {
+            setDeliverables(parseDeliverablesList(fallback.deliverables, p.category));
+          }
+
+          const dbSpecs = parseProductTechSpecs(p.tech_stack);
+          if (dbSpecs.length > 0) {
+            setTechSpecs(dbSpecs);
+          } else if (fallback?.tech_stack) {
+            setTechSpecs(parseProductTechSpecs(fallback.tech_stack));
+          }
+
+          if (typeof p.file_structure === 'string' && p.file_structure.trim()) {
+            setFileStructure(p.file_structure.trim());
+          } else if (fallback?.file_structure) {
+            setFileStructure(fallback.file_structure.trim());
+          }
+
+          const hasDbFaqs =
+            typeof p.faqs === 'string' && p.faqs.trim().length > 0 && p.faqs.trim() !== '[]';
+          setFaqs(
+            hasDbFaqs
+              ? resolveProductSpecificFaqs(p)
+              : resolveProductSpecificFaqs({ ...(fallback || {}), ...p, faqs: fallback?.faqs })
+          );
+        }
+        setFetching(false);
+      })
+      .catch((err) => {
+        console.error('Failed to fetch product:', err);
+        setFetching(false);
+      });
+  }, [productId]);
+
   const handleNameChange = (val: string) => {
     setName(val);
     if (!productId) {
       const generatedSlug = val
         .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, '') // remove special chars
-        .replace(/\s+/g, '-')         // replace spaces with hyphens
-        .replace(/-+/g, '-');         // remove duplicate hyphens
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-');
       setSlug(generatedSlug);
     }
   };
 
-  // Handle R2 file upload for ZIP/PDF payload
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -169,106 +180,57 @@ export default function ProductForm({ productId }: ProductFormProps) {
     setUploading(true);
     const formData = new FormData();
     formData.append('file', file);
+    formData.append('folder', 'downloads');
 
     try {
-      const data = await fetchFromApi<any>('/api/media', {
+      const data = await fetchFromApi<any>('/api/admin/media', {
         method: 'POST',
-        body: formData
+        body: formData,
       });
       if (data.success && data.url) {
         setFileUrl(data.url);
-        setMessage('Payload file uploaded to Cloudflare R2!');
+        showNotice('Digital payload uploaded.');
       } else {
-        setMessage(data.error || 'Upload failed');
+        showNotice(data.error || 'Upload failed.', 'err');
       }
     } catch (err: any) {
-      console.error(err);
-      setMessage(err.message || 'Upload error');
+      showNotice(err.message || 'Upload error.', 'err');
     } finally {
       setUploading(false);
-      setTimeout(() => setMessage(''), 3000);
     }
   };
 
-  // Media library functions
-  const fetchGallery = async () => {
-    setLoadingGallery(true);
-    try {
-      const data = await fetchFromApi<any>('/api/media');
-      if (data.success && data.media) {
-        setGalleryImages(data.media);
-      }
-    } catch (e) {
-      console.error('Failed to fetch gallery:', e);
-    } finally {
-      setLoadingGallery(false);
-    }
-  };
-
-  const openGallery = (slotIndex: number) => {
-    setSelectedImageSlot(slotIndex);
-    setSelectedGalleryUrl('');
-    setGalleryOpen(true);
-    setGalleryTab('library');
-    fetchGallery();
-  };
-
-  const handleSelectFromGallery = () => {
-    if (!selectedGalleryUrl || selectedImageSlot === null) return;
-
-    const newImages = [...images];
-    newImages[selectedImageSlot] = selectedGalleryUrl;
-    setImages(newImages);
-    setGalleryOpen(false);
+  const handleGallerySelect = (asset: GalleryMediaItem) => {
+    if (selectedImageSlot === null) return;
+    setImages((prev) => {
+      const next = [...prev];
+      next[selectedImageSlot] = asset.url;
+      return next;
+    });
   };
 
   const handleRemoveImage = (index: number) => {
-    const newImages = [...images];
-    newImages[index] = '';
-    setImages(newImages);
-  };
-
-  const handleGalleryImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploading(true);
-    const formData = new FormData();
-    formData.append('file', file);
-
-    try {
-      const data = await fetchFromApi<any>('/api/media', {
-        method: 'POST',
-        body: formData
-      });
-      if (data.success && data.url) {
-        setSelectedGalleryUrl(data.url);
-        setGalleryTab('library');
-        fetchGallery();
-        setMessage('Image uploaded to Cloudflare R2!');
-      } else {
-        setMessage(data.error || 'Upload failed');
-      }
-    } catch (err: any) {
-      console.error(err);
-      setMessage(err.message || 'Upload error');
-    } finally {
-      setUploading(false);
-      setTimeout(() => setMessage(''), 3000);
-    }
+    setImages((prev) => {
+      const next = [...prev];
+      next[index] = '';
+      return next;
+    });
   };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !slug || price === '') {
-      setMessage('Name, slug, and price are required.');
+      showNotice('Product name, slug, and price are required.', 'err');
       return;
     }
 
     setLoading(true);
-    const targetId = dbId !== null && dbId !== undefined
-      ? dbId
-      : (productId && !isNaN(Number(productId)) ? Number(productId) : productId);
+    const targetId =
+      dbId !== null && dbId !== undefined
+        ? dbId
+        : productId && !isNaN(Number(productId))
+        ? Number(productId)
+        : productId;
 
     const cleanDeliverables = deliverables.map((d) => d.trim()).filter(Boolean);
     const cleanTechSpecsObj = Object.fromEntries(
@@ -300,31 +262,22 @@ export default function ProductForm({ productId }: ProductFormProps) {
     };
 
     try {
-      const method = (productId || dbId) ? 'PUT' : 'POST';
+      const method = productId || dbId ? 'PUT' : 'POST';
       const data = await fetchFromApi('/api/admin/products', {
         method,
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
       });
       if (data.success) {
-        router.push('/admin/products');
+        router.push(ADMIN_ROUTES.products);
       } else {
-        setMessage(data.error || 'Failed to preserve changes.');
+        showNotice(data.error || 'Failed to save changes.', 'err');
       }
     } catch (err: any) {
-      console.error(err);
-      setMessage(err.message || 'Server communication error.');
+      showNotice(err.message || 'Server communication error.', 'err');
     } finally {
       setLoading(false);
     }
   };
-
-  if (fetching) {
-    return (
-      <div className="h-96 flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-admin-accent/20 border-t-2 border-t-admin-accent animate-spin"></div>
-      </div>
-    );
-  }
 
   const handleAutoPopulateAnatomy = () => {
     const baseDeliverables =
@@ -365,278 +318,255 @@ export default function ProductForm({ productId }: ProductFormProps) {
     });
   };
 
-  // Real-time SEO checks
-  const seoWarnings = [];
-  if (!slug) seoWarnings.push('Slug pointer is missing');
-  if (shortDescription.length < 40) seoWarnings.push('Short description is too brief (target > 40 chars)');
-  if (!metaTitle) seoWarnings.push('Meta title is not configured');
-  if (metaDescription.length < 50) seoWarnings.push('Meta description is too brief (target > 50 chars)');
-  if (faqs.filter((f) => f.q.trim() && f.a.trim()).length === 0) {
-    seoWarnings.push('Add at least 1 product-specific SEO FAQ for FAQPage rich results');
+  if (fetching) {
+    return (
+      <div className="h-96 flex items-center justify-center">
+        <div className="w-8 h-8 rounded-full border-2 border-slate-200 border-t-[#071124] animate-spin" />
+      </div>
+    );
   }
 
+  const seoWarnings: string[] = [];
+  if (!slug) seoWarnings.push('Slug pointer is missing');
+  if (shortDescription.length < 40) seoWarnings.push('Short description target > 40 chars');
+  if (!metaTitle) seoWarnings.push('Meta title not configured');
+  if (metaDescription.length < 50) seoWarnings.push('Meta description target > 50 chars');
+  if (faqs.filter((f) => f.q.trim() && f.a.trim()).length === 0) {
+    seoWarnings.push('Add at least 1 product SEO FAQ');
+  }
+
+  const inputClass =
+    'w-full bg-[#FAFBFD] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-[#071124] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0047AB] transition-colors';
+  const labelClass = 'text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider block';
+
   return (
-    <div className="space-y-6 animate-fade-in max-w-7xl mx-auto text-admin-text">
-      
-      {/* Top action header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-admin-border pb-5">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => router.push('/admin/products')}
-            className="p-2 border border-admin-border-solid hover:border-admin-accent rounded-xl text-admin-muted hover:text-admin-white transition-all cursor-pointer bg-admin-input"
-          >
-            <ArrowLeft className="w-4 h-4 text-admin-text" />
-          </button>
-          <div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-              {productId ? 'Edit Product' : 'Add New Product'}
-            </h1>
-            <p className="text-xs text-slate-500 mt-0.5">Configure product details, pricing, assets, and SEO settings.</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 self-end sm:self-auto">
-          {message && (
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0047AB] bg-blue-50 border border-blue-200 px-3.5 py-1.5 rounded-lg">
-              {message}
-            </span>
-          )}
-
-          <button
-            onClick={handleSave}
-            disabled={loading}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0047AB] hover:bg-blue-700 text-white font-bold text-xs tracking-wider uppercase transition-colors shadow-xs cursor-pointer disabled:opacity-50"
-          >
-            {loading ? (
-              <div className="w-4 h-4 rounded-full border-2 border-white/20 border-t-2 border-t-white animate-spin"></div>
-            ) : (
-              <Save className="w-4 h-4" />
+    <form onSubmit={handleSave} className="space-y-8 pb-16">
+      <AdminPageHeader
+        eyebrow={productId ? 'Store Catalog · Edit' : 'Store Catalog · New'}
+        title={productId ? 'Edit Shop Product' : 'New Shop Product'}
+        subtitle="Configure KES settlement pricing, gallery screenshots, package specs, and product FAQ schema."
+        backHref={ADMIN_ROUTES.products}
+        backLabel="Back to Shop Products"
+        actions={
+          <>
+            {message && (
+              <span
+                className={`text-xs font-semibold px-3.5 py-1.5 rounded-full border ${
+                  message.tone === 'err'
+                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                }`}
+              >
+                {message.text}
+              </span>
             )}
-            Save Product
-          </button>
-        </div>
-      </div>
+            {slug && (
+              <Link
+                href={`/shop/${slug}`}
+                target="_blank"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Live Listing</span>
+              </Link>
+            )}
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+            >
+              <Save className="w-3.5 h-3.5 text-[#E5A83B]" />
+              <span>{loading ? 'Saving…' : 'Save Product'}</span>
+            </button>
+          </>
+        }
+      />
 
-      {/* Main 70/30 Split Layout */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        
-        {/* Left Column (70%) */}
-        <div className="xl:col-span-2 space-y-6">
-          
-          {/* Main workspace info */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 space-y-4 backdrop-blur-md">
-            
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        {/* Left Main Column */}
+        <div className="xl:col-span-8 space-y-6">
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Product Name</label>
+              <label className={labelClass}>Product Name *</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => handleNameChange(e.target.value)}
-                placeholder="e.g. Lipa na M-Pesa NextJS Boilerplate"
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-3 text-sm text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all font-bold"
+                placeholder="e.g. Lipa na M-Pesa Next.js Boilerplate"
+                className={`${inputClass} text-sm font-bold`}
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Product Slug / URL Pointer</label>
+              <label className={labelClass}>Product Slug *</label>
               <input
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder="mpesa-boilerplate"
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text font-mono placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                className={`${inputClass} font-mono`}
                 required
               />
             </div>
-
           </div>
 
-          {/* Product Descriptions and Payload */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 space-y-6 backdrop-blur-md">
-            
-            <h3 className="text-xs font-bold text-admin-white uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-admin-border">
-              <ShoppingBag className="w-4 h-4 text-admin-accent" />
-              Inventory Specifications
-            </h3>
+          {/* Inventory Specifications */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-5">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] flex items-center gap-2 border-b border-slate-100 pb-3">
+              <ShoppingBag className="w-4 h-4 text-[#0047AB]" />
+              <span>Inventory Specifications</span>
+            </h2>
 
-            {/* Short Description */}
             <div className="space-y-1.5">
               <div className="flex justify-between items-center">
-                <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Short Description</label>
-                <span className="text-[9px] text-admin-muted">{shortDescription.length} characters</span>
+                <label className={labelClass}>Short Card Summary</label>
+                <span className="text-[10px] font-mono text-slate-400">{shortDescription.length} chars</span>
               </div>
               <textarea
                 value={shortDescription}
                 onChange={(e) => setShortDescription(e.target.value)}
                 rows={2}
-                placeholder="A compelling, short summary to display on product cards..."
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all resize-none"
+                placeholder="Concise summary shown on storefront product cards..."
+                className={`${inputClass} resize-none`}
               />
             </div>
 
-            {/* Long Rich Description */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Full Sales Description</label>
+              <label className={labelClass}>Full Product Description</label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                rows={8}
-                placeholder="Provide a detailed description of what the buyer receives, setup instructions, features, etc..."
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-3 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all resize-none font-sans"
+                rows={7}
+                placeholder="What buyers receive, architecture highlights, and setup documentation..."
+                className={inputClass}
               />
             </div>
 
-            {/* Digital file R2 Upload */}
-            <div className="space-y-3 pt-3 border-t border-admin-border">
-              <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Digital Asset Payload (ZIP, PDF, E-Book file)</label>
-              
+            <div className="space-y-2 pt-3 border-t border-slate-100">
+              <label className={labelClass}>Digital Payload URL (ZIP / PDF)</label>
               <div className="relative">
-                <FileText className="absolute left-3 top-3 w-4 h-4 text-admin-muted" />
+                <FileText className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   value={fileUrl}
                   onChange={(e) => setFileUrl(e.target.value)}
                   placeholder="https://assets.bitworkske.com/downloads/..."
-                  className="w-full bg-admin-input border border-admin-border rounded-xl pl-9 pr-12 py-3 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                  className={`${inputClass} pl-10 pr-24 font-mono`}
                 />
-                <label className="absolute right-3 top-2.5 text-admin-muted hover:text-admin-accent cursor-pointer transition-colors">
-                  {uploading ? (
-                    <div className="w-5 h-5 rounded-full border-2 border-admin-accent/20 border-t-2 border-t-admin-accent animate-spin"></div>
-                  ) : (
-                    <>
-                      <Upload className="w-5 h-5" />
-                      <input 
-                        type="file" 
-                        className="hidden" 
-                        onChange={handleFileUpload} 
-                      />
-                    </>
-                  )}
+                <label className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 rounded-lg bg-[#071124] hover:bg-[#0047AB] text-white text-[11px] font-bold cursor-pointer inline-flex items-center gap-1">
+                  <Upload className="w-3 h-3" />
+                  <span>{uploading ? '…' : 'Upload'}</span>
+                  <input type="file" className="hidden" onChange={handleFileUpload} disabled={uploading} />
                 </label>
               </div>
-              <span className="text-[9px] text-admin-muted block leading-tight">
-                Upload the product download payload to Cloudflare R2 bucket. This file path is dispatched in delivery emails to buyers.
-              </span>
             </div>
-
           </div>
 
-          {/* Premium SEO Panel */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 space-y-6 backdrop-blur-md">
-            
-            <h3 className="text-xs font-bold text-admin-white uppercase tracking-wider flex items-center gap-2 pb-3 border-b border-admin-border">
-              <Globe className="w-4 h-4 text-admin-accent" />
-              SEO Engine & Search Listing
-            </h3>
+          {/* SEO & SERP Preview */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-5">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] flex items-center gap-2 border-b border-slate-100 pb-3">
+              <Globe className="w-4 h-4 text-[#0047AB]" />
+              <span>SERP Listing &amp; Metadata</span>
+            </h2>
 
-            {/* Google snippet preview */}
-            <div className="p-4 bg-admin-input border border-admin-border rounded-2xl space-y-1.5">
-              <span className="text-[9px] font-black uppercase text-admin-accent tracking-widest block">Google Search Preview Snippet</span>
-              
-              <div className="space-y-0.5 max-w-xl">
-                <div className="text-[10px] text-admin-muted truncate">
-                  https://bitworkske.com/shop/<span className="font-mono">{slug || 'your-product'}</span>
-                </div>
-                <div className="text-sm font-semibold text-blue-400 hover:underline cursor-pointer truncate">
-                  {metaTitle || name || 'Product Title | BitWorks Shop'}
-                </div>
-                <p className="text-xs text-admin-text line-clamp-2 leading-relaxed">
-                  {metaDescription || shortDescription || 'Purchase premium developer kits, business setups, templates, and e-books directly from BitWorks...'}
-                </p>
+            <div className="rounded-2xl bg-[#050C1B] text-white border border-white/[0.1] p-4 space-y-1">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#00C896]">
+                Google Search Preview
+              </span>
+              <div className="text-xs font-mono text-slate-400">
+                https://www.bitworkske.com/shop/{slug || 'your-product'}
               </div>
+              <div className="text-sm font-bold text-sky-300 truncate">
+                {metaTitle || name || 'Product Title | BitWorks Shop'}
+              </div>
+              <p className="text-xs text-slate-300 line-clamp-2">
+                {metaDescription || shortDescription || 'Digital software kit & engineering boilerplate.'}
+              </p>
             </div>
 
-            {/* Inputs */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Meta Title</label>
+                <label className={labelClass}>Meta Title</label>
                 <input
                   type="text"
                   value={metaTitle}
                   onChange={(e) => setMetaTitle(e.target.value)}
                   placeholder="SEO Search Title..."
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                  className={inputClass}
                 />
               </div>
-
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Meta Description</label>
+                <label className={labelClass}>Meta Description</label>
                 <textarea
                   value={metaDescription}
                   onChange={(e) => setMetaDescription(e.target.value)}
                   rows={2}
-                  placeholder="Provide a search snippet meta description..."
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all resize-none"
+                  placeholder="Concise SERP description..."
+                  className={`${inputClass} resize-none`}
                 />
               </div>
             </div>
 
-            {/* Keyword analysis alerts */}
-            <div className="pt-3 border-t border-admin-border/50">
-              <span className="text-[10px] font-black text-admin-white uppercase block mb-2 tracking-wider">SEO Analysis</span>
-              
+            <div className="pt-2 border-t border-slate-100 space-y-2">
+              <span className={labelClass}>Metadata Audit</span>
               {seoWarnings.length === 0 ? (
-                <div className="flex items-center gap-2 text-xs text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/25 p-3 rounded-2xl">
-                  <span>✓</span>
-                  <span>Perfect! The product listing meets all metadata SEO guidelines.</span>
+                <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>All product metadata checks pass.</span>
                 </div>
               ) : (
-                <div className="space-y-1.5">
-                  {seoWarnings.map((w, i) => (
-                    <div key={i} className="flex items-center gap-2 text-[10px] text-amber-400 font-black uppercase tracking-wider bg-amber-500/5 border border-amber-500/10 px-3 py-2 rounded-xl">
-                      <span>⚠</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {seoWarnings.map((w) => (
+                    <div
+                      key={w}
+                      className="flex items-center gap-2 text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl"
+                    >
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                       <span>{w}</span>
                     </div>
                   ))}
                 </div>
               )}
             </div>
-
           </div>
 
-          {/* Package Anatomy, Deliverables & Technical Stack Panel */}
-          <div className="bg-admin-panel border border-admin-border rounded-2xl p-6 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-admin-border/50 pb-4">
-              <div className="flex items-start gap-2.5">
-                <Layers className="w-4 h-4 text-admin-accent mt-0.5 shrink-0" />
+          {/* Package Anatomy */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div className="flex items-start gap-2">
+                <Layers className="w-4 h-4 text-[#0047AB] mt-0.5 shrink-0" />
                 <div>
-                  <h2 className="text-sm font-black uppercase tracking-wider text-admin-white">Package Anatomy &amp; Technical Stack</h2>
-                  <p className="text-[11px] text-admin-muted mt-0.5">
-                    Configure deliverables, technical spec cards, and directory structure for this product. Leave specs or hierarchy blank to dynamically synthesize them from product metadata.
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#071124]">
+                    Package Anatomy &amp; Specs
+                  </h2>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    Leave blank to auto-synthesize from category, or define custom deliverables &amp; tree.
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleAutoPopulateAnatomy}
-                className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#0047AB] bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-xl transition-all cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#0047AB] text-xs font-bold cursor-pointer shrink-0"
               >
                 <Wand2 className="w-3.5 h-3.5" />
-                <span>Auto-Generate Anatomy</span>
+                <span>Auto-Generate</span>
               </button>
             </div>
 
-            {/* Included Deliverables */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <label className="block text-[10px] font-black text-admin-muted uppercase tracking-wider">
-                  Included Deliverables ({deliverables.length})
-                </label>
+                <span className={labelClass}>Included Deliverables ({deliverables.length})</span>
                 <button
                   type="button"
                   onClick={() => setDeliverables((prev) => [...prev, ''])}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0047AB] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#0047AB] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add Deliverable</span>
+                  <Plus className="w-3.5 h-3.5" /> Add Item
                 </button>
               </div>
-              {deliverables.length === 0 ? (
-                <p className="text-xs text-admin-muted bg-admin-input border border-dashed border-admin-border rounded-xl px-4 py-3">
-                  No custom deliverables added yet. Category defaults will display until customized.
-                </p>
-              ) : (
+              {deliverables.length > 0 && (
                 <div className="space-y-2">
                   {deliverables.map((item, idx) => (
                     <div key={idx} className="flex items-center gap-2">
@@ -644,16 +574,15 @@ export default function ProductForm({ productId }: ProductFormProps) {
                         type="text"
                         value={item}
                         onChange={(e) =>
-                          setDeliverables((prev) => prev.map((row, i) => (i === idx ? e.target.value : row)))
+                          setDeliverables((prev) => prev.map((r, i) => (i === idx ? e.target.value : r)))
                         }
-                        placeholder={`e.g. Deliverable item #${idx + 1}`}
-                        className="flex-1 bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                        placeholder={`Deliverable #${idx + 1}`}
+                        className={inputClass}
                       />
                       <button
                         type="button"
                         onClick={() => setDeliverables((prev) => prev.filter((_, i) => i !== idx))}
-                        aria-label={`Remove deliverable ${idx + 1}`}
-                        className="p-2 rounded-xl border border-admin-border text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                        className="p-2 rounded-xl border border-slate-200 text-slate-400 hover:text-rose-600 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -663,27 +592,19 @@ export default function ProductForm({ productId }: ProductFormProps) {
               )}
             </div>
 
-            {/* Technical Stack / Spec Pairs */}
-            <div className="space-y-3 pt-4 border-t border-admin-border/50">
+            <div className="space-y-3 pt-4 border-t border-slate-100">
               <div className="flex items-center justify-between">
-                <label className="block text-[10px] font-black text-admin-muted uppercase tracking-wider">
-                  Technical Stack / Specification Cards ({techSpecs.length})
-                </label>
+                <span className={labelClass}>Technical Spec Cards ({techSpecs.length})</span>
                 <button
                   type="button"
                   onClick={() => setTechSpecs((prev) => [...prev, { key: '', value: '' }])}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0047AB] hover:underline cursor-pointer"
+                  className="text-xs font-bold text-[#0047AB] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add Spec Row</span>
+                  <Plus className="w-3.5 h-3.5" /> Add Spec
                 </button>
               </div>
-              {techSpecs.length === 0 ? (
-                <p className="text-xs text-admin-muted bg-admin-input border border-dashed border-admin-border rounded-xl px-4 py-3">
-                  No custom spec rows saved — dynamic specs will be synthesized automatically from this product&apos;s category, format, and deliverables.
-                </p>
-              ) : (
-                <div className="space-y-2.5">
+              {techSpecs.length > 0 && (
+                <div className="space-y-2">
                   {techSpecs.map((spec, idx) => (
                     <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
                       <input
@@ -694,8 +615,8 @@ export default function ProductForm({ productId }: ProductFormProps) {
                             prev.map((row, i) => (i === idx ? { ...row, key: e.target.value } : row))
                           )
                         }
-                        placeholder="Spec label (e.g. Framework)"
-                        className="sm:col-span-4 bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs font-bold text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                        placeholder="Label"
+                        className={`${inputClass} sm:col-span-4 font-bold`}
                       />
                       <input
                         type="text"
@@ -705,56 +626,45 @@ export default function ProductForm({ productId }: ProductFormProps) {
                             prev.map((row, i) => (i === idx ? { ...row, value: e.target.value } : row))
                           )
                         }
-                        placeholder="Detail (e.g. Next.js 15 App Router & TypeScript)"
-                        className="sm:col-span-7 bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                        placeholder="Value"
+                        className={`${inputClass} sm:col-span-7`}
                       />
-                      <div className="sm:col-span-1 flex justify-end">
-                        <button
-                          type="button"
-                          onClick={() => setTechSpecs((prev) => prev.filter((_, i) => i !== idx))}
-                          aria-label={`Remove spec ${idx + 1}`}
-                          className="p-2 rounded-xl border border-admin-border text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setTechSpecs((prev) => prev.filter((_, i) => i !== idx))}
+                        className="sm:col-span-1 text-slate-400 hover:text-rose-600 flex justify-end cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   ))}
                 </div>
               )}
             </div>
 
-            {/* Package Hierarchy / Directory Structure */}
-            <div className="space-y-2 pt-4 border-t border-admin-border/50">
-              <label className="block text-[10px] font-black text-admin-muted uppercase tracking-wider">
-                Package Hierarchy / Directory Structure (Optional Custom Tree)
-              </label>
+            <div className="space-y-2 pt-4 border-t border-slate-100">
+              <label className={labelClass}>Package Directory Tree</label>
               <textarea
-                rows={7}
+                rows={6}
                 value={fileStructure}
                 onChange={(e) => setFileStructure(e.target.value)}
-                placeholder={[
-                  'my-product-package.zip',
-                  '├── 01_Core_Modules/',
-                  '│   └── index.ts',
-                  '└── README_QUICKSTART.md',
-                ].join('\n')}
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-3 font-mono text-xs leading-relaxed text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                placeholder={'package.zip\n├── src/\n└── README.md'}
+                className={`${inputClass} font-mono leading-relaxed`}
               />
             </div>
           </div>
 
-          {/* Product-Specific SEO FAQs Panel */}
-          <div className="bg-admin-panel border border-admin-border rounded-2xl p-6 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-admin-border/50 pb-4">
-              <div className="flex items-start gap-2.5">
-                <HelpCircle className="w-4 h-4 text-admin-accent mt-0.5 shrink-0" />
+          {/* Product SEO FAQs */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div className="flex items-start gap-2">
+                <HelpCircle className="w-4 h-4 text-[#0047AB] mt-0.5 shrink-0" />
                 <div>
-                  <h2 className="text-sm font-black uppercase tracking-wider text-admin-white">
-                    Product-Specific SEO FAQs ({faqs.length})
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#071124]">
+                    Product SEO FAQs ({faqs.length})
                   </h2>
-                  <p className="text-[11px] text-admin-muted mt-0.5">
-                    Displayed directly on the product page beside BitWorks General Delivery &amp; Licensing FAQs, and output in structured FAQPage JSON-LD for search visibility.
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    Rendered on product pages and emitted as FAQPage JSON-LD.
                   </p>
                 </div>
               </div>
@@ -762,151 +672,122 @@ export default function ProductForm({ productId }: ProductFormProps) {
                 <button
                   type="button"
                   onClick={handleAutoSuggestFaqs}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#0047AB] bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2 rounded-xl transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#0047AB] text-xs font-bold cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Suggest SEO FAQs</span>
+                  <Sparkles className="w-3.5 h-3.5" /> Suggest FAQs
                 </button>
                 <button
                   type="button"
                   onClick={() => setFaqs((prev) => [...prev, { q: '', a: '' }])}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-xl transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5" />
-                  <span>Add FAQ</span>
+                  <Plus className="w-3.5 h-3.5" /> Add FAQ
                 </button>
               </div>
             </div>
 
             {faqs.length === 0 ? (
-              <div className="text-xs text-admin-muted bg-admin-input border border-dashed border-admin-border rounded-xl px-4 py-5 text-center space-y-1">
-                <p className="font-bold text-admin-white">No product-specific FAQs added yet.</p>
-                <p>Click &ldquo;Suggest SEO FAQs&rdquo; or &ldquo;Add FAQ&rdquo; to target search questions specific to this product. General delivery &amp; licensing FAQs remain visible automatically.</p>
-              </div>
+              <p className="text-xs text-slate-500 bg-[#FAFBFD] border border-dashed border-slate-200 rounded-xl p-5 text-center">
+                No product FAQs configured yet. Click Suggest FAQs or Add FAQ above.
+              </p>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {faqs.map((faq, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-xl bg-admin-input border border-admin-border space-y-3"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-admin-accent">
-                        Product FAQ #{idx + 1}
+                  <div key={idx} className="p-4 rounded-xl bg-[#FAFBFD] border border-slate-200/80 space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-bold uppercase text-[#0047AB]">
+                        FAQ #{idx + 1}
                       </span>
                       <button
                         type="button"
                         onClick={() => setFaqs((prev) => prev.filter((_, i) => i !== idx))}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-500 hover:text-rose-400 cursor-pointer"
+                        className="text-xs font-semibold text-rose-600 hover:underline inline-flex items-center gap-1 cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Remove</span>
+                        <Trash2 className="w-3 h-3" /> Remove
                       </button>
                     </div>
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-admin-muted mb-1">
-                        Question
-                      </label>
-                      <input
-                        type="text"
-                        value={faq.q}
-                        onChange={(e) =>
-                          setFaqs((prev) =>
-                            prev.map((row, i) => (i === idx ? { ...row, q: e.target.value } : row))
-                          )
-                        }
-                        placeholder="e.g. Does this boilerplate support Safaricom Buy Goods Till numbers?"
-                        className="w-full bg-admin-panel border border-admin-border rounded-xl px-3.5 py-2 text-xs font-semibold text-admin-white placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-admin-muted mb-1">
-                        SEO Answer
-                      </label>
-                      <textarea
-                        rows={3}
-                        value={faq.a}
-                        onChange={(e) =>
-                          setFaqs((prev) =>
-                            prev.map((row, i) => (i === idx ? { ...row, a: e.target.value } : row))
-                          )
-                        }
-                        placeholder="Provide a clear, keyword-rich factual answer..."
-                        className="w-full bg-admin-panel border border-admin-border rounded-xl px-3.5 py-2 text-xs leading-relaxed text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all resize-none"
-                      />
-                    </div>
+                    <input
+                      type="text"
+                      value={faq.q}
+                      onChange={(e) =>
+                        setFaqs((prev) => prev.map((r, i) => (i === idx ? { ...r, q: e.target.value } : r)))
+                      }
+                      placeholder="Question..."
+                      className={`${inputClass} bg-white font-semibold`}
+                    />
+                    <textarea
+                      rows={2}
+                      value={faq.a}
+                      onChange={(e) =>
+                        setFaqs((prev) => prev.map((r, i) => (i === idx ? { ...r, a: e.target.value } : r)))
+                      }
+                      placeholder="Answer..."
+                      className={`${inputClass} bg-white resize-none`}
+                    />
                   </div>
                 ))}
               </div>
             )}
           </div>
-
         </div>
 
-        {/* Right Sidebar Column (30%) */}
-        <div className="xl:col-span-1 space-y-6">
-          
-          {/* Card 1: Publish & Settings */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 space-y-4 backdrop-blur-md">
-            <h3 className="text-xs font-bold text-admin-white uppercase tracking-wider border-b border-admin-border pb-3 flex items-center gap-2">
-              <Settings className="w-4 h-4 text-admin-accent" />
-              Settings
+        {/* Right Sidebar */}
+        <div className="xl:col-span-4 space-y-6">
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] flex items-center gap-2 border-b border-slate-100 pb-3">
+              <Settings className="w-4 h-4 text-[#0047AB]" />
+              <span>Pricing &amp; Visibility</span>
             </h3>
 
-            {/* Price */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Settlement Price (KES)</label>
+              <label className={labelClass}>Price (KES) *</label>
               <div className="relative">
-                <DollarSign className="absolute left-3 top-2.5 w-4 h-4 text-admin-muted" />
+                <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="number"
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   placeholder="6400"
-                  className="w-full bg-admin-input border border-admin-border rounded-xl pl-9 pr-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all font-mono"
+                  className={`${inputClass} pl-9 font-mono font-bold`}
                   required
                 />
               </div>
             </div>
 
-            {/* Category */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Category</label>
+              <label className={labelClass}>Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2.5 text-xs text-admin-text focus:outline-none focus:border-admin-accent transition-all cursor-pointer"
+                className={`${inputClass} cursor-pointer`}
               >
-                <option value="Developer Kits" className="bg-admin-panel-solid text-admin-text">Developer Kits</option>
-                <option value="Business Templates" className="bg-admin-panel-solid text-admin-text">Business Templates</option>
-                <option value="E-Books" className="bg-admin-panel-solid text-admin-text">E-Books</option>
-                <option value="Other" className="bg-admin-panel-solid text-admin-text">Other</option>
+                <option value="Developer Kits">Developer Kits</option>
+                <option value="Business Templates">Business Templates</option>
+                <option value="E-Books">E-Books</option>
+                <option value="Other">Other</option>
               </select>
             </div>
 
-            {/* Visibility Status */}
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase tracking-widest block">Visibility Status</label>
+              <label className={labelClass}>Visibility</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as 'published' | 'draft')}
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2.5 text-xs text-admin-text focus:outline-none focus:border-admin-accent transition-all cursor-pointer"
+                className={`${inputClass} cursor-pointer`}
               >
-                <option value="published" className="bg-admin-panel-solid text-admin-text">Published (Visible in Shop)</option>
-                <option value="draft" className="bg-admin-panel-solid text-admin-text">Draft (Hidden from Shop)</option>
+                <option value="published">Published Live</option>
+                <option value="draft">Draft (Hidden)</option>
               </select>
             </div>
-
           </div>
 
-          {/* Card 2: Product Images (6 slots) */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 space-y-4 backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-admin-border pb-3">
-              <h3 className="text-xs font-bold text-admin-white uppercase tracking-wider flex items-center gap-2">
-                <ImageIcon className="w-4 h-4 text-admin-accent" />
-                Product Gallery
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] flex items-center gap-2">
+                <ImageIcon className="w-4 h-4 text-[#0047AB]" />
+                <span>Product Screenshots</span>
               </h3>
-              <span className="text-[9px] font-black bg-admin-input px-2 py-0.5 rounded text-admin-muted">
+              <span className="text-[10px] font-mono font-bold text-slate-500">
                 {images.filter(Boolean).length} / 6
               </span>
             </div>
@@ -914,27 +795,29 @@ export default function ProductForm({ productId }: ProductFormProps) {
             <div className="grid grid-cols-2 gap-3">
               {images.map((imgUrl, index) => (
                 <div key={index} className="space-y-1">
-                  <span className="text-[8px] font-black text-admin-muted uppercase block text-center">
-                    {index === 0 ? 'Image 1 (Cover)' : `Image ${index + 1}`}
+                  <span className="text-[10px] font-mono text-slate-400 block text-center">
+                    {index === 0 ? 'Cover Slot' : `Slot ${index + 1}`}
                   </span>
-                  
                   {imgUrl ? (
-                    <div className="aspect-video w-full rounded-2xl overflow-hidden border border-admin-border relative bg-black/40 group">
-                      <img src={imgUrl} alt={`Product ${index + 1}`} className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5">
+                    <div className="aspect-video w-full rounded-xl overflow-hidden border border-slate-200 relative bg-[#050C1B] group">
+                      <img src={imgUrl} alt={`Slot ${index + 1}`} className="w-full h-full object-cover" />
+                      <div className="absolute inset-0 bg-[#040914]/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5">
                         <button
                           type="button"
-                          onClick={() => openGallery(index)}
-                          title="Change Image"
-                          className="p-1.5 bg-admin-accent hover:opacity-90 text-white rounded-lg text-[10px] cursor-pointer"
+                          onClick={() => {
+                            setSelectedImageSlot(index);
+                            setGalleryOpen(true);
+                          }}
+                          className="p-1.5 rounded-lg bg-white text-[#071124] cursor-pointer"
+                          title="Replace from Gallery"
                         >
                           <Edit3 className="w-3 h-3" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleRemoveImage(index)}
-                          title="Delete Image"
-                          className="p-1.5 bg-red-600 hover:bg-red-500 text-white rounded-lg text-[10px] cursor-pointer"
+                          className="p-1.5 rounded-lg bg-rose-600 text-white cursor-pointer"
+                          title="Remove"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>
@@ -943,185 +826,33 @@ export default function ProductForm({ productId }: ProductFormProps) {
                   ) : (
                     <button
                       type="button"
-                      onClick={() => openGallery(index)}
-                      className="aspect-video w-full rounded-2xl border border-dashed border-admin-border hover:border-admin-accent/50 bg-admin-input/10 flex flex-col items-center justify-center gap-1 transition-colors group cursor-pointer"
+                      onClick={() => {
+                        setSelectedImageSlot(index);
+                        setGalleryOpen(true);
+                      }}
+                      className="aspect-video w-full rounded-xl border border-dashed border-slate-300 hover:border-[#0047AB] bg-[#FAFBFD] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer group"
                     >
-                      <Upload className="w-4 h-4 text-admin-muted group-hover:text-admin-accent transition-colors" />
-                      <span className="text-[8px] font-bold text-admin-muted uppercase group-hover:text-admin-text tracking-wider transition-colors">
-                        Add Image
+                      <ImageIcon className="w-4 h-4 text-slate-400 group-hover:text-[#0047AB]" />
+                      <span className="text-[10px] font-semibold text-slate-500 group-hover:text-[#0047AB]">
+                        App Gallery
                       </span>
                     </button>
                   )}
                 </div>
               ))}
             </div>
-            
-            <p className="text-[8px] text-admin-muted text-center pt-2 leading-tight">
-              Recommended specs: 800x600 px or aspect ratio 4:3. Cover image displays as main listing banner.
-            </p>
           </div>
-
         </div>
-
       </div>
 
-      {/* WordPress Media Library Modal */}
-      {galleryOpen && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-admin-panel-solid border border-admin-border w-full max-w-4xl rounded-3xl overflow-hidden flex flex-col h-[600px] shadow-2xl animate-scale-up text-admin-text">
-            
-            {/* Modal Header */}
-            <div className="bg-admin-panel border-b border-admin-border px-6 py-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-admin-white uppercase tracking-wider">WordPress Media Library</span>
-                <span className="text-[10px] bg-admin-input text-admin-accent px-2.5 py-0.5 rounded-full font-bold uppercase">
-                  Target slot: Image {selectedImageSlot !== null ? selectedImageSlot + 1 : ''}
-                </span>
-              </div>
-              <button 
-                type="button" 
-                onClick={() => setGalleryOpen(false)}
-                className="text-admin-muted hover:text-admin-accent text-xs font-black uppercase cursor-pointer transition-colors"
-              >
-                ✕ Close
-              </button>
-            </div>
-
-            {/* Modal Tabs Header */}
-            <div className="bg-admin-input/50 border-b border-admin-border px-6 py-1 flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setGalleryTab('library')}
-                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer
-                  ${galleryTab === 'library' ? 'border-admin-accent text-admin-white font-black' : 'border-transparent text-admin-muted hover:text-admin-text'}`}
-              >
-                Media Gallery
-              </button>
-              <button
-                type="button"
-                onClick={() => setGalleryTab('upload')}
-                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer
-                  ${galleryTab === 'upload' ? 'border-admin-accent text-admin-white font-black' : 'border-transparent text-admin-muted hover:text-admin-text'}`}
-              >
-                Upload Files
-              </button>
-            </div>
-
-            {/* Modal Body */}
-            <div className="flex-1 overflow-y-auto p-6 min-h-0 bg-admin-bg">
-              
-              {/* Tab 1: Library Grid */}
-              {galleryTab === 'library' && (
-                loadingGallery ? (
-                  <div className="h-full flex items-center justify-center">
-                    <div className="w-8 h-8 rounded-full border-2 border-admin-accent/20 border-t-2 border-t-admin-accent animate-spin"></div>
-                  </div>
-                ) : galleryImages.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-center p-8 gap-3">
-                    <span className="text-admin-muted text-xs">No media assets found in ASSETS_BUCKET.</span>
-                    <button
-                      type="button"
-                      onClick={() => setGalleryTab('upload')}
-                      className="px-4 py-2 bg-admin-accent text-white rounded-xl text-xs font-bold cursor-pointer hover:opacity-90 transition-opacity"
-                    >
-                      Upload First Image
-                    </button>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4">
-                    {galleryImages.map((img) => (
-                      <div 
-                        key={img.key}
-                        onClick={() => setSelectedGalleryUrl(img.url)}
-                        className={`aspect-video w-full rounded-xl overflow-hidden border relative cursor-pointer group transition-all bg-black/10
-                          ${selectedGalleryUrl === img.url 
-                            ? 'border-admin-accent ring-2 ring-admin-accent/30 scale-[0.98]' 
-                            : 'border-admin-border hover:border-admin-accent/50'}`}
-                      >
-                        <img 
-                          src={img.url} 
-                          alt={img.key} 
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
-                        />
-                        <div className="absolute bottom-0 inset-x-0 bg-black/70 px-2 py-1 text-[8px] text-white truncate transition-colors">
-                          {img.key.replace(/^blog\//, '')}
-                        </div>
-                        {selectedGalleryUrl === img.url && (
-                          <div className="absolute top-2 right-2 bg-admin-accent text-white w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shadow shadow-black/40">
-                            ✓
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                )
-              )}
-
-              {/* Tab 2: Upload Zone */}
-              {galleryTab === 'upload' && (
-                <div className="h-full flex flex-col items-center justify-center">
-                  <label className="border-2 border-dashed border-admin-border hover:border-admin-accent/50 rounded-3xl w-full max-w-lg p-12 flex flex-col items-center justify-center gap-4 cursor-pointer bg-admin-input group transition-all">
-                    {uploading ? (
-                      <div className="flex flex-col items-center gap-2">
-                        <div className="w-8 h-8 rounded-full border-2 border-admin-accent/20 border-t-2 border-t-admin-accent animate-spin"></div>
-                        <span className="text-xs text-admin-muted">Uploading file to Cloudflare R2...</span>
-                      </div>
-                    ) : (
-                      <>
-                        <Upload className="w-10 h-10 text-admin-muted group-hover:text-admin-accent transition-colors" />
-                        <div className="text-center">
-                          <p className="text-xs font-bold text-admin-text uppercase tracking-wider mb-1">Upload New Media Asset</p>
-                          <p className="text-[10px] text-admin-muted">Supported formats: PNG, JPG, JPEG, GIF, WEBP</p>
-                        </div>
-                      </>
-                    )}
-                    <input 
-                      type="file" 
-                      accept="image/*" 
-                      className="hidden" 
-                      onChange={handleGalleryImageUpload}
-                      disabled={uploading}
-                    />
-                  </label>
-                </div>
-              )}
-
-            </div>
-
-            {/* Modal Footer */}
-            <div className="bg-admin-panel border-t border-admin-border px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-[10px] text-admin-muted truncate max-w-full sm:max-w-md w-full">
-                {selectedGalleryUrl ? (
-                  <span className="font-mono bg-admin-input px-2.5 py-1 rounded border border-admin-border block truncate text-admin-text font-semibold">
-                    Selected: {selectedGalleryUrl}
-                  </span>
-                ) : (
-                  'No image selected.'
-                )}
-              </div>
-              <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setGalleryOpen(false)}
-                  className="px-4 py-2 border border-admin-border text-admin-text font-bold text-xs rounded-xl hover:border-admin-text hover:bg-admin-input cursor-pointer transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSelectFromGallery}
-                  disabled={!selectedGalleryUrl}
-                  className="px-5 py-2 bg-admin-accent text-white font-bold text-xs rounded-xl hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                >
-                  Apply Image to Slot
-                </button>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-    </div>
+      <MediaPickerModal
+        isOpen={galleryOpen}
+        onClose={() => setGalleryOpen(false)}
+        onSelect={handleGallerySelect}
+        targetLabel={selectedImageSlot !== null ? `Product Slot ${selectedImageSlot + 1}` : 'Product Image'}
+        defaultCategory="Case Studies & UI"
+        confirmLabel="Apply to Product Slot"
+      />
+    </form>
   );
 }

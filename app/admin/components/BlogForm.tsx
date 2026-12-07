@@ -3,14 +3,13 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import {
-  ArrowLeft,
   Save,
   Eye,
   Edit3,
   Upload,
   Sparkles,
-  Check,
   FileText,
   Bold,
   Italic,
@@ -24,13 +23,15 @@ import {
   Search,
   CheckCircle2,
   AlertCircle,
-  Globe,
-  Share2,
-  Download
+  Download,
+  ExternalLink,
+  X,
 } from 'lucide-react';
-
 import { fetchFromApi } from '@/lib/api-client';
 import { renderMarkdownToHtml, extractFrontmatter } from '@/lib/markdown';
+import { ADMIN_ROUTES } from '@/lib/admin-routes';
+import AdminPageHeader from './AdminPageHeader';
+import MediaPickerModal, { type GalleryMediaItem } from './MediaPickerModal';
 
 interface BlogFormProps {
   postId?: string;
@@ -53,23 +54,23 @@ const CATEGORY_OPTIONS = [
   'Development',
   'AI & ML',
   'Tips',
-  'Success Stories'
+  'Success Stories',
 ];
 
 const SEARCH_INTENT_OPTIONS = [
   'Commercial investigation',
   'Informational / commercial',
   'Informational',
-  'Transactional'
+  'Transactional',
 ];
 
 export default function BlogForm({ postId }: BlogFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [fetching, setFetching] = useState(!!postId);
+  const [fetching, setFetching] = useState(Boolean(postId));
   const [dbId, setDbId] = useState<number | string | null>(null);
 
-  // Form states
+  // Core Content States
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
   const [excerpt, setExcerpt] = useState('');
@@ -79,11 +80,11 @@ export default function BlogForm({ postId }: BlogFormProps) {
   const [image, setImage] = useState('');
   const [featured, setFeatured] = useState(false);
 
-  // Status & Categorization
+  // Status & Tags
   const [status, setStatus] = useState<'draft' | 'published'>('draft');
   const [tags, setTags] = useState('');
 
-  // Enhanced SEO Technical States (from article MDs)
+  // SEO & SERP States
   const [metaTitle, setMetaTitle] = useState('');
   const [metaDescription, setMetaDescription] = useState('');
   const [canonicalUrl, setCanonicalUrl] = useState('');
@@ -96,92 +97,125 @@ export default function BlogForm({ postId }: BlogFormProps) {
   const [featuredImageAlt, setFeaturedImageAlt] = useState('');
   const [dateModified, setDateModified] = useState(new Date().toISOString().split('T')[0]);
 
-  // Markdown Import Modal State
+  // Modals & Editor UI State
   const [importModalOpen, setImportModalOpen] = useState(false);
   const [rawMarkdownImport, setRawMarkdownImport] = useState('');
+  const [importError, setImportError] = useState('');
 
-  // Editor mode: 'write' or 'preview' (in split screen they are side-by-side on desktop, but toggled on mobile)
   const [editorMode, setEditorMode] = useState<'write' | 'preview' | 'split'>('split');
   const [uploading, setUploading] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState<{ text: string; tone?: 'ok' | 'err' } | null>(null);
 
-  // Media Gallery & Image Fallback States
+  // App Visual Gallery integration
   const [imageError, setImageError] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
-  const [galleryImages, setGalleryImages] = useState<any[]>([]);
-  const [loadingGallery, setLoadingGallery] = useState(false);
-  const [galleryTab, setGalleryTab] = useState<'upload' | 'library'>('library');
-  const [selectedGalleryUrl, setSelectedGalleryUrl] = useState('');
   const [insertTarget, setInsertTarget] = useState<'featured' | 'editor'>('featured');
+  const [quickGallery, setQuickGallery] = useState<GalleryMediaItem[]>([]);
+
+  const showNotice = (text: string, tone: 'ok' | 'err' = 'ok') => {
+    setMessage({ text, tone });
+    setTimeout(() => setMessage(null), 3500);
+  };
 
   useEffect(() => {
     setImageError(false);
   }, [image]);
 
-  // Fetch post data if editing
+  // Preload built-in quick-pick visuals from App Gallery for zero-upload cover selection
   useEffect(() => {
-    if (postId) {
-      fetchFromApi<any>(`/api/blog?id=${encodeURIComponent(postId)}`)
-        .then((resData) => {
-          if (resData.success && resData.data) {
-            const p = resData.data;
-            setDbId(p.id);
-            setTitle(p.title || '');
-            setSlug(p.slug || '');
-            setExcerpt(p.excerpt || '');
-            setContent(p.content || '');
-            setAuthorName(p.author_name || 'Hezron Okoko');
-            setCategory(p.category || 'Web Development');
-            setImage(p.image || '');
-            setFeatured(p.featured === 1);
-            setStatus(p.status || 'draft');
-            setTags(p.tags || '');
-            setMetaTitle(p.meta_title || '');
-            setMetaDescription(p.meta_description || '');
-            setCanonicalUrl(p.canonical_url || '');
-            setPrimaryKeyword(p.primary_keyword || '');
-            setSecondaryKeywords(
-              Array.isArray(p.secondary_keywords)
-                ? p.secondary_keywords.join(', ')
-                : typeof p.secondary_keywords === 'string' && p.secondary_keywords.startsWith('[')
-                ? (() => {
-                    try {
-                      return JSON.parse(p.secondary_keywords).join(', ');
-                    } catch {
-                      return p.secondary_keywords;
-                    }
-                  })()
-                : p.secondary_keywords || ''
-            );
-            setSearchIntent(p.search_intent || 'Commercial investigation');
-            setMarket(
-              Array.isArray(p.market)
-                ? p.market.join(', ')
-                : typeof p.market === 'string' && p.market.startsWith('[')
-                ? (() => {
-                    try {
-                      return JSON.parse(p.market).join(', ');
-                    } catch {
-                      return p.market;
-                    }
-                  })()
-                : p.market || 'Kenya, East Africa'
-            );
-            setOpenGraphTitle(p.open_graph_title || '');
-            setOpenGraphDescription(p.open_graph_description || '');
-            setFeaturedImageAlt(p.featured_image_alt || '');
-            setDateModified(p.date_modified || new Date().toISOString().split('T')[0]);
-          }
-          setFetching(false);
-        })
-        .catch((err) => {
-          console.error('Failed to fetch post:', err);
-          setFetching(false);
-        });
+    fetchFromApi<any>('/api/admin/media')
+      .then((res) => {
+        const list = res.data || res.media;
+        if (res.success && Array.isArray(list)) {
+          const prioritized = [
+            ...list.filter((i: GalleryMediaItem) => i.category === 'Blog Heroes'),
+            ...list.filter((i: GalleryMediaItem) => i.category === 'Social OG Banners'),
+            ...list.filter(
+              (i: GalleryMediaItem) => i.category !== 'Blog Heroes' && i.category !== 'Social OG Banners'
+            ),
+          ];
+          setQuickGallery(prioritized.slice(0, 8));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  // Pre-fill cover image if navigated from /admin/media?image=...&alt=...
+  useEffect(() => {
+    if (postId || typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const presetImg = params.get('image');
+    const presetAlt = params.get('alt');
+    if (presetImg) {
+      setImage(presetImg);
+      if (presetAlt) {
+        setFeaturedImageAlt((prev) => prev || presetAlt);
+      }
     }
   }, [postId]);
 
-  // Auto-generate slug from title
+  // Fetch existing article on edit
+  useEffect(() => {
+    if (!postId) return;
+    fetchFromApi<any>(`/api/blog?id=${encodeURIComponent(postId)}`)
+      .then((resData) => {
+        if (resData.success && resData.data) {
+          const p = resData.data;
+          setDbId(p.id);
+          setTitle(p.title || '');
+          setSlug(p.slug || '');
+          setExcerpt(p.excerpt || '');
+          setContent(p.content || '');
+          setAuthorName(p.author_name || 'Hezron Okoko');
+          setCategory(p.category || 'Web Development');
+          setImage(p.image || '');
+          setFeatured(p.featured === 1);
+          setStatus(p.status || 'draft');
+          setTags(p.tags || '');
+          setMetaTitle(p.meta_title || '');
+          setMetaDescription(p.meta_description || '');
+          setCanonicalUrl(p.canonical_url || '');
+          setPrimaryKeyword(p.primary_keyword || '');
+          setSecondaryKeywords(
+            Array.isArray(p.secondary_keywords)
+              ? p.secondary_keywords.join(', ')
+              : typeof p.secondary_keywords === 'string' && p.secondary_keywords.startsWith('[')
+              ? (() => {
+                  try {
+                    return JSON.parse(p.secondary_keywords).join(', ');
+                  } catch {
+                    return p.secondary_keywords;
+                  }
+                })()
+              : p.secondary_keywords || ''
+          );
+          setSearchIntent(p.search_intent || 'Commercial investigation');
+          setMarket(
+            Array.isArray(p.market)
+              ? p.market.join(', ')
+              : typeof p.market === 'string' && p.market.startsWith('[')
+              ? (() => {
+                  try {
+                    return JSON.parse(p.market).join(', ');
+                  } catch {
+                    return p.market;
+                  }
+                })()
+              : p.market || 'Kenya, East Africa'
+          );
+          setOpenGraphTitle(p.open_graph_title || '');
+          setOpenGraphDescription(p.open_graph_description || '');
+          setFeaturedImageAlt(p.featured_image_alt || '');
+          setDateModified(p.date_modified || new Date().toISOString().split('T')[0]);
+        }
+        setFetching(false);
+      })
+      .catch((err) => {
+        console.error('Failed to fetch post:', err);
+        setFetching(false);
+      });
+  }, [postId]);
+
   const handleTitleChange = (val: string) => {
     setTitle(val);
     if (!postId) {
@@ -194,9 +228,9 @@ export default function BlogForm({ postId }: BlogFormProps) {
     }
   };
 
-  // Import Markdown with YAML Frontmatter handler
   const handleImportMarkdown = () => {
     if (!rawMarkdownImport.trim()) return;
+    setImportError('');
 
     try {
       const { frontmatter, content: cleanBody } = extractFrontmatter(rawMarkdownImport);
@@ -246,15 +280,12 @@ export default function BlogForm({ postId }: BlogFormProps) {
       setContent(cleanBody);
       setImportModalOpen(false);
       setRawMarkdownImport('');
-      setMessage('Markdown & SEO Frontmatter successfully imported!');
-      setTimeout(() => setMessage(''), 4000);
+      showNotice('Markdown & SEO frontmatter imported.');
     } catch (err: any) {
-      console.error(err);
-      alert(`Failed to parse frontmatter: ${err.message}`);
+      setImportError(err.message || 'Failed to parse frontmatter YAML.');
     }
   };
 
-  // Handle R2 image upload
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -262,30 +293,35 @@ export default function BlogForm({ postId }: BlogFormProps) {
     setUploading(true);
     const formData = new FormData();
     formData.append('file', file);
+    formData.append('folder', 'blog');
 
     try {
-      const data = await fetchFromApi<any>('/api/media', {
+      const data = await fetchFromApi<any>('/api/admin/media', {
         method: 'POST',
         body: formData,
       });
       if (data.success && data.url) {
         setImage(data.url);
-        setMessage('Image uploaded to Cloudflare R2!');
+        if (!featuredImageAlt) {
+          setFeaturedImageAlt(file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' '));
+        }
+        showNotice('Image uploaded and attached.');
       } else {
-        setMessage(data.error || 'Upload failed');
+        showNotice(data.error || 'Upload failed.', 'err');
       }
     } catch (err: any) {
-      console.error(err);
-      setMessage(err.message || 'Upload error');
+      showNotice(err.message || 'Upload error.', 'err');
     } finally {
       setUploading(false);
-      setTimeout(() => setMessage(''), 3000);
     }
   };
 
   const insertFormatting = (before: string, after: string = '') => {
-    const textarea = document.getElementById('editor-textarea') as HTMLTextAreaElement;
-    if (!textarea) return;
+    const textarea = document.getElementById('editor-textarea') as HTMLTextAreaElement | null;
+    if (!textarea) {
+      setContent((prev) => `${prev}${before}${after}`);
+      return;
+    }
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
@@ -301,8 +337,11 @@ export default function BlogForm({ postId }: BlogFormProps) {
     }, 0);
   };
 
-  const insertBlockFormatting = (prefix: string, mode: 'single' | 'lines' | 'ordered' | 'divider' = 'lines') => {
-    const textarea = document.getElementById('editor-textarea') as HTMLTextAreaElement;
+  const insertBlockFormatting = (
+    prefix: string,
+    mode: 'single' | 'lines' | 'ordered' | 'divider' = 'lines'
+  ) => {
+    const textarea = document.getElementById('editor-textarea') as HTMLTextAreaElement | null;
     if (!textarea) return;
 
     const start = textarea.selectionStart;
@@ -349,80 +388,30 @@ export default function BlogForm({ postId }: BlogFormProps) {
     insertFormatting(actualBefore, '');
   };
 
-  const fetchGallery = async () => {
-    setLoadingGallery(true);
-    try {
-      const data = await fetchFromApi<any>('/api/media');
-      if (data.success && (data.data || data.media)) {
-        setGalleryImages(data.data || data.media);
-      }
-    } catch (e) {
-      console.error('Failed to fetch gallery:', e);
-    } finally {
-      setLoadingGallery(false);
-    }
-  };
-
-  const openGallery = (target: 'featured' | 'editor') => {
-    setInsertTarget(target);
-    setSelectedGalleryUrl('');
-    setGalleryOpen(true);
-    setGalleryTab('library');
-    fetchGallery();
-  };
-
-  const handleSelectFromGallery = () => {
-    if (!selectedGalleryUrl) return;
-
+  const handleGalleryPick = (asset: GalleryMediaItem) => {
     if (insertTarget === 'featured') {
-      setImage(selectedGalleryUrl);
-    } else {
-      insertFormatting(`![Image](${selectedGalleryUrl})`);
-    }
-
-    setGalleryOpen(false);
-  };
-
-  const handleGalleryImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploading(true);
-    const formData = new FormData();
-    formData.append('file', file);
-
-    try {
-      const data = await fetchFromApi<any>('/api/media', {
-        method: 'POST',
-        body: formData,
-      });
-      if (data.success && data.url) {
-        setSelectedGalleryUrl(data.url);
-        setGalleryTab('library');
-        fetchGallery();
-        setMessage('Image uploaded to Cloudflare R2!');
-      } else {
-        setMessage(data.error || 'Upload failed');
+      setImage(asset.url);
+      if (!featuredImageAlt) {
+        setFeaturedImageAlt(asset.title || asset.name);
       }
-    } catch (err: any) {
-      console.error(err);
-      setMessage(err.message || 'Upload error');
-    } finally {
-      setUploading(false);
-      setTimeout(() => setMessage(''), 3000);
+      showNotice(`Cover image set from App Gallery (${asset.title || asset.name}).`);
+    } else {
+      const alt = asset.title || asset.name || 'BitWorks visual';
+      insertFormatting(`![${alt}](${asset.url})\n`);
+      showNotice(`Inserted gallery asset into article markdown.`);
     }
   };
 
   const handleSave = async (e: React.FormEvent, statusOverride?: 'draft' | 'published') => {
     e.preventDefault();
     if (!title || !slug || !content) {
-      setMessage('Please complete all required fields.');
+      showNotice('Please complete title, slug, and article body.', 'err');
       return;
     }
 
     const currentStatus = statusOverride || status;
-
     setLoading(true);
+
     const targetId =
       dbId !== null && dbId !== undefined
         ? dbId
@@ -471,21 +460,22 @@ export default function BlogForm({ postId }: BlogFormProps) {
       });
       if (data.success) {
         setStatus(currentStatus);
-        router.push('/admin/blog');
+        router.push(ADMIN_ROUTES.blog);
       } else {
-        setMessage(data.error || 'Failed to preserve changes.');
+        showNotice(data.error || 'Failed to save changes.', 'err');
       }
     } catch (err: any) {
-      console.error(err);
-      setMessage(err.message || 'Server communication error.');
+      showNotice(err.message || 'Server communication error.', 'err');
     } finally {
       setLoading(false);
     }
   };
 
-  // SEO Analysis Calculations
-  const seoTitleToDisplay = metaTitle || title || 'Post Title';
-  const metaDescToDisplay = metaDescription || excerpt || 'Add a meta description to see how Google displays your search result snippet.';
+  const seoTitleToDisplay = metaTitle || title || 'Article Headline';
+  const metaDescToDisplay =
+    metaDescription ||
+    excerpt ||
+    'Add a concise meta description to preview how Google displays your snippet.';
   const titleCharCount = seoTitleToDisplay.length;
   const descCharCount = metaDescToDisplay.length;
 
@@ -503,264 +493,272 @@ export default function BlogForm({ postId }: BlogFormProps) {
   if (fetching) {
     return (
       <div className="h-96 flex items-center justify-center">
-        <div className="w-8 h-8 rounded-full border-2 border-blue-500/20 border-t-2 border-t-blue-500 animate-spin"></div>
+        <div className="w-8 h-8 rounded-full border-2 border-slate-200 border-t-[#071124] animate-spin" />
       </div>
     );
   }
 
+  const inputClass =
+    'w-full bg-[#FAFBFD] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-[#071124] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0047AB] transition-colors';
+
+  const labelClass = 'text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider block';
+
   return (
-    <div className="space-y-6 animate-fade-in max-w-[1600px] mx-auto text-admin-text pb-12">
-      {/* Top action bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-admin-border pb-6">
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => router.push('/admin/blog')}
-            className="p-2 border border-admin-border-solid hover:border-admin-accent rounded-xl text-admin-muted hover:text-admin-white transition-all cursor-pointer bg-admin-input"
-          >
-            <ArrowLeft className="w-4 h-4 text-admin-text" />
-          </button>
-          <div>
-            <h1 className="text-2xl font-black text-admin-white tracking-wide">
-              {postId ? 'Edit Article' : 'Add New Article'}
-            </h1>
-            <p className="text-xs text-admin-muted mt-0.5">Authoring publication with integrated SEO & lead generation architecture.</p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 self-end sm:self-auto">
-          {message && (
-            <span className="text-xs font-bold text-admin-accent bg-admin-input border border-admin-accent/20 px-4 py-1.5 rounded-full animate-pulse">
-              {message}
-            </span>
-          )}
-
-          {/* Import Markdown Frontmatter button */}
-          <button
-            type="button"
-            onClick={() => setImportModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-admin-border hover:border-admin-accent text-admin-accent font-bold text-xs tracking-wide transition-all bg-admin-input cursor-pointer"
-            title="Import an article written in Markdown with YAML frontmatter"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Import .md</span>
-          </button>
-
-          <button
-            onClick={(e) => handleSave(e, 'draft')}
-            disabled={loading}
-            className="px-4 py-2.5 rounded-xl border border-admin-border hover:border-admin-text hover:text-admin-white text-admin-text font-bold text-xs tracking-wide transition-all bg-admin-input cursor-pointer disabled:opacity-50"
-          >
-            Save Draft
-          </button>
-
-          <button
-            onClick={(e) => handleSave(e, 'published')}
-            disabled={loading}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-admin-accent hover:opacity-90 text-white font-bold text-xs tracking-wide transition-all shadow-lg cursor-pointer disabled:opacity-50"
-          >
-            {loading ? (
-              <div className="w-4 h-4 rounded-full border-2 border-white/20 border-t-2 border-t-white animate-spin"></div>
-            ) : (
-              <Save className="w-4 h-4" />
+    <div className="space-y-8 pb-12">
+      <AdminPageHeader
+        eyebrow={postId ? 'Editorial Authoring · Update' : 'Editorial Authoring · Draft'}
+        title={postId ? 'Edit Article' : 'Compose Article'}
+        subtitle="Write Markdown technical guides with real-time SERP diagnostics and instant App Gallery artwork."
+        backHref={ADMIN_ROUTES.blog}
+        backLabel="Back to Engineering Blog"
+        actions={
+          <>
+            {message && (
+              <span
+                className={`text-xs font-semibold px-3.5 py-1.5 rounded-full border ${
+                  message.tone === 'err'
+                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                }`}
+              >
+                {message.text}
+              </span>
             )}
-            {postId ? 'Update & Deploy' : 'Publish'}
-          </button>
-        </div>
-      </div>
+            {slug && (
+              <Link
+                href={`/blog/${slug}`}
+                target="_blank"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:border-slate-300 text-xs font-semibold text-slate-700"
+              >
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Live URL</span>
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={() => setImportModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:border-[#0047AB]/50 text-xs font-semibold text-[#0047AB] cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Import .md</span>
+            </button>
+            <button
+              type="button"
+              onClick={(e) => handleSave(e, 'draft')}
+              disabled={loading}
+              className="px-4 py-2 rounded-full border border-slate-200 bg-white hover:bg-[#FAFBFD] text-xs font-bold text-[#071124] cursor-pointer disabled:opacity-50"
+            >
+              Save Draft
+            </button>
+            <button
+              type="button"
+              onClick={(e) => handleSave(e, 'published')}
+              disabled={loading}
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+            >
+              {loading ? (
+                <div className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+              ) : (
+                <Save className="w-3.5 h-3.5 text-[#E5A83B]" aria-hidden="true" />
+              )}
+              <span>{postId ? 'Update Article' : 'Publish'}</span>
+            </button>
+          </>
+        }
+      />
 
-      {/* Main Form Grid: 2 Columns (Left Editor + SEO 70%, Right Settings 30%) */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-        {/* Main Left Column (70%) */}
-        <div className="xl:col-span-2 space-y-6">
-          {/* Post Title Card */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 backdrop-blur-md">
+      {/* Main Split Grid */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        {/* Left Main Editor (8 cols) */}
+        <div className="xl:col-span-8 space-y-6">
+          {/* Headline & Permalink Card */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-4">
             <input
               type="text"
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="Article Title (e.g. Website Design Cost in Kenya 2027)"
-              className="w-full bg-transparent border-b border-admin-border/50 text-admin-white text-3xl font-extrabold pb-4 focus:outline-none focus:border-admin-accent transition-all placeholder-admin-muted/40"
+              className="w-full bg-transparent border-b border-slate-200 pb-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#071124] placeholder:text-slate-300 focus:outline-none focus:border-[#0047AB]"
               required
             />
-            {/* Slug row */}
-            <div className="flex flex-wrap items-center gap-1.5 mt-3 text-[10px] text-admin-muted">
-              <span className="font-bold uppercase tracking-wider">Permalink:</span>
-              <span className="font-mono bg-admin-input/50 px-2 py-0.5 rounded border border-admin-border flex items-center">
-                https://www.bitworkske.com/blog/
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Permalink
+              </span>
+              <div className="flex items-center bg-[#FAFBFD] border border-slate-200 rounded-lg px-2.5 py-1 font-mono text-xs text-slate-500 max-w-full">
+                <span className="shrink-0">bitworkske.com/blog/</span>
                 <input
                   type="text"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
-                  className="bg-transparent text-admin-accent focus:outline-none border-b border-transparent focus:border-admin-accent font-mono ml-0.5 outline-none"
+                  className="bg-transparent text-[#0047AB] font-semibold focus:outline-none ml-0.5 min-w-[140px]"
                   required
                 />
-              </span>
+              </div>
             </div>
           </div>
 
-          {/* Editor Workspace Card */}
-          <div className="flex flex-col bg-admin-panel border border-admin-border rounded-3xl overflow-hidden h-[620px] backdrop-blur-md">
-            {/* Workspace Header */}
-            <div className="bg-admin-panel-solid/80 border-b border-admin-border px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+          {/* Markdown Editor Surface */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 overflow-hidden flex flex-col h-[620px]">
+            <div className="px-5 py-3 bg-[#FAFBFD] border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-admin-white tracking-wide uppercase">Workspace Editor</span>
-                <span className="text-[10px] text-admin-muted font-mono">Markdown &amp; GFM Tables Supported</span>
+                <span className="text-xs font-extrabold text-[#071124]">Markdown Studio</span>
+                <span className="text-[11px] font-mono text-slate-400">GFM Tables Supported</span>
               </div>
 
-              {/* Tab Switchers */}
-              <div className="flex bg-admin-input p-1 rounded-xl border border-admin-border">
-                <button
-                  type="button"
-                  onClick={() => setEditorMode('write')}
-                  className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer
-                    ${editorMode === 'write' ? 'bg-admin-accent text-white' : 'text-admin-muted hover:text-admin-text'}`}
-                >
-                  <Edit3 className="w-3 h-3" />
-                  Write
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setEditorMode('preview')}
-                  className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer
-                    ${editorMode === 'preview' ? 'bg-admin-accent text-white' : 'text-admin-muted hover:text-admin-text'}`}
-                >
-                  <Eye className="w-3 h-3" />
-                  Preview
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setEditorMode('split')}
-                  className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-all cursor-pointer
-                    ${editorMode === 'split' ? 'bg-admin-accent text-white' : 'text-admin-muted hover:text-admin-text'}`}
-                >
-                  <Sparkles className="w-3 h-3" />
-                  Split
-                </button>
+              <div className="inline-flex p-1 rounded-xl bg-white border border-slate-200">
+                {[
+                  { id: 'write' as const, label: 'Write', icon: Edit3 },
+                  { id: 'preview' as const, label: 'Preview', icon: Eye },
+                  { id: 'split' as const, label: 'Split', icon: Sparkles },
+                ].map((m) => {
+                  const Icon = m.icon;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setEditorMode(m.id)}
+                      className={`px-3 py-1 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                        editorMode === m.id
+                          ? 'bg-[#071124] text-white'
+                          : 'text-slate-600 hover:text-[#071124]'
+                      }`}
+                    >
+                      <Icon className="w-3 h-3" aria-hidden="true" />
+                      <span>{m.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Markdown Toolbar */}
             {(editorMode === 'write' || editorMode === 'split') && (
-              <div className="flex items-center gap-1.5 border-b border-admin-border bg-admin-panel-solid/40 px-6 py-2.5 overflow-x-auto hide-scrollbar shrink-0">
+              <div className="px-5 py-2 border-b border-slate-200/80 bg-white flex items-center gap-1 overflow-x-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => insertFormatting('**', '**')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
-                  title="Bold (**text**)"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124] cursor-pointer"
+                  title="Bold"
                 >
                   <Bold className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => insertFormatting('*', '*')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
-                  title="Italic (*text*)"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124] cursor-pointer"
+                  title="Italic"
                 >
                   <Italic className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => insertFormatting('[', '](https://)')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
-                  title="Link ([text](url))"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124] cursor-pointer"
+                  title="Link"
                 >
                   <Link2 className="w-3.5 h-3.5" />
                 </button>
-                <div className="w-px h-4 bg-admin-border mx-1 shrink-0"></div>
+                <span className="w-px h-4 bg-slate-200 mx-1" />
                 <button
                   type="button"
                   onClick={() => insertBlockFormatting('# ', 'single')}
-                  className="px-2 py-0.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted text-[10px] font-bold cursor-pointer shrink-0"
-                  title="Heading 1 (# )"
+                  className="px-2 py-1 rounded-lg hover:bg-slate-100 text-slate-600 text-[11px] font-mono font-bold cursor-pointer"
                 >
                   H1
                 </button>
                 <button
                   type="button"
                   onClick={() => insertBlockFormatting('## ', 'single')}
-                  className="px-2 py-0.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted text-[10px] font-bold cursor-pointer shrink-0"
-                  title="Heading 2 (## )"
+                  className="px-2 py-1 rounded-lg hover:bg-slate-100 text-slate-600 text-[11px] font-mono font-bold cursor-pointer"
                 >
                   H2
                 </button>
                 <button
                   type="button"
                   onClick={() => insertBlockFormatting('### ', 'single')}
-                  className="px-2 py-0.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted text-[10px] font-bold cursor-pointer shrink-0"
-                  title="Heading 3 (### )"
+                  className="px-2 py-1 rounded-lg hover:bg-slate-100 text-slate-600 text-[11px] font-mono font-bold cursor-pointer"
                 >
                   H3
                 </button>
-                <div className="w-px h-4 bg-admin-border mx-1 shrink-0"></div>
+                <span className="w-px h-4 bg-slate-200 mx-1" />
                 <button
                   type="button"
                   onClick={() => insertBlockFormatting('> ', 'lines')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
-                  title="Blockquote (> )"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124] cursor-pointer"
+                  title="Blockquote"
                 >
                   <Quote className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => insertBlockFormatting('- ', 'lines')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
-                  title="Bulleted List (- )"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124] cursor-pointer"
+                  title="Bulleted List"
                 >
                   <List className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => insertBlockFormatting('1. ', 'ordered')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
-                  title="Numbered List (1. )"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124] cursor-pointer"
+                  title="Numbered List"
                 >
                   <ListOrdered className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => insertBlockFormatting('---', 'divider')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
-                  title="Horizontal Divider (---)"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124] cursor-pointer"
+                  title="Divider"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <div className="w-px h-4 bg-admin-border mx-1 shrink-0"></div>
                 <button
                   type="button"
-                  onClick={() => insertFormatting('\n```\n', '\n```\n')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
-                  title="Code Block (```)"
+                  onClick={() => insertFormatting('\n```ts\n', '\n```\n')}
+                  className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124] cursor-pointer"
+                  title="Code Block"
                 >
                   <Code className="w-3.5 h-3.5" />
                 </button>
+                <span className="w-px h-4 bg-slate-200 mx-1" />
                 <button
                   type="button"
-                  onClick={() => openGallery('editor')}
-                  className="p-1.5 rounded hover:bg-admin-input hover:text-admin-accent transition-colors text-admin-muted cursor-pointer shrink-0"
-                  title="Upload / Insert Image from Gallery"
+                  onClick={() => {
+                    setInsertTarget('editor');
+                    setGalleryOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FAFBFD] border border-slate-200 hover:border-[#0047AB]/50 text-[#0047AB] text-[11px] font-bold cursor-pointer shrink-0"
                 >
-                  <ImageIcon className="w-3.5 h-3.5" />
+                  <ImageIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Insert From Gallery</span>
                 </button>
               </div>
             )}
 
-            {/* Editor Textarea / Preview */}
-            <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-[#0d0f14]/10 min-h-0">
+            <div className="flex-1 flex flex-col md:flex-row overflow-hidden min-h-0">
               {(editorMode === 'write' || editorMode === 'split') && (
                 <textarea
                   id="editor-textarea"
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
-                  placeholder="Compose article in Markdown (#, ##, tables, lists, quotes)..."
-                  className={`bg-transparent p-6 text-xs text-admin-text placeholder-admin-muted/40 font-mono focus:outline-none resize-none overflow-y-auto leading-relaxed border-admin-border
-                    ${editorMode === 'split' ? 'w-full h-1/2 md:w-1/2 md:h-full border-b md:border-b-0 md:border-r' : 'w-full h-full'}`}
+                  placeholder="Compose article in Markdown (# Heading, tables, lists, quotes)..."
+                  className={`bg-white p-5 text-xs text-[#071124] placeholder:text-slate-400 font-mono focus:outline-none resize-none overflow-y-auto leading-relaxed border-slate-200 ${
+                    editorMode === 'split'
+                      ? 'w-full h-1/2 md:w-1/2 md:h-full border-b md:border-b-0 md:border-r'
+                      : 'w-full h-full'
+                  }`}
                 />
               )}
 
               {(editorMode === 'preview' || editorMode === 'split') && (
                 <div
-                  className={`p-6 overflow-y-auto bg-white max-w-none
-                    ${editorMode === 'split' ? 'w-full h-1/2 md:w-1/2 md:h-full' : 'w-full h-full'}`}
+                  className={`p-5 overflow-y-auto bg-[#FAFBFD] max-w-none ${
+                    editorMode === 'split'
+                      ? 'w-full h-1/2 md:w-1/2 md:h-full'
+                      : 'w-full h-full'
+                  }`}
                 >
                   {content ? (
                     <div
@@ -768,8 +766,8 @@ export default function BlogForm({ postId }: BlogFormProps) {
                       dangerouslySetInnerHTML={{ __html: renderMarkdownToHtml(content) }}
                     />
                   ) : (
-                    <div className="h-full flex items-center justify-center text-slate-400 text-xs">
-                      <p>Markdown preview renders here...</p>
+                    <div className="h-full flex items-center justify-center text-slate-400 text-xs font-mono">
+                      Markdown live preview renders here…
                     </div>
                   )}
                 </div>
@@ -777,124 +775,102 @@ export default function BlogForm({ postId }: BlogFormProps) {
             </div>
           </div>
 
-          {/* Comprehensive SEO & SERP Optimization Suite */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 sm:p-8 space-y-6 backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-admin-border pb-4">
-              <div className="flex items-center gap-2.5">
-                <Search className="w-5 h-5 text-admin-accent" />
-                <h3 className="text-sm font-black text-admin-white uppercase tracking-wider">
-                  Technical SEO &amp; SERP Architecture
-                </h3>
+          {/* SEO & SERP Optimization Suite */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center gap-2">
+                <Search className="w-4 h-4 text-[#0047AB]" aria-hidden="true" />
+                <h2 className="text-sm font-extrabold text-[#071124]">
+                  SERP Preview &amp; Search Optimization
+                </h2>
               </div>
-              <span className="text-[10px] font-bold text-admin-muted uppercase tracking-widest bg-admin-input px-3 py-1 rounded-full border border-admin-border">
-                Google Search Quality Rating
+              <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500">
+                Canonical + OG Metadata
               </span>
             </div>
 
-            {/* Visual Google SERP Snippet Preview */}
-            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
-                Google Search Engine Result Snippet (Preview)
+            {/* Obsidian SERP Snippet Card */}
+            <div className="rounded-2xl bg-[#050C1B] text-white border border-white/[0.1] p-5 space-y-1.5">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#00C896] block">
+                Google Search Result Preview
               </span>
-              <div className="space-y-1 font-sans">
-                <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                  <span>https://www.bitworkske.com</span>
-                  <span>›</span>
-                  <span className="text-slate-300">blog</span>
-                  <span>›</span>
-                  <span className="text-slate-300 truncate max-w-[200px]">{slug || 'post-slug'}</span>
-                </div>
-                <h4 className="text-blue-400 hover:underline text-base sm:text-lg font-medium cursor-pointer leading-tight">
-                  {seoTitleToDisplay.includes('BitWorks') ? seoTitleToDisplay : `${seoTitleToDisplay} | BitWorks`}
-                </h4>
-                <p className="text-xs text-slate-300 leading-relaxed max-w-2xl line-clamp-2">
-                  {metaDescToDisplay}
-                </p>
+              <div className="text-xs font-mono text-slate-400">
+                https://www.bitworkske.com/blog/{slug || 'article-slug'}
               </div>
+              <div className="text-base font-bold text-sky-300 leading-snug">
+                {seoTitleToDisplay.includes('BitWorks') ? seoTitleToDisplay : `${seoTitleToDisplay} | BitWorks`}
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed line-clamp-2">{metaDescToDisplay}</p>
             </div>
 
-            {/* Keyword Optimization Checklist */}
             {keywordChecklist && (
-              <div className="bg-admin-input/50 border border-admin-border rounded-2xl p-4 space-y-2.5">
-                <span className="text-[10px] font-black text-admin-muted uppercase tracking-wider block">
-                  Primary Keyword Density Checklist: &ldquo;{primaryKeyword}&rdquo;
-                </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                  <div className={`flex items-center gap-1.5 ${keywordChecklist.inTitle ? 'text-emerald-400' : 'text-slate-500'}`}>
-                    {keywordChecklist.inTitle ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
-                    <span>In Title Tag</span>
-                  </div>
-                  <div className={`flex items-center gap-1.5 ${keywordChecklist.inSlug ? 'text-emerald-400' : 'text-slate-500'}`}>
-                    {keywordChecklist.inSlug ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
-                    <span>In URL Slug</span>
-                  </div>
-                  <div className={`flex items-center gap-1.5 ${keywordChecklist.inDesc ? 'text-emerald-400' : 'text-slate-500'}`}>
-                    {keywordChecklist.inDesc ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
-                    <span>In Meta Desc</span>
-                  </div>
-                  <div className={`flex items-center gap-1.5 ${keywordChecklist.inContent ? 'text-emerald-400' : 'text-slate-500'}`}>
-                    {keywordChecklist.inContent ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
-                    <span>In Content</span>
-                  </div>
+              <div className="p-4 rounded-xl bg-[#FAFBFD] border border-slate-200/80 space-y-2.5">
+                <span className={labelClass}>Keyword Placement (&ldquo;{primaryKeyword}&rdquo;)</span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-medium">
+                  {[
+                    { ok: keywordChecklist.inTitle, label: 'Title Tag' },
+                    { ok: keywordChecklist.inSlug, label: 'URL Slug' },
+                    { ok: keywordChecklist.inDesc, label: 'Meta Desc' },
+                    { ok: keywordChecklist.inContent, label: 'Article Body' },
+                  ].map((chk) => (
+                    <div
+                      key={chk.label}
+                      className={`flex items-center gap-1.5 ${
+                        chk.ok ? 'text-emerald-700' : 'text-slate-400'
+                      }`}
+                    >
+                      {chk.ok ? (
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                      ) : (
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      )}
+                      <span>{chk.label}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
 
-            {/* Primary & Secondary Keywords */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black text-admin-muted uppercase block">
-                  Primary Target Keyword *
-                </label>
+                <label className={labelClass}>Primary Target Keyword</label>
                 <input
                   type="text"
                   value={primaryKeyword}
                   onChange={(e) => setPrimaryKeyword(e.target.value)}
                   placeholder="e.g. website design cost in Kenya"
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all font-medium"
+                  className={inputClass}
                 />
               </div>
-
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black text-admin-muted uppercase block">
-                  Secondary Keywords (Comma Separated)
-                </label>
+                <label className={labelClass}>Secondary Keywords</label>
                 <input
                   type="text"
                   value={secondaryKeywords}
                   onChange={(e) => setSecondaryKeywords(e.target.value)}
-                  placeholder="e.g. web design packages Kenya, ecommerce website cost"
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                  placeholder="Comma separated"
+                  className={inputClass}
                 />
               </div>
-            </div>
-
-            {/* Target Market & Search Intent */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black text-admin-muted uppercase block">
-                  Target Market Audience
-                </label>
+                <label className={labelClass}>Target Market</label>
                 <input
                   type="text"
                   value={market}
                   onChange={(e) => setMarket(e.target.value)}
-                  placeholder="e.g. Kenya, East Africa OR Global, Kenya"
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                  placeholder="Kenya, East Africa"
+                  className={inputClass}
                 />
               </div>
-
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black text-admin-muted uppercase block">
-                  Search Intent Classification
-                </label>
+                <label className={labelClass}>Search Intent</label>
                 <select
                   value={searchIntent}
                   onChange={(e) => setSearchIntent(e.target.value)}
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2.5 text-xs text-admin-text focus:outline-none focus:border-admin-accent transition-all cursor-pointer"
+                  className={`${inputClass} cursor-pointer`}
                 >
                   {SEARCH_INTENT_OPTIONS.map((intent) => (
-                    <option key={intent} value={intent} className="bg-admin-panel-solid text-admin-text">
+                    <option key={intent} value={intent}>
                       {intent}
                     </option>
                   ))}
@@ -902,99 +878,65 @@ export default function BlogForm({ postId }: BlogFormProps) {
               </div>
             </div>
 
-            {/* SEO Title & Meta Description with Character Counters */}
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-black text-admin-muted uppercase block">
-                    SEO Title Override
-                  </label>
-                  <span
-                    className={`text-[10px] font-mono font-bold ${
-                      titleCharCount >= 40 && titleCharCount <= 60
-                        ? 'text-emerald-400'
-                        : titleCharCount > 60
-                        ? 'text-amber-400'
-                        : 'text-admin-muted'
-                    }`}
-                  >
-                    {titleCharCount} / 60 characters
-                  </span>
+                  <label className={labelClass}>SEO Title Override</label>
+                  <span className="text-[10px] font-mono text-slate-500">{titleCharCount} / 60</span>
                 </div>
                 <input
                   type="text"
                   value={metaTitle}
                   onChange={(e) => setMetaTitle(e.target.value)}
                   placeholder="Leave empty to use article title"
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                  className={inputClass}
                 />
               </div>
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-black text-admin-muted uppercase block">
-                    Meta Description *
-                  </label>
-                  <span
-                    className={`text-[10px] font-mono font-bold ${
-                      descCharCount >= 120 && descCharCount <= 160
-                        ? 'text-emerald-400'
-                        : descCharCount > 160
-                        ? 'text-amber-400'
-                        : 'text-admin-muted'
-                    }`}
-                  >
-                    {descCharCount} / 160 characters
-                  </span>
+                  <label className={labelClass}>Meta Description</label>
+                  <span className="text-[10px] font-mono text-slate-500">{descCharCount} / 160</span>
                 </div>
                 <textarea
                   value={metaDescription}
                   onChange={(e) => setMetaDescription(e.target.value)}
-                  rows={3}
-                  placeholder="Provide a compelling search engine meta description that drives clicks..."
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all resize-none"
+                  rows={2}
+                  placeholder="Concise search summary..."
+                  className={`${inputClass} resize-none`}
                 />
               </div>
-            </div>
 
-            {/* Canonical URL */}
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase block">
-                Canonical URL Override (Crucial for preventing keyword cannibalization)
-              </label>
-              <input
-                type="text"
-                value={canonicalUrl}
-                onChange={(e) => setCanonicalUrl(e.target.value)}
-                placeholder="https://www.bitworkske.com/blog/..."
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all font-mono"
-              />
-            </div>
+              <div className="space-y-1.5">
+                <label className={labelClass}>Canonical URL Override</label>
+                <input
+                  type="text"
+                  value={canonicalUrl}
+                  onChange={(e) => setCanonicalUrl(e.target.value)}
+                  placeholder="https://www.bitworkske.com/blog/..."
+                  className={`${inputClass} font-mono`}
+                />
+              </div>
 
-            {/* Social / Open Graph Overrides */}
-            <div className="pt-4 border-t border-admin-border space-y-4">
-              <span className="text-[10px] font-black text-admin-muted uppercase tracking-wider block">
-                Social Media / Open Graph Overrides (LinkedIn, X, Facebook)
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-admin-muted uppercase block">OG Title</label>
+                  <label className={labelClass}>Open Graph Title</label>
                   <input
                     type="text"
                     value={openGraphTitle}
                     onChange={(e) => setOpenGraphTitle(e.target.value)}
-                    placeholder="Leave empty to use SEO Title"
-                    className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                    placeholder="Defaults to SEO Title"
+                    className={inputClass}
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-admin-muted uppercase block">OG Description</label>
+                  <label className={labelClass}>Open Graph Description</label>
                   <input
                     type="text"
                     value={openGraphDescription}
                     onChange={(e) => setOpenGraphDescription(e.target.value)}
-                    placeholder="Leave empty to use Meta Description"
-                    className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                    placeholder="Defaults to Meta Description"
+                    className={inputClass}
                   />
                 </div>
               </div>
@@ -1002,60 +944,199 @@ export default function BlogForm({ postId }: BlogFormProps) {
           </div>
         </div>
 
-        {/* Right Sidebar Column (30%) */}
-        <div className="xl:col-span-1 space-y-6">
-          {/* Panel 1: Publish Settings */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 space-y-4 backdrop-blur-md">
-            <h3 className="text-xs font-bold text-admin-white uppercase tracking-wider border-b border-admin-border pb-3">
-              Publish Settings
+        {/* Right Sidebar (4 cols) */}
+        <div className="xl:col-span-4 space-y-6">
+          {/* Publish Settings */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] border-b border-slate-100 pb-3">
+              Publish &amp; Visibility
             </h3>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase block">Status</label>
+              <label className={labelClass}>Status</label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as 'draft' | 'published')}
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2.5 text-xs text-admin-text focus:outline-none focus:border-admin-accent transition-all cursor-pointer"
+                className={`${inputClass} cursor-pointer font-semibold`}
               >
-                <option value="draft" className="bg-admin-panel-solid text-admin-text">Draft</option>
-                <option value="published" className="bg-admin-panel-solid text-admin-text">Published</option>
+                <option value="draft">Draft</option>
+                <option value="published">Published Live</option>
               </select>
             </div>
 
-            <div className="flex items-center gap-3 p-3 bg-admin-input border border-admin-border rounded-2xl">
+            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAFBFD] border border-slate-200/80 cursor-pointer">
               <input
                 type="checkbox"
-                id="featured"
                 checked={featured}
                 onChange={(e) => setFeatured(e.target.checked)}
-                className="w-4 h-4 rounded border-admin-border text-admin-accent focus:ring-admin-accent cursor-pointer"
+                className="w-4 h-4 rounded border-slate-300 text-[#0047AB]"
               />
-              <label htmlFor="featured" className="text-xs font-bold text-admin-text cursor-pointer select-none">
-                Pin to Featured Spotlight
-              </label>
-            </div>
+              <span className="text-xs font-semibold text-[#071124]">Pin to Featured Spotlight</span>
+            </label>
 
-            <div className="space-y-1.5 pt-2 border-t border-admin-border/50 text-xs">
-              <span className="text-[10px] font-black text-admin-muted uppercase block">Date Modified (Freshness)</span>
-              <span className="font-mono text-slate-300">{dateModified}</span>
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                Date Modified
+              </span>
+              <span className="font-mono font-semibold text-[#071124]">{dateModified}</span>
             </div>
           </div>
 
-          {/* Panel 2: Categorization (6 Strategic Pillars) */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 space-y-4 backdrop-blur-md">
-            <h3 className="text-xs font-bold text-admin-white uppercase tracking-wider border-b border-admin-border pb-3">
-              Content Pillar &amp; Author
+          {/* Gallery-First Cover Image Selector */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124]">
+                Featured Cover Visual
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setInsertTarget('featured');
+                  setGalleryOpen(true);
+                }}
+                className="text-[11px] font-bold text-[#0047AB] hover:underline cursor-pointer"
+              >
+                Browse All →
+              </button>
+            </div>
+
+            {image && !imageError ? (
+              <div className="relative h-44 w-full rounded-xl overflow-hidden border border-slate-200 bg-[#050C1B] group">
+                <img
+                  src={image}
+                  alt={featuredImageAlt || 'Featured cover'}
+                  onError={() => setImageError(true)}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-[#040914]/65 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInsertTarget('featured');
+                      setGalleryOpen(true);
+                    }}
+                    className="px-3.5 py-1.5 rounded-full bg-white text-[#071124] text-xs font-bold cursor-pointer"
+                  >
+                    Switch from Gallery
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setImage('')}
+                    className="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-dashed border-slate-300 bg-[#FAFBFD] p-5 text-center space-y-3">
+                <ImageIcon className="w-7 h-7 text-slate-400 mx-auto" aria-hidden="true" />
+                <div className="space-y-1">
+                  <p className="text-xs font-bold text-[#071124]">Select Cover Artwork</p>
+                  <p className="text-[11px] text-slate-500">
+                    Pick directly from existing app heroes or upload a custom graphic.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInsertTarget('featured');
+                      setGalleryOpen(true);
+                    }}
+                    className="px-4 py-2 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold cursor-pointer transition-colors"
+                  >
+                    Pick from App Gallery
+                  </button>
+                  <label className="px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer inline-flex items-center gap-1.5">
+                    <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{uploading ? 'Uploading…' : 'Upload File'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      disabled={uploading}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+            )}
+
+            {/* Instant Zero-Modal App Gallery Strip */}
+            {quickGallery.length > 0 && (
+              <div className="space-y-2 pt-1">
+                <span className={labelClass}>Quick-Pick From App Gallery</span>
+                <div className="grid grid-cols-4 gap-2">
+                  {quickGallery.map((asset) => {
+                    const active = image === asset.url;
+                    return (
+                      <button
+                        key={asset.key}
+                        type="button"
+                        onClick={() => {
+                          setImage(asset.url);
+                          if (!featuredImageAlt) {
+                            setFeaturedImageAlt(asset.title || asset.name);
+                          }
+                        }}
+                        title={asset.title || asset.name}
+                        className={`relative aspect-[16/10] rounded-lg overflow-hidden border transition-all cursor-pointer bg-[#050C1B] ${
+                          active
+                            ? 'border-[#0047AB] ring-2 ring-[#0047AB]/30'
+                            : 'border-slate-200 hover:border-[#0047AB]/60'
+                        }`}
+                      >
+                        <img
+                          src={asset.url}
+                          alt={asset.title || asset.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="space-y-1.5 pt-2 border-t border-slate-100">
+              <label className={labelClass}>Image URL</label>
+              <input
+                type="text"
+                value={image}
+                onChange={(e) => setImage(e.target.value)}
+                placeholder="/images/blog_hero/..."
+                className={`${inputClass} font-mono`}
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className={labelClass}>Alt Text (Accessibility &amp; SEO)</label>
+              <input
+                type="text"
+                value={featuredImageAlt}
+                onChange={(e) => setFeaturedImageAlt(e.target.value)}
+                placeholder="Descriptive factual alt text..."
+                className={inputClass}
+              />
+            </div>
+          </div>
+
+          {/* Categorization */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] border-b border-slate-100 pb-3">
+              Pillar &amp; Author
             </h3>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase block">Pillar Category *</label>
+              <label className={labelClass}>Pillar Category *</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2.5 text-xs text-admin-text focus:outline-none focus:border-admin-accent transition-all cursor-pointer"
+                className={`${inputClass} cursor-pointer`}
               >
                 {CATEGORY_OPTIONS.map((cat) => (
-                  <option key={cat} value={cat} className="bg-admin-panel-solid text-admin-text">
+                  <option key={cat} value={cat}>
                     {cat}
                   </option>
                 ))}
@@ -1063,176 +1144,89 @@ export default function BlogForm({ postId }: BlogFormProps) {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase block">Author Credentials</label>
+              <label className={labelClass}>Author Name</label>
               <input
                 type="text"
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text focus:outline-none focus:border-admin-accent transition-all font-medium"
+                className={inputClass}
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase block">Tags (Comma Sep)</label>
+              <label className={labelClass}>Tags (Comma Separated)</label>
               <input
                 type="text"
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
-                placeholder="e.g. Website Design Kenya, Web Development, SMEs"
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
+                placeholder="M-Pesa Daraja, Next.js, Kenya"
+                className={inputClass}
               />
             </div>
           </div>
 
-          {/* Panel 3: Featured Image & Alt Text */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 space-y-4 backdrop-blur-md">
-            <h3 className="text-xs font-bold text-admin-white uppercase tracking-wider border-b border-admin-border pb-3">
-              Featured Image &amp; Alt Text
-            </h3>
-
-            {image && !imageError ? (
-              <div className="h-44 w-full rounded-2xl overflow-hidden border border-admin-border relative bg-black/40 group">
-                <img
-                  src={image}
-                  alt="Featured thumbnail"
-                  onError={() => setImageError(true)}
-                  className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setImage('')}
-                    className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
-                  >
-                    Remove Image
-                  </button>
-                </div>
-              </div>
-            ) : image ? (
-              <div className="h-44 w-full rounded-2xl overflow-hidden border border-dashed border-red-500/30 relative bg-admin-panel flex flex-col items-center justify-center p-4 text-center gap-2">
-                <span className="text-red-400 font-bold text-[10px] uppercase tracking-wider">Failed to Load Image</span>
-                <span className="text-[9px] text-admin-muted truncate w-full">{image}</span>
-                <button
-                  type="button"
-                  onClick={() => setImage('')}
-                  className="px-3 py-1 bg-admin-input text-admin-text border border-admin-border hover:border-red-400 rounded-lg text-[9px] font-bold cursor-pointer"
-                >
-                  Reset Link
-                </button>
-              </div>
-            ) : (
-              <div className="flex flex-col gap-2">
-                <label className="h-36 w-full rounded-2xl border border-dashed border-admin-border hover:border-admin-accent/50 transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer bg-admin-input/10 group">
-                  {uploading ? (
-                    <div className="w-6 h-6 rounded-full border-2 border-admin-accent/20 border-t-2 border-t-admin-accent animate-spin"></div>
-                  ) : (
-                    <>
-                      <Upload className="w-6 h-6 text-admin-muted group-hover:text-admin-accent transition-colors" />
-                      <span className="text-[10px] font-bold text-admin-muted group-hover:text-admin-text uppercase tracking-wider transition-colors">
-                        Upload Image File
-                      </span>
-                    </>
-                  )}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={handleImageUpload}
-                    disabled={uploading}
-                  />
-                </label>
-                <button
-                  type="button"
-                  onClick={() => openGallery('featured')}
-                  className="w-full bg-admin-input border border-admin-border hover:border-admin-accent hover:text-admin-white text-admin-text py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer"
-                >
-                  Or Select from Gallery
-                </button>
-              </div>
-            )}
-
-            <div className="space-y-1.5 pt-2 border-t border-admin-border/50">
-              <label className="text-[10px] font-black text-admin-muted uppercase block">Image Resource URL</label>
-              <input
-                type="text"
-                value={image}
-                onChange={(e) => setImage(e.target.value)}
-                placeholder="https://... or /images/..."
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-black text-admin-muted uppercase block">
-                Image Alt Text * (Crucial for accessibility &amp; image search)
-              </label>
-              <input
-                type="text"
-                value={featuredImageAlt}
-                onChange={(e) => setFeaturedImageAlt(e.target.value)}
-                placeholder="Descriptive, factual alt text..."
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all"
-              />
-            </div>
-          </div>
-
-          {/* Panel 4: Excerpt */}
-          <div className="bg-admin-panel border border-admin-border rounded-3xl p-6 space-y-4 backdrop-blur-md">
-            <h3 className="text-xs font-bold text-admin-white uppercase tracking-wider border-b border-admin-border pb-3">
-              Excerpt Summary
+          {/* Excerpt */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-3">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] border-b border-slate-100 pb-3">
+              Article Excerpt
             </h3>
             <textarea
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               rows={3}
-              placeholder="Provide a concise summary for blog cards and social sharing..."
-              className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all resize-none"
+              placeholder="Concise summary for article cards and feeds..."
+              className={`${inputClass} resize-none`}
             />
           </div>
         </div>
       </div>
 
-      {/* Import Markdown Frontmatter Modal */}
+      {/* Markdown YAML Frontmatter Import Modal */}
       {importModalOpen && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-admin-panel-solid border border-admin-border w-full max-w-2xl rounded-3xl overflow-hidden flex flex-col shadow-2xl animate-fade-in text-admin-text max-h-[85vh]">
-            <div className="bg-admin-panel border-b border-admin-border px-6 py-4 flex items-center justify-between">
+        <div
+          className="fixed inset-0 bg-[#040914]/75 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-white border border-slate-200 w-full max-w-2xl rounded-2xl overflow-hidden flex flex-col shadow-2xl max-h-[85vh]">
+            <div className="px-6 py-4 bg-[#050C1B] text-white flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-admin-accent" />
-                <span className="text-sm font-bold text-admin-white uppercase tracking-wider">
-                  Import Markdown with YAML Frontmatter
-                </span>
+                <FileText className="w-4 h-4 text-[#E5A83B]" />
+                <span className="text-sm font-bold">Import Markdown with YAML Frontmatter</span>
               </div>
               <button
                 type="button"
                 onClick={() => setImportModalOpen(false)}
-                className="text-admin-muted hover:text-admin-white text-xs font-black uppercase cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white cursor-pointer"
               >
-                ✕ Close
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-6 space-y-4 overflow-y-auto">
-              <p className="text-xs text-admin-muted leading-relaxed">
-                Paste the contents of any article from <code className="text-admin-accent font-mono">public/bitworks-blog-articles/*.md</code>.
-                The system will automatically parse the YAML metadata (Title, Slug, Category, Keywords, SEO tags, Market, Alt text)
-                and load the article body into the editor.
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Paste Markdown with YAML metadata (`title`, `slug`, `category`, `primary_keyword`, `canonical_url`) to auto-populate every field.
               </p>
+              {importError && (
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+                  {importError}
+                </div>
+              )}
               <textarea
                 value={rawMarkdownImport}
                 onChange={(e) => setRawMarkdownImport(e.target.value)}
                 rows={12}
-                placeholder="---\ntitle: ...\nslug: ...\ncategory: ...\n---\n\n# Article Heading..."
-                className="w-full bg-admin-input border border-admin-border rounded-2xl p-4 text-xs font-mono text-admin-text placeholder-admin-muted/40 focus:outline-none focus:border-admin-accent transition-all resize-none leading-relaxed"
+                placeholder={'---\ntitle: ...\nslug: ...\ncategory: ...\n---\n\n# Article Heading...'}
+                className={`${inputClass} font-mono leading-relaxed`}
               />
             </div>
 
-            <div className="bg-admin-panel border-t border-admin-border px-6 py-4 flex items-center justify-between">
+            <div className="px-6 py-4 bg-[#FAFBFD] border-t border-slate-200 flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => setImportModalOpen(false)}
-                className="px-4 py-2 border border-admin-border text-admin-text font-bold text-xs rounded-xl hover:bg-admin-input cursor-pointer"
+                className="px-4 py-2 rounded-full border border-slate-200 text-xs font-bold text-slate-600 cursor-pointer"
               >
                 Cancel
               </button>
@@ -1240,162 +1234,24 @@ export default function BlogForm({ postId }: BlogFormProps) {
                 type="button"
                 onClick={handleImportMarkdown}
                 disabled={!rawMarkdownImport.trim()}
-                className="px-5 py-2.5 bg-admin-accent hover:opacity-90 text-white font-bold text-xs rounded-xl transition-all cursor-pointer disabled:opacity-40"
+                className="px-5 py-2 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold cursor-pointer disabled:opacity-40"
               >
-                Parse &amp; Populate Form
+                Parse &amp; Populate
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Media Library Modal */}
-      {galleryOpen && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-admin-panel-solid border border-admin-border w-full max-w-4xl rounded-3xl overflow-hidden flex flex-col h-[600px] shadow-2xl animate-fade-in text-admin-text">
-            <div className="bg-admin-panel border-b border-admin-border px-6 py-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-admin-white uppercase tracking-wider">WordPress Media Library</span>
-                <span className="text-[10px] bg-admin-input text-admin-accent px-2.5 py-0.5 rounded-full font-bold uppercase">
-                  Target: {insertTarget === 'featured' ? 'Featured Image' : 'Editor Markdown'}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setGalleryOpen(false)}
-                className="text-admin-muted hover:text-admin-accent text-xs font-black uppercase cursor-pointer transition-colors"
-              >
-                ✕ Close
-              </button>
-            </div>
-
-            <div className="bg-admin-input/50 border-b border-admin-border px-6 py-1 flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setGalleryTab('library')}
-                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer
-                  ${galleryTab === 'library' ? 'border-admin-accent text-admin-white font-black' : 'border-transparent text-admin-muted hover:text-admin-text'}`}
-              >
-                Media Gallery
-              </button>
-              <button
-                type="button"
-                onClick={() => setGalleryTab('upload')}
-                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer
-                  ${galleryTab === 'upload' ? 'border-admin-accent text-admin-white font-black' : 'border-transparent text-admin-muted hover:text-admin-text'}`}
-              >
-                Upload Files
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-6 min-h-0 bg-admin-bg">
-              {galleryTab === 'library' &&
-                (loadingGallery ? (
-                  <div className="h-full flex items-center justify-center">
-                    <div className="w-8 h-8 rounded-full border-2 border-admin-accent/20 border-t-2 border-t-admin-accent animate-spin"></div>
-                  </div>
-                ) : galleryImages.length === 0 ? (
-                  <div className="h-full flex flex-col items-center justify-center text-center p-8 gap-3">
-                    <span className="text-admin-muted text-xs">No media assets found in ASSETS_BUCKET.</span>
-                    <button
-                      type="button"
-                      onClick={() => setGalleryTab('upload')}
-                      className="px-4 py-2 bg-admin-accent text-white rounded-xl text-xs font-bold cursor-pointer hover:opacity-90 transition-opacity"
-                    >
-                      Upload First Image
-                    </button>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4">
-                    {galleryImages.map((img) => (
-                      <div
-                        key={img.key}
-                        onClick={() => setSelectedGalleryUrl(img.url)}
-                        className={`aspect-video w-full rounded-xl overflow-hidden border relative cursor-pointer group transition-all bg-black/10
-                          ${selectedGalleryUrl === img.url
-                            ? 'border-admin-accent ring-2 ring-admin-accent/30 scale-[0.98]'
-                            : 'border-admin-border hover:border-admin-accent/50'}`}
-                      >
-                        <img
-                          src={img.url}
-                          alt={img.key}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                        <div className="absolute bottom-0 inset-x-0 bg-black/70 px-2 py-1 text-[8px] text-white truncate transition-colors">
-                          {img.key.replace(/^blog\//, '')}
-                        </div>
-                        {selectedGalleryUrl === img.url && (
-                          <div className="absolute top-2 right-2 bg-admin-accent text-white w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold shadow shadow-black/40">
-                            ✓
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ))}
-
-              {galleryTab === 'upload' && (
-                <div className="h-full flex flex-col items-center justify-center">
-                  <label className="border-2 border-dashed border-admin-border hover:border-admin-accent/50 rounded-3xl w-full max-w-lg p-12 flex flex-col items-center justify-center gap-4 cursor-pointer bg-admin-input group transition-all">
-                    {uploading ? (
-                      <div className="flex flex-col items-center gap-2">
-                        <div className="w-8 h-8 rounded-full border-2 border-admin-accent/20 border-t-2 border-t-admin-accent animate-spin"></div>
-                        <span className="text-xs text-admin-muted">Uploading file to Cloudflare R2...</span>
-                      </div>
-                    ) : (
-                      <>
-                        <Upload className="w-10 h-10 text-admin-muted group-hover:text-admin-accent transition-colors" />
-                        <div className="text-center">
-                          <p className="text-xs font-bold text-admin-text uppercase tracking-wider mb-1">
-                            Upload New Media Asset
-                          </p>
-                          <p className="text-[10px] text-admin-muted">Supported formats: PNG, JPG, JPEG, GIF, WEBP</p>
-                        </div>
-                      </>
-                    )}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={handleGalleryImageUpload}
-                      disabled={uploading}
-                    />
-                  </label>
-                </div>
-              )}
-            </div>
-
-            <div className="bg-admin-panel border-t border-admin-border px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-[10px] text-admin-muted truncate max-w-full sm:max-w-md w-full">
-                {selectedGalleryUrl ? (
-                  <span className="font-mono bg-admin-input px-2.5 py-1 rounded border border-admin-border block truncate text-admin-text">
-                    Selected: {selectedGalleryUrl}
-                  </span>
-                ) : (
-                  'No image selected.'
-                )}
-              </div>
-              <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setGalleryOpen(false)}
-                  className="px-4 py-2 border border-admin-border text-admin-text font-bold text-xs rounded-xl hover:border-admin-text hover:bg-admin-input cursor-pointer transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSelectFromGallery}
-                  disabled={!selectedGalleryUrl}
-                  className="px-5 py-2 bg-admin-accent text-white font-bold text-xs rounded-xl hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                >
-                  {insertTarget === 'featured' ? 'Use as Featured Image' : 'Insert Into Post'}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Shared App Visual Gallery Modal */}
+      <MediaPickerModal
+        isOpen={galleryOpen}
+        onClose={() => setGalleryOpen(false)}
+        onSelect={handleGalleryPick}
+        targetLabel={insertTarget === 'featured' ? 'Blog Cover Image' : 'Markdown Body Image'}
+        defaultCategory="Blog Heroes"
+        confirmLabel={insertTarget === 'featured' ? 'Set Featured Cover' : 'Insert Into Markdown'}
+      />
     </div>
   );
 }

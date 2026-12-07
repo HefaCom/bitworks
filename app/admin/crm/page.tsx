@@ -3,39 +3,56 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { 
-  Users, 
-  ShoppingBag, 
-  Search, 
-  RefreshCw, 
-  Mail, 
-  Phone, 
-  Briefcase, 
-  BookOpen, 
-  Plus, 
-  Edit2, 
-  Trash2, 
-  DollarSign, 
+import {
+  Users,
+  ShoppingBag,
+  Search,
+  RefreshCw,
+  Briefcase,
+  BookOpen,
+  Plus,
+  Edit2,
+  Trash2,
+  DollarSign,
   ExternalLink,
-  Eye,
   CheckCircle,
-  Clock,
-  ChevronDown
 } from 'lucide-react';
 import { fetchFromApi } from '@/lib/api-client';
+import { ADMIN_ROUTES, type AdminCrmTab } from '@/lib/admin-routes';
+import AdminPageHeader from '../components/AdminPageHeader';
 
-export default function AdminCrm() {
-  const [activeTab, setActiveTab] = useState<'leads' | 'orders' | 'case-studies' | 'blogs' | 'products'>('leads');
+const VALID_TABS: AdminCrmTab[] = ['leads', 'orders', 'case-studies', 'blogs', 'products'];
+
+export default function AdminCrmPage() {
+  const [activeTab, setActiveTab] = useState<AdminCrmTab>('leads');
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
 
-  // Data states
   const [crmData, setCrmData] = useState<any>({ leads: [], orders: [], counts: {} });
   const [caseStudies, setCaseStudies] = useState<any[]>([]);
   const [blogPosts, setBlogPosts] = useState<any[]>([]);
   const [products, setProducts] = useState<any[]>([]);
-  const [deleteConfirmId, setDeleteConfirmId] = useState<any | null>(null);
+  const [deleteConfirmKey, setDeleteConfirmKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const tabParam = new URLSearchParams(window.location.search).get('tab') as AdminCrmTab | null;
+    if (tabParam && VALID_TABS.includes(tabParam)) {
+      setActiveTab(tabParam);
+    }
+  }, []);
+
+  const switchTab = (tab: AdminCrmTab) => {
+    setActiveTab(tab);
+    setSearch('');
+    setStatusFilter('all');
+    setDeleteConfirmKey(null);
+    if (typeof window !== 'undefined') {
+      const nextUrl = ADMIN_ROUTES.crmTab(tab);
+      window.history.replaceState(null, '', nextUrl);
+    }
+  };
 
   const fetchAllData = async () => {
     setLoading(true);
@@ -44,21 +61,13 @@ export default function AdminCrm() {
         fetchFromApi<any>('/api/crm'),
         fetchFromApi<any[]>('/api/case-studies'),
         fetchFromApi<any[]>('/api/blog'),
-        fetchFromApi<any[]>('/api/admin/products')
+        fetchFromApi<any[]>('/api/admin/products'),
       ]);
 
-      if (crmRes.success && crmRes.data) {
-        setCrmData(crmRes.data);
-      }
-      if (csRes.success && csRes.data) {
-        setCaseStudies(csRes.data);
-      }
-      if (blogRes.success && blogRes.data) {
-        setBlogPosts(blogRes.data);
-      }
-      if (prodRes.success && prodRes.data) {
-        setProducts(prodRes.data);
-      }
+      if (crmRes.success && crmRes.data) setCrmData(crmRes.data);
+      if (csRes.success && csRes.data) setCaseStudies(csRes.data);
+      if (blogRes.success && blogRes.data) setBlogPosts(blogRes.data);
+      if (prodRes.success && prodRes.data) setProducts(prodRes.data);
     } catch (err) {
       console.error('Failed to load CRM data:', err);
     } finally {
@@ -70,17 +79,16 @@ export default function AdminCrm() {
     fetchAllData();
   }, []);
 
-  // Update lead status
   const updateLeadStatus = async (id: number, newStatus: string) => {
     try {
       const resData = await fetchFromApi('/api/crm', {
         method: 'PUT',
-        body: JSON.stringify({ id, status: newStatus })
+        body: JSON.stringify({ id, status: newStatus }),
       });
       if (resData.success) {
         setCrmData((prev: any) => ({
           ...prev,
-          leads: prev.leads.map((l: any) => l.id === id ? { ...l, status: newStatus } : l)
+          leads: prev.leads.map((l: any) => (l.id === id ? { ...l, status: newStatus } : l)),
         }));
       }
     } catch (err) {
@@ -88,234 +96,166 @@ export default function AdminCrm() {
     }
   };
 
-  // Toggle Case Study status (draft <-> published)
-  const toggleCaseStudyStatus = async (item: any) => {
+  const toggleStatus = async (
+    kind: 'case-studies' | 'blogs' | 'products',
+    item: any
+  ) => {
     const nextStatus = item.status === 'published' ? 'draft' : 'published';
+    const endpoint =
+      kind === 'case-studies'
+        ? '/api/case-studies'
+        : kind === 'blogs'
+        ? '/api/blog'
+        : '/api/admin/products';
+
     try {
-      const res = await fetchFromApi('/api/case-studies', {
+      const res = await fetchFromApi(endpoint, {
         method: 'PUT',
-        body: JSON.stringify({ ...item, status: nextStatus })
+        body: JSON.stringify({ ...item, status: nextStatus }),
       });
-      if (res.success) {
-        setCaseStudies(prev => prev.map(c => c.id === item.id ? { ...c, status: nextStatus } : c));
+      if (!res.success) return;
+
+      if (kind === 'case-studies') {
+        setCaseStudies((prev) => prev.map((c) => (c.id === item.id ? { ...c, status: nextStatus } : c)));
+      } else if (kind === 'blogs') {
+        setBlogPosts((prev) => prev.map((b) => (b.id === item.id ? { ...b, status: nextStatus } : b)));
+      } else {
+        setProducts((prev) => prev.map((p) => (p.id === item.id ? { ...p, status: nextStatus } : p)));
       }
     } catch (e) {
-      console.error('Failed to toggle case study status:', e);
+      console.error('Failed to toggle visibility status:', e);
     }
   };
 
-  // Toggle Blog Post status (draft <-> published)
-  const toggleBlogStatus = async (post: any) => {
-    const nextStatus = post.status === 'published' ? 'draft' : 'published';
-    try {
-      const res = await fetchFromApi('/api/blog', {
-        method: 'PUT',
-        body: JSON.stringify({ ...post, status: nextStatus })
-      });
-      if (res.success) {
-        setBlogPosts(prev => prev.map(b => b.id === post.id ? { ...b, status: nextStatus } : b));
-      }
-    } catch (e) {
-      console.error('Failed to toggle blog status:', e);
-    }
-  };
+  const handleDelete = async (
+    kind: 'case-studies' | 'blogs' | 'products',
+    id: string | number
+  ) => {
+    const endpoint =
+      kind === 'case-studies'
+        ? `/api/case-studies?id=${encodeURIComponent(String(id))}`
+        : kind === 'blogs'
+        ? `/api/blog?id=${encodeURIComponent(String(id))}`
+        : `/api/admin/products?id=${encodeURIComponent(String(id))}`;
 
-  // Toggle Product status (draft <-> published)
-  const toggleProductStatus = async (prod: any) => {
-    const nextStatus = prod.status === 'published' ? 'draft' : 'published';
     try {
-      const res = await fetchFromApi('/api/admin/products', {
-        method: 'PUT',
-        body: JSON.stringify({ ...prod, status: nextStatus })
-      });
-      if (res.success) {
-        setProducts(prev => prev.map(p => p.id === prod.id ? { ...p, status: nextStatus } : p));
+      const res = await fetchFromApi(endpoint, { method: 'DELETE' });
+      if (!res.success) return;
+      if (kind === 'case-studies') {
+        setCaseStudies((prev) => prev.filter((c) => c.id !== id));
+      } else if (kind === 'blogs') {
+        setBlogPosts((prev) => prev.filter((b) => b.id !== id));
+      } else {
+        setProducts((prev) => prev.filter((p) => p.id !== id));
       }
-    } catch (e) {
-      console.error('Failed to toggle product status:', e);
-    }
-  };
-
-  // Delete handlers
-  const handleDeleteCaseStudy = async (id: string) => {
-    try {
-      const res = await fetchFromApi(`/api/case-studies?id=${id}`, { method: 'DELETE' });
-      if (res.success) {
-        setCaseStudies(prev => prev.filter(c => c.id !== id));
-        setDeleteConfirmId(null);
-      }
+      setDeleteConfirmKey(null);
     } catch (e) {
       console.error('Delete failed:', e);
     }
   };
 
-  const handleDeleteBlogPost = async (id: number) => {
-    try {
-      const res = await fetchFromApi(`/api/blog?id=${id}`, { method: 'DELETE' });
-      if (res.success) {
-        setBlogPosts(prev => prev.filter(b => b.id !== id));
-        setDeleteConfirmId(null);
-      }
-    } catch (e) {
-      console.error('Delete failed:', e);
-    }
-  };
+  const q = search.toLowerCase();
 
-  const handleDeleteProduct = async (id: number) => {
-    try {
-      const res = await fetchFromApi(`/api/admin/products?id=${id}`, { method: 'DELETE' });
-      if (res.success) {
-        setProducts(prev => prev.filter(p => p.id !== id));
-        setDeleteConfirmId(null);
-      }
-    } catch (e) {
-      console.error('Delete failed:', e);
-    }
-  };
-
-  // Filtered collections
   const filteredLeads = (crmData.leads || []).filter((l: any) => {
-    const matchSearch = (l.name || '').toLowerCase().includes(search.toLowerCase()) ||
-                        (l.email || '').toLowerCase().includes(search.toLowerCase()) ||
-                        (l.company || '').toLowerCase().includes(search.toLowerCase());
-    const matchStatus = statusFilter === 'all' || l.status === statusFilter;
-    return matchSearch && matchStatus;
+    const matchSearch =
+      (l.name || '').toLowerCase().includes(q) ||
+      (l.email || '').toLowerCase().includes(q) ||
+      (l.company || '').toLowerCase().includes(q);
+    return matchSearch && (statusFilter === 'all' || l.status === statusFilter);
   });
 
   const filteredOrders = (crmData.orders || []).filter((o: any) => {
-    const matchSearch = (o.email || '').toLowerCase().includes(search.toLowerCase()) ||
-                        (o.product_id || '').toLowerCase().includes(search.toLowerCase());
-    const matchStatus = statusFilter === 'all' || o.status === statusFilter;
-    return matchSearch && matchStatus;
+    const matchSearch =
+      (o.email || '').toLowerCase().includes(q) ||
+      (o.product_id || '').toLowerCase().includes(q);
+    return matchSearch && (statusFilter === 'all' || o.status === statusFilter);
   });
 
   const filteredCaseStudies = caseStudies.filter((c: any) => {
-    const matchSearch = (c.title || '').toLowerCase().includes(search.toLowerCase()) ||
-                        (c.category || '').toLowerCase().includes(search.toLowerCase()) ||
-                        (c.client || '').toLowerCase().includes(search.toLowerCase());
-    const matchStatus = statusFilter === 'all' || (c.status || 'published') === statusFilter;
-    return matchSearch && matchStatus;
+    const matchSearch =
+      (c.title || '').toLowerCase().includes(q) ||
+      (c.category || '').toLowerCase().includes(q) ||
+      (c.client || '').toLowerCase().includes(q);
+    return matchSearch && (statusFilter === 'all' || (c.status || 'published') === statusFilter);
   });
 
   const filteredBlogs = blogPosts.filter((b: any) => {
-    const matchSearch = (b.title || '').toLowerCase().includes(search.toLowerCase()) ||
-                        (b.category || '').toLowerCase().includes(search.toLowerCase());
-    const matchStatus = statusFilter === 'all' || (b.status || 'published') === statusFilter;
-    return matchSearch && matchStatus;
+    const matchSearch =
+      (b.title || '').toLowerCase().includes(q) ||
+      (b.category || '').toLowerCase().includes(q);
+    return matchSearch && (statusFilter === 'all' || (b.status || 'published') === statusFilter);
   });
 
   const filteredProducts = products.filter((p: any) => {
-    const matchSearch = (p.name || '').toLowerCase().includes(search.toLowerCase()) ||
-                        (p.category || '').toLowerCase().includes(search.toLowerCase());
-    const matchStatus = statusFilter === 'all' || (p.status || 'published') === statusFilter;
-    return matchSearch && matchStatus;
+    const matchSearch =
+      (p.name || '').toLowerCase().includes(q) ||
+      (p.category || '').toLowerCase().includes(q);
+    return matchSearch && (statusFilter === 'all' || (p.status || 'published') === statusFilter);
   });
 
-  const totalRevenue = (crmData.orders || []).reduce((sum: number, o: any) => sum + (Number(o.amount) || 0), 0);
+  const totalRevenue = (crmData.orders || []).reduce(
+    (sum: number, o: any) => sum + (Number(o.amount) || 0),
+    0
+  );
+
+  const tabs: { id: AdminCrmTab; name: string; count: number | string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { id: 'leads', name: 'Inquiries', count: (crmData.leads || []).length, icon: Users },
+    { id: 'orders', name: 'Orders', count: (crmData.orders || []).length, icon: DollarSign },
+    { id: 'case-studies', name: 'Case Studies', count: caseStudies.length, icon: Briefcase },
+    { id: 'blogs', name: 'Blog Articles', count: blogPosts.length, icon: BookOpen },
+    { id: 'products', name: 'Shop Products', count: products.length, icon: ShoppingBag },
+  ];
+
+  const contextualCreate =
+    activeTab === 'case-studies'
+      ? { label: 'New Case Study', href: ADMIN_ROUTES.caseStudyNew }
+      : activeTab === 'blogs'
+      ? { label: 'Compose Article', href: ADMIN_ROUTES.blogNew }
+      : activeTab === 'products'
+      ? { label: 'New Product', href: ADMIN_ROUTES.productNew }
+      : null;
 
   return (
-    <div className="space-y-6 font-sans">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#0B1B3D] tracking-tight">CRM & Portal Hub</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Centralized management for customer inquiries, case studies, technical articles, and digital store catalog.
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
+    <div className="space-y-8">
+      <AdminPageHeader
+        eyebrow="Pipeline & Store Revenue"
+        title="CRM & Content Operations"
+        subtitle={`Active sales inquiries, KES ${totalRevenue.toLocaleString()} digital fulfillment ledger, and cross-linked records.`}
+        actions={
           <button
+            type="button"
             onClick={fetchAllData}
-            className="flex items-center gap-2 px-3.5 py-2 border border-slate-200 hover:bg-slate-50 rounded-lg text-xs font-bold text-slate-700 bg-white transition-colors cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-slate-300 text-xs font-semibold text-[#071124] cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            Refresh Data
+            <span>Sync Records</span>
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      {/* High-Level Metric Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-        <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
-            <span>Inquiries</span>
-            <Users className="w-4 h-4 text-[#0047AB]" />
-          </div>
-          <div className="mt-2">
-            <span className="text-xl font-black text-[#0B1B3D]">{(crmData.leads || []).length}</span>
-            <p className="text-[10px] text-blue-600 font-semibold mt-0.5">Pipeline Leads</p>
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
-            <span>Store Orders</span>
-            <DollarSign className="w-4 h-4 text-emerald-600" />
-          </div>
-          <div className="mt-2">
-            <span className="text-xl font-black text-[#0B1B3D]">KES {totalRevenue.toLocaleString()}</span>
-            <p className="text-[10px] text-emerald-600 font-semibold mt-0.5">{(crmData.orders || []).length} Orders</p>
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
-            <span>Case Studies</span>
-            <Briefcase className="w-4 h-4 text-purple-600" />
-          </div>
-          <div className="mt-2">
-            <span className="text-xl font-black text-[#0B1B3D]">{caseStudies.length}</span>
-            <p className="text-[10px] text-purple-600 font-semibold mt-0.5">{caseStudies.filter(c => c.status !== 'draft').length} Live</p>
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
-            <span>Articles</span>
-            <BookOpen className="w-4 h-4 text-amber-600" />
-          </div>
-          <div className="mt-2">
-            <span className="text-xl font-black text-[#0B1B3D]">{blogPosts.length}</span>
-            <p className="text-[10px] text-amber-600 font-semibold mt-0.5">{blogPosts.filter(b => b.status !== 'draft').length} Published</p>
-          </div>
-        </div>
-
-        <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xs col-span-2 sm:col-span-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
-            <span>Products</span>
-            <ShoppingBag className="w-4 h-4 text-cyan-600" />
-          </div>
-          <div className="mt-2">
-            <span className="text-xl font-black text-[#0B1B3D]">{products.length}</span>
-            <p className="text-[10px] text-cyan-600 font-semibold mt-0.5">{products.filter(p => p.status !== 'draft').length} In Shop</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Tabs Navigation */}
-      <div className="flex border-b border-slate-200 gap-1 sm:gap-2 overflow-x-auto pb-0.5 scrollbar-none">
-        {[
-          { id: 'leads', name: 'Inquiry Leads', count: (crmData.leads || []).length, icon: Users },
-          { id: 'orders', name: 'Orders & Purchases', count: (crmData.orders || []).length, icon: DollarSign },
-          { id: 'case-studies', name: 'Case Studies', count: caseStudies.length, icon: Briefcase },
-          { id: 'blogs', name: 'Engineering Articles', count: blogPosts.length, icon: BookOpen },
-          { id: 'products', name: 'Shop Products', count: products.length, icon: ShoppingBag },
-        ].map((tab) => {
-          const TabIcon = tab.icon;
-          const isActive = activeTab === tab.id;
+      {/* Unified Segmented Tabs */}
+      <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200/80">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          const active = activeTab === tab.id;
           return (
             <button
               key={tab.id}
-              onClick={() => { setActiveTab(tab.id as any); setSearch(''); setStatusFilter('all'); }}
-              className={`pb-3 px-3 text-xs sm:text-sm font-bold flex items-center gap-2 border-b-2 transition-all cursor-pointer whitespace-nowrap
-                ${isActive 
-                  ? 'border-[#0047AB] text-[#0047AB]' 
-                  : 'border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300'}`}
+              type="button"
+              onClick={() => switchTab(tab.id)}
+              className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                active
+                  ? 'bg-[#071124] text-white'
+                  : 'text-slate-600 hover:text-[#071124] hover:bg-[#FAFBFD]'
+              }`}
             >
-              <TabIcon className="w-4 h-4" />
+              <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#E5A83B]' : 'text-slate-400'}`} />
               <span>{tab.name}</span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold
-                ${isActive ? 'bg-blue-100 text-[#0047AB]' : 'bg-slate-100 text-slate-600'}`}>
+              <span
+                className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
+                  active ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-500'
+                }`}
+              >
                 {tab.count}
               </span>
             </button>
@@ -323,130 +263,120 @@ export default function AdminCrm() {
         })}
       </div>
 
-      {/* Search and Filters Toolbar */}
-      <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+      {/* Filter Bar */}
+      <div className="rounded-2xl bg-white border border-slate-200/80 p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="relative flex-1 max-w-md">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder={`Search ${activeTab.replace('-', ' ')}...`}
+            placeholder={`Search ${activeTab.replace('-', ' ')}…`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-4 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:bg-white transition-all"
+            className="w-full bg-[#FAFBFD] border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs text-[#071124] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0047AB]"
           />
         </div>
 
-        <div className="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end">
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-white border border-slate-200 rounded-lg py-2 px-3 text-xs text-slate-700 font-medium focus:outline-none focus:border-[#0047AB] cursor-pointer"
-          >
-            <option value="all">All Statuses</option>
-            {activeTab === 'leads' && (
-              <>
-                <option value="new">New</option>
-                <option value="contacted">Contacted</option>
-                <option value="converted">Converted</option>
-                <option value="archived">Archived</option>
-              </>
-            )}
-            {activeTab !== 'leads' && activeTab !== 'orders' && (
-              <>
-                <option value="published">Published</option>
-                <option value="draft">Draft</option>
-              </>
-            )}
-          </select>
+        <div className="flex items-center gap-2.5 justify-end">
+          {activeTab !== 'orders' && (
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="bg-[#FAFBFD] border border-slate-200 rounded-xl py-2 px-3 text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#0047AB] cursor-pointer"
+            >
+              <option value="all">All Statuses</option>
+              {activeTab === 'leads' ? (
+                <>
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="converted">Converted</option>
+                  <option value="archived">Archived</option>
+                </>
+              ) : (
+                <>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </>
+              )}
+            </select>
+          )}
 
-          {/* Contextual Action Button */}
-          {activeTab === 'case-studies' && (
+          {contextualCreate && (
             <Link
-              href="/admin/case-studies/new"
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0047AB] hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-colors shrink-0 shadow-xs"
+              href={contextualCreate.href}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold transition-colors shrink-0"
             >
-              <Plus className="w-3.5 h-3.5" />
-              New Study
-            </Link>
-          )}
-          {activeTab === 'blogs' && (
-            <Link
-              href="/admin/blog/new"
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0047AB] hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-colors shrink-0 shadow-xs"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Compose Article
-            </Link>
-          )}
-          {activeTab === 'products' && (
-            <Link
-              href="/admin/products"
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0047AB] hover:bg-blue-700 text-white rounded-lg text-xs font-bold transition-colors shrink-0 shadow-xs"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Add Product
+              <Plus className="w-3.5 h-3.5 text-[#E5A83B]" />
+              <span>{contextualCreate.label}</span>
             </Link>
           )}
         </div>
       </div>
 
-      {/* ═══════════════════════════════════════
-         TAB 1: LEADS TABLE
-         ═══════════════════════════════════════ */}
-      {activeTab === 'leads' && (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-          <div className="overflow-x-auto">
+      {/* Tables */}
+      <div className="rounded-2xl bg-white border border-slate-200/80 overflow-hidden">
+        <div className="overflow-x-auto">
+          {activeTab === 'leads' && (
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+              <thead className="bg-[#FAFBFD] border-b border-slate-200/80 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="py-3 px-4">Contact</th>
-                  <th className="py-3 px-4">Requested Service</th>
-                  <th className="py-3 px-4">Message / Scope</th>
-                  <th className="py-3 px-4">Received</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3.5 px-5">Contact</th>
+                  <th className="py-3.5 px-5">Scope</th>
+                  <th className="py-3.5 px-5">Brief</th>
+                  <th className="py-3.5 px-5">Date</th>
+                  <th className="py-3.5 px-5">Stage</th>
+                  <th className="py-3.5 px-5 text-right">Update</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-slate-400">Loading inquiries...</td>
+                    <td colSpan={6} className="py-12 text-center text-slate-400">
+                      Loading inquiries…
+                    </td>
                   </tr>
                 ) : filteredLeads.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-slate-400">No matching inquiries found</td>
+                    <td colSpan={6} className="py-12 text-center text-slate-400">
+                      No matching inquiries found.
+                    </td>
                   </tr>
                 ) : (
                   filteredLeads.map((lead: any) => (
-                    <tr key={lead.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4">
-                        <div className="font-bold text-slate-900">{lead.name}</div>
+                    <tr key={lead.id} className="hover:bg-[#FAFBFD] transition-colors">
+                      <td className="py-3.5 px-5">
+                        <div className="font-bold text-[#071124]">{lead.name}</div>
                         <div className="text-[11px] text-slate-500">{lead.email}</div>
-                        {lead.phone && <div className="text-[11px] text-slate-400">{lead.phone}</div>}
+                        {lead.phone && <div className="text-[11px] font-mono text-slate-400">{lead.phone}</div>}
                       </td>
-                      <td className="py-3 px-4 font-medium text-[#0047AB]">
+                      <td className="py-3.5 px-5 font-semibold text-[#0047AB]">
                         {lead.service || 'Software Consulting'}
                       </td>
-                      <td className="py-3 px-4 max-w-xs truncate text-slate-600">
-                        {lead.message || 'No description provided'}
+                      <td className="py-3.5 px-5 max-w-xs truncate text-slate-600">
+                        {lead.message || 'No brief attached'}
                       </td>
-                      <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
+                      <td className="py-3.5 px-5 font-mono text-[11px] text-slate-400 whitespace-nowrap">
                         {new Date(lead.created_at || Date.now()).toLocaleDateString()}
                       </td>
-                      <td className="py-3 px-4 whitespace-nowrap">
-                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border
-                          ${lead.status === 'new' ? 'bg-blue-50 text-blue-700 border-blue-200' :
-                            lead.status === 'contacted' ? 'bg-amber-50 text-amber-700 border-amber-200' :
-                            lead.status === 'converted' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-                            'bg-slate-100 text-slate-600 border-slate-200'}`}>
+                      <td className="py-3.5 px-5 whitespace-nowrap">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
+                            lead.status === 'new'
+                              ? 'bg-blue-50 text-[#0047AB] border-blue-200'
+                              : lead.status === 'contacted'
+                              ? 'bg-amber-50 text-amber-800 border-amber-200'
+                              : lead.status === 'converted'
+                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                              : 'bg-slate-100 text-slate-600 border-slate-200'
+                          }`}
+                        >
                           {lead.status}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <td className="py-3.5 px-5 text-right whitespace-nowrap">
                         <select
                           value={lead.status}
                           onChange={(e) => updateLeadStatus(lead.id, e.target.value)}
-                          className="bg-white border border-slate-200 rounded-md py-1 px-2 text-[11px] text-slate-700 font-medium cursor-pointer"
+                          className="bg-white border border-slate-200 rounded-lg py-1 px-2.5 text-[11px] font-semibold text-slate-700 cursor-pointer"
                         >
                           <option value="new">New</option>
                           <option value="contacted">Contacted</option>
@@ -459,58 +389,48 @@ export default function AdminCrm() {
                 )}
               </tbody>
             </table>
-          </div>
-        </div>
-      )}
+          )}
 
-      {/* ═══════════════════════════════════════
-         TAB 2: ORDERS TABLE
-         ═══════════════════════════════════════ */}
-      {activeTab === 'orders' && (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-          <div className="overflow-x-auto">
+          {activeTab === 'orders' && (
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+              <thead className="bg-[#FAFBFD] border-b border-slate-200/80 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="py-3 px-4">Order ID</th>
-                  <th className="py-3 px-4">Customer Email</th>
-                  <th className="py-3 px-4">Product</th>
-                  <th className="py-3 px-4">Amount</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4">Date</th>
+                  <th className="py-3.5 px-5">Order ID</th>
+                  <th className="py-3.5 px-5">Customer</th>
+                  <th className="py-3.5 px-5">Product</th>
+                  <th className="py-3.5 px-5">Amount</th>
+                  <th className="py-3.5 px-5">Status</th>
+                  <th className="py-3.5 px-5">Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-slate-400">Loading orders...</td>
+                    <td colSpan={6} className="py-12 text-center text-slate-400">
+                      Loading orders…
+                    </td>
                   </tr>
                 ) : filteredOrders.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-12 text-center text-slate-400">No customer orders recorded yet</td>
+                    <td colSpan={6} className="py-12 text-center text-slate-400">
+                      No orders recorded yet.
+                    </td>
                   </tr>
                 ) : (
                   filteredOrders.map((order: any) => (
-                    <tr key={order.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4 font-mono font-bold text-slate-700">
-                        #{order.id}
-                      </td>
-                      <td className="py-3 px-4 font-bold text-slate-900">
-                        {order.email}
-                      </td>
-                      <td className="py-3 px-4 text-slate-600">
-                        {order.product_id}
-                      </td>
-                      <td className="py-3 px-4 font-mono font-bold text-emerald-700">
+                    <tr key={order.id} className="hover:bg-[#FAFBFD] transition-colors">
+                      <td className="py-3.5 px-5 font-mono font-bold text-slate-700">#{order.id}</td>
+                      <td className="py-3.5 px-5 font-semibold text-[#071124]">{order.email}</td>
+                      <td className="py-3.5 px-5 font-mono text-slate-600">{order.product_id}</td>
+                      <td className="py-3.5 px-5 font-mono font-bold text-emerald-700">
                         KES {Number(order.amount).toLocaleString()}
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3.5 px-5">
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          <CheckCircle className="w-3 h-3 text-emerald-600" />
-                          Paid
+                          <CheckCircle className="w-3 h-3" /> Paid
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-slate-500 whitespace-nowrap">
+                      <td className="py-3.5 px-5 font-mono text-[11px] text-slate-400 whitespace-nowrap">
                         {new Date(order.created_at || Date.now()).toLocaleDateString()}
                       </td>
                     </tr>
@@ -518,257 +438,315 @@ export default function AdminCrm() {
                 )}
               </tbody>
             </table>
-          </div>
-        </div>
-      )}
+          )}
 
-      {/* ═══════════════════════════════════════
-         TAB 3: CASE STUDIES TABLE
-         ═══════════════════════════════════════ */}
-      {activeTab === 'case-studies' && (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-          <div className="overflow-x-auto">
+          {activeTab === 'case-studies' && (
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+              <thead className="bg-[#FAFBFD] border-b border-slate-200/80 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="py-3 px-4">Case Study</th>
-                  <th className="py-3 px-4">Category</th>
-                  <th className="py-3 px-4">Client</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3.5 px-5">Case Study</th>
+                  <th className="py-3.5 px-5">Category</th>
+                  <th className="py-3.5 px-5">Client</th>
+                  <th className="py-3.5 px-5">Status</th>
+                  <th className="py-3.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {loading ? (
                   <tr>
-                    <td colSpan={5} className="py-12 text-center text-slate-400">Loading case studies...</td>
+                    <td colSpan={5} className="py-12 text-center text-slate-400">
+                      Loading case studies…
+                    </td>
                   </tr>
                 ) : filteredCaseStudies.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-12 text-center text-slate-400">No case studies found</td>
+                    <td colSpan={5} className="py-12 text-center text-slate-400">
+                      No case studies found.
+                    </td>
                   </tr>
                 ) : (
-                  filteredCaseStudies.map((study: any) => (
-                    <tr key={study.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4">
-                        <div className="font-bold text-slate-900">{study.title}</div>
-                        <div className="text-[11px] text-slate-400 font-mono">/portfolio/{study.id}</div>
-                      </td>
-                      <td className="py-3 px-4 font-medium text-slate-700">
-                        {study.category}
-                      </td>
-                      <td className="py-3 px-4 text-slate-600">
-                        {study.client || 'Enterprise Client'}
-                      </td>
-                      <td className="py-3 px-4 whitespace-nowrap">
-                        <button
-                          onClick={() => toggleCaseStudyStatus(study)}
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border cursor-pointer
-                            ${study.status !== 'draft' 
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' 
-                              : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}`}
-                        >
-                          {study.status || 'published'}
-                        </button>
-                      </td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-2">
-                          <Link
-                            href={`/portfolio/${study.id}`}
-                            target="_blank"
-                            className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors"
-                            title="View on Live Site"
-                          >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </Link>
-                          <Link
-                            href={`/admin/case-studies/${study.id}`}
-                            className="p-1.5 rounded-md hover:bg-blue-50 text-slate-500 hover:text-[#0047AB] transition-colors"
-                            title="Edit Case Study"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                          </Link>
+                  filteredCaseStudies.map((study: any) => {
+                    const confirmKey = `cs-${study.id}`;
+                    return (
+                      <tr key={study.id} className="hover:bg-[#FAFBFD] transition-colors">
+                        <td className="py-3.5 px-5">
+                          <div className="font-bold text-[#071124]">{study.title}</div>
+                          <div className="text-[11px] text-slate-400 font-mono">/portfolio/{study.id}</div>
+                        </td>
+                        <td className="py-3.5 px-5 font-medium text-slate-700">{study.category}</td>
+                        <td className="py-3.5 px-5 text-slate-600">{study.client || 'Enterprise Client'}</td>
+                        <td className="py-3.5 px-5 whitespace-nowrap">
                           <button
-                            onClick={() => handleDeleteCaseStudy(study.id)}
-                            className="p-1.5 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
-                            title="Delete Case Study"
+                            type="button"
+                            onClick={() => toggleStatus('case-studies', study)}
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border cursor-pointer ${
+                              study.status !== 'draft'
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-slate-100 text-slate-600 border-slate-200'
+                            }`}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            {study.status || 'published'}
                           </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
+                        </td>
+                        <td className="py-3.5 px-5 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
+                            <Link
+                              href={`/portfolio/${study.id}`}
+                              target="_blank"
+                              className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124]"
+                              title="View Live"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </Link>
+                            <Link
+                              href={ADMIN_ROUTES.caseStudyEdit(study.id)}
+                              className="p-1.5 rounded-lg hover:bg-blue-50 text-slate-500 hover:text-[#0047AB]"
+                              title="Edit Case Study"
+                            >
+                              <Edit2 className="w-3.5 h-3.5" />
+                            </Link>
+                            {deleteConfirmKey === confirmKey ? (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete('case-studies', study.id)}
+                                  className="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold cursor-pointer"
+                                >
+                                  Delete
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setDeleteConfirmKey(null)}
+                                  className="px-2 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] cursor-pointer"
+                                >
+                                  Cancel
+                                </button>
+                              </>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setDeleteConfirmKey(confirmKey)}
+                                className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 cursor-pointer"
+                                title="Delete Case Study"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>
-          </div>
-        </div>
-      )}
+          )}
 
-      {/* ═══════════════════════════════════════
-         TAB 4: BLOG ARTICLES TABLE
-         ═══════════════════════════════════════ */}
-      {activeTab === 'blogs' && (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-          <div className="overflow-x-auto">
+          {activeTab === 'blogs' && (
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+              <thead className="bg-[#FAFBFD] border-b border-slate-200/80 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="py-3 px-4">Article Title</th>
-                  <th className="py-3 px-4">Category</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3.5 px-5">Article</th>
+                  <th className="py-3.5 px-5">Category</th>
+                  <th className="py-3.5 px-5">Status</th>
+                  <th className="py-3.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {loading ? (
                   <tr>
-                    <td colSpan={4} className="py-12 text-center text-slate-400">Loading articles...</td>
+                    <td colSpan={4} className="py-12 text-center text-slate-400">
+                      Loading articles…
+                    </td>
                   </tr>
                 ) : filteredBlogs.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="py-12 text-center text-slate-400">No blog articles found</td>
+                    <td colSpan={4} className="py-12 text-center text-slate-400">
+                      No articles found.
+                    </td>
                   </tr>
                 ) : (
-                  filteredBlogs.map((post: any) => (
-                    <tr key={post.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4">
-                        <div className="font-bold text-slate-900">{post.title}</div>
-                        <div className="text-[11px] text-slate-400 font-mono">/blog/{post.slug}</div>
-                      </td>
-                      <td className="py-3 px-4 font-medium text-slate-700">
-                        {post.category}
-                      </td>
-                      <td className="py-3 px-4 whitespace-nowrap">
-                        <button
-                          onClick={() => toggleBlogStatus(post)}
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border cursor-pointer
-                            ${post.status !== 'draft' 
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' 
-                              : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}`}
-                        >
-                          {post.status || 'published'}
-                        </button>
-                      </td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-2">
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            target="_blank"
-                            className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors"
-                            title="View on Live Site"
-                          >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </Link>
-                          <Link
-                            href={`/admin/blog/${post.slug || post.id}`}
-                            className="p-1.5 rounded-md hover:bg-blue-50 text-slate-500 hover:text-[#0047AB] transition-colors"
-                            title="Edit Article"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                          </Link>
+                  filteredBlogs.map((post: any) => {
+                    const confirmKey = `blog-${post.id}`;
+                    return (
+                      <tr key={post.id} className="hover:bg-[#FAFBFD] transition-colors">
+                        <td className="py-3.5 px-5">
+                          <div className="font-bold text-[#071124]">{post.title}</div>
+                          <div className="text-[11px] text-slate-400 font-mono">/blog/{post.slug}</div>
+                        </td>
+                        <td className="py-3.5 px-5 font-medium text-slate-700">{post.category}</td>
+                        <td className="py-3.5 px-5 whitespace-nowrap">
                           <button
-                            onClick={() => handleDeleteBlogPost(post.id)}
-                            className="p-1.5 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
-                            title="Delete Article"
+                            type="button"
+                            onClick={() => toggleStatus('blogs', post)}
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border cursor-pointer ${
+                              post.status !== 'draft'
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-slate-100 text-slate-600 border-slate-200'
+                            }`}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            {post.status || 'published'}
                           </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
+                        </td>
+                        <td className="py-3.5 px-5 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
+                            <Link
+                              href={`/blog/${post.slug}`}
+                              target="_blank"
+                              className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124]"
+                              title="View Live"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </Link>
+                            <Link
+                              href={ADMIN_ROUTES.blogEdit(post.id)}
+                              className="p-1.5 rounded-lg hover:bg-blue-50 text-slate-500 hover:text-[#0047AB]"
+                              title="Edit Article"
+                            >
+                              <Edit2 className="w-3.5 h-3.5" />
+                            </Link>
+                            {deleteConfirmKey === confirmKey ? (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete('blogs', post.id)}
+                                  className="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold cursor-pointer"
+                                >
+                                  Delete
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setDeleteConfirmKey(null)}
+                                  className="px-2 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] cursor-pointer"
+                                >
+                                  Cancel
+                                </button>
+                              </>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setDeleteConfirmKey(confirmKey)}
+                                className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 cursor-pointer"
+                                title="Delete Article"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>
-          </div>
-        </div>
-      )}
+          )}
 
-      {/* ═══════════════════════════════════════
-         TAB 5: SHOP PRODUCTS TABLE
-         ═══════════════════════════════════════ */}
-      {activeTab === 'products' && (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-          <div className="overflow-x-auto">
+          {activeTab === 'products' && (
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+              <thead className="bg-[#FAFBFD] border-b border-slate-200/80 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="py-3 px-4">Product Name</th>
-                  <th className="py-3 px-4">Category</th>
-                  <th className="py-3 px-4">Price</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3.5 px-5">Product Name</th>
+                  <th className="py-3.5 px-5">Category</th>
+                  <th className="py-3.5 px-5">Price</th>
+                  <th className="py-3.5 px-5">Status</th>
+                  <th className="py-3.5 px-5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {loading ? (
                   <tr>
-                    <td colSpan={5} className="py-12 text-center text-slate-400">Loading products...</td>
+                    <td colSpan={5} className="py-12 text-center text-slate-400">
+                      Loading products…
+                    </td>
                   </tr>
                 ) : filteredProducts.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-12 text-center text-slate-400">No shop products found</td>
+                    <td colSpan={5} className="py-12 text-center text-slate-400">
+                      No shop products found.
+                    </td>
                   </tr>
                 ) : (
-                  filteredProducts.map((prod: any) => (
-                    <tr key={prod.id} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4">
-                        <div className="font-bold text-slate-900">{prod.name}</div>
-                        <div className="text-[11px] text-slate-400 font-mono">/shop/{prod.slug}</div>
-                      </td>
-                      <td className="py-3 px-4 font-medium text-slate-700">
-                        {prod.category}
-                      </td>
-                      <td className="py-3 px-4 font-bold text-slate-900">
-                        KES {Number(prod.price).toLocaleString()}
-                      </td>
-                      <td className="py-3 px-4 whitespace-nowrap">
-                        <button
-                          onClick={() => toggleProductStatus(prod)}
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border cursor-pointer
-                            ${prod.status !== 'draft' 
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' 
-                              : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'}`}
-                        >
-                          {prod.status || 'published'}
-                        </button>
-                      </td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-2">
-                          <Link
-                            href={`/shop/${prod.slug}`}
-                            target="_blank"
-                            className="p-1.5 rounded-md hover:bg-slate-100 text-slate-500 hover:text-slate-900 transition-colors"
-                            title="View on Live Store"
-                          >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </Link>
-                          <Link
-                            href="/admin/products"
-                            className="p-1.5 rounded-md hover:bg-blue-50 text-slate-500 hover:text-[#0047AB] transition-colors"
-                            title="Edit Product"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                          </Link>
+                  filteredProducts.map((prod: any) => {
+                    const confirmKey = `prod-${prod.id}`;
+                    return (
+                      <tr key={prod.id} className="hover:bg-[#FAFBFD] transition-colors">
+                        <td className="py-3.5 px-5">
+                          <div className="font-bold text-[#071124]">{prod.name}</div>
+                          <div className="text-[11px] text-slate-400 font-mono">/shop/{prod.slug}</div>
+                        </td>
+                        <td className="py-3.5 px-5 font-medium text-slate-700">{prod.category}</td>
+                        <td className="py-3.5 px-5 font-mono font-bold text-[#071124]">
+                          KES {Number(prod.price).toLocaleString()}
+                        </td>
+                        <td className="py-3.5 px-5 whitespace-nowrap">
                           <button
-                            onClick={() => handleDeleteProduct(prod.id)}
-                            className="p-1.5 rounded-md hover:bg-red-50 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
-                            title="Delete Product"
+                            type="button"
+                            onClick={() => toggleStatus('products', prod)}
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border cursor-pointer ${
+                              prod.status !== 'draft'
+                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                : 'bg-slate-100 text-slate-600 border-slate-200'
+                            }`}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            {prod.status || 'published'}
                           </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
+                        </td>
+                        <td className="py-3.5 px-5 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
+                            <Link
+                              href={`/shop/${prod.slug}`}
+                              target="_blank"
+                              className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-[#071124]"
+                              title="View Live"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                            </Link>
+                            <Link
+                              href={ADMIN_ROUTES.productEdit(prod.id)}
+                              className="p-1.5 rounded-lg hover:bg-blue-50 text-slate-500 hover:text-[#0047AB]"
+                              title="Edit Product"
+                            >
+                              <Edit2 className="w-3.5 h-3.5" />
+                            </Link>
+                            {deleteConfirmKey === confirmKey ? (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDelete('products', prod.id)}
+                                  className="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold cursor-pointer"
+                                >
+                                  Delete
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setDeleteConfirmKey(null)}
+                                  className="px-2 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] cursor-pointer"
+                                >
+                                  Cancel
+                                </button>
+                              </>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setDeleteConfirmKey(confirmKey)}
+                                className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 cursor-pointer"
+                                title="Delete Product"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>
-          </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -1,28 +1,29 @@
 // app/admin/components/CaseStudyForm.tsx
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { 
-  Save, 
-  ArrowLeft, 
-  Plus, 
-  Trash2, 
-  ExternalLink,
-  Layers,
+import {
+  Save,
+  Plus,
+  Trash2,
   Sparkles,
   Target,
-  Eye,
   CheckCircle,
-  AlertCircle
+  AlertCircle,
+  Image as ImageIcon,
+  ExternalLink,
 } from 'lucide-react';
 import { fetchFromApi } from '@/lib/api-client';
+import { ADMIN_ROUTES } from '@/lib/admin-routes';
 import {
   ProjectComparison,
   parseProjectComparison,
-  resolveProjectComparison
+  resolveProjectComparison,
 } from '@/app/data/projects';
+import AdminPageHeader from './AdminPageHeader';
+import MediaPickerModal, { type GalleryMediaItem } from './MediaPickerModal';
 
 function parseArrayField<T>(val: unknown, fallback: T[] = []): T[] {
   if (Array.isArray(val)) return val as T[];
@@ -61,17 +62,18 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
   const [liveUrl, setLiveUrl] = useState(initialData?.live_url || initialData?.liveUrl || '');
   const [githubUrl, setGithubUrl] = useState(initialData?.github_url || initialData?.githubUrl || '');
   const [description, setDescription] = useState(initialData?.description || '');
-  const [longDescription, setLongDescription] = useState(initialData?.long_description || initialData?.longDescription || '');
+  const [longDescription, setLongDescription] = useState(
+    initialData?.long_description || initialData?.longDescription || ''
+  );
   const [status, setStatus] = useState(initialData?.status || 'published');
   const [featured, setFeatured] = useState(initialData?.featured ? 1 : 0);
 
-  // Arrays
   const initialTechnologies = parseArrayField<string>(initialData?.technologies);
   const initialFeatures = parseArrayField<string>(initialData?.features);
   const initialImages = parseArrayField<string>(initialData?.images);
   const initialResults = parseArrayField<ResultMetric>(initialData?.results, [
     { metric: 'Uptime Reliability', value: '99.98%', description: 'Fault-tolerant multi-region deployment' },
-    { metric: 'Transaction Speed', value: '<450ms', description: 'Real-time webhook reconciliation' }
+    { metric: 'Transaction Speed', value: '<450ms', description: 'Real-time webhook reconciliation' },
   ]);
 
   const [techInput, setTechInput] = useState('');
@@ -82,6 +84,7 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
 
   const [imageInput, setImageInput] = useState('');
   const [images, setImages] = useState<string[]>(initialImages);
+  const [galleryOpen, setGalleryOpen] = useState(false);
 
   const [results, setResults] = useState<ResultMetric[]>(initialResults);
 
@@ -122,7 +125,15 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  // Auto-generate slug from title if not set
+  // Preload ?image= when dispatched from App Gallery
+  useEffect(() => {
+    if (isEdit || typeof window === 'undefined') return;
+    const img = new URLSearchParams(window.location.search).get('image');
+    if (img) {
+      setImages((prev) => (prev.includes(img) ? prev : [img, ...prev]));
+    }
+  }, [isEdit]);
+
   const handleTitleChange = (val: string) => {
     setTitle(val);
     if (!isEdit && !id) {
@@ -130,15 +141,11 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
     }
   };
 
-  const handleAddTech = (e: React.KeyboardEvent | React.MouseEvent) => {
+  const handleAddTech = () => {
     if (techInput.trim()) {
       setTechnologies([...technologies, techInput.trim()]);
       setTechInput('');
     }
-  };
-
-  const handleRemoveTech = (index: number) => {
-    setTechnologies(technologies.filter((_, i) => i !== index));
   };
 
   const handleAddFeature = () => {
@@ -148,10 +155,6 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
     }
   };
 
-  const handleRemoveFeature = (index: number) => {
-    setFeatures(features.filter((_, i) => i !== index));
-  };
-
   const handleAddImage = () => {
     if (imageInput.trim()) {
       setImages([...images, imageInput.trim()]);
@@ -159,22 +162,8 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
     }
   };
 
-  const handleRemoveImage = (index: number) => {
-    setImages(images.filter((_, i) => i !== index));
-  };
-
-  const handleAddMetric = () => {
-    setResults([...results, { metric: 'New KPI', value: '99%', description: 'Metric explanation' }]);
-  };
-
-  const handleUpdateMetric = (index: number, field: keyof ResultMetric, val: string) => {
-    const next = [...results];
-    next[index][field] = val;
-    setResults(next);
-  };
-
-  const handleRemoveMetric = (index: number) => {
-    setResults(results.filter((_, i) => i !== index));
+  const handleGallerySelect = (asset: GalleryMediaItem) => {
+    setImages((prev) => (prev.includes(asset.url) ? prev : [...prev, asset.url]));
   };
 
   const handleAutoPopulateComparison = () => {
@@ -202,7 +191,7 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title) {
-      setError('Title is required');
+      setError('Project title is required.');
       return;
     }
 
@@ -243,111 +232,109 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
             solutionPoints: cleanedSolutionPoints,
           }
         : null,
-      images: images.length > 0 ? images : ['https://placehold.co/800x450.png']
+      images: images.length > 0 ? images : ['/images/cases/mediconsult-ui.jpg'],
     };
 
     try {
-      const endpoint = '/api/case-studies';
-      const method = isEdit ? 'PUT' : 'POST';
-
-      const res = await fetchFromApi(endpoint, {
-        method,
-        body: JSON.stringify(payload)
+      const res = await fetchFromApi('/api/case-studies', {
+        method: isEdit ? 'PUT' : 'POST',
+        body: JSON.stringify(payload),
       });
 
       if (res.success) {
-        setSuccess('Case study saved successfully!');
-        setTimeout(() => {
-          router.push('/admin/case-studies');
-        }, 1200);
+        setSuccess('Case study saved cleanly.');
+        setTimeout(() => router.push(ADMIN_ROUTES.caseStudies), 900);
       } else {
-        setError(res.error || 'Failed to save case study');
+        setError(res.error || 'Failed to save case study.');
       }
     } catch (err: any) {
-      setError(err.message || 'An error occurred while saving');
+      setError(err.message || 'An error occurred while saving.');
     } finally {
       setSaving(false);
     }
   };
 
+  const inputClass =
+    'w-full bg-[#FAFBFD] border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-[#071124] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0047AB] transition-colors';
+  const labelClass = 'text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider block';
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl mx-auto text-admin-text pb-16">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-admin-border pb-6">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/admin/case-studies"
-            className="p-2 rounded-xl bg-admin-input text-admin-muted hover:text-admin-white transition-colors border border-admin-border"
-          >
-            <ArrowLeft className="w-5 h-5" />
-          </Link>
-          <div>
-            <h1 className="text-2xl font-bold text-admin-white">
-              {isEdit ? 'Edit Case Study' : 'Compose New Case Study'}
-            </h1>
-            <p className="text-xs text-admin-muted mt-0.5">Manage live proof points and technical architectures.</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <select
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            className="bg-admin-input border border-admin-border text-xs font-bold text-admin-white rounded-xl px-3 py-2 focus:outline-none focus:border-admin-accent"
-          >
-            <option value="published">Published Live</option>
-            <option value="draft">Internal Draft</option>
-          </select>
-
-          <button
-            type="submit"
-            disabled={saving}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-admin-accent hover:opacity-90 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg cursor-pointer disabled:opacity-50"
-          >
-            <Save className="w-4 h-4" />
-            {saving ? 'Saving...' : 'Save Case Study'}
-          </button>
-        </div>
-      </div>
+    <form onSubmit={handleSubmit} className="space-y-8 pb-16">
+      <AdminPageHeader
+        eyebrow={isEdit ? 'Portfolio Studio · Edit' : 'Portfolio Studio · New'}
+        title={isEdit ? 'Edit Case Study' : 'New Case Study'}
+        subtitle="Document architecture outcomes, client metrics, and attach real visual proof from the App Gallery."
+        backHref={ADMIN_ROUTES.caseStudies}
+        backLabel="Back to Case Studies"
+        actions={
+          <>
+            {isEdit && id && (
+              <Link
+                href={`/portfolio/${id}`}
+                target="_blank"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Live Page</span>
+              </Link>
+            )}
+            <select
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+              className="bg-white border border-slate-200 rounded-full px-4 py-2 text-xs font-bold text-[#071124] cursor-pointer"
+            >
+              <option value="published">Published Live</option>
+              <option value="draft">Internal Draft</option>
+            </select>
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+            >
+              <Save className="w-3.5 h-3.5 text-[#E5A83B]" />
+              <span>{saving ? 'Saving…' : 'Save Case Study'}</span>
+            </button>
+          </>
+        }
+      />
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
-          {error}
+          <span>{error}</span>
         </div>
       )}
 
       {success && (
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2">
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-2">
           <CheckCircle className="w-4 h-4 shrink-0" />
-          {success}
+          <span>{success}</span>
         </div>
       )}
 
-      {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Column: Core Info */}
-        <div className="lg:col-span-2 space-y-6">
-          <div className="bg-admin-panel border border-admin-border p-6 rounded-2xl space-y-5">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-admin-white border-b border-admin-border pb-3">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <div className="xl:col-span-8 space-y-6">
+          {/* General Information */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-5">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] border-b border-slate-100 pb-3">
               General Information
             </h2>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-admin-muted block">Project Title *</label>
+              <label className={labelClass}>Project Title *</label>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => handleTitleChange(e.target.value)}
-                placeholder="e.g. HaoSwipe: Elite Real Estate Platform"
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-sm text-admin-white focus:outline-none focus:border-admin-accent transition-all"
+                placeholder="e.g. HaoSwipe: Enterprise Real Estate Platform"
+                className={`${inputClass} text-sm font-bold`}
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-admin-muted block">Unique Slug / ID *</label>
+                <label className={labelClass}>Unique Slug / ID *</label>
                 <input
                   type="text"
                   required
@@ -355,92 +342,108 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
                   disabled={isEdit}
                   onChange={(e) => setId(e.target.value)}
                   placeholder="haoswipe-real-estate"
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2 text-xs text-admin-white font-mono focus:outline-none focus:border-admin-accent transition-all disabled:opacity-60"
+                  className={`${inputClass} font-mono disabled:opacity-60`}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-admin-muted block">Industry / Category *</label>
+                <label className={labelClass}>Industry / Vertical *</label>
                 <input
                   type="text"
                   required
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  placeholder="e.g. Real Estate, FinTech, HealthTech"
-                  className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent transition-all"
+                  placeholder="Real Estate, FinTech, HealthTech"
+                  className={inputClass}
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-admin-muted block">Executive Summary (Short Description) *</label>
+              <label className={labelClass}>Executive Summary *</label>
               <textarea
                 rows={2}
                 required
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="A high-level 2-sentence overview of the delivered solution..."
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-4 py-2.5 text-xs text-admin-white focus:outline-none focus:border-admin-accent transition-all resize-none"
+                placeholder="Concise summary of the shipped platform..."
+                className={`${inputClass} resize-none`}
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-admin-muted block">In-Depth Case Study Narrative (Markdown Supported) *</label>
+              <label className={labelClass}>Architecture &amp; Delivery Narrative (Markdown) *</label>
               <textarea
-                rows={10}
+                rows={9}
                 required
                 value={longDescription}
                 onChange={(e) => setLongDescription(e.target.value)}
-                placeholder="Describe the architectural challenge, engineering solution, database design, and business impact..."
-                className="w-full bg-admin-input border border-admin-border rounded-xl p-4 text-xs font-mono text-admin-white focus:outline-none focus:border-admin-accent transition-all leading-relaxed"
+                placeholder="Architectural challenges, database design, and measurable results..."
+                className={`${inputClass} font-mono leading-relaxed`}
               />
             </div>
           </div>
 
-          {/* Key Metrics & Results */}
-          <div className="bg-admin-panel border border-admin-border p-6 rounded-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-admin-border pb-3">
-              <h2 className="text-sm font-bold uppercase tracking-wider text-admin-white">
-                Delivered Metrics & Benchmarks
+          {/* Metrics */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#071124]">
+                Delivered Metrics &amp; Benchmarks
               </h2>
               <button
                 type="button"
-                onClick={handleAddMetric}
-                className="text-xs font-bold text-admin-accent hover:underline flex items-center gap-1 cursor-pointer"
+                onClick={() =>
+                  setResults([...results, { metric: 'KPI', value: '99%', description: 'Impact note' }])
+                }
+                className="text-xs font-bold text-[#0047AB] hover:underline inline-flex items-center gap-1 cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5" />
-                Add Metric
+                <Plus className="w-3.5 h-3.5" /> Add Metric
               </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {results.map((res, idx) => (
-                <div key={idx} className="flex items-center gap-3 bg-admin-input p-3 rounded-xl border border-admin-border">
+                <div
+                  key={idx}
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3 rounded-xl bg-[#FAFBFD] border border-slate-200/80 items-center"
+                >
                   <input
                     type="text"
                     value={res.metric}
-                    onChange={(e) => handleUpdateMetric(idx, 'metric', e.target.value)}
-                    placeholder="Metric Label"
-                    className="flex-1 bg-transparent text-xs font-bold text-admin-white focus:outline-none"
+                    onChange={(e) => {
+                      const next = [...results];
+                      next[idx].metric = e.target.value;
+                      setResults(next);
+                    }}
+                    placeholder="Metric"
+                    className="sm:col-span-4 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-bold text-[#071124]"
                   />
                   <input
                     type="text"
                     value={res.value}
-                    onChange={(e) => handleUpdateMetric(idx, 'value', e.target.value)}
-                    placeholder="e.g. 99.98% or <300ms"
-                    className="w-28 bg-transparent text-xs font-mono font-bold text-emerald-400 focus:outline-none"
+                    onChange={(e) => {
+                      const next = [...results];
+                      next[idx].value = e.target.value;
+                      setResults(next);
+                    }}
+                    placeholder="99.9%"
+                    className="sm:col-span-3 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold text-emerald-700"
                   />
                   <input
                     type="text"
                     value={res.description}
-                    onChange={(e) => handleUpdateMetric(idx, 'description', e.target.value)}
-                    placeholder="Explanation..."
-                    className="flex-1 bg-transparent text-xs text-admin-muted focus:outline-none"
+                    onChange={(e) => {
+                      const next = [...results];
+                      next[idx].description = e.target.value;
+                      setResults(next);
+                    }}
+                    placeholder="Explanation"
+                    className="sm:col-span-4 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-600"
                   />
                   <button
                     type="button"
-                    onClick={() => handleRemoveMetric(idx)}
-                    className="text-admin-muted hover:text-red-400 p-1"
+                    onClick={() => setResults(results.filter((_, i) => i !== idx))}
+                    className="sm:col-span-1 text-slate-400 hover:text-rose-600 flex justify-end cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -449,10 +452,10 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
             </div>
           </div>
 
-          {/* Feature Highlights */}
-          <div className="bg-admin-panel border border-admin-border p-6 rounded-2xl space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-admin-white border-b border-admin-border pb-3">
-              System Features & Deliverables
+          {/* Features */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-4">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] border-b border-slate-100 pb-3">
+              Delivered Features
             </h2>
             <div className="flex gap-2">
               <input
@@ -460,23 +463,29 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
                 value={featureInput}
                 onChange={(e) => setFeatureInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddFeature())}
-                placeholder="e.g. Automated M-Pesa webhook reconciliation with idempotency"
-                className="flex-1 bg-admin-input border border-admin-border rounded-xl px-4 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
+                placeholder="e.g. Idempotent M-Pesa STK Push reconciliation"
+                className={inputClass}
               />
               <button
                 type="button"
                 onClick={handleAddFeature}
-                className="px-4 py-2 bg-admin-input hover:bg-admin-border text-admin-white rounded-xl text-xs font-bold border border-admin-border cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold cursor-pointer shrink-0"
               >
                 Add
               </button>
             </div>
-
             <div className="space-y-2">
               {features.map((feat, i) => (
-                <div key={i} className="flex items-center justify-between p-2.5 rounded-lg bg-admin-input/50 text-xs text-admin-text border border-admin-border">
+                <div
+                  key={i}
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAFBFD] text-xs text-[#071124] border border-slate-200/80"
+                >
                   <span>{feat}</span>
-                  <button type="button" onClick={() => handleRemoveFeature(i)} className="text-admin-muted hover:text-red-400">
+                  <button
+                    type="button"
+                    onClick={() => setFeatures(features.filter((_, idx) => idx !== i))}
+                    className="text-slate-400 hover:text-rose-600 cursor-pointer"
+                  >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -484,245 +493,214 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
             </div>
           </div>
 
-          {/* Operational Challenge vs. Engineered Solution */}
-          <div className="bg-admin-panel border border-admin-border p-6 rounded-2xl space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-admin-border pb-3">
+          {/* Challenge vs Solution */}
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
-                <h2 className="text-sm font-bold uppercase tracking-wider text-admin-white">
-                  Operational Challenge vs. Engineered Solution
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#071124]">
+                  Challenge vs. Engineered Solution
                 </h2>
-                <p className="text-[11px] text-admin-muted mt-0.5">
-                  Leave empty to auto-generate tailored points from category, features &amp; metrics, or customize for Cloudflare D1.
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  Leave empty to synthesize from project metrics or customize both sections.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleAutoPopulateComparison}
-                className="text-xs font-bold text-admin-accent hover:underline flex items-center gap-1 cursor-pointer shrink-0"
+                className="text-xs font-bold text-[#0047AB] hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                Auto-Generate From Details
+                <Sparkles className="w-3.5 h-3.5" /> Auto-Generate
               </button>
             </div>
 
             {[
               {
                 key: 'challenge',
-                label: 'The Legacy Challenge & Operational Friction',
-                icon: <Target className="w-4 h-4 text-red-400" />,
-                summaryLabel: 'Challenge Intro Summary',
-                summaryPlaceholder: 'Prior to BitWorks’ intervention, client operations relied on...',
+                label: 'Legacy Challenge',
+                icon: <Target className="w-4 h-4 text-rose-600" />,
                 summary: challengeSummary,
                 setSummary: setChallengeSummary,
-                pointsLabel: 'Challenge Bullet Points',
                 points: challengePoints,
                 setPoints: setChallengePoints,
                 input: challengePointInput,
                 setInput: setChallengePointInput,
-                pointPlaceholder: 'e.g. Manual, paper-heavy coordination delaying client turnaround...',
-                badgeSymbol: '✕',
-                badgeClass: 'text-red-400',
+                placeholder: 'Manual spreadsheets or broken webhooks...',
               },
               {
                 key: 'solution',
-                label: 'The BitWorks Architectural Solution',
-                icon: <Sparkles className="w-4 h-4 text-emerald-400" />,
-                summaryLabel: 'Solution Intro Summary',
-                summaryPlaceholder: 'BitWorks engineered a high-velocity platform designed for...',
+                label: 'Engineered Solution',
+                icon: <Sparkles className="w-4 h-4 text-emerald-600" />,
                 summary: solutionSummary,
                 setSummary: setSolutionSummary,
-                pointsLabel: 'Solution Bullet Points',
                 points: solutionPoints,
                 setPoints: setSolutionPoints,
                 input: solutionPointInput,
                 setInput: setSolutionPointInput,
-                pointPlaceholder: 'e.g. Automated workflow pipelines reducing manual processing by 60%...',
-                badgeSymbol: '✓',
-                badgeClass: 'text-emerald-400',
+                placeholder: 'Automated reconciliation pipeline...',
               },
             ].map((panel) => (
-              <div key={panel.key} className="space-y-3 p-4 rounded-xl bg-admin-input/40 border border-admin-border">
-                <div className="flex items-center gap-2 text-xs font-bold text-admin-white">
+              <div key={panel.key} className="p-4 rounded-xl bg-[#FAFBFD] border border-slate-200/80 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#071124]">
                   {panel.icon}
                   <span>{panel.label}</span>
                 </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-[11px] font-bold text-admin-muted block">{panel.summaryLabel}</label>
-                  <textarea
-                    rows={3}
-                    value={panel.summary}
-                    onChange={(e) => panel.setSummary(e.target.value)}
-                    placeholder={panel.summaryPlaceholder}
-                    className="w-full bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent resize-none"
-                  />
-                </div>
-
+                <textarea
+                  rows={2}
+                  value={panel.summary}
+                  onChange={(e) => panel.setSummary(e.target.value)}
+                  placeholder="Overview summary..."
+                  className={`${inputClass} bg-white resize-none`}
+                />
                 <div className="space-y-2">
-                  <label className="text-[11px] font-bold text-admin-muted block">{panel.pointsLabel}</label>
-                  <div className="space-y-2">
-                    {panel.points.map((pt, idx) => (
-                      <div key={`${panel.key}-pt-${idx}`} className="flex items-center gap-2">
-                        <span className={`text-xs font-bold shrink-0 ${panel.badgeClass}`}>{panel.badgeSymbol}</span>
-                        <input
-                          type="text"
-                          value={pt}
-                          onChange={(e) => {
-                            const next = [...panel.points];
-                            next[idx] = e.target.value;
-                            panel.setPoints(next);
-                          }}
-                          className="flex-1 bg-admin-input border border-admin-border rounded-lg px-3 py-1.5 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => panel.setPoints(panel.points.filter((_, i) => i !== idx))}
-                          className="text-admin-muted hover:text-red-400 p-1"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex gap-2 pt-1">
-                    <input
-                      type="text"
-                      value={panel.input}
-                      onChange={(e) => panel.setInput(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' && panel.input.trim()) {
-                          e.preventDefault();
-                          panel.setPoints([...panel.points, panel.input.trim()]);
-                          panel.setInput('');
-                        }
-                      }}
-                      placeholder={panel.pointPlaceholder}
-                      className="flex-1 bg-admin-input border border-admin-border rounded-xl px-3.5 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (panel.input.trim()) {
-                          panel.setPoints([...panel.points, panel.input.trim()]);
-                          panel.setInput('');
-                        }
-                      }}
-                      className="px-3.5 py-2 bg-admin-input hover:bg-admin-border text-admin-white rounded-xl text-xs font-bold border border-admin-border cursor-pointer"
-                    >
-                      Add
-                    </button>
-                  </div>
+                  {panel.points.map((pt, idx) => (
+                    <div key={`${panel.key}-${idx}`} className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        value={pt}
+                        onChange={(e) => {
+                          const next = [...panel.points];
+                          next[idx] = e.target.value;
+                          panel.setPoints(next);
+                        }}
+                        className={`${inputClass} bg-white py-1.5`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => panel.setPoints(panel.points.filter((_, i) => i !== idx))}
+                        className="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={panel.input}
+                    onChange={(e) => panel.setInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && panel.input.trim()) {
+                        e.preventDefault();
+                        panel.setPoints([...panel.points, panel.input.trim()]);
+                        panel.setInput('');
+                      }
+                    }}
+                    placeholder={panel.placeholder}
+                    className={`${inputClass} bg-white`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (panel.input.trim()) {
+                        panel.setPoints([...panel.points, panel.input.trim()]);
+                        panel.setInput('');
+                      }
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#0047AB] text-xs font-bold text-[#071124] cursor-pointer"
+                  >
+                    Add
+                  </button>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Right Column: Metadata, Tech Stack, URLs, Gallery */}
-        <div className="space-y-6">
-          {/* Metadata Block */}
-          <div className="bg-admin-panel border border-admin-border p-6 rounded-2xl space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-admin-white border-b border-admin-border pb-3">
-              Client & Project Details
-            </h2>
+        {/* Right Sidebar (4 cols) */}
+        <div className="xl:col-span-4 space-y-6">
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] border-b border-slate-100 pb-3">
+              Client &amp; Delivery Specs
+            </h3>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-admin-muted block">Client Entity</label>
+              <label className={labelClass}>Client Entity</label>
               <input
                 type="text"
                 value={client}
                 onChange={(e) => setClient(e.target.value)}
                 placeholder="e.g. HaoSwipe Properties Ltd"
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
+                className={inputClass}
               />
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-admin-muted block">Development Timeline</label>
-              <input
-                type="text"
-                value={duration}
-                onChange={(e) => setDuration(e.target.value)}
-                placeholder="e.g. 10 Weeks"
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
-              />
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className={labelClass}>Timeline</label>
+                <input
+                  type="text"
+                  value={duration}
+                  onChange={(e) => setDuration(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className={labelClass}>Tier</label>
+                <input
+                  type="text"
+                  value={budget}
+                  onChange={(e) => setBudget(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-admin-muted block">Budget Scope</label>
-              <input
-                type="text"
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
-                placeholder="e.g. Enterprise Tier"
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-admin-muted block">Brand Accent Color</label>
-              <select
-                value={color}
-                onChange={(e) => setColor(e.target.value)}
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
-              >
-                <option value="blue">Blue</option>
+              <label className={labelClass}>Accent Color</label>
+              <select value={color} onChange={(e) => setColor(e.target.value)} className={`${inputClass} cursor-pointer`}>
+                <option value="blue">Cobalt Blue</option>
                 <option value="emerald">Emerald</option>
-                <option value="purple">Purple</option>
-                <option value="amber">Amber</option>
+                <option value="purple">Indigo / Purple</option>
+                <option value="amber">Amber Gold</option>
                 <option value="cyan">Cyan</option>
-                <option value="red">Red</option>
+                <option value="red">Crimson</option>
               </select>
             </div>
 
-            <div className="pt-2">
-              <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-admin-white">
-                <input
-                  type="checkbox"
-                  checked={featured === 1}
-                  onChange={(e) => setFeatured(e.target.checked ? 1 : 0)}
-                  className="rounded border-admin-border text-admin-accent focus:ring-0"
-                />
-                Feature in Homepage & Case Study Showcase
-              </label>
-            </div>
+            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAFBFD] border border-slate-200/80 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={featured === 1}
+                onChange={(e) => setFeatured(e.target.checked ? 1 : 0)}
+                className="w-4 h-4 rounded border-slate-300 text-[#0047AB]"
+              />
+              <span className="text-xs font-semibold text-[#071124]">Feature on Homepage Showcase</span>
+            </label>
           </div>
 
-          {/* Technologies Stack */}
-          <div className="bg-admin-panel border border-admin-border p-6 rounded-2xl space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-admin-white border-b border-admin-border pb-3">
-              Technologies & Skills
-            </h2>
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] border-b border-slate-100 pb-3">
+              Technologies Used
+            </h3>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={techInput}
                 onChange={(e) => setTechInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTech(e))}
-                placeholder="e.g. Next.js, Redis, PostgreSQL"
-                className="flex-1 bg-admin-input border border-admin-border rounded-xl px-3 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
+                onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTech())}
+                placeholder="Next.js, Drizzle, M-Pesa..."
+                className={inputClass}
               />
               <button
                 type="button"
                 onClick={handleAddTech}
-                className="px-3 py-2 bg-admin-input hover:bg-admin-border text-admin-white rounded-xl text-xs font-bold border border-admin-border cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#071124] text-white text-xs font-bold cursor-pointer"
               >
                 Add
               </button>
             </div>
-
             <div className="flex flex-wrap gap-1.5">
               {technologies.map((tech, i) => (
                 <span
                   key={i}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-admin-input text-admin-white text-xs border border-admin-border"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAFBFD] text-[#071124] text-xs font-medium border border-slate-200"
                 >
                   <span>{tech}</span>
                   <button
                     type="button"
-                    onClick={() => handleRemoveTech(i)}
-                    className="text-admin-muted hover:text-red-400 font-bold"
+                    onClick={() => setTechnologies(technologies.filter((_, idx) => idx !== i))}
+                    className="text-slate-400 hover:text-rose-600 font-bold cursor-pointer"
                   >
                     ×
                   </button>
@@ -731,50 +709,32 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
             </div>
           </div>
 
-          {/* Links & Repository */}
-          <div className="bg-admin-panel border border-admin-border p-6 rounded-2xl space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-admin-white border-b border-admin-border pb-3">
-              Live Links
-            </h2>
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-admin-muted block">Live Production URL</label>
-              <input
-                type="url"
-                value={liveUrl}
-                onChange={(e) => setLiveUrl(e.target.value)}
-                placeholder="https://example.com"
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
-              />
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124]">
+                Case Study Visuals
+              </h3>
+              <button
+                type="button"
+                onClick={() => setGalleryOpen(true)}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0047AB] hover:underline cursor-pointer"
+              >
+                <ImageIcon className="w-3.5 h-3.5" /> Pick from Gallery
+              </button>
             </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-admin-muted block">GitHub / Source Repository</label>
-              <input
-                type="url"
-                value={githubUrl}
-                onChange={(e) => setGithubUrl(e.target.value)}
-                placeholder="https://github.com/..."
-                className="w-full bg-admin-input border border-admin-border rounded-xl px-3 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
-              />
-            </div>
-          </div>
 
-          {/* Image Gallery */}
-          <div className="bg-admin-panel border border-admin-border p-6 rounded-2xl space-y-4">
-            <h2 className="text-sm font-bold uppercase tracking-wider text-admin-white border-b border-admin-border pb-3">
-              Screenshot & Media URLs
-            </h2>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={imageInput}
                 onChange={(e) => setImageInput(e.target.value)}
-                placeholder="/images/example.png or https://..."
-                className="flex-1 bg-admin-input border border-admin-border rounded-xl px-3 py-2 text-xs text-admin-white focus:outline-none focus:border-admin-accent"
+                placeholder="/images/cases/..."
+                className={`${inputClass} font-mono`}
               />
               <button
                 type="button"
                 onClick={handleAddImage}
-                className="px-3 py-2 bg-admin-input hover:bg-admin-border text-admin-white rounded-xl text-xs font-bold border border-admin-border cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#0047AB] text-xs font-bold text-[#071124] cursor-pointer"
               >
                 Add
               </button>
@@ -782,17 +742,62 @@ export default function CaseStudyForm({ initialData, isEdit = false }: CaseStudy
 
             <div className="space-y-2">
               {images.map((img, i) => (
-                <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-admin-input/50 text-xs text-admin-muted border border-admin-border font-mono truncate">
-                  <span className="truncate">{img}</span>
-                  <button type="button" onClick={() => handleRemoveImage(i)} className="text-admin-muted hover:text-red-400 shrink-0 ml-2">
+                <div
+                  key={i}
+                  className="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#FAFBFD] border border-slate-200/80"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <img src={img} alt="" className="w-10 h-7 rounded object-cover bg-[#050C1B] shrink-0" />
+                    <span className="text-[11px] font-mono text-slate-600 truncate">{img}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setImages(images.filter((_, idx) => idx !== i))}
+                    className="text-slate-400 hover:text-rose-600 p-1 shrink-0 cursor-pointer"
+                  >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ))}
             </div>
           </div>
+
+          <div className="rounded-2xl bg-white border border-slate-200/80 p-5 space-y-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#071124] border-b border-slate-100 pb-3">
+              External Links
+            </h3>
+            <div className="space-y-1.5">
+              <label className={labelClass}>Live Production URL</label>
+              <input
+                type="url"
+                value={liveUrl}
+                onChange={(e) => setLiveUrl(e.target.value)}
+                placeholder="https://..."
+                className={inputClass}
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label className={labelClass}>GitHub Repository</label>
+              <input
+                type="url"
+                value={githubUrl}
+                onChange={(e) => setGithubUrl(e.target.value)}
+                placeholder="https://github.com/..."
+                className={inputClass}
+              />
+            </div>
+          </div>
         </div>
       </div>
+
+      <MediaPickerModal
+        isOpen={galleryOpen}
+        onClose={() => setGalleryOpen(false)}
+        onSelect={handleGallerySelect}
+        targetLabel="Case Study Gallery"
+        defaultCategory="Case Studies & UI"
+        confirmLabel="Attach to Case Study"
+      />
     </form>
   );
 }

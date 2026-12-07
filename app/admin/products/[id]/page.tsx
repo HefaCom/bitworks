@@ -1,14 +1,15 @@
-// app/admin/products/[id]/page.tsx
 'use client';
 
 import React from 'react';
-import ProductForm from '../../components/ProductForm';
+import { ADMIN_ROUTES } from '@/lib/admin-routes';
+import AdminCanonicalRedirect from '../../components/AdminCanonicalRedirect';
 
-interface ProductPageProps {
-  params: Promise<{ id: string }>;
-}
-
-export default function DirectProductEdit({ params }: ProductPageProps) {
-  const resolvedParams = React.use(params);
-  return <ProductForm productId={resolvedParams.id} />;
+export default function LegacyProductRedirect({ params }: { params: Promise<{ id: string }> }) {
+  const resolved = React.use(params);
+  return (
+    <AdminCanonicalRedirect
+      to={ADMIN_ROUTES.productEdit(resolved.id)}
+      label="canonical product editor"
+    />
+  );
 }

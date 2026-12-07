@@ -6,7 +6,9 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { Lock, Mail, AlertCircle, ArrowRight, ShieldCheck, Shield } from 'lucide-react';
+import { ADMIN_ROUTES } from '@/lib/admin-routes';
+import { Lock, Mail, AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react';
+import AdminAuthShell from './components/AdminAuthShell';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -24,7 +26,6 @@ export default function AdminLoginPage() {
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      // Auth observer in layout.tsx will redirect to /admin/dashboard
     } catch (err: any) {
       console.error('Authentication failure:', err);
       setError(
@@ -37,119 +38,108 @@ export default function AdminLoginPage() {
   };
 
   const handleDevBypass = () => {
-    // Strictly prohibited outside of local development mode
     if (isDev && typeof window !== 'undefined') {
       localStorage.setItem('bitworks_admin_session', 'admin@bitworkske.com');
-      router.push('/admin/dashboard');
+      router.replace(ADMIN_ROUTES.dashboard);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4 font-sans text-slate-900">
-      <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 shadow-sm relative">
-        {/* Brand Header */}
-        <div className="text-center mb-8">
-          <div className="w-12 h-12 rounded-xl bg-[#0047AB] text-white font-black text-xl flex items-center justify-center mx-auto mb-4 shadow-sm">
-            BW
-          </div>
-          <h1 className="text-2xl font-black text-[#0B1B3D] tracking-tight">BitWorks Administration</h1>
-          <p className="text-xs text-slate-500 mt-1.5">
-            Sign in to manage case studies, publications, products, and CRM leads.
-          </p>
-          <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold border border-slate-200">
-            <Shield className="w-3 h-3 text-[#0047AB]" />
-            <span>Encrypted Admin Portal</span>
+    <AdminAuthShell
+      title="Studio Console"
+      subtitle="Sign in to author articles, curate the visual gallery, manage portfolio case studies, and review CRM leads."
+    >
+      {error && (
+        <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      <form onSubmit={handleLogin} className="space-y-4">
+        <div className="space-y-1.5">
+          <label className="text-[11px] font-mono font-bold text-slate-600 uppercase tracking-wider block">
+            Email Address
+          </label>
+          <div className="relative">
+            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="admin@bitworkske.com"
+              required
+              className="w-full bg-[#FAFBFD] border border-slate-200 rounded-xl py-2.5 pl-10 pr-3.5 text-xs text-[#071124] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0047AB] transition-colors"
+            />
           </div>
         </div>
 
-        {/* Error Alert */}
-        {error && (
-          <div className="mb-6 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2.5">
-            <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {/* Login Form */}
-        <form onSubmit={handleLogin} className="space-y-5">
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
-              Email Address
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <label className="text-[11px] font-mono font-bold text-slate-600 uppercase tracking-wider block">
+              Password
             </label>
-            <div className="relative">
-              <Mail className="absolute left-3.5 top-3 w-4 h-4 text-slate-400 pointer-events-none" />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@bitworkske.com"
-                required
-                className="w-full bg-white border border-slate-200 rounded-lg py-2.5 pl-10 pr-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:ring-1 focus:ring-[#0047AB] transition-all"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
-                Password
-              </label>
-              <Link
-                href="/admin/forgot-password"
-                className="text-[11px] font-semibold text-[#0047AB] hover:underline"
-              >
-                Forgot password?
-              </Link>
-            </div>
-            <div className="relative">
-              <Lock className="absolute left-3.5 top-3 w-4 h-4 text-slate-400 pointer-events-none" />
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                required
-                className="w-full bg-white border border-slate-200 rounded-lg py-2.5 pl-10 pr-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0047AB] focus:ring-1 focus:ring-[#0047AB] transition-all"
-              />
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 px-4 rounded-lg bg-[#0047AB] hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-sm hover:shadow flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-          >
-            {loading ? (
-              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            ) : (
-              <>
-                <span>Sign In</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </>
-            )}
-          </button>
-        </form>
-
-        {/* Development Quick-Access Bypass - Stripped completely in production builds */}
-        {isDev && (
-          <div className="mt-8 pt-6 border-t border-dashed border-amber-200 text-center bg-amber-50/50 -mx-8 -mb-8 p-6 rounded-b-2xl">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold uppercase tracking-wider mb-2 border border-amber-300">
-              <span>Local Dev Only (Hidden in Production)</span>
-            </div>
-            <p className="text-[11px] text-slate-500 mb-3">
-              Testing on localhost? Bypass Firebase authentication:
-            </p>
-            <button
-              type="button"
-              onClick={handleDevBypass}
-              className="w-full py-2.5 px-4 rounded-lg bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer border border-slate-300 shadow-xs"
+            <Link
+              href={ADMIN_ROUTES.forgotPassword}
+              className="text-[11px] font-semibold text-[#0047AB] hover:underline"
             >
-              <ShieldCheck className="w-4 h-4 text-[#0047AB]" />
-              <span>Quick Local Dev Sign-In</span>
-            </button>
+              Forgot password?
+            </Link>
           </div>
-        )}
+          <div className="relative">
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              required
+              className="w-full bg-[#FAFBFD] border border-slate-200 rounded-xl py-2.5 pl-10 pr-3.5 text-xs text-[#071124] placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0047AB] transition-colors"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full mt-2 py-3 px-4 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+        >
+          {loading ? (
+            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+          ) : (
+            <>
+              <span>Sign In</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </>
+          )}
+        </button>
+      </form>
+
+      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+        <span>Need administrator access?</span>
+        <Link href={ADMIN_ROUTES.register} className="font-semibold text-[#0047AB] hover:underline">
+          Register Admin
+        </Link>
       </div>
-    </div>
+
+      {isDev && (
+        <div className="mt-6 pt-5 border-t border-dashed border-amber-300/70">
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">
+              Local Dev Only
+            </span>
+            <span className="text-[11px] text-slate-400">Hidden in production</span>
+          </div>
+          <button
+            type="button"
+            onClick={handleDevBypass}
+            className="w-full py-2.5 px-4 rounded-full bg-[#FAFBFD] hover:bg-slate-100 text-[#071124] font-semibold text-xs border border-slate-200 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <ShieldCheck className="w-4 h-4 text-[#0047AB]" aria-hidden="true" />
+            <span>Quick Local Dev Sign-In</span>
+          </button>
+        </div>
+      )}
+    </AdminAuthShell>
   );
 }
