@@ -1,11 +1,23 @@
 import { NextResponse } from 'next/server';
 import { SITEMAP_SEGMENTS } from '@/lib/sitemap-segments';
+import { renderSitemapIndexHtml, shouldServeHtmlSitemap } from '@/lib/sitemap-html';
 
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
   const baseUrl = 'https://www.bitworkske.com';
   const lastmod = '2026-12-07T00:00:00Z';
+
+  if (shouldServeHtmlSitemap(request)) {
+    return new NextResponse(renderSitemapIndexHtml(lastmod), {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'private, no-store, max-age=0',
+        Vary: 'Accept, User-Agent, Sec-Fetch-Dest',
+      },
+    });
+  }
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -21,7 +33,8 @@ ${SITEMAP_SEGMENTS.map(
     status: 200,
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+      'Cache-Control': 'private, no-store, max-age=0',
+      Vary: 'Accept, User-Agent, Sec-Fetch-Dest',
     },
   });
 }

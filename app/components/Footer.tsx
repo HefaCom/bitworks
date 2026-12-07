@@ -331,7 +331,7 @@ export default function Footer() {
               BitWorks. All rights reserved.
             </div>
 
-            <div className="flex space-x-6 text-sm">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <Link href="/privacy" className="text-gray-400 hover:text-white transition-colors">
                 Privacy Policy
               </Link>
@@ -341,6 +341,9 @@ export default function Footer() {
               <Link href="/cookies" className="text-gray-400 hover:text-white transition-colors">
                 Cookie Policy
               </Link>
+              <a href="/sitemap-index.xml" className="text-gray-400 hover:text-white transition-colors">
+                Sitemap
+              </a>
             </div>
           </div>
         </div>
