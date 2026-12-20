@@ -1,6 +1,9 @@
 # 🚀 BitWorks - Digital Solutions Agency Website
 
 A modern, responsive website for BitWorks, a web, mobile app, and data science agency helping Kenyan businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.
+```bash
+npm run deploy:vinext
+```
 
 ## 🌟 Features
 
