@@ -11,28 +11,43 @@
     "content:check": "tsx scripts/content-check.ts",
     "test:gates": "tsx scripts/test-gates.ts",
     "sync:blog": "tsx scripts/sync-blog-articles.ts",
-    "sync:backend": "tsx scripts/push-to-remote-backend.ts"
+    "sync:backend": "tsx scripts/push-to-remote-backend.ts",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy",
+    "deploy:response-store": "cf deploy --prebuilt --mode production --worker bitworks-response-store"
   },
   "dependencies": {
+    "@cloudflare/workers-response-store": "^1.2.1",
+    "@vinext/cloudflare": "^1.5.1",
     "firebase": "^12.9.0",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.546.0",
     "next": "15.5.7",
     "next-seo": "^7.0.1",
     "nodemailer": "^9.0.3",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
+    "react-server-dom-webpack": "^19.3.1",
+    "vinext": "^1.4.9",
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@types/node": "^20",
     "@types/nodemailer": "^8.0.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
     "autoprefixer": "^10.4.20",
+    "cf": "^1.2.0",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.23.13",
-    "typescript": "^5"
-  }
+    "typescript": "^5",
+    "vite": "^8.4.4"
+  },
+  "type": "module"
 }
