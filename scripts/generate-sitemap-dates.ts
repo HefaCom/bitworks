@@ -1,6 +1,10 @@
 import { execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 import { canonicalServices } from '../lib/services-data';
 import { cities } from '../app/data/cities';
 import { getHireDeveloperSlugs } from '../app/data/hire-developers/registry';
@@ -92,6 +96,6 @@ export function generateSitemapDates(): Record<string, string> {
   return dates;
 }
 
-if (require.main === module) {
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   generateSitemapDates();
 }
