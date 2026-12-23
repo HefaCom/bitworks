@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
+  // Render generateMetadata() synchronously inside <head> for all browsers,
+  // search crawlers, AI engines, and SEO inspectors (prevents streaming <title>/<meta> into <body>).
+  htmlLimitedBots: /.*/,
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },

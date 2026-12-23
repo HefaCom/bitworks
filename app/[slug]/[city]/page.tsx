@@ -101,13 +101,28 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
         ...service.seo.keywords.slice(0, 6),
     ];
 
+    const hreflangCode = cityData.countryCode === 'UG' ? 'en-UG' : 'en-KE';
+    const geoPosition = `${cityData.geo.latitude};${cityData.geo.longitude}`;
+    const icbm = `${cityData.geo.latitude}, ${cityData.geo.longitude}`;
+
     return {
         title,
         description,
         keywords,
+        authors: [{ name: 'BitWorks Digital Agency', url: 'https://www.bitworkske.com' }],
+        creator: 'BitWorks',
+        publisher: 'BitWorks Digital Agency',
+        category: service.title,
         robots: {
             index: true,
             follow: true,
+            googleBot: {
+                index: true,
+                follow: true,
+                'max-video-preview': -1,
+                'max-image-preview': 'large',
+                'max-snippet': -1,
+            },
         },
         openGraph: {
             title,
@@ -127,12 +142,27 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
         },
         twitter: {
             card: 'summary_large_image',
+            site: '@bitworkske',
+            creator: '@bitworkske',
             title,
             description,
             images: [ogImage],
         },
         alternates: {
             canonical: canonicalUrl,
+            languages: {
+                [hreflangCode]: canonicalUrl,
+                'x-default': canonicalUrl,
+            },
+        },
+        other: {
+            'geo.region': cityData.isoRegion,
+            'geo.placename': `${cityData.name}, ${country}`,
+            'geo.position': geoPosition,
+            ICBM: icbm,
+            'DC.title': title,
+            'DC.subject': `${cleanTitle}, ${cityData.name}, ${country}`,
+            'content-language': hreflangCode,
         },
     };
 }
