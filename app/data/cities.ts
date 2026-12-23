@@ -8,6 +8,10 @@ export interface City {
     name: string;
     country: string;
     countryCode: 'KE' | 'UG';
+    /** ISO 3166-2 region code for GEO meta tags (e.g. KE-28 for Mombasa) */
+    isoRegion: string;
+    /** City coordinates for GEO meta tags & Schema.org GeoCoordinates */
+    geo: { latitude: number; longitude: number };
     currency: 'KES' | 'USD';
     region: string;
     timezone: string;
@@ -33,6 +37,8 @@ export const cities: City[] = [
         name: 'Nairobi',
         country: 'Kenya',
         countryCode: 'KE',
+        isoRegion: 'KE-30',
+        geo: { latitude: -1.2921, longitude: 36.8219 },
         currency: 'KES',
         region: 'Nairobi County',
         timezone: 'EAT (UTC+3)',
@@ -71,6 +77,8 @@ export const cities: City[] = [
         name: 'Mombasa',
         country: 'Kenya',
         countryCode: 'KE',
+        isoRegion: 'KE-28',
+        geo: { latitude: -4.0435, longitude: 39.6682 },
         currency: 'KES',
         region: 'Coast',
         timezone: 'EAT (UTC+3)',
@@ -109,6 +117,8 @@ export const cities: City[] = [
         name: 'Kisumu',
         country: 'Kenya',
         countryCode: 'KE',
+        isoRegion: 'KE-17',
+        geo: { latitude: -0.0917, longitude: 34.768 },
         currency: 'KES',
         region: 'Nyanza & Western',
         timezone: 'EAT (UTC+3)',
@@ -147,6 +157,8 @@ export const cities: City[] = [
         name: 'Kampala',
         country: 'Uganda',
         countryCode: 'UG',
+        isoRegion: 'UG-C',
+        geo: { latitude: 0.3476, longitude: 32.5825 },
         currency: 'USD',
         region: 'Central Uganda',
         timezone: 'EAT (UTC+3)',

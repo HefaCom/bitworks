@@ -116,6 +116,11 @@ export default function ServiceSchema({ service, city, cityName }: ServiceSchema
         ? {
               '@type': 'City',
               name: resolvedCity.name,
+              geo: {
+                  '@type': 'GeoCoordinates',
+                  latitude: resolvedCity.geo.latitude,
+                  longitude: resolvedCity.geo.longitude,
+              },
               containedInPlace: {
                   '@type': 'Country',
                   name: resolvedCity.country,
@@ -124,6 +129,11 @@ export default function ServiceSchema({ service, city, cityName }: ServiceSchema
         : cities.map((c) => ({
               '@type': 'City',
               name: c.name,
+              geo: {
+                  '@type': 'GeoCoordinates',
+                  latitude: c.geo.latitude,
+                  longitude: c.geo.longitude,
+              },
               containedInPlace: {
                   '@type': 'Country',
                   name: c.country,
