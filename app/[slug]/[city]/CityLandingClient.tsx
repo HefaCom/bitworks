@@ -708,7 +708,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                     </span>
                                 </div>
                                 <span className="text-[11px] font-heading font-semibold uppercase tracking-[0.12em] text-[#00C896] bg-[#00C896]/10 border border-[#00C896]/25 px-2.5 py-0.5 rounded-full">
-                                    Verified {new Date().getFullYear()}
+                                    Verified 2026
                                 </span>
                             </div>
                             <dl className="divide-y divide-slate-200/80 text-xs sm:text-sm flex-1">
@@ -1091,7 +1091,7 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
                                                 {plan.name}
                                             </h3>
                                             {isFeatured && (
-                                                <span className="font-heading text-[10px] font-extrabold uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] text-[#040914]">
+                                                <span className="font-heading text-[10px] font-extrabold uppercase tracking-[0.14em] px-3 py-1 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] text-[#040914] whitespace-nowrap shrink-0">
                                                     Most Chosen
                                                 </span>
                                             )}
@@ -1223,7 +1223,10 @@ export default function CityLandingClient({ service, city }: CityLandingClientPr
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                             {FLAGSHIP_CASE_STUDIES.map((cs) => {
-                                const thumb = cs.screenshots[0];
+                                const thumb =
+                                    cs.slug === 'agritech-yield-forecasting' && cs.screenshots[1]
+                                        ? cs.screenshots[1]
+                                        : cs.screenshots[0];
                                 const isPortrait = PORTRAIT_CASE_SLUGS.has(cs.slug);
 
                                 return (
