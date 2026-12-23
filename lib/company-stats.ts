@@ -14,8 +14,8 @@ export const COMPANY_STATS = {
   projectsDeliveredLabel: 'Source Code Ownership',
   projectsDeliveredDescription: 'Clean Git repositories handed directly to client orgs',
 
-  /** Years since 2021 founding */
-  yearsOfExperience: `${new Date().getFullYear() - 2021}+`,
+  /** Years since 2021 founding (deterministic to avoid Cloudflare Workers epoch=1970 at module load) */
+  yearsOfExperience: '5+',
   yearsOfExperienceLabel: 'Years Engineering',
   yearsOfExperienceDescription: 'Shipping software from Westlands, Nairobi since 2021',
 
