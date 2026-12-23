@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+const CANONICAL_ORIGIN = 'https://www.bitworkske.com';
+
 /**
- * Removed city slugs returning 410 Gone.
+ * Permanently pruned non-core foreign city slugs returning 410 Gone.
+ * Keeps Googlebot from wasting crawl budget on removed doorway pages
+ * without creating soft-404 redirects to unrelated pages.
  */
-const REMOVED_CITY_SLUGS = new Set([
-  'nakuru',
-  'eldoret',
-  'thika',
-  'ruiru',
+const REMOVED_FOREIGN_CITY_SLUGS = new Set([
   'entebbe',
   'mogadishu',
   'hargeisa',
@@ -24,20 +24,87 @@ const REMOVED_CITY_SLUGS = new Set([
   'dammam',
 ]);
 
-const SERVICE_SLUGS = new Set([
-  'web-mobile-development',
-  'web-development',
+/**
+ * Active regional cities with dedicated /locations/[city] hub pages.
+ * Legacy /{service}/{city} URLs 301 redirect to their matching city hub.
+ */
+const REGIONAL_LOCATION_HUB_CITIES = new Set([
+  'nakuru',
+  'eldoret',
+  'kigali',
+  'dar-es-salaam',
+]);
+
+/**
+ * Nairobi Metropolitan Area satellite towns explicitly served by the Nairobi hub.
+ * Legacy /{service}/{satellite} URLs 301 redirect to /{canonicalService}/nairobi.
+ */
+const NAIROBI_METRO_SATELLITE_CITIES = new Set([
+  'thika',
+  'ruiru',
+]);
+
+/**
+ * Active programmatic city-service slugs served at /{service}/{city}.
+ */
+const ACTIVE_CITY_SLUGS = new Set([
+  'nairobi',
+  'mombasa',
+  'kisumu',
+  'kampala',
+]);
+
+/**
+ * Legacy service slug aliases -> canonical service.id.
+ * Ensures /{legacyAlias}/{city} 301 redirects cleanly to /{canonicalService}/{city}.
+ */
+const SERVICE_ALIAS_TO_CANONICAL: Record<string, string> = {
+  'web-development': 'web-applications',
+  'web-mobile-development': 'web-applications',
+  'web-design': 'web-applications',
+  'mobile-app': 'mobile-app-development',
+  'mobile-apps': 'mobile-app-development',
+  'mobile-development': 'mobile-app-development',
+  'custom-software': 'custom-software-development',
+  'ai-automation': 'data-analytics-ai',
+  'ai-ml': 'data-analytics-ai',
+  'seo-marketing': 'seo-optimization',
+  'seo-digital-marketing': 'seo-optimization',
+  'influencer-campaigns': 'influencer-campaign-systems',
+  'data-cloud': 'cloud-infrastructure-devops',
+  'staff-aug': 'staff-augmentation',
+  'managed-it': 'managed-it-services',
+  'core-enterprise': 'core-enterprise-systems',
+  'mpesa-integration': 'mpesa-integration-kenya',
+};
+
+const ALL_KNOWN_SERVICE_SLUGS = new Set([
+  'custom-software-development',
+  'web-applications',
   'mobile-app-development',
+  'api-backend-systems',
+  'ecommerce-platforms',
   'data-analytics-ai',
   'influencer-campaign-systems',
   'automation-integration',
   'seo-optimization',
+  'cloud-infrastructure-devops',
+  'staff-augmentation',
+  'transformation-strategy',
+  'managed-it-services',
+  'core-enterprise-systems',
+  'mpesa-integration-kenya',
+  'custom-software-development-kenya',
+  'mobile-app-development-kenya',
+  'website-development-kenya',
+  ...Object.keys(SERVICE_ALIAS_TO_CANONICAL),
 ]);
 
 /**
  * Legacy internal 404 aliases redirected cleanly to canonical routes (BW-005).
  */
 const LEGACY_301_MAP: Record<string, string> = {
+  '/web-mobile-development': '/services/web-applications',
   '/mobile-development': '/services/mobile-app-development',
   '/seo-digital-marketing': '/services/seo-optimization',
   '/influencer-campaigns': '/services/influencer-campaign-systems',
@@ -77,33 +144,74 @@ function resolveBusinessSlug(path: string): string | null {
   return null;
 }
 
-export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+function buildRedirectUrl(request: NextRequest, targetPath: string): URL {
+  const host = (request.headers.get('host') || request.nextUrl.hostname).toLowerCase();
+  const isApexProd = host === 'bitworkske.com';
+  const base = isApexProd ? CANONICAL_ORIGIN : request.url;
+  return new URL(targetPath, base);
+}
 
-  // ── 1. 410 Gone for removed city pages ──────────────────────────────────
-  const segments = pathname.split('/').filter(Boolean);
-  if (segments.length === 2) {
-    const [maybeService, maybeCity] = segments;
-    if (SERVICE_SLUGS.has(maybeService) && REMOVED_CITY_SLUGS.has(maybeCity)) {
-      return new NextResponse('Gone — this page has been permanently removed.', {
-        status: 410,
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-      });
-    }
-  } else if (segments.length === 3 && segments[0] === 'services') {
-    const [, maybeService, maybeCity] = segments;
-    if (SERVICE_SLUGS.has(maybeService) && REMOVED_CITY_SLUGS.has(maybeCity)) {
-      return new NextResponse('Gone — this page has been permanently removed.', {
-        status: 410,
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-      });
+export function middleware(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  const host = (request.headers.get('host') || request.nextUrl.hostname).toLowerCase();
+  const isApexProd = host === 'bitworkske.com';
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const segments = normalizedPath.split('/').filter(Boolean);
+
+  // ── 1. Programmatic /{service}/{city} & /services/{service}/{city} handling ─
+  const isRootServiceCity = segments.length === 2;
+  const isPrefixedServiceCity = segments.length === 3 && segments[0] === 'services';
+
+  if (isRootServiceCity || isPrefixedServiceCity) {
+    const maybeService = isPrefixedServiceCity ? segments[1] : segments[0];
+    const maybeCity = isPrefixedServiceCity ? segments[2] : segments[1];
+
+    if (ALL_KNOWN_SERVICE_SLUGS.has(maybeService)) {
+      const canonicalService = SERVICE_ALIAS_TO_CANONICAL[maybeService] || maybeService;
+
+      // 1a. Permanently pruned foreign cities -> 410 Gone
+      if (REMOVED_FOREIGN_CITY_SLUGS.has(maybeCity)) {
+        return new NextResponse('Gone — this page has been permanently removed.', {
+          status: 410,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
+      }
+
+      // 1b. Regional Kenyan / EA hubs with live /locations/{city} pages -> 301
+      if (REGIONAL_LOCATION_HUB_CITIES.has(maybeCity)) {
+        return NextResponse.redirect(
+          buildRedirectUrl(request, `/locations/${maybeCity}`),
+          301
+        );
+      }
+
+      // 1c. Nairobi Metro satellites (Thika, Ruiru) -> 301 to same service in Nairobi
+      if (NAIROBI_METRO_SATELLITE_CITIES.has(maybeCity)) {
+        return NextResponse.redirect(
+          buildRedirectUrl(request, `/${canonicalService}/nairobi`),
+          301
+        );
+      }
+
+      // 1d. Legacy service alias (or /services/ prefix) on an active core city -> 301 to canonical /{service}/{city}
+      if (
+        ACTIVE_CITY_SLUGS.has(maybeCity) &&
+        (canonicalService !== maybeService || isPrefixedServiceCity)
+      ) {
+        return NextResponse.redirect(
+          buildRedirectUrl(request, `/${canonicalService}/${maybeCity}`),
+          301
+        );
+      }
     }
   }
 
   // ── 2. Canonical 301 repairs for legacy broken slugs (BW-005) ──────────
-  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (LEGACY_301_MAP[normalizedPath]) {
-    return NextResponse.redirect(new URL(LEGACY_301_MAP[normalizedPath], request.url), 301);
+    return NextResponse.redirect(
+      buildRedirectUrl(request, LEGACY_301_MAP[normalizedPath]),
+      301
+    );
   }
 
   // ── 3. Business Landing Slug Normalisation (Explicit prefix preserved) ─
@@ -120,10 +228,18 @@ export function middleware(request: NextRequest) {
       if (pathname.startsWith('/us/')) regionPrefix = '/us';
       else if (pathname.startsWith('/uk/')) regionPrefix = '/uk';
       return NextResponse.redirect(
-        new URL(`${regionPrefix}/website-design/${matched}`, request.url),
+        buildRedirectUrl(request, `${regionPrefix}/website-design/${matched}`),
         301
       );
     }
+  }
+
+  // ── 4. Apex bitworkske.com -> www.bitworkske.com canonicalization (301) ─
+  if (isApexProd) {
+    return NextResponse.redirect(
+      new URL(`${pathname}${search}`, CANONICAL_ORIGIN),
+      301
+    );
   }
 
   // IP-based 307 geo-redirects intentionally removed (BW-003) so crawlers

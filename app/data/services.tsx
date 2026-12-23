@@ -1874,9 +1874,36 @@ export function getServiceSlugs(): string[] {
 export function getRelatedServices(serviceId: string): Service[] {
     const service = getServiceById(serviceId);
     if (!service) return [];
-    return service.relatedServiceIds
-        .map(id => getServiceById(id))
-        .filter((s): s is Service => s !== undefined);
+
+    const seen = new Set<string>([service.id]);
+    const results: Service[] = [];
+
+    for (const relId of service.relatedServiceIds) {
+        const resolved = getServiceById(relId);
+        if (resolved && !seen.has(resolved.id)) {
+            seen.add(resolved.id);
+            results.push(resolved);
+        }
+    }
+
+    // Backfill with canonical services so every page always shows at least 3 distinct related services
+    const fallbackIds = [
+        'custom-software-development',
+        'data-analytics-ai',
+        'automation-integration',
+        'seo-optimization',
+        'influencer-campaign-systems',
+    ];
+    for (const fallbackId of fallbackIds) {
+        if (results.length >= 3) break;
+        const resolved = getServiceById(fallbackId);
+        if (resolved && !seen.has(resolved.id)) {
+            seen.add(resolved.id);
+            results.push(resolved);
+        }
+    }
+
+    return results;
 }
 
 export function getServicesByParent(parentId: string): Service[] {

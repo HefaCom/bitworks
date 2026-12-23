@@ -8,6 +8,7 @@ export interface HireModalContext {
   category?: string;
   entityName?: string;
   defaultService?: string;
+  defaultBudget?: string;
   suggestedScope?: string;
 }
 
@@ -48,7 +49,8 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
       setFormData((prev) => ({
         ...prev,
         service: context.defaultService || context.category || prev.service,
-        message: prev.message || (context.suggestedScope ? context.suggestedScope : ''),
+        budget: context.defaultBudget || prev.budget,
+        message: context.suggestedScope ? context.suggestedScope : prev.message,
       }));
     }
   }, [context]);
@@ -257,7 +259,13 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
                       id="modal-phone"
                       type="tel"
                       required
-                      placeholder="e.g. +1 415 555 0192"
+                      placeholder={
+                        region === 'us'
+                          ? 'e.g. +1 415 555 0192'
+                          : region === 'uk'
+                          ? 'e.g. +44 7700 900123'
+                          : 'e.g. +254 7XX XXX XXX'
+                      }
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
@@ -307,6 +315,9 @@ export default function HireModal({ isOpen, onClose, context, region }: HireModa
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:border-[#FF9900] focus:ring-1 focus:ring-[#FF9900] transition-all"
                     >
+                      {context?.defaultBudget && (
+                        <option value={context.defaultBudget}>{context.defaultBudget} (Selected Plan)</option>
+                      )}
                       {region === 'us' ? (
                         <>
                           <option value="$2,000 - $5,000">$2,000 - $5,000 (Starter)</option>

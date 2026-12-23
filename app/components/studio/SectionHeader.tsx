@@ -21,11 +21,15 @@ export default function SectionHeader({
     >
       <div className="max-w-2xl">
         <span
-          className={`inline-block text-xs font-mono font-semibold uppercase tracking-widest mb-2 ${
+          className={`inline-flex items-center gap-2 text-[11px] font-heading font-bold uppercase tracking-[0.16em] mb-2.5 ${
             dark ? 'text-[#00C896]' : 'text-[#0047AB]'
           }`}
         >
-          {eyebrow}
+          <span
+            aria-hidden="true"
+            className={`w-5 h-0.5 rounded-full ${dark ? 'bg-[#00C896]' : 'bg-[#0047AB]'}`}
+          />
+          <span>{eyebrow}</span>
         </span>
         <h2
           className={`text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.08] ${

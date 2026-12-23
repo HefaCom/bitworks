@@ -1,20 +1,28 @@
 import type { Metadata } from 'next';
-import { Open_Sans, Montserrat } from 'next/font/google';
+import { Open_Sans, Montserrat, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import GeoBanner from './components/GeoBanner';
 import AnalyticsAndConsent from './components/AnalyticsAndConsent';
 import { BUSINESS_INFO } from '../lib/business-info';
 
 const openSans = Open_Sans({
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
   variable: '--font-open-sans',
   display: 'swap',
 });
 
 const montserrat = Montserrat({
-  weight: ['400', '600', '700', '800'],
+  weight: ['500', '600', '700', '800'],
   subsets: ['latin'],
   variable: '--font-montserrat',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
@@ -146,7 +154,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${montserrat.variable} ${openSans.variable} font-sans antialiased`}
+        className={`${montserrat.variable} ${openSans.variable} ${jetbrainsMono.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
         <GeoBanner />

@@ -1,15 +1,24 @@
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
-import CityLandingClient from './CityLandingClient'
+import CityLandingClient from './CityLandingClient';
 import ServiceSchema from '../../components/landing/ServiceSchema';
-import { services, getServiceById, getServiceSlugs } from '../../data/services';
-import { cities, getCityBySlug } from '../../data/cities';
+import { services, getServiceById } from '../../data/services';
+import { cities, getCityBySlug, getCityServiceContext } from '../../data/cities';
+import { getOgImageUrl } from '../../../lib/og-images';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
 interface CityPageProps {
     params: Promise<{ slug: string; city: string }>;
 }
+
+const SERVICE_OG_CATEGORY: Record<string, string> = {
+    'ecommerce-platforms': 'ecommerce',
+    'mpesa-integration-kenya': 'mpesa',
+    'data-analytics-ai': 'professional',
+    'seo-optimization': 'professional',
+    'influencer-campaign-systems': 'professional',
+};
 
 export default async function CityLandingPage({ params }: CityPageProps) {
     const { slug, city } = await params;
@@ -21,9 +30,9 @@ export default async function CityLandingPage({ params }: CityPageProps) {
     }
 
     return (
-        <div className="min-h-screen">
+        <div className="min-h-screen bg-[#FAFBFD] text-[#071124]">
             <Navigation />
-            <ServiceSchema service={service} cityName={cityData.name} />
+            <ServiceSchema service={service} city={cityData} />
             <CityLandingClient service={service} city={cityData} />
             <Footer />
         </div>
@@ -49,39 +58,81 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
         return {
             title: 'Page Not Found | BitWorks',
             description: 'The requested page could not be found.',
+            robots: { index: false, follow: true },
         };
     }
 
-    const cityContent = service.cityContent[city];
+    const cleanTitle = service.title
+        .replace(/\s+in\s+Kenya$/i, '')
+        .replace(/\s+Kenya$/i, '')
+        .trim();
+
+    const cityContext = getCityServiceContext(
+        service.title,
+        service.description,
+        cityData,
+        service.cityContent[cityData.slug]
+    );
+
     const country = cityData.country;
-    const title = `${service.title} in ${cityData.name}, ${country} | BitWorks`;
-    const description = cityContent
-        ? `${cityContent.intro} Professional ${service.title.toLowerCase()} services in ${cityData.name}. Get a free quote today.`
-        : `Professional ${service.title.toLowerCase()} services in ${cityData.name}, ${country}. Local expertise, world-class results. Contact BitWorks today.`;
+    const title = `${cleanTitle} in ${cityData.name}, ${country} | BitWorks`;
+    const suffix = ` Transparent ${cityData.currency} pricing, 100% IP ownership & 24h scoping.`;
+    const rawDescription = `${cityContext.intro}${suffix}`;
+    const description =
+        rawDescription.length <= 160
+            ? rawDescription
+            : cityContext.intro.length <= 160
+                ? cityContext.intro
+                : `${cityContext.intro.slice(0, 157).replace(/\s+\S*$/, '')}...`;
+    const canonicalUrl = `https://www.bitworkske.com/${service.id}/${cityData.slug}`;
+    const ogImage = getOgImageUrl(SERVICE_OG_CATEGORY[service.id]);
 
     const localeMap: Record<string, string> = {
-        'Kenya': 'en_KE',
-        'Uganda': 'en_UG',
+        Kenya: 'en_KE',
+        Uganda: 'en_UG',
     };
+
+    const keywords = [
+        `${cleanTitle.toLowerCase()} ${cityData.name.toLowerCase()}`,
+        `${cleanTitle.toLowerCase()} in ${cityData.name.toLowerCase()}`,
+        `${cleanTitle.toLowerCase()} ${country.toLowerCase()}`,
+        `best ${cleanTitle.toLowerCase()} company ${cityData.name.toLowerCase()}`,
+        `${cleanTitle.toLowerCase()} cost ${cityData.name.toLowerCase()}`,
+        ...service.seo.keywords.slice(0, 6),
+    ];
 
     return {
         title,
         description,
+        keywords,
+        robots: {
+            index: true,
+            follow: true,
+        },
         openGraph: {
             title,
             description,
             type: 'website',
             locale: localeMap[country] || 'en_KE',
             siteName: 'BitWorks',
-            url: `https://www.bitworkske.com/${service.id}/${cityData.slug}`,
+            url: canonicalUrl,
+            images: [
+                {
+                    url: ogImage,
+                    width: 1200,
+                    height: 630,
+                    alt: `${cleanTitle} in ${cityData.name}, ${country} — BitWorks`,
+                },
+            ],
         },
         twitter: {
             card: 'summary_large_image',
             title,
             description,
+            images: [ogImage],
         },
         alternates: {
-            canonical: `https://www.bitworkske.com/${service.id}/${cityData.slug}`,
+            canonical: canonicalUrl,
         },
     };
 }

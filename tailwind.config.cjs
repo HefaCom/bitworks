@@ -24,8 +24,9 @@ module.exports = {
         border: 'var(--border)',
       },
       fontFamily: {
-        sans: ['var(--font-open-sans)', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-montserrat)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-open-sans)', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['var(--font-montserrat)', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       animation: {
         'fade-in-up': 'fadeInUp 0.6s ease-out',
