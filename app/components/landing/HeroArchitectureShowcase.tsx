@@ -151,9 +151,9 @@ export default function HeroArchitectureShowcase() {
                     {current.eyebrow}
                   </span>
                 </div>
-                <h2 className="text-base sm:text-lg font-bold text-white tracking-tight mt-1">
+                <p className="text-base sm:text-lg font-bold text-white tracking-tight mt-1">
                   {current.headline}
-                </h2>
+                </p>
                 <p className="text-xs text-slate-300 leading-relaxed mt-1">{current.summary}</p>
               </div>
 

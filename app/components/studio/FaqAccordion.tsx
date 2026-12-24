@@ -3,13 +3,17 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Plus, Minus, ArrowRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 export interface FaqEntry {
   q: string;
   a: string;
 }
 
+/**
+ * Accessible, SSR-crawlable FAQ accordion.
+ * All answers remain present in the initial HTML DOM (collapsed visually via CSS grid-rows)
+ * so search engines and AI systems always index full FAQ copy matching FAQPage JSON-LD.
+ */
 export default function FaqAccordion({
   heading = 'Frequently asked questions',
   faqs,
@@ -46,12 +50,16 @@ export default function FaqAccordion({
             {faqs.map((item, idx) => {
               const isOpen = openIdx === idx;
               const num = String(idx + 1).padStart(2, '0');
+              const panelId = `faq-panel-${idx}`;
+              const btnId = `faq-btn-${idx}`;
               return (
                 <div key={item.q} className="group">
                   <button
+                    id={btnId}
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
                     aria-expanded={isOpen}
+                    aria-controls={panelId}
                     className="w-full py-5 sm:py-6 text-left flex items-start justify-between gap-4 cursor-pointer"
                   >
                     <div className="flex items-start gap-4">
@@ -77,21 +85,20 @@ export default function FaqAccordion({
                       {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                     </span>
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2, ease: 'easeOut' }}
-                        className="overflow-hidden"
-                      >
-                        <p className="pb-6 pl-8 sm:pl-9 pr-4 sm:pr-10 text-sm text-slate-600 leading-relaxed">
-                          {item.a}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={btnId}
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-6 pl-8 sm:pl-9 pr-4 sm:pr-10 text-sm text-slate-600 leading-relaxed">
+                        {item.a}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               );
             })}

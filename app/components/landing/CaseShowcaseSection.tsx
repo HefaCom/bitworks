@@ -6,37 +6,41 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Layers } from 'lucide-react';
 import { SPOTLIGHT_CASES } from './landing-data';
+import { trackEvent } from '@/lib/analytics';
 
 const SECONDARY_CARDS = [
   {
-    id: 'haoswipe-real-estate',
-    badge: 'PropTech • Kenya',
+    id: 'haoswipe-real-estate-app',
+    href: '/case-studies/haoswipe-real-estate-app',
+    badge: 'PropTech • Nairobi',
     image: '/images/marketing-ui-spotlight.png',
-    alt: 'HaoSwipe: Real Estate Discovery Platform',
+    alt: 'HaoSwipe mobile property discovery interface built by BitWorks',
     title: 'HaoSwipe: Real Estate Discovery Platform',
     summary:
-      'Interactive mobile marketplace for Kenyan luxury property discovery with 60 FPS video tours, verified agent chat, and M-Pesa reservation flows.',
-    metric: '60 FPS Native Tours',
+      'Mobile marketplace for Kenyan property discovery engineered with progressive WebP media loading over 4G, verified agent chat, and M-Pesa reservation prompts.',
+    metric: 'iOS + Android • M-Pesa',
   },
   {
-    id: 'mediconsult',
-    badge: 'HealthTech • Telehealth',
+    id: 'mediconsult-clinic-booking',
+    href: '/case-studies/mediconsult-clinic-booking',
+    badge: 'HealthTech • Scheduling',
     image: '/images/cases/mediconsult-ui.jpg',
-    alt: 'MediConsult: Digital Healthcare Booking Engine',
-    title: 'MediConsult: Digital Healthcare Booking Engine',
+    alt: 'MediConsult clinic appointment scheduling interface (demonstration view)',
+    title: 'MediConsult: Clinic Booking & Billing Engine',
     summary:
-      'Clinic scheduling, automated SMS patient reminders, and instant M-Pesa consultation billing cutting missed appointments dramatically.',
-    metric: '+200% Online Bookings',
+      'Outpatient appointment scheduling with atomic slot locking, automated SMS reminders, M-Pesa consultation billing, and ODPC-aligned RBAC privacy.',
+    metric: 'Slot Locking • ODPC RBAC',
   },
   {
-    id: 'agritech-analytics',
-    badge: 'AgriTech • Predictive AI',
+    id: 'agritech-yield-forecasting',
+    href: '/case-studies/agritech-yield-forecasting',
+    badge: 'AgriTech • Data Pipelines',
     image: '/images/og/og-agriculture.jpg',
-    alt: 'AgriTech Analytics: Supply Chain & Yield Forecasting',
-    title: 'AgriTech Analytics: Supply Chain & Yield Forecasting',
+    alt: 'AgriTech multi-county field telemetry and analytics illustration',
+    title: 'AgriTech: Field Telemetry & Yield Analytics',
     summary:
-      'Supply chain telemetry, demand forecasting, and localized agronomic weather pipelines reducing post-harvest crop loss across cooperatives.',
-    metric: '50% Waste Reduction',
+      'Spatial PostgreSQL data warehouse unifying offline multi-county field agent reports, weather feeds, and executive seasonal planning dashboards.',
+    metric: 'Python ETL • Spatial SQL',
   },
 ];
 
@@ -201,6 +205,13 @@ export default function CaseShowcaseSection() {
                 <div className="flex flex-wrap items-center gap-5 pt-1">
                   <Link
                     href={current.href}
+                    onClick={() =>
+                      trackEvent('portfolio_engagement', {
+                        case_study_slug: current.id,
+                        interaction_type: 'spotlight_cta_click',
+                        source_page: '/',
+                      })
+                    }
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white text-xs font-bold tracking-wide transition-colors shadow-sm"
                   >
                     <span>Read Full Case Study</span>
@@ -224,7 +235,14 @@ export default function CaseShowcaseSection() {
           {SECONDARY_CARDS.map((card) => (
             <Link
               key={card.id}
-              href={`/portfolio/${card.id}`}
+              href={card.href}
+              onClick={() =>
+                trackEvent('portfolio_engagement', {
+                  case_study_slug: card.id,
+                  interaction_type: 'card_click',
+                  source_page: '/',
+                })
+              }
               className="group rounded-2xl overflow-hidden bg-[#060D1E] border border-slate-800/80 shadow-[0_18px_45px_-20px_rgba(7,17,36,0.35)] flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-[0_24px_55px_-18px_rgba(0,71,171,0.35)]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A162E]">
@@ -251,9 +269,9 @@ export default function CaseShowcaseSection() {
                   <span className="inline-block text-[11px] font-mono font-semibold text-[#00C896] mb-1.5">
                     {card.metric}
                   </span>
-                  <h4 className="text-lg font-bold text-white leading-snug mb-2 group-hover:text-[#E5A83B] transition-colors">
+                  <h3 className="text-lg font-bold text-white leading-snug mb-2 group-hover:text-[#E5A83B] transition-colors">
                     {card.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-300 leading-relaxed">{card.summary}</p>
                 </div>
                 <div className="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-semibold text-slate-200 group-hover:text-[#00C896]">
@@ -265,13 +283,13 @@ export default function CaseShowcaseSection() {
           ))}
         </div>
 
-        {/* Clean Portfolio Archive Link */}
+        {/* Clean Case Studies Archive Link */}
         <div className="flex justify-center">
           <Link
-            href="/portfolio"
+            href="/case-studies"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-slate-300 hover:border-[#071124] hover:bg-[#071124] hover:text-white text-[#071124] font-bold text-xs tracking-wide transition-all"
           >
-            <span>Explore Full Engineering Archive</span>
+            <span>Explore Flagship Case Studies</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>

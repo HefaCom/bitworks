@@ -54,9 +54,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
         description: sol.metaDescription,
         url: `https://www.bitworkske.com/solutions/${sol.slug}`,
         provider: {
-          '@type': 'Organization',
-          name: 'BitWorks Software Limited',
-          url: 'https://www.bitworkske.com',
+          '@id': 'https://www.bitworkske.com/#organization',
         },
         areaServed: ['Kenya', 'East Africa'],
         hasOfferCatalog: {
@@ -142,7 +140,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
         secondaryCta={sol.secondaryCta}
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-20">
         {sol.syntheticNotice && (
           <div className="rounded-xl bg-amber-50/90 border border-amber-300/70 px-5 py-4 flex items-start gap-3 text-xs sm:text-sm text-amber-950">
             <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
@@ -264,7 +262,7 @@ export default async function SolutionDetailPage({ params }: SolutionPageProps) 
             ))}
           </div>
         </section>
-      </main>
+      </div>
 
       <FaqAccordion faqs={sol.faqs} />
       <Footer />

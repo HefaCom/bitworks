@@ -62,7 +62,7 @@ ${entries
     status: 200,
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'private, no-store, max-age=0',
+      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
       Vary: 'Accept, User-Agent, Sec-Fetch-Dest',
     },
   });

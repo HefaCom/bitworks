@@ -58,7 +58,6 @@ export default function ClientGeoRouter() {
       } else if (
         pathname === '/services/automation-integration' ||
         pathname === '/services/data-analytics-ai' ||
-        pathname === '/automation-integration' ||
         pathname === '/data-analytics-ai'
       ) {
         window.location.replace(`/${targetRegion}/ai-automation`);

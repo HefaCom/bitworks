@@ -67,16 +67,7 @@ export default async function BusinessLandingPage({ params }: Props) {
     name: resolveTemplate(biz.titleTemplate, regional.primaryCity, 'Kenya'),
     description: resolveTemplate(biz.metaDescriptionTemplate, regional.primaryCity, 'Kenya'),
     provider: {
-      '@type': 'Organization',
-      name: 'BitWorks',
-      url: 'https://www.bitworkske.com',
-      logo: 'https://www.bitworkske.com/images/logo.png',
-      telephone: '+254707615535',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Nairobi',
-        addressCountry: 'KE',
-      },
+      '@id': 'https://www.bitworkske.com/#organization',
     },
     serviceType: `Website Design for ${biz.businessType}`,
     areaServed: {

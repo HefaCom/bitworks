@@ -51,7 +51,7 @@ export default function BookACallPage() {
       'Schedule a 15- or 30-minute software discovery call with BitWorks across EAT, GMT/BST, and EST/PST hours.',
     mainEntity: {
       '@type': 'Organization',
-      name: 'BitWorks Digital Agency',
+      name: 'BitWorks Tech',
       url: 'https://www.bitworkske.com',
       telephone: '+254707615535',
       email: 'hello@bitworkske.com',

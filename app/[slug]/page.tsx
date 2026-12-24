@@ -54,17 +54,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
             '@type': seoData.schemaType,
             name: seoData.schemaServiceName,
             provider: {
-                '@type': 'Organization',
-                name: 'BitWorks',
-                url: 'https://www.bitworkske.com',
-                logo: 'https://www.bitworkske.com/logo.png',
-                contactPoint: {
-                    '@type': 'ContactPoint',
-                    telephone: '+254707615535',
-                    contactType: 'sales',
-                    areaServed: seoData.schemaAreaServed,
-                    availableLanguage: ['English', 'Swahili'],
-                },
+                '@id': 'https://www.bitworkske.com/#organization',
             },
             areaServed: {
                 '@type': 'Country',
@@ -100,9 +90,7 @@ export default async function LandingPage({ params }: LandingPageProps) {
             name: hireData.headline,
             description: hireData.metaDescription,
             provider: {
-                '@type': 'Organization',
-                name: 'BitWorks',
-                url: 'https://www.bitworkske.com',
+                '@id': 'https://www.bitworkske.com/#organization',
             },
             offers: {
                 '@type': 'AggregateOffer',
@@ -127,20 +115,6 @@ export default async function LandingPage({ params }: LandingPageProps) {
                     text: faq.answer,
                 },
             })),
-        };
-
-        const orgSchema = {
-            '@context': 'https://schema.org',
-            '@type': 'Organization',
-            name: 'BitWorks',
-            url: 'https://www.bitworkske.com',
-            logo: 'https://www.bitworkske.com/logo.png',
-            contactPoint: {
-                '@type': 'ContactPoint',
-                telephone: '+254707615535',
-                contactType: 'sales',
-                areaServed: 'KE',
-            },
         };
 
         const breadcrumbSchema = {
@@ -181,10 +155,6 @@ export default async function LandingPage({ params }: LandingPageProps) {
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-                />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
                 />
                 <Navigation />
                 <HireDeveloperTemplate data={hireData} />

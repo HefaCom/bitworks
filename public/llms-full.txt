@@ -1,43 +1,64 @@
-# BitWorks — Engineering Context & Verified Overview
+# BitWorks (BitWorks Tech) — Engineering Context & Verified Overview
 
-Organization: BitWorks Digital Agency
+Organization: BitWorks Tech (trading as BitWorks)
 Founded: 2021
-Location: Westlands, Nairobi, Kenya
-Regional Delivery Desks: East Africa (EAT UTC+3), United States (EST/PST overlap), United Kingdom (GMT/BST overlap)
+Operating Base: Westlands, Nairobi, Kenya
+Regional Delivery Desks: Kenya & East Africa (EAT UTC+3), United States (EST/PST overlap), United Kingdom (GMT/BST overlap)
 Website: https://www.bitworkske.com
 Contact Email: hello@bitworkske.com
 Telephone / WhatsApp: +254 707 615 535
+Business Hours: Mon – Fri 8:30 AM – 5:30 PM EAT; Sat 9:00 AM – 1:00 PM EAT
 
-## Engineering & Security Practices
+## Primary Commercial Pages (Kenya Root)
+
+- Homepage: https://www.bitworkske.com/
+- Website Development in Kenya: https://www.bitworkske.com/services/website-development-kenya
+- Custom Software Development Kenya: https://www.bitworkske.com/services/custom-software-development
+- Nairobi Engineering Hub: https://www.bitworkske.com/locations/nairobi
+- Mobile App Development Kenya: https://www.bitworkske.com/services/mobile-app-development-kenya
+- M-Pesa Daraja API Integration: https://www.bitworkske.com/services/mpesa-integration-kenya
+- SACCO Core Banking Software Kenya: https://www.bitworkske.com/solutions/sacco-software-kenya
+- NGO & M&E Systems Hub: https://www.bitworkske.com/ngo
+- 2026 Kenya Software & Website Pricing: https://www.bitworkske.com/pricing
+
+## Engineering, Security & Ownership Practices
 
 BitWorks ships software into client-owned repositories and cloud accounts using standard production engineering safeguards:
-1. Architecture & Testing: Domain-driven schemas, strict TypeScript/Python typing, and automated CI unit/integration tests.
-2. Security Controls: OWASP guidance, parameterized queries, TLS 1.3 transport encryption, encryption at rest, mutual NDAs, role-based access control (RBAC), and Kenya Data Protection Act (ODPC) awareness.
-3. Intellectual Property: 100% client code and repository ownership transferred cleanly per milestone agreement.
+1. Architecture & Testing: Written discovery blueprints, domain-driven relational schemas, strict TypeScript/Python/Golang/Java/Rust/SQL/PHP/JavaScript/HTML/CSS/React/Next.js/React Native/WordPress typing, and automated CI unit/integration tests.
+2. Security Controls: OWASP guidance, parameterized queries, TLS 1.3 transport encryption, encryption at rest, mutual NDAs, least-privilege role-based access control (RBAC), immutable financial audit logs, and Kenya Data Protection Act (ODPC) awareness.
+3. Intellectual Property: 100% client source-code, domain registrar, database, and cloud account ownership transferred cleanly per milestone agreement.
+4. Kenyan Payment & Statutory Fluency: Safaricom Daraja API (Express STK Push, C2B Paybill validation & confirmation, maker-checker B2C disbursements), KRA eTIMS (OSCU/VSCU), Pesapal, Paystack, and Africa's Talking SMS/WhatsApp workflows.
 
-## Selected Verifiable Case Studies
+## Published Case Studies
 
-1. HaoSwipe (PropTech Mobile & Web):
-   - Stack: React Native, Expo Router, TypeScript, M-Pesa STK Push.
-   - Case URL: https://www.bitworkske.com/portfolio/haoswipe-real-estate
-2. Penta-O SACCO Core Banking & Mobile Portal:
-   - Stack: React Native, Expo SDK, Firebase, role-based access ledger workflows.
-   - Case URL: https://www.bitworkske.com/portfolio/pentao-sacco
-3. MediConsult Clinic & Booking Portal:
-   - Stack: Web scheduling portal, clinician calendars, M-Pesa consultation billing, SMS reminders.
-   - Case URL: https://www.bitworkske.com/portfolio/mediconsult
-4. AgriTech Yield Analytics Platform:
-   - Stack: Agricultural field data ingestion and analytics dashboards.
-   - Case URL: https://www.bitworkske.com/portfolio/agritech-analytics
+1. Penta-O SACCO Core Banking & M-Pesa Reconciliation:
+   - Stack: Next.js, React Native, Node.js/TypeScript, PostgreSQL ACID double-entry ledger, Safaricom Daraja API.
+   - Canonical Case URL: https://www.bitworkske.com/case-studies/penta-o-sacco-core-banking
+2. HaoSwipe Real Estate Discovery & PropTech Platform:
+   - Stack: React Native, Next.js Web Portal, PostgreSQL with geospatial indexing, progressive WebP CDN pipeline.
+   - Canonical Case URL: https://www.bitworkske.com/case-studies/haoswipe-real-estate-app
+3. MediConsult Clinic Scheduling & Outpatient Portal (Synthetic Demonstration Architecture):
+   - Stack: Next.js/TypeScript, PostgreSQL RBAC, TLS 1.3, M-Pesa pre-consultation checkout, SMS reminders.
+   - Canonical Case URL: https://www.bitworkske.com/case-studies/mediconsult-clinic-booking
+4. AgriTech Yield Forecasting & Spatial Field Analytics:
+   - Stack: Python ETL pipelines, PostgreSQL spatial warehouse, Next.js analytics portal, offline field data capture.
+   - Canonical Case URL: https://www.bitworkske.com/case-studies/agritech-yield-forecasting
 
-## Interactive Technical Tools
+## Free Interactive Technical & Kenyan Business Tools
 
 - M-Pesa Fee Calculator: https://www.bitworkske.com/tools/mpesa-fee-calculator
 - Kenya Payroll Calculator: https://www.bitworkske.com/tools/payroll-calculator
 - Daraja Error Decoder: https://www.bitworkske.com/tools/daraja-error-decoder
+- KRA eTIMS VAT Calculator: https://www.bitworkske.com/tools/etims-vat-calculator
+- App & Software Cost Estimator: https://www.bitworkske.com/tools/app-cost-estimator
+- NGO Data Readiness Assessment: https://www.bitworkske.com/tools/ngo-data-readiness-assessment
+- M&E Sample Size Calculator: https://www.bitworkske.com/tools/sample-size-calculator
 
-## Discovery & Scoped Quotes
+## Discovery Calls, Quotes & Direct Contact
 
-- Book a 15- or 30-Minute Call: https://www.bitworkske.com/book-a-call
-- Get a Project Quote: https://www.bitworkske.com/get-a-quote
+- Online Booking Page: https://www.bitworkske.com/book-a-call
+- Direct 15-Minute Discovery Calendar: https://cal.com/bitworkske/15min
+- Direct 30-Minute Architecture Calendar: https://cal.com/bitworkske/30min
+- Interactive Project Quote Estimator: https://www.bitworkske.com/get-a-quote
+- Free 48-Hour Website & Technical Audit: https://www.bitworkske.com/free-technical-audit
 - General Contact: https://www.bitworkske.com/contact

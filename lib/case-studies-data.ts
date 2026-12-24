@@ -92,7 +92,7 @@ export const FLAGSHIP_CASE_STUDIES: FlagshipCaseStudy[] = [
   },
   {
     slug: 'haoswipe-real-estate-app',
-    portfolioId: 'haoswipe',
+    portfolioId: 'haoswipe-real-estate',
     client: 'HaoSwipe Kenya',
     sector: 'PropTech / Consumer Mobile & Web',
     title: 'Real Estate App Case Study: HaoSwipe | BitWorks',

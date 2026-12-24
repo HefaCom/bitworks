@@ -53,7 +53,7 @@ export default async function PricingSubpage({ params }: PricingSubpageProps) {
         url: `https://www.bitworkske.com/pricing/${page.slug}`,
         provider: {
           '@type': 'Organization',
-          name: 'BitWorks Software Limited',
+          name: 'BitWorks Tech',
           url: 'https://www.bitworkske.com',
         },
         hasOfferCatalog: {

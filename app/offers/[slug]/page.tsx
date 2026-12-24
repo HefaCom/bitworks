@@ -55,7 +55,7 @@ export default async function OfferDetailPage({ params }: OfferPageProps) {
         url: `https://www.bitworkske.com/offers/${offer.slug}`,
         provider: {
           '@type': 'Organization',
-          name: 'BitWorks Software Limited',
+          name: 'BitWorks Tech',
           url: 'https://www.bitworkske.com',
         },
         areaServed: ['Kenya', 'East Africa'],

@@ -25,9 +25,9 @@ export const professionalData: BusinessLanding[] = [
 
     heroBadge: 'PropTech Digital Specialist',
     heroStats: [
-      { value: '3.8x', label: 'More Viewing Requests' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Searchable Listing Portals' },
-      { value: 'Top 3', label: 'Local Property SEO Ranks' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '< 1.1s', label: 'Mobile Image Load Speed' },
     ],
     ogImageAlt: 'Modern real estate agency website mockup designed by BitWorks',
@@ -52,7 +52,7 @@ export const professionalData: BusinessLanding[] = [
         cities: ['Miami', 'Austin', 'Dallas', 'Los Angeles', 'Denver', 'Scottsdale'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Schedule PropTech Consultation',
       },
       uk: {
@@ -304,9 +304,9 @@ export const professionalData: BusinessLanding[] = [
 
     heroBadge: 'HealthTech & Dental Digital Specialist',
     heroStats: [
-      { value: '4.2x', label: 'More Online Patient Bookings' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Mobile Appointment Scheduling' },
-      { value: 'Top 3', label: 'Local Dentist Search Rankings' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '60%', label: 'Reduction in Phone Booking Time' },
     ],
     ogImageAlt: 'Modern dental clinic website mockup engineered by BitWorks',
@@ -331,7 +331,7 @@ export const professionalData: BusinessLanding[] = [
         cities: ['Chicago', 'Dallas', 'Houston', 'Phoenix', 'Atlanta', 'Denver'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Book Dental Practice Strategy Call',
       },
       uk: {
@@ -583,9 +583,9 @@ export const professionalData: BusinessLanding[] = [
 
     heroBadge: 'EdTech & Educational Institution Specialist',
     heroStats: [
-      { value: '3.5x', label: 'More Admissions Inquiries' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Online Application Portal' },
-      { value: 'Top 3', label: 'Local School Search Rankings' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '80%', label: 'Reduction in Paper Forms' },
     ],
     ogImageAlt: 'Modern private school website mockup engineered by BitWorks',
@@ -610,7 +610,7 @@ export const professionalData: BusinessLanding[] = [
         cities: ['Boston', 'New York', 'Philadelphia', 'Washington DC', 'Atlanta', 'Chicago'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Schedule School Strategy Call',
       },
       uk: {
@@ -862,9 +862,9 @@ export const professionalData: BusinessLanding[] = [
 
     heroBadge: 'Hospitality & Direct Booking Specialist',
     heroStats: [
-      { value: '4.8x', label: 'More Direct Commission-Free Bookings' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '18–25%', label: 'Saved on OTA Commissions' },
-      { value: 'Top 3', label: 'Hospitality Search Ranks' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '< 1.0s', label: 'Mobile Room Gallery Load' },
     ],
     ogImageAlt: 'Luxury hotel and resort website mockup engineered by BitWorks',
@@ -889,7 +889,7 @@ export const professionalData: BusinessLanding[] = [
         cities: ['Miami', 'Orlando', 'Scottsdale', 'Aspen', 'Charleston', 'Savannah'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Schedule Hospitality Strategy Call',
       },
       uk: {
@@ -1141,9 +1141,9 @@ export const professionalData: BusinessLanding[] = [
 
     heroBadge: 'Food & Beverage Digital Specialist',
     heroStats: [
-      { value: '4.5x', label: 'More Direct Food Orders' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '30%', label: 'Saved on Delivery App Fees' },
-      { value: 'Top 3', label: 'Local Dining Search Ranks' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '100%', label: 'Mobile-Optimized Digital Menu' },
     ],
     ogImageAlt: 'Modern restaurant and café website mockup designed by BitWorks',
@@ -1168,7 +1168,7 @@ export const professionalData: BusinessLanding[] = [
         cities: ['Austin', 'Chicago', 'Miami', 'New York', 'Los Angeles', 'Denver'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Book Restaurant Strategy Call',
       },
       uk: {

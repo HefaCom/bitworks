@@ -49,7 +49,7 @@ export default function PricingPage() {
     url: 'https://www.bitworkske.com/pricing',
     provider: {
       '@type': 'Organization',
-      name: 'BitWorks Digital Agency',
+      name: 'BitWorks Tech',
       url: 'https://www.bitworkske.com',
     },
     hasOfferCatalog: {

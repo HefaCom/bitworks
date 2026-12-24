@@ -28,12 +28,22 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.bitworkske.com'),
-  title: 'BitWorks - Turning Ideas into Digital Reality',
-  description: 'Web, mobile app, and data science agency helping businesses, startups, and influencers digitize, scale, and grow through smart technology and data-driven innovation.',
-  authors: [{ name: 'BitWorks' }],
+  title: 'BitWorks | Software Development Company in Kenya (Nairobi)',
+  description:
+    'Nairobi software development company building business websites, custom software, mobile apps, M-Pesa & KRA eTIMS integrations with full code ownership.',
+  authors: [{ name: BUSINESS_INFO.legalName, url: BUSINESS_INFO.website }],
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: [
+      { url: '/images/branding/logo-full-transparent.png' },
+    ],
+  },
   openGraph: {
-    title: 'BitWorks - Turning Ideas into Digital Reality',
-    description: 'Professional web development, mobile apps, and data analytics services in Kenya and East Africa.',
+    title: 'BitWorks | Software Development Company in Kenya (Nairobi)',
+    description:
+      'Nairobi software development company building business websites, custom software, mobile apps, M-Pesa & KRA eTIMS integrations with full code ownership.',
     type: 'website',
     locale: 'en_KE',
     url: 'https://www.bitworkske.com',
@@ -43,14 +53,15 @@ export const metadata: Metadata = {
         url: 'https://www.bitworkske.com/images/og/og-default.jpg',
         width: 1200,
         height: 630,
-        alt: 'BitWorks - Digital Engineering Agency | Web, Apps & AI Solutions Nairobi Kenya',
+        alt: 'BitWorks — Software Development Company in Nairobi, Kenya',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'BitWorks - Turning Ideas into Digital Reality',
-    description: 'Professional web development, mobile apps, and data analytics services in Kenya.',
+    title: 'BitWorks | Software Development Company in Kenya (Nairobi)',
+    description:
+      'Nairobi software development company building business websites, custom software, mobile apps, M-Pesa & KRA eTIMS integrations with full code ownership.',
     images: ['https://www.bitworkske.com/images/og/og-default.jpg'],
   },
 };
@@ -60,6 +71,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const sameAs = [
+    BUSINESS_INFO.socialProfiles.linkedin,
+    BUSINESS_INFO.socialProfiles.instagram,
+    BUSINESS_INFO.socialProfiles.twitter,
+    ...(BUSINESS_INFO.socialProfiles.googleBusinessProfile
+      ? [BUSINESS_INFO.socialProfiles.googleBusinessProfile]
+      : []),
+  ];
+
   const rootSchema = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -69,44 +89,31 @@ export default function RootLayout({
         name: BUSINESS_INFO.name,
         legalName: BUSINESS_INFO.legalName,
         url: BUSINESS_INFO.website,
-        logo: 'https://www.bitworkske.com/images/branding/logo-full-transparent.png',
-        sameAs: [
-          BUSINESS_INFO.socialProfiles.linkedin,
-          BUSINESS_INFO.socialProfiles.instagram,
-          BUSINESS_INFO.socialProfiles.twitter,
-        ],
+        logo: {
+          '@type': 'ImageObject',
+          url: BUSINESS_INFO.logoUrl,
+        },
+        email: BUSINESS_INFO.email,
+        telephone: BUSINESS_INFO.telephoneRaw,
+        sameAs,
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: BUSINESS_INFO.telephoneRaw,
-          contactType: 'customer service',
+          email: BUSINESS_INFO.email,
+          contactType: 'sales',
           areaServed: ['KE', 'UG'],
           availableLanguage: ['English', 'Swahili'],
         },
       },
       {
-        '@type': 'LocalBusiness',
-        '@id': 'https://www.bitworkske.com/#localbusiness',
-        name: BUSINESS_INFO.name,
-        legalName: BUSINESS_INFO.legalName,
-        image: 'https://www.bitworkske.com/images/branding/logo-full-transparent.png',
-        telephone: BUSINESS_INFO.telephoneFormatted,
-        email: BUSINESS_INFO.email,
+        '@type': 'WebSite',
+        '@id': 'https://www.bitworkske.com/#website',
         url: BUSINESS_INFO.website,
-        priceRange: BUSINESS_INFO.priceRange,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: BUSINESS_INFO.address.streetAddress,
-          addressLocality: BUSINESS_INFO.address.addressLocality,
-          addressRegion: BUSINESS_INFO.address.addressRegion,
-          postalCode: BUSINESS_INFO.address.postalCode,
-          addressCountry: BUSINESS_INFO.address.addressCountry,
+        name: BUSINESS_INFO.name,
+        publisher: {
+          '@id': 'https://www.bitworkske.com/#organization',
         },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: BUSINESS_INFO.geo.latitude,
-          longitude: BUSINESS_INFO.geo.longitude,
-        },
-        openingHoursSpecification: BUSINESS_INFO.openingHoursSpecification,
+        inLanguage: 'en-KE',
       },
     ],
   };

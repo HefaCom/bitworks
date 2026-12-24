@@ -4,10 +4,14 @@ export type SegmentType = 'ke_sme' | 'us_uk' | 'ngo_me' | 'developer';
 
 export type BitWorksEventName =
   | 'generate_lead'
+  | 'quote_estimator_step'
+  | 'quote_estimator_complete'
   | 'book_call_click'
   | 'schedule_confirmed'
   | 'whatsapp_click'
   | 'tel_click'
+  | 'email_click'
+  | 'portfolio_engagement'
   | 'lead_magnet_submit'
   | 'tool_calculation'
   | 'capability_pack_download';

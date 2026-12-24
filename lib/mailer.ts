@@ -318,7 +318,7 @@ export function getProductDeliveryEmailText(order: ProductDeliveryEmailOrder): s
     `Your order reference (${order.reference}) serves as proof of your commercial license.`,
     `Need implementation help? Contact our Nairobi engineering team at ${BUSINESS_INFO.email} or WhatsApp ${BUSINESS_INFO.telephone}.`,
     '',
-    `© ${new Date().getFullYear()} BitWorks Digital Agency • Westlands, Nairobi, Kenya • ${siteUrl}`,
+    `© ${new Date().getFullYear()} BitWorks Tech • Westlands, Nairobi, Kenya • ${siteUrl}`,
   ];
 
   return lines.join('\n');
@@ -555,7 +555,7 @@ export function getProductDeliveryEmailHtml(order: ProductDeliveryEmailOrder): s
               <!-- Footer -->
               <tr>
                 <td style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 20px 32px; text-align: center; font-size: 11px; line-height: 1.6; color: #64748b;">
-                  &copy; ${new Date().getFullYear()} BitWorks Digital Agency &bull; Westlands, Nairobi, Kenya<br>
+                  &copy; ${new Date().getFullYear()} BitWorks Tech &bull; Westlands, Nairobi, Kenya<br>
                   <a href="${escapeHtml(siteUrl)}" style="color: #0047AB; text-decoration: none;">${escapeHtml(siteUrl)}</a>
                   &nbsp;&bull;&nbsp;
                   <a href="mailto:${BUSINESS_INFO.email}" style="color: #0047AB; text-decoration: none;">${BUSINESS_INFO.email}</a>

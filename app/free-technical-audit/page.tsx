@@ -42,7 +42,7 @@ const jsonLd = {
       url: 'https://www.bitworkske.com/free-technical-audit',
       provider: {
         '@type': 'Organization',
-        name: 'BitWorks Software Limited',
+        name: 'BitWorks Tech',
         url: 'https://www.bitworkske.com',
       },
       areaServed: ['Kenya', 'East Africa', 'Global'],

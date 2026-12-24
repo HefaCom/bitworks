@@ -1587,67 +1587,67 @@ export const costPages: CostData[] = [
   },
   {
     "slug": "sacco-core-banking-software-cost-sme",
-    "title": "SACCO Core Banking Software Cost (SME Customization 2026)",
-    "metaDescription": "Cost benchmark for sacco core banking software cost in Kenya (SME Customization). Verified price ranges in KES, line-item budgets, and agency rates.",
-    "h1": "SACCO Core Banking Software Cost in Kenya: SME Customization (2026 Survey)",
+    "title": "SACCO Core Banking Software Cost in Kenya (2026 SME Guide)",
+    "metaDescription": "2026 KES cost guide for SME SACCO core banking software in Kenya: line-item budgets, M-Pesa Daraja integration, data migration, and procurement checklist.",
+    "h1": "SACCO Core Banking Software Cost in Kenya: SME Customization (2026 Kenya Guide)",
     "primaryKeyword": "sacco core banking software cost kenya",
     "intent": "commercial",
-    "lastVerified": "2026-08-15",
+    "lastVerified": "2026-12-25",
     "verified": true,
-    "commercialServiceId": "web-development",
-    "summary": "A comprehensive financial audit and market cost analysis for sacco core banking software cost (SME Customization) in Nairobi and Kenyan commercial hubs.",
-    "body": "## CapEx vs OpEx Financial Breakdown\n\nFor growing Kenyan small and medium enterprises (SMEs), **sacco core banking software cost** demands customized role permissions, multi-branch data synchronization, and automated daily reconciliation. Member deposits, loan management, dividend calculation, and mobile banking modules.\n\n### Capital Expenditures & Licensing\nBuilding **SACCO Core Banking Software Cost** requires balancing one-off engineering fees against recurring infrastructure commitments.\n\n### Procurement Recommendations\n- Structure milestone deliverables around verified acceptance criteria.\n- Ensure all source code repositories, API keys, and deployment credentials remain under internal client ownership.\n- Account for local withholding tax (WHT) of 5% on professional software engineering services.",
+    "commercialServiceId": "custom-software-development",
+    "summary": "A practical 2026 KES budgeting guide for growing Kenyan SACCOs evaluating custom core banking software—covering member deposits, loan underwriting, M-Pesa Paybill reconciliation, and SASRA-ready audit trails.",
+    "body": "## CapEx vs. OpEx Budgeting for Kenyan SACCOs\n\nGrowing Kenyan SACCOs moving off spreadsheets need role-based maker-checker approvals, double-entry share and loan ledgers, dividend calculations, and automated Safaricom Daraja Paybill reconciliation. Unlike per-member cloud rentals that grow expensive every year, owning your custom SACCO platform turns recurring SaaS fees into a one-time capital investment plus predictable hosting and SLA maintenance.\n\n### Where Your Engineering Budget Goes\n- **Core Ledger & Loan Engine**: Immutable double-entry share capital, deposits, guarantor limits, and reducing-balance interest schedules.\n- **M-Pesa Daraja & Member Self-Service**: Express STK Push contributions, C2B Paybill validation webhooks with Suspense Queues, and member mobile statements.\n- **Legacy Excel Migration & Training**: Deterministic opening-balance reconciliation scripts so every member account matches down to the shilling before launch.\n\n### Explore Our SACCO Platform & Live Architecture\n- Ready to review modules and timelines? Explore our [SACCO Software in Kenya](/solutions/sacco-software-kenya) solution hub.\n- See how BitWorks built a production cooperative ledger in our [Penta-O SACCO Core Banking Case Study](/case-studies/penta-o-sacco-core-banking).\n- Ensure all Git repositories, Safaricom portal credentials, and database accounts remain under your society’s direct ownership, and budget for Kenya’s 5% withholding tax (WHT) where applicable.",
     "surveyYear": 2026,
     "sampleSize": 54,
-    "methodology": "Aggregated data from verified agency rate cards, developer quotes, and procurement tenders across Nairobi tech ecosystem.",
+    "methodology": "Indicative 2026 Kenya engineering ranges compiled from BitWorks custom SACCO project scoping, module complexity benchmarks, and Nairobi delivery timelines.",
     "currency": "KES",
     "priceRangeLow": 810000,
     "priceRangeTypical": 1458000,
     "priceRangeHigh": 2916000,
     "costBreakdown": [
       {
-        "item": "Enterprise Systems Planning & Design",
+        "item": "SACCO Ledger Architecture & Discovery",
         "low": 202500,
         "high": 567000,
-        "notes": "Technical design and project milestones."
+        "notes": "Double-entry schema, loan rules, guarantor matrix, and wireframes."
       },
       {
-        "item": "Core Module Development",
+        "item": "Core Member, Savings & Loan Modules",
         "low": 405000,
         "high": 1458000,
-        "notes": "Implementation, database schemas, and unit tests."
+        "notes": "Web admin portal, member mobile app, dividends, and automated tests."
       },
       {
-        "item": "Third-Party API & Webhook Hooks",
+        "item": "Safaricom M-Pesa Daraja & SMS Hooks",
         "low": 121500,
         "high": 486000,
-        "notes": "Payment gateways and compliance endpoints."
+        "notes": "STK Push, C2B Paybill reconciliation, B2C maker-checker payouts, and SMS alerts."
       },
       {
-        "item": "Security Hardening & Launch",
+        "item": "Excel Data Migration, Security & Launch",
         "low": 81000,
         "high": 405000,
-        "notes": "OWASP auditing and production deployment."
+        "notes": "Opening-balance reconciliation, RBAC hardening, and staff training."
       }
     ],
     "factorsAffectingCost": [
-      "Degree of custom integration required with existing SME accounting ledgers (e.g. QuickBooks, Zoho).",
-      "Expected monthly transaction volume and concurrent staff user seats.",
-      "Mandatory compliance audits by KRA eTIMS, ODPC, or CBK for enterprise systems."
+      "Number of distinct loan products, guarantor rules, and automated dividend formulas required.",
+      "Scope of legacy Excel or older software data cleanup prior to opening-balance migration.",
+      "Whether a dedicated iOS/Android member mobile app and USSD channel are included in Phase 1."
     ],
     "hiddenCostsToAvoid": [
-      "Ongoing SaaS licensing for transactional SMS alert gateways (e.g. Africa's Talking).",
-      "Staff training sessions and change management for operational teams in Kenya.",
-      "Unplanned scope expansion without formal change order documentation."
+      "Ongoing transactional SMS gateway costs (e.g. Africa’s Talking) for member deposit alerts.",
+      "Safaricom Paybill/B2C transaction tariffs and cloud hosting renewals under your society’s account.",
+      "Unscoped mid-sprint feature requests without written milestone change orders."
     ],
     "faq": [
       {
-        "question": "Can an SME upgrade from a standard system to this custom tier?",
-        "answer": "Yes, the modular architecture allows seamless migration of existing database records and operational workflows."
+        "question": "Can a growing SACCO launch Phase 1 first and add mobile apps or B2C loans later?",
+        "answer": "Yes. Our modular architecture lets SACCOs launch the core double-entry ledger and automated Paybill reconciliation first, then roll out member mobile apps and maker-checker B2C disbursements in Phase 2."
       },
       {
-        "question": "What is the estimated delivery timeframe for sme customization?",
-        "answer": "Delivery typically ranges from 6 to 10 weeks depending on team capacity and third-party approval turnaround."
+        "question": "What is the typical delivery timeframe for an SME SACCO core banking build in Kenya?",
+        "answer": "Delivery typically takes 8 to 14 weeks depending on legacy Excel data cleanliness, loan product complexity, and Safaricom Daraja production sign-off."
       }
     ]
   },

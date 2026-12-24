@@ -56,7 +56,7 @@ export default async function FlagshipCaseStudyPage({ params }: CaseStudyProps) 
         operatingSystem: 'Web, Android, iOS',
         description: cs.metaDescription,
         url: `https://www.bitworkske.com/case-studies/${cs.slug}`,
-        creator: { '@type': 'Organization', name: 'BitWorks Software Limited' },
+        creator: { '@type': 'Organization', name: 'BitWorks Tech' },
       },
       {
         '@type': 'Article',

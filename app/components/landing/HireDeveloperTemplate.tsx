@@ -33,6 +33,15 @@ import { HireDeveloperPageData } from '../../data/hire-developers/hireDeveloperT
 import HireModal, { HireModalContext } from '../programmatic/HireModal';
 import { projects } from '../../data/projects';
 import { getTechHireHref } from '../../utils/techHireLinks';
+import { submitContactInquiry } from '../../../lib/contact-client';
+import { captureAttributionParams, trackEvent } from '../../../lib/analytics';
+
+const CANONICAL_CASE_STUDY_PATHS: Record<string, string> = {
+  'pentao-sacco': '/case-studies/penta-o-sacco-core-banking',
+  'haoswipe-real-estate': '/case-studies/haoswipe-real-estate-app',
+  mediconsult: '/case-studies/mediconsult-clinic-booking',
+  'agritech-analytics': '/case-studies/agritech-yield-forecasting',
+};
 
 interface HireDeveloperTemplateProps {
   data: HireDeveloperPageData;
@@ -40,15 +49,22 @@ interface HireDeveloperTemplateProps {
 }
 
 export default function HireDeveloperTemplate({ data, region }: HireDeveloperTemplateProps) {
+  const isHireSlug = data.slug.startsWith('hire-');
+  const displayHeadline = isHireSlug
+    ? data.headline || `Hire ${data.techName} Developers`
+    : data.headline || data.techName;
+  const breadcrumbLabel = isHireSlug ? `Hire ${data.techName} Developers` : data.techName;
+  const ctaEntityLabel = isHireSlug ? `Hire ${data.techName} Developers` : `${data.techName}`;
+
   const [activeServiceTab, setActiveServiceTab] = useState(0);
   const [activeTechCategory, setActiveTechCategory] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalContext, setModalContext] = useState<HireModalContext>({
-    title: `Hire Our ${data.techName} Engineers`,
+    title: isHireSlug ? `Hire Our ${data.techName} Engineers` : `Discuss ${data.techName}`,
     category: data.techCategory,
     defaultService: `${data.techName} Development`,
-    suggestedScope: `We need BitWorks' senior ${data.techName} engineers to build our project...`,
+    suggestedScope: `We would like to discuss ${data.techName} engineering for our organization...`,
   });
 
   // Select 4 showcase portfolio projects, prioritizing matching technology or category
@@ -82,16 +98,18 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
   const phoneDisplay = '+254 707 615 535';
   const phoneTel = '+254707615535';
 
-  const regionTag = region ? region.toUpperCase() : 'GLOBAL';
+  const regionTag = region ? region.toUpperCase() : 'KENYA';
   const whatsappMsg = encodeURIComponent(
-    `Hello BitWorks! [${regionTag}] I want to hire senior ${data.techName} developers for our engineering team.`
+    isHireSlug
+      ? `Hello BitWorks! [${regionTag}] I want to hire senior ${data.techName} developers for our engineering team.`
+      : `Hello BitWorks! [${regionTag}] I would like a scoped proposal for ${data.techName}.`
   );
   const whatsappUrl = `https://wa.me/254707615535?text=${whatsappMsg}`;
 
   // Helper to trigger HireModal with clean context
   const triggerModal = (_actionTitle?: string, _hint?: string) => {
     setModalContext({
-      title: `Hire ${data.techName} Developers`,
+      title: isHireSlug ? `Hire ${data.techName} Developers` : `Scope ${data.techName}`,
       category: data.techCategory,
       defaultService: `${data.techName} Development`,
       suggestedScope: '',
@@ -128,27 +146,35 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
     setFormError('');
 
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: `${formState.firstName} ${formState.lastName}`.trim(),
-          email: formState.email,
-          phone: formState.phone,
-          company: formState.company,
-          service: `${data.techName} Development`,
-          budget: formState.budget,
-          message: `[${regionTag} Lead - ${data.slug}]\nCompany: ${formState.company}\nBudget: ${formState.budget}\nMessage: ${formState.message}`,
-        }),
+      const attribution = captureAttributionParams();
+      const result = await submitContactInquiry({
+        name: `${formState.firstName} ${formState.lastName}`.trim(),
+        email: formState.email,
+        phone: formState.phone,
+        company: formState.company,
+        service: `${data.techName} Development`,
+        budget: formState.budget,
+        segment: region ? 'us_uk' : 'ke_sme',
+        message: `[${regionTag} Lead - ${data.slug}]\nCompany: ${formState.company}\nBudget: ${formState.budget}\nMessage: ${formState.message}`,
+        website_url: formState.website_url,
+        ...attribution,
+        source_page: attribution.source_page || `/${data.slug}`,
       });
 
-      const resData = await res.json();
-      if (!res.ok || !resData.success) {
-        throw new Error(resData.error || 'Failed to submit inquiry.');
+      if (!result.ok) {
+        throw new Error(result.error || 'Failed to submit inquiry.');
       }
+
+      trackEvent('generate_lead', {
+        form_name: 'landing_inline_form',
+        page_slug: data.slug,
+        region: region || 'ke',
+        service: data.techName,
+      });
       setFormSuccess(true);
-    } catch (err: any) {
-      setFormError(err.message || 'An error occurred. Please contact us via WhatsApp.');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'An error occurred. Please contact us via WhatsApp.';
+      setFormError(msg);
     } finally {
       setFormLoading(false);
     }
@@ -171,19 +197,17 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
-          <nav className="flex items-center space-x-2 text-xs font-semibold text-blue-600 mb-6 uppercase tracking-wider">
+          <nav className="flex items-center space-x-2 text-xs font-semibold text-blue-600 mb-6 uppercase tracking-wider" aria-label="Breadcrumb">
             <Link href={regionPrefix || '/'} className="hover:underline">Home</Link>
             <span>&gt;</span>
-            {/* <Link href={`${regionPrefix}/services`} className="hover:underline hidden">Hire Developers</Link>
-            <span>&gt;</span> */}
-            <span className="text-slate-500">Hire {data.techName} Developer</span>
+            <span className="text-slate-500">{breadcrumbLabel}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Column: Headline, Copy & Orange Button */}
+            {/* Left Column: Headline, Copy & CTA Buttons */}
             <div className="lg:col-span-7 space-y-6">
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#061838] uppercase leading-[1.12]">
-                HIRE {data.techName} DEVELOPERS
+              <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#061838] leading-[1.12]">
+                {displayHeadline}
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
@@ -198,27 +222,27 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                   SCHEDULE A CALL
                 </button>
 
-                <button
-                  onClick={() => triggerModal(`Hire Our ${data.techName} Engineers`, 'Hero secondary action')}
+                <Link
+                  href="/get-a-quote"
                   className="px-7 py-4 bg-slate-100 hover:bg-slate-200 text-[#061838] font-bold uppercase text-sm tracking-wider rounded-md transition-all cursor-pointer text-center border border-slate-200"
                 >
-                  HIRE OUR ENGINEERS
-                </button>
+                  {isHireSlug ? 'REQUEST TEAM ESTIMATE' : 'REQUEST PROJECT QUOTE'}
+                </Link>
               </div>
 
               {/* Trust Micro-Badges */}
               <div className="flex flex-wrap items-center gap-6 pt-3 text-xs text-slate-500 font-medium">
                 <span className="flex items-center space-x-1.5">
                   <Check className="w-4 h-4 text-emerald-600 font-bold" />
-                  <span>Sprint Kickoff in 48h</span>
+                  <span>Direct Senior Engineers</span>
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <Check className="w-4 h-4 text-emerald-600 font-bold" />
-                  <span>Strict NDA & 100% IP Transfer</span>
+                  <span>Mutual NDA &amp; 100% IP Ownership</span>
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <Check className="w-4 h-4 text-emerald-600 font-bold" />
-                  <span>Guaranteed Project Delivery</span>
+                  <span>Fixed-Scope Weekly Sprints</span>
                 </span>
               </div>
             </div>
@@ -332,7 +356,9 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
       <section className="py-20 bg-[#07162c] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-4xl font-black uppercase text-white tracking-tight text-center mb-14">
-            WHY CHOOSE US TO HIRE {data.techName} DEVELOPERS
+            {isHireSlug
+              ? `WHY CHOOSE US TO HIRE ${data.techName} DEVELOPERS`
+              : `WHY CHOOSE BITWORKS FOR ${data.techName}`}
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -375,7 +401,9 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
           {/* Header Row with Title and Orange CTA */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-12">
             <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#061838] tracking-tight">
-              BENEFITS OF HIRING {data.techName} DEVELOPERS
+              {isHireSlug
+                ? `BENEFITS OF HIRING ${data.techName} DEVELOPERS`
+                : `KEY ADVANTAGES OF OUR ${data.techName} ARCHITECTURE`}
             </h2>
 
             <button
@@ -653,7 +681,13 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
 
                     <div className="pt-2 border-t border-slate-100">
                       <Link
-                        href={`/portfolio/${project.id}`}
+                        href={CANONICAL_CASE_STUDY_PATHS[project.id] || `/portfolio/${project.id}`}
+                        onClick={() =>
+                          trackEvent('portfolio_engagement', {
+                            project: project.title,
+                            location: data.slug,
+                          })
+                        }
                         className="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center space-x-1 uppercase tracking-wider group/link cursor-pointer"
                       >
                         <span>Read Case Study</span>
@@ -668,10 +702,10 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
 
           <div className="text-center">
             <Link
-              href="/portfolio"
+              href="/case-studies"
               className="inline-flex items-center justify-center px-8 py-3.5 bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-extrabold uppercase text-xs tracking-wider rounded-md shadow-sm hover:shadow-md transition-all cursor-pointer"
             >
-              VIEW MORE CASES
+              VIEW ALL CASE STUDIES
             </Link>
           </div>
         </div>
@@ -694,6 +728,7 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                 >
                   <button
                     id={`faq-btn-${idx}`}
+                    type="button"
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${idx}`}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
@@ -706,16 +741,20 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                       {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                     </span>
                   </button>
-                  {isOpen && (
-                    <div
-                      id={`faq-answer-${idx}`}
-                      role="region"
-                      aria-labelledby={`faq-btn-${idx}`}
-                      className="px-6 py-5 bg-white text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100"
-                    >
-                      {faq.answer}
+                  <div
+                    id={`faq-answer-${idx}`}
+                    role="region"
+                    aria-labelledby={`faq-btn-${idx}`}
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out bg-white ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-6 py-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        {faq.answer}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
@@ -733,19 +772,27 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                 TELL US ABOUT YOUR PROJECT
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                A senior solutions architect will review your project scope and reply within 2 hours.
+                A senior solutions architect will review your project scope and reply within 1 business day.
               </p>
             </div>
 
             <div className="text-xs text-slate-600 space-y-1 sm:text-right shrink-0">
-              <div className="flex items-center sm:justify-end space-x-1.5">
+              <a
+                href="mailto:hello@bitworkske.com"
+                onClick={() => trackEvent('email_click', { location: `${data.slug}_form_header` })}
+                className="flex items-center sm:justify-end space-x-1.5 hover:text-blue-600 transition-colors"
+              >
                 <Mail className="w-3.5 h-3.5 text-blue-600" />
                 <span className="font-semibold">hello@bitworkske.com</span>
-              </div>
-              <div className="flex items-center sm:justify-end space-x-1.5">
+              </a>
+              <a
+                href={`tel:${phoneTel}`}
+                onClick={() => trackEvent('tel_click', { location: `${data.slug}_form_header` })}
+                className="flex items-center sm:justify-end space-x-1.5 hover:text-blue-600 transition-colors"
+              >
                 <Phone className="w-3.5 h-3.5 text-blue-600" />
                 <span className="font-semibold">{phoneDisplay}</span>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -756,15 +803,16 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                 <div className="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-2">
                   <CheckCircle2 className="w-10 h-10" />
                 </div>
-                <h4 className="text-2xl font-black uppercase text-white">Inquiry Received!</h4>
+                <h3 className="text-2xl font-black uppercase text-white">Inquiry Received!</h3>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-                  Thank you! Our senior team has received your {data.techName} specification. We will review and respond within 2 hours during active business hours.
+                  Thank you! Our senior team has received your {data.techName} specification. We will review and respond within 1 business day.
                 </p>
                 <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('whatsapp_click', { location: `${data.slug}_form_success` })}
                     className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-md font-bold text-xs uppercase tracking-wider transition-all shadow"
                   >
                     Chat on WhatsApp Now
@@ -932,11 +980,17 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                     <input
                       id="hire-terms"
                       type="checkbox"
+                      required
                       checked={formState.agreeTerms}
                       onChange={(e) => setFormState({ ...formState, agreeTerms: e.target.checked })}
                       className="rounded text-[#FF9900] focus:ring-[#FF9900]"
                     />
-                    <span>I agree to the strict NDA & Privacy Policy</span>
+                    <span>
+                      I agree to the mutual NDA &amp;{' '}
+                      <Link href="/privacy" className="text-[#E5A83B] hover:underline">
+                        Privacy Policy
+                      </Link>
+                    </span>
                   </label>
 
                   <button
@@ -982,14 +1036,14 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
         </section>
       )}
 
-      {/* 12. STICKY FLOATING BOTTOM CTA (Appears on Scroll) */}
+      {/* 12. STICKY FLOATING BOTTOM CTA (Appears on Scroll — padded clear of floating WhatsApp on mobile) */}
       {showStickyBar && (
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-3 px-4 shadow-2xl transition-all animate-in slide-in-from-bottom duration-300">
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-3 pl-4 pr-20 sm:px-4 shadow-2xl transition-all animate-in slide-in-from-bottom duration-300">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="hidden sm:flex items-center space-x-3">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
               <div className="text-xs font-black uppercase tracking-wider text-[#061838]">
-                Hire Senior {data.techName} Developers
+                {ctaEntityLabel}
               </div>
               <div className="text-xs text-slate-500 flex items-center space-x-1">
                 <span className="font-semibold text-emerald-700">100% Client IP</span>
@@ -1000,6 +1054,7 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
             <div className="flex items-center space-x-3 w-full sm:w-auto justify-end">
               <a
                 href={`tel:${phoneTel}`}
+                onClick={() => trackEvent('tel_click', { location: `${data.slug}_sticky_bar` })}
                 className="hidden md:flex items-center space-x-1.5 text-xs text-slate-700 hover:text-blue-600 px-3 py-2 rounded-md bg-slate-100 hover:bg-slate-200 transition-all font-semibold"
               >
                 <Phone className="w-3.5 h-3.5 text-blue-600" />
@@ -1010,6 +1065,7 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { location: `${data.slug}_sticky_bar` })}
                 className="hidden lg:flex items-center space-x-1.5 text-xs text-emerald-700 hover:text-emerald-800 px-3 py-2 rounded-md bg-emerald-50 border border-emerald-200 transition-all font-semibold"
               >
                 <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
@@ -1017,10 +1073,10 @@ export default function HireDeveloperTemplate({ data, region }: HireDeveloperTem
               </a>
 
               <button
-                onClick={() => triggerModal(`Hire ${data.techName} Team Now`, 'Sticky bar action')}
+                onClick={() => triggerModal(`Scope ${data.techName}`, 'Sticky bar action')}
                 className="w-full sm:w-auto px-6 py-2.5 bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-black text-xs uppercase tracking-wider rounded-md shadow transition-all cursor-pointer"
               >
-                HIRE {data.techName} TEAM
+                {isHireSlug ? `HIRE ${data.techName} TEAM` : 'REQUEST A QUOTE'}
               </button>
             </div>
           </div>

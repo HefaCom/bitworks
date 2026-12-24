@@ -2,13 +2,22 @@ import { notFound } from 'next/navigation';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import ServicePageClient from './ServicePageClient';
-import { services, getServiceById, getServiceSlugs } from '../../../lib/services-data';
+import WebsiteDevelopmentKenyaPage from './WebsiteDevelopmentKenyaPage';
+import CustomSoftwareKenyaPage from './CustomSoftwareKenyaPage';
+import { services, getServiceById } from '../../../lib/services-data';
 
 interface ServicePageProps {
   params: Promise<{
     slug: string;
   }>;
 }
+
+const SERVICE_TYPE_LABELS: Record<string, string> = {
+  'website-development-kenya': 'Website Development',
+  'custom-software-development': 'Custom Software Development',
+  'mpesa-integration-kenya': 'M-Pesa Daraja API Integration',
+  'mobile-app-development-kenya': 'Mobile Application Development',
+};
 
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
@@ -18,37 +27,18 @@ export default async function ServicePage({ params }: ServicePageProps) {
     notFound();
   }
 
-  // JSON-LD structured data for SEO
+  const canonicalUrl = `https://www.bitworkske.com/services/${service.id}`;
+  const cleanServiceType = SERVICE_TYPE_LABELS[service.id] || service.title;
+
+  // Unified entity graph referencing site-wide #organization from app/layout.tsx
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: service.title,
+    name: service.title,
+    serviceType: cleanServiceType,
+    url: canonicalUrl,
     provider: {
-      '@type': 'Organization',
-      name: 'BitWorks',
-      description: service.longDescription,
-      url: 'https://www.bitworkske.com',
-      logo: 'https://www.bitworkske.com/images/branding/logo-full-transparent.png',
-      sameAs: [
-        'https://www.linkedin.com/company/bitworkske/',
-        'https://www.instagram.com/bitworkske/',
-        'https://x.com/bitworkske',
-      ],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        telephone: '+254707615535',
-        email: 'hello@bitworkske.com',
-        contactType: 'sales',
-        areaServed: ['KE', 'UG'],
-        availableLanguage: ['English', 'Swahili'],
-      },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Nairobi',
-        addressRegion: 'Nairobi County',
-        postalCode: '00100',
-        addressCountry: 'KE',
-      },
+      '@id': 'https://www.bitworkske.com/#organization',
     },
     description: service.seo.description,
     areaServed: [
@@ -57,7 +47,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
     ],
   };
 
-  // FAQ structured data
+  // FAQ structured data (matches SSR-rendered FAQ copy)
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -92,9 +82,19 @@ export default async function ServicePage({ params }: ServicePageProps) {
         '@type': 'ListItem',
         position: 3,
         name: service.title,
-        item: `https://www.bitworkske.com/services/${service.id}`,
+        item: canonicalUrl,
       },
     ],
+  };
+
+  const renderContent = () => {
+    if (service.id === 'website-development-kenya') {
+      return <WebsiteDevelopmentKenyaPage service={service} />;
+    }
+    if (service.id === 'custom-software-development') {
+      return <CustomSoftwareKenyaPage service={service} />;
+    }
+    return <ServicePageClient service={service} />;
   };
 
   return (
@@ -112,17 +112,19 @@ export default async function ServicePage({ params }: ServicePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <Navigation />
-      <ServicePageClient service={service} />
+      {renderContent()}
       <Footer />
     </div>
   );
 }
 
-// Generate static params for all services
+// Generate static params for canonical services (exclude redirected duplicate custom-software-development-kenya)
 export async function generateStaticParams() {
-  return services.map((service) => ({
-    slug: service.id,
-  }));
+  return services
+    .filter((service) => service.id !== 'custom-software-development-kenya')
+    .map((service) => ({
+      slug: service.id,
+    }));
 }
 
 // Generate metadata for SEO

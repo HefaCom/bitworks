@@ -96,7 +96,6 @@ export function getSitemapSegmentUrls(segmentId: SitemapSegmentId): MetadataRout
     case 'services-offers': {
       const kenyaFlagshipSlugs = [
         'mpesa-integration-kenya',
-        'custom-software-development-kenya',
         'mobile-app-development-kenya',
         'website-development-kenya',
       ];
@@ -242,9 +241,6 @@ export function getSitemapSegmentUrls(segmentId: SitemapSegmentId): MetadataRout
         { url: `${BASE_URL}/ngo/capability-statement`, lastModified: resolveLastMod('/ngo/capability-statement') },
         { url: `${BASE_URL}/ngo/procurement-and-registration`, lastModified: resolveLastMod('/ngo/procurement-and-registration') },
         { url: `${BASE_URL}/pricing/me-system`, lastModified: resolveLastMod('/pricing/me-system') },
-        { url: `${BASE_URL}/tools/sample-size-calculator`, lastModified: resolveLastMod('/tools/sample-size-calculator') },
-        { url: `${BASE_URL}/tools/ngo-data-readiness-assessment`, lastModified: resolveLastMod('/tools/ngo-data-readiness-assessment') },
-        { url: `${BASE_URL}/resources/me-systems-buyers-guide`, lastModified: resolveLastMod('/resources/me-systems-buyers-guide') },
         ...ngoOffers.map((o) => ({
           url: `${BASE_URL}/offers/${o.slug}`,
           lastModified: resolveLastMod(`/offers/${o.slug}`),

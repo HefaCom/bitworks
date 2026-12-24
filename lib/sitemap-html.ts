@@ -508,7 +508,7 @@ export function renderSitemapIndexHtml(lastmod: string): string {
       </table>
     </div>
     <div class="footer-note">
-      <span>BitWorks Software Limited · Westlands, Nairobi</span>
+      <span>BitWorks Tech · Westlands, Nairobi</span>
       <span>HTML Sitemap Overview: <a href="/sitemap" style="color: var(--cobalt); font-weight: 600;">/sitemap</a> · Raw XML: <a href="/sitemap-index.xml?format=xml" style="color: var(--cobalt); font-weight: 600;">?format=xml</a></span>
     </div>
   </main>
@@ -609,7 +609,7 @@ export function renderSubSitemapHtml(segmentId: SitemapSegmentId, entries: Metad
     </div>
 
     <div class="footer-note">
-      <span>BitWorks Software Limited · Westlands, Nairobi</span>
+      <span>BitWorks Tech · Westlands, Nairobi</span>
       <span>Parent: <a href="/sitemap-index.xml" style="color: var(--cobalt); font-weight: 600;">/sitemap-index.xml</a> · Raw XML: <a href="/sitemap/${escapeHtml(segmentId)}.xml?format=xml" style="color: var(--cobalt); font-weight: 600;">?format=xml</a></span>
     </div>
   </main>

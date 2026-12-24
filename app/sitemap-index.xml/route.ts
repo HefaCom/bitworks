@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
   const baseUrl = 'https://www.bitworkske.com';
-  const lastmod = '2026-12-07T00:00:00Z';
+  const lastmod = '2026-12-25T00:00:00Z';
 
   if (shouldServeHtmlSitemap(request)) {
     return new NextResponse(renderSitemapIndexHtml(lastmod), {
@@ -33,7 +33,7 @@ ${SITEMAP_SEGMENTS.map(
     status: 200,
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'private, no-store, max-age=0',
+      'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
       Vary: 'Accept, User-Agent, Sec-Fetch-Dest',
     },
   });

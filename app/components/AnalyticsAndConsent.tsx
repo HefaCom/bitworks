@@ -4,12 +4,13 @@ import { useEffect, useState } from 'react';
 import Script from 'next/script';
 import Link from 'next/link';
 
-const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || '';
+const GA4_ID = (process.env.NEXT_PUBLIC_GA4_ID || '').trim();
 const CONSENT_STORAGE_KEY = 'bw_consent_v2';
 
 /**
- * Installs GA4 (when NEXT_PUBLIC_GA4_ID is configured) with Google Consent Mode v2
- * defaults (`analytics_storage` + `ad_storage` denied until opt-in on consent banner).
+ * Installs GA4 (when NEXT_PUBLIC_GA4_ID is configured) with Google Consent Mode v2.
+ * Returning users who previously accepted analytics have consent restored synchronously
+ * inside the inline bootstrap snippet before `gtag('config', ...)` runs (no race condition).
  */
 export default function AnalyticsAndConsent() {
   const [showBanner, setShowBanner] = useState(false);
@@ -17,15 +18,15 @@ export default function AnalyticsAndConsent() {
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-      if (saved === 'granted' && typeof window.gtag === 'function') {
+      if (!saved) {
+        setShowBanner(true);
+      } else if (saved === 'granted' && typeof window.gtag === 'function') {
         window.gtag('consent', 'update', {
           analytics_storage: 'granted',
           ad_storage: 'denied',
           ad_user_data: 'denied',
           ad_personalization: 'denied',
         });
-      } else if (!saved) {
-        setShowBanner(true);
       }
     } catch {
       // Ignore storage failures
@@ -58,8 +59,10 @@ export default function AnalyticsAndConsent() {
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               window.gtag = gtag;
+              var savedConsent = null;
+              try { savedConsent = window.localStorage.getItem('${CONSENT_STORAGE_KEY}'); } catch (e) {}
               gtag('consent', 'default', {
-                'analytics_storage': 'denied',
+                'analytics_storage': savedConsent === 'granted' ? 'granted' : 'denied',
                 'ad_storage': 'denied',
                 'ad_user_data': 'denied',
                 'ad_personalization': 'denied',
@@ -80,7 +83,7 @@ export default function AnalyticsAndConsent() {
         <div
           role="dialog"
           aria-label="Cookie and analytics preferences"
-          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-[60] bg-[#081836] text-white border border-white/15 rounded-2xl p-4 shadow-2xl text-xs"
+          className="fixed bottom-4 left-4 right-20 sm:right-auto sm:max-w-md z-[60] bg-[#081836] text-white border border-white/15 rounded-2xl p-4 shadow-2xl text-xs"
         >
           <p className="text-slate-200 leading-relaxed mb-3">
             We use essential storage and optional privacy-friendly analytics to measure page performance. See our{' '}

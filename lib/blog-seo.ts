@@ -562,7 +562,7 @@ export function buildArticleSchema({
       },
       publisher: {
         '@type': 'Organization',
-        name: 'BitWorks Software Limited',
+        name: 'BitWorks Tech',
         url: 'https://www.bitworkske.com',
         logo: {
           '@type': 'ImageObject',

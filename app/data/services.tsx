@@ -251,9 +251,9 @@ export const services: Service[] = [
         color: 'from-[#0047AB] to-[#003A8A]',
         bgColor: 'bg-blue-50',
         heroStats: [
-            { value: '80+', label: 'software projects delivered across East Africa' },
-            { value: '4.9/5', label: 'average client satisfaction rating' },
-            { value: '4+', label: 'years of expertise in custom software engineering' },
+            { value: '100% IP', label: 'full source code & cloud ownership in your repo' },
+            { value: 'KES 850k', label: 'starting Phase-1 core system ($6,540 USD)' },
+            { value: '6–10 Wks', label: 'typical sprint timeline to production launch' },
         ],
         subServices: [
             { id: 'web-applications', title: 'Web Applications', description: 'Dynamic custom web applications built with Next.js and React for speed, SEO, and scalability.', icon: <Globe className="w-8 h-8" /> },
@@ -327,20 +327,20 @@ export const services: Service[] = [
         testimonials: sharedTestimonials,
         pricing: {
             basic: {
-                name: 'Starter',
-                price: 'KSh 150,000',
-                features: ['5-page responsive website', 'Mobile optimization', 'Basic SEO setup', 'Contact form integration', '3 months support'],
+                name: 'Architecture Blueprint',
+                price: 'KES 150,000 – 300,000',
+                features: ['1–2 weeks scoping sprint', 'Database schema & API contract design', 'Interactive UI/UX wireframes', 'Fixed Phase-1 implementation quote'],
             },
             professional: {
-                name: 'Professional',
-                price: 'KSh 350,000',
-                features: ['10-page responsive website', 'Mobile app (iOS/Android)', 'M-Pesa integration', 'Advanced SEO optimization', 'Admin dashboard', '6 months support', 'Performance optimization'],
+                name: 'Phase-1 Core System',
+                price: 'KES 850,000 – 2,200,000',
+                features: ['6–10 weeks delivery', 'Full web portal & transactional database', 'Safaricom Daraja M-Pesa & KRA eTIMS integration', 'Weekly staging demos & UAT', '30-day launch warranty', '100% source-code & cloud IP ownership'],
                 popular: true,
             },
             enterprise: {
-                name: 'Enterprise',
-                price: 'Custom',
-                features: ['Unlimited pages', 'Custom mobile app', 'Multiple payment integrations', 'Advanced analytics', 'Custom features', '12 months support', 'Dedicated project manager'],
+                name: 'Multi-Module Enterprise',
+                price: 'KES 2,500,000 – 6,500,000+',
+                features: ['10–18 weeks phased delivery', 'Multi-branch ERP / SACCO core / Mobile apps', 'Legacy Excel & database ETL migration', 'Automated QA & RBAC security hardening', 'Optional ongoing SLA support retainer'],
             },
         },
         process: [
@@ -352,17 +352,18 @@ export const services: Service[] = [
             { step: '06', title: 'Release & Support', description: 'We deploy the software to production, followed by ongoing monitoring and maintenance to ensure continuous operation and support for your custom software.', details: ['Application deployment to live environments', 'Performance monitoring and user feedback analysis', 'Continuous support, updates, and maintenance for your custom software'], icon: <TrendingUp className="w-8 h-8" /> },
         ],
         faqs: [
-            { question: 'How long does it take to develop custom software?', answer: 'Project timelines vary by scope. A typical MVP takes 6-10 weeks, while full-featured platforms can take 3-6 months. We provide detailed timelines during the discovery phase and keep you updated throughout development.' },
-            { question: 'Do you provide ongoing maintenance and support?', answer: 'Yes. Every project includes a support period, and we offer extended maintenance packages starting from KSh 25,000/month. This covers bug fixes, security updates, performance optimization, and feature enhancements.' },
-            { question: 'Can you integrate M-Pesa and other payment systems?', answer: 'Absolutely. We have deep experience with M-Pesa STK Push, C2B, and B2C integrations, along with Stripe, PayPal, and local Kenyan payment gateways. Payment integration is a core competency of our team.' },
-            { question: 'Do you work with existing systems and legacy software?', answer: 'Yes. We regularly help businesses modernize legacy systems, migrate data, and integrate new software with existing CRMs, ERPs, and third-party tools through APIs and custom connectors.' },
-            { question: 'Who owns the source code and intellectual property?', answer: 'You do. Once the project is complete and fully paid, you retain full ownership of all source code, designs, and intellectual property we produce for you.' },
-            { question: 'What technologies do you use for custom development?', answer: 'Our primary stack includes React/Next.js for web, React Native for mobile, Node.js/Python for backends, and PostgreSQL/MongoDB for databases. We select the right tools based on your project requirements.' },
+            { question: 'When should a Kenyan company choose custom software over Odoo, Zoho, or QuickBooks?', answer: 'Choose custom software when unique lending/commission rules, multi-branch approval controls, native M-Pesa Daraja and KRA eTIMS workflows, or escalating per-user USD SaaS fees outgrow off-the-shelf software. When QuickBooks, Zoho, or Odoo fits cleanly, we tell you upfront and help integrate it instead.' },
+            { question: 'How long does it take to develop custom software in Kenya?', answer: 'An Architecture Blueprint takes 1–2 weeks. A Phase-1 custom web application or core business system typically launches in 6–10 weeks, while multi-module enterprise platforms or mobile ecosystems run 10–18 weeks with weekly staging demos.' },
+            { question: 'Who owns the source code, database, and cloud infrastructure?', answer: 'Your organization owns 100% of the source code, database schemas, designs, and cloud accounts upon milestone completion. BitWorks commits directly into Git repositories under your organization’s control.' },
+            { question: 'How do you migrate historical data from Excel spreadsheets or legacy systems?', answer: 'We write deterministic ETL migration scripts with automated balance and discrepancy checks—verifying member, customer, or inventory totals to the shilling before retiring spreadsheets.' },
+            { question: 'Can you integrate Safaricom M-Pesa Daraja, bank APIs, and KRA eTIMS?', answer: 'Yes. Safaricom Daraja (Express STK Push, C2B Paybill validation/confirmation, maker-checker B2C disbursements), Pesapal/Paystack, and KRA eTIMS (OSCU/VSCU) fiscal invoicing are first-class modules in our Kenyan engineering builds.' },
+            { question: 'What post-launch maintenance and SLA support options do you provide?', answer: 'Every production launch includes a 30-day warranty for bug fixes and stabilization. Afterward, optional monthly SLA retainers cover server monitoring, security patching, database health checks, and ongoing feature sprints.' },
+            { question: 'Can Nairobi organizations meet your engineers in person before starting?', answer: 'Yes. Operating from Westlands, Nairobi, our engineers conduct scheduled in-person discovery and UAT sessions across Westlands, CBD, Upper Hill, Kilimani, and Industrial Area alongside fast virtual workshops across Kenya and Uganda.' },
         ],
         seo: {
-            title: 'Custom Software Development Services Kenya | BitWorks',
-            description: 'Professional custom software development services in Kenya. Bespoke web applications, mobile apps, API systems, and e-commerce platforms built for your business. Get a free quote today.',
-            keywords: ['custom software development Kenya', 'bespoke software solutions', 'software engineering services Kenya', 'custom application development', 'web development Kenya', 'mobile app development Kenya'],
+            title: 'Custom Software Development Kenya | Bespoke Systems | BitWorks',
+            description: 'Bespoke custom software development in Kenya for SMEs, SACCOs, and enterprises. Web portals, ERPs, M-Pesa Daraja & KRA eTIMS systems with 100% code ownership.',
+            keywords: ['custom software development Kenya', 'bespoke software development company', 'business software development Kenya', 'enterprise application development Kenya', 'custom web application development Nairobi'],
         },
         painPoints: [
             { problem: 'Off-the-shelf software doesn\'t fit your business processes', solution: 'We build bespoke solutions designed around exactly how your team works — no compromises, no workarounds.' },
@@ -408,9 +409,9 @@ export const services: Service[] = [
         bgColor: 'bg-cyan-50',
         breadcrumbParent: 'custom-software-development',
         heroStats: [
-            { value: '50+', label: 'web applications delivered for businesses' },
-            { value: '<2s', label: 'average page load time across our builds' },
-            { value: '99.9%', label: 'uptime SLA on deployed applications' },
+            { value: 'Next.js + TS', label: 'type-safe server-rendered web architecture' },
+            { value: '< 2.5s', label: 'target mobile LCP & Core Web Vitals speed' },
+            { value: '100% IP', label: 'full Git repository & cloud account ownership' },
         ],
         expertise: [
             {
@@ -501,9 +502,9 @@ export const services: Service[] = [
         bgColor: 'bg-indigo-50',
         breadcrumbParent: 'custom-software-development',
         heroStats: [
-            { value: '25+', label: 'mobile apps published on app stores' },
-            { value: '40%', label: 'cost savings vs separate native builds' },
-            { value: '4.7★', label: 'average app store rating for our apps' },
+            { value: 'iOS + Android', label: 'single React Native or Flutter codebase' },
+            { value: 'Offline-1st', label: 'SQLite local caching across 3G/4G drops' },
+            { value: '100% Store', label: 'published under your own developer accounts' },
         ],
         expertise: [
             {
@@ -594,9 +595,9 @@ export const services: Service[] = [
         bgColor: 'bg-slate-50',
         breadcrumbParent: 'custom-software-development',
         heroStats: [
-            { value: '30+', label: 'API systems built and maintained' },
-            { value: '99.9%', label: 'uptime across deployed backend services' },
-            { value: '50ms', label: 'average API response time' },
+            { value: 'REST + GQL', label: 'documented OpenAPI & typed API contracts' },
+            { value: 'ACID SQL', label: 'PostgreSQL transactional data integrity' },
+            { value: 'TLS 1.3', label: 'encrypted transport & RBAC security posture' },
         ],
         expertise: [
             { title: 'API Design & Development', description: 'Well-documented REST and GraphQL APIs that are easy to consume, maintain, and scale.', bullets: ['OpenAPI/Swagger documentation', 'Versioned API endpoints', 'Rate limiting and throttling', 'Error handling and logging'] },
@@ -670,9 +671,9 @@ export const services: Service[] = [
         bgColor: 'bg-amber-50',
         breadcrumbParent: 'custom-software-development',
         heroStats: [
-            { value: '15+', label: 'e-commerce platforms launched' },
-            { value: 'KSh 50M+', label: 'in transactions processed through our platforms' },
-            { value: '3x', label: 'average conversion lift vs template stores' },
+            { value: 'M-Pesa Native', label: 'direct Safaricom Daraja STK & C2B checkout' },
+            { value: 'KES · USD', label: 'multi-currency & local gateway support' },
+            { value: '100% Owned', label: 'zero recurring vendor lock-in on custom builds' },
         ],
         expertise: [
             { title: 'Single-Vendor Stores', description: 'Custom online stores for brands and businesses that want full control over their shopping experience.', bullets: ['Custom product pages and categories', 'M-Pesa and card checkout', 'Inventory alerts and restocking', 'Customer account management'] },
@@ -747,9 +748,9 @@ export const services: Service[] = [
         color: 'from-emerald-500 to-emerald-600',
         bgColor: 'bg-emerald-50',
         heroStats: [
-            { value: '20+', label: 'analytics and AI projects delivered' },
-            { value: '85-95%', label: 'model accuracy across deployed solutions' },
-            { value: '40%', label: 'average efficiency gain for our clients' },
+            { value: 'Power BI + SQL', label: 'executive warehouses & live KPI dashboards' },
+            { value: 'RBAC RAG', label: 'access-controlled enterprise AI workflows' },
+            { value: 'Python ETL', label: 'automated multi-source data ingestion' },
         ],
         subServices: [
             { id: 'business-intelligence-dashboards', title: 'BI Dashboards', description: 'Real-time business intelligence dashboards that give you instant visibility into your KPIs.', icon: <LineChart className="w-8 h-8" /> },
@@ -834,9 +835,9 @@ export const services: Service[] = [
         color: 'from-purple-500 to-purple-600',
         bgColor: 'bg-purple-50',
         heroStats: [
-            { value: '10+', label: 'influencer platforms built and deployed' },
-            { value: '5,000+', label: 'influencer profiles managed across our platforms' },
-            { value: '3x', label: 'average ROI improvement for clients' },
+            { value: 'End-to-End', label: 'brief, deliverable & approval workflow hub' },
+            { value: 'M-Pesa B2C', label: 'automated creator payout reconciliation' },
+            { value: 'White-Label', label: 'custom branding & full code ownership' },
         ],
         subServices: [
             { id: 'campaign-management-platform', title: 'Campaign Management', description: 'End-to-end campaign lifecycle management from brief to reporting.', icon: <Briefcase className="w-8 h-8" /> },
@@ -919,9 +920,9 @@ export const services: Service[] = [
         color: 'from-orange-500 to-orange-600',
         bgColor: 'bg-orange-50',
         heroStats: [
-            { value: '30+', label: 'automation systems deployed' },
-            { value: '60%', label: 'average reduction in manual work' },
-            { value: '1000+', label: 'tool integrations available' },
+            { value: 'n8n + Python', label: 'deterministic webhooks & workflow orchestration' },
+            { value: 'Daraja & ERP', label: 'automated M-Pesa, CRM & accounting sync' },
+            { value: 'Fixed Scope', label: 'milestone delivery with full documentation' },
         ],
         subServices: [
             { id: 'workflow-automation', title: 'Workflow Automation', description: 'Custom automated workflows that eliminate repetitive tasks and reduce errors.', icon: <Workflow className="w-8 h-8" /> },
@@ -1006,9 +1007,9 @@ export const services: Service[] = [
         color: 'from-red-500 to-red-600',
         bgColor: 'bg-red-50',
         heroStats: [
-            { value: '50+', label: 'businesses ranked on page 1 of Google' },
-            { value: '300%', label: 'average organic traffic increase in 6 months' },
-            { value: '15+', label: 'industries with proven SEO results' },
+            { value: 'Technical SEO', label: 'crawlability, canonicals, schema & sitemaps' },
+            { value: 'Local Kenya', label: 'Nairobi & East Africa search intent focus' },
+            { value: 'GA4 + GSC', label: 'transparent lead & organic performance tracking' },
         ],
         subServices: [
             { id: 'technical-seo', title: 'Technical SEO Audits', description: 'Comprehensive technical audits that identify and fix the issues holding your site back from ranking.', icon: <FileSearch className="w-8 h-8" /> },
@@ -1090,9 +1091,9 @@ export const services: Service[] = [
         color: 'from-blue-600 to-cyan-600',
         bgColor: 'bg-cyan-50',
         heroStats: [
-            { value: '99.999%', label: 'uptime achieved across production clusters' },
-            { value: '-35%', label: 'average reduction in monthly cloud infrastructure bills' },
-            { value: '< 15min', label: 'automated disaster recovery RTO capability' },
+            { value: 'IaC + CI/CD', label: 'reproducible Terraform & GitHub Actions pipelines' },
+            { value: 'AWS · CF · GCP', label: 'multi-cloud security & cost governance' },
+            { value: 'Zero Lock-In', label: 'deployed inside your own cloud accounts' },
         ],
         subServices: [
             { id: 'aws-cloud-architecture', title: 'AWS Cloud Architecture', description: 'Enterprise AWS solutions engineered for high load and PCI-DSS compliance.', icon: <Cloud className="w-8 h-8" /> },
@@ -1168,9 +1169,9 @@ export const services: Service[] = [
         color: 'from-indigo-600 to-purple-600',
         bgColor: 'bg-indigo-50',
         heroStats: [
-            { value: '48h', label: 'average deployment time from interview to sprint kickoff' },
-            { value: 'Top 3.5%', label: 'developer technical vetting pass rate' },
-            { value: '100%', label: 'code & IP ownership transferred to your business' },
+            { value: 'Senior Bench', label: 'vetted TypeScript, Python, Go & mobile engineers' },
+            { value: 'EAT · GMT · EST', label: 'direct daily standup & Slack overlap' },
+            { value: '100% IP', label: 'code & IP ownership transferred to your business' },
         ],
         subServices: [
             { id: 'senior-full-stack-devs', title: 'Senior Full-Stack Developers', description: 'React, Next.js, Node.js, and TypeScript specialists who ship clean code.', icon: <Code className="w-8 h-8" /> },
@@ -1240,9 +1241,9 @@ export const services: Service[] = [
         color: 'from-amber-600 to-rose-600',
         bgColor: 'bg-amber-50',
         heroStats: [
-            { value: '0 Downtime', label: 'achieved during complex legacy database cutovers' },
-            { value: '40% Faster', label: 'feature delivery velocity post-modernization' },
-            { value: '100%', label: 'elimination of critical legacy security vulnerabilities' },
+            { value: 'Phased Cutover', label: 'Strangler-Fig modernization protecting uptime' },
+            { value: 'Data Parity', label: 'reconciled ETL migrations before retirement' },
+            { value: 'OWASP + ODPC', label: 'hardened security & privacy architecture' },
         ],
         subServices: [
             { id: 'legacy-monolith-migration', title: 'Legacy Monolith Modernization', description: 'Phased decomposition into maintainable, scalable microservices.', icon: <Server className="w-8 h-8" /> },
@@ -1310,9 +1311,9 @@ export const services: Service[] = [
         color: 'from-emerald-600 to-teal-700',
         bgColor: 'bg-teal-50',
         heroStats: [
-            { value: '< 15min', label: 'critical incident emergency response SLA' },
-            { value: '99.99%', label: 'system availability maintained across client fleets' },
-            { value: '24/7/365', label: 'active engineer on-call monitoring coverage' },
+            { value: 'Proactive APM', label: 'health checks, log monitoring & alerting' },
+            { value: 'Patch Cadence', label: 'scheduled OS, database & security updates' },
+            { value: 'Direct SRE', label: 'engineers who understand your actual codebase' },
         ],
         subServices: [
             { id: '24-7-sre-monitoring', title: '24/7 SRE Incident Response', description: 'Round-the-clock engineer on-call coverage for production systems.', icon: <Zap className="w-8 h-8" /> },
@@ -1380,9 +1381,9 @@ export const services: Service[] = [
         color: 'from-blue-900 to-indigo-950',
         bgColor: 'bg-slate-50',
         heroStats: [
-            { value: '$42M+', label: 'monthly transaction volume cleared without balance drift' },
-            { value: '32ms', label: 'average atomic ledger transaction write latency' },
-            { value: '100%', label: 'audit trail immutability compliant with financial regulations' },
+            { value: 'Double-Entry', label: 'ACID transactional ledger integrity constraints' },
+            { value: 'Maker-Checker', label: 'multi-level financial approval controls' },
+            { value: 'Immutable Logs', label: 'complete audit trails for statutory reviews' },
         ],
         subServices: [
             { id: 'core-banking-ledger', title: 'Core Banking & Atomic Ledgers', description: 'Double-entry ledgers with zero balance discrepancy guarantees.', icon: <Database className="w-8 h-8" /> },
@@ -1451,7 +1452,7 @@ export const services: Service[] = [
         bgColor: 'bg-emerald-50',
         heroStats: [
             { value: '14 Days', label: 'fixed-price Express STK Push launch sprint' },
-            { value: '99.98%', label: 'callback recovery via STK Query fallback queuing' },
+            { value: 'Query Fallback', label: 'automated STK Query recovery on dropped callbacks' },
             { value: 'KES 65k', label: 'starting fixed sprint price ($500 USD equivalent)' },
         ],
         expertise: [
@@ -1516,7 +1517,7 @@ export const services: Service[] = [
             { problem: 'Finance teams spending hours manually matching Paybill SMS logs in Excel', solution: 'Real-time C2B matching links TransID receipts straight to invoices and catches typos in a Suspense Queue.' },
         ],
         nearMeKeywords: ['m-pesa api developer nairobi', 'daraja integration company kenya', 'stk push developers kenya'],
-        relatedServiceIds: ['custom-software-development-kenya', 'mobile-app-development-kenya', 'automation-integration'],
+        relatedServiceIds: ['custom-software-development', 'mobile-app-development-kenya', 'automation-integration'],
         cityContent: {
             nairobi: { headline: 'Safaricom Daraja Engineering in Nairobi', intro: 'Fixed-price 14-day STK Push & enterprise Paybill integrations engineered in Westlands.', localExample: 'Powering instant automated M-Pesa deposits and loan reconciliation for Kenyan SACCOs and marketplaces.' },
         },
@@ -1691,49 +1692,49 @@ export const services: Service[] = [
             { problem: 'Apps crashing or stalling on budget Kenyan Android devices over unreliable rural data', solution: 'Offline-first local persistence and slim native binaries keep UX responsive everywhere.' },
         ],
         nearMeKeywords: ['mobile app company nairobi', 'flutter app developers kenya'],
-        relatedServiceIds: ['custom-software-development-kenya', 'mpesa-integration-kenya', 'website-development-kenya'],
+        relatedServiceIds: ['custom-software-development', 'mpesa-integration-kenya', 'website-development-kenya'],
         cityContent: {
             nairobi: { headline: 'Mobile App Studio in Nairobi', intro: 'Building production iOS & Android products like HaoSwipe and MediConsult across Kenya.', localExample: 'Engineered HaoSwipe real estate mobile app and Penta-O SACCO self-service mobile portals.' },
         },
     },
     {
         id: 'website-development-kenya',
-        title: 'Website Development Kenya: Fast & M-Pesa Ready',
-        description: 'High-speed corporate, service, booking, and e-commerce websites engineered in Kenya on Next.js with Core Web Vitals speed, WhatsApp funnels, and M-Pesa checkout.',
-        longDescription: 'Most Kenyan business websites quietly bleed qualified buyers due to 6-second bloated WordPress themes, missing mobile WhatsApp tracking, broken canonical tags, and clunky checkout steps. BitWorks engineers razor-fast Next.js websites (alongside honest WordPress/Shopify builds when client teams prefer self-managed plugin stores) tuned for Google Core Web Vitals and direct lead conversion.',
+        title: 'Website Development in Kenya',
+        description: 'Fast, mobile-first corporate websites, service booking sites, and M-Pesa-ready online stores built in Kenya for search visibility and direct business enquiries.',
+        longDescription: 'Most Kenyan business websites quietly lose qualified buyers to slow WordPress themes, missing mobile WhatsApp tracking, poor technical SEO, and clunky checkout steps. BitWorks engineers fast Next.js websites (and honest WordPress or Shopify builds where appropriate) tuned for Kenyan mobile speeds, search visibility, WhatsApp funnels, and M-Pesa checkout.',
         icon: <Globe className="w-12 h-12" />,
         features: [
-            'Sub-2.5s Mobile Core Web Vitals (LCP) & modern responsive studio UI',
-            'Technical SEO architecture: clean canonicals, structured JSON-LD schema & Search Console setup',
-            'Direct WhatsApp, Click-to-Call & GA4 conversion funnel instrumentation',
-            'Optional M-Pesa STK Push checkout or online booking calendar flows',
-            'Zero ranking drop 301-redirect preservation when redesigning legacy sites',
-            'Full registrar, `.co.ke`/`.com` DNS, SSL & hosting ownership',
+            'Mobile-first layouts optimized for Kenyan 4G & Android browsing',
+            'Technical SEO foundation: clean URLs, canonicals, JSON-LD schema & Search Console setup',
+            'Direct WhatsApp, click-to-call & GA4 lead funnel instrumentation',
+            'Optional Safaricom M-Pesa STK Push checkout or online booking calendar flows',
+            'SEO-safe website redesigns with 1-to-1 HTTP 301 redirect mapping',
+            'Full .co.ke / .com domain registrar, DNS, SSL & hosting ownership in your name',
         ],
         technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WordPress', 'Shopify', 'GA4', 'Daraja API'],
         color: 'from-[#0047AB] to-[#00C896]',
         bgColor: 'bg-slate-50',
         heroStats: [
-            { value: '< 2.5s', label: 'target mobile LCP & Core Web Vitals speed' },
+            { value: 'Mobile-1st', label: 'designed for Kenyan 4G & Android browsing' },
             { value: 'KES 15k+', label: 'starter SME websites up to bespoke Next.js portals' },
-            { value: '2–4 Wks', label: 'launch sprint with GA4 & Search Console live' },
+            { value: '100% Owned', label: 'domain, hosting & codebase stay in your name' },
         ],
         expertise: [
             {
-                title: 'Next.js vs WordPress Trade-Offs (Honest Guidance)',
-                description: 'We recommend Next.js for maximum speed, custom M-Pesa portals, and ironclad security—and WordPress/Shopify cleanly if non-technical teams manage heavy plugin blogs or catalogs daily.',
+                title: 'Next.js vs WordPress vs Shopify (Honest Guidance)',
+                description: 'We recommend Next.js for maximum speed, direct M-Pesa booking flows, and strong security—and WordPress or Shopify when non-technical teams prefer self-managed plugin blogs or catalogs.',
                 bullets: [
                     'No slow bloated page-builder plugins hurting mobile conversion',
-                    'Built-in schema markup (`LocalBusiness`, `Service`, `Product`, `FAQPage`)',
-                    'Automated sitemap generation & Search Console index checks',
+                    'Built-in schema markup (Service, Organization, BreadcrumbList, FAQPage)',
+                    'Automated XML sitemap generation & Google Search Console verification',
                 ],
             },
             {
-                title: 'Conversion-First SME & Portfolio Funnels',
-                description: 'Tailored architectures from KES 15,000+ starter sites for trades & solo practitioners to KES 180k–350k+ growth portals.',
+                title: 'Conversion-First SME & Corporate Funnels',
+                description: 'Tailored website architectures from starter SME sites to corporate lead-generation sites and online stores.',
                 bullets: [
-                    'Dedicated pricing guides linked directly at `/pricing/website`',
-                    'Free 48-hour manual engineering teardown via `/free-technical-audit`',
+                    'Transparent pricing breakdown at /pricing/website',
+                    'Free 48-hour manual website audit via /free-technical-audit',
                 ],
             },
         ],
@@ -1743,44 +1744,45 @@ export const services: Service[] = [
             basic: {
                 name: 'Starter SME / Portfolio',
                 price: 'KES 15,000 – 45,000',
-                features: ['Fast mobile-first landing & core pages', 'WhatsApp & Google Maps setup', 'Clean SSL + `.co.ke` DNS setup', '1–2 weeks turnaround'],
+                features: ['Fast mobile-first business & core service pages', 'Click-to-WhatsApp, phone & Google Maps setup', 'SSL + .co.ke / .com DNS configuration', '1–2 weeks turnaround'],
             },
             professional: {
                 name: 'Corporate Lead-Gen Site',
                 price: 'KES 85,000 – 150,000',
                 popular: true,
-                features: ['2 weeks delivery', 'Next.js Core Web Vitals speed', 'Technical SEO schema + GA4 tracking', 'CMS blog & quote/booking forms'],
+                features: ['2–3 weeks delivery', 'High-speed Next.js or lean WordPress build', 'On-page SEO, JSON-LD schema & GA4 event setup', 'CMS editing & validated quote/booking forms'],
             },
             enterprise: {
                 name: 'Growth Portal / E-Commerce',
                 price: 'KES 180,000 – 350,000+',
-                features: ['3–4 weeks delivery', 'M-Pesa STK Push & Card checkout', 'Custom customer portal & filters', 'Zero-loss SEO migration'],
+                features: ['3–4 weeks delivery', 'M-Pesa STK Push & Card checkout integration', 'Product filters, booking or client portal flows', 'SEO-safe 301 migration for redesigns'],
             },
         },
         process: [
-            { step: '01', title: 'Messaging & Funnel Audit', description: 'Map buyer questions, local search keywords, and conversion paths.', details: ['Conversion copy structure', 'Existing SEO redirect mapping', 'Design direction'], icon: <FileSearch className="w-8 h-8" /> },
-            { step: '02', title: 'High-Speed Build', description: 'Build lightweight server-rendered pages with optimized media and schema.', details: ['Mobile thumb-zone testing', 'GA4 lead tracking', 'M-Pesa/Form validation'], icon: <Code className="w-8 h-8" /> },
-            { step: '03', title: 'CWV QA & Google Indexing', description: 'Verify Lighthouse speed, self-canonicals, and live Search Console indexing.', details: ['301 redirect audit', 'XML sitemap verification', '30-day warranty'], icon: <Shield className="w-8 h-8" /> },
+            { step: '01', title: 'Discovery, Sitemap & Redirect Check', description: 'Map buyer questions, local search intent, conversion paths, and existing indexed URLs.', details: ['Conversion copy structure', 'Existing SEO redirect mapping', 'Platform selection'], icon: <FileSearch className="w-8 h-8" /> },
+            { step: '02', title: 'UX Design & High-Speed Build', description: 'Build mobile-first pages with compressed assets, clean HTML, and structured data.', details: ['Mobile thumb-zone testing', 'GA4 lead tracking', 'M-Pesa & form validation'], icon: <Code className="w-8 h-8" /> },
+            { step: '03', title: 'SEO QA, Launch & Handover', description: 'Verify mobile performance, canonicals, Search Console indexing, and client admin access.', details: ['301 redirect verification', 'XML sitemap submission', 'Admin handover & 30-day warranty'], icon: <Shield className="w-8 h-8" /> },
         ],
         faqs: [
-            { question: 'Do you build on Next.js, WordPress, or Shopify for Kenyan businesses?', answer: 'Yes—we recommend Next.js for maximum speed, custom M-Pesa booking flows, and zero plugin vulnerability, while offering clean WordPress or Shopify setups when non-technical marketing staff run daily updates.' },
-            { question: 'Is mobile optimization, WhatsApp click tracking, and Google Search Console setup included?', answer: 'Yes. Every corporate build includes GA4 event instrumentation (`whatsapp_click`, `tel_click`, `generate_lead`), verified sitemaps, and Search Console verification.' },
-            { question: 'Can you redesign our slow existing website without losing our current Google rankings?', answer: 'Yes—we export every existing indexed URL first and ship strict 1-to-1 HTTP 301 redirect rules so link equity transfers safely.' },
-            { question: 'Do we get full registrar, hosting, and CMS admin logins?', answer: 'Yes. Domains stay registered in your name with zero agency hostage practices.' },
-            { question: 'Can M-Pesa STK Push or customer appointment booking be built straight into the website?', answer: 'Yes—direct Daraja STK Push deposits, online quote builders, and calendar scheduling plug right into the site.' },
+            { question: 'Should my Kenyan business build its website on Next.js, WordPress, or Shopify?', answer: 'Choose Next.js for maximum mobile speed, strong security, and custom M-Pesa or booking workflows without plugin bloat. Choose WordPress if your team wants a familiar self-managed blog/CMS, or Shopify if you want a hosted retail catalog and are comfortable with monthly USD fees plus a gateway like Pesapal or Paystack.' },
+            { question: 'How long does it take to design and launch a business website in Kenya?', answer: 'Starter SME websites typically launch in 1–2 weeks, corporate lead-generation sites take 2–3 weeks, and e-commerce or custom booking portals take 3–4 weeks—provided company copy and imagery are reviewed promptly.' },
+            { question: 'Do we keep full ownership of our .co.ke domain, hosting, and admin logins?', answer: 'Yes. We register or configure domains, cloud hosting, SSL certificates, and CMS/Git accounts directly in your organization’s name so you never face agency lock-in.' },
+            { question: 'Can you integrate M-Pesa STK Push, WhatsApp enquiries, and online booking into the website?', answer: 'Yes. Direct Safaricom Daraja STK Push, Till/Paybill instructions, Pesapal/Paystack card checkout, click-to-WhatsApp buttons, and Cal.com appointment booking can all be built directly into your site with GA4 conversion tracking.' },
+            { question: 'Can you redesign our slow existing website without losing our current Google rankings?', answer: 'Yes. Before redesigning, we crawl and export every indexed URL on your current site and configure 1-to-1 HTTP 301 redirects, clean canonicals, and refreshed sitemaps so existing search equity transfers cleanly.' },
+            { question: 'Are annual domain renewals, hosting, and ongoing maintenance included in the build price?', answer: 'Build pricing covers design, development, SEO foundation setup, launch, and a 30-day post-launch warranty. Annual .co.ke/.com domain renewals, hosting/VPS fees, and optional monthly maintenance retainers are quoted transparently and kept under your accounts.' },
         ],
         seo: {
-            title: 'Website Development Kenya: Fast & M-Pesa Ready | BitWorks',
-            description: 'High-speed corporate, e-commerce, and booking websites in Kenya. Built on Next.js with Core Web Vitals speed, WhatsApp funnels, and M-Pesa checkout.',
-            keywords: ['website development kenya', 'web design company nairobi', 'next.js web development kenya'],
+            title: 'Website Development in Kenya | Fast Business & M-Pesa Sites',
+            description: 'Professional website development in Kenya for SMEs, corporates, and online stores. Fast mobile performance, SEO setup, WhatsApp & M-Pesa checkout. Get a quote.',
+            keywords: ['website development Kenya', 'website design Kenya', 'business website design Kenya', 'corporate website development Kenya', 'web development company Nairobi'],
         },
         painPoints: [
-            { problem: 'Slow template websites losing mobile buyers before the hero image loads', solution: 'Server-rendered Next.js pages target <2.5s mobile LCP with crisp WhatsApp and M-Pesa conversion funnels.' },
+            { problem: 'Slow template websites losing mobile buyers before the hero section loads', solution: 'Clean server-rendered Next.js or lean WordPress builds focused on fast mobile loading and clear WhatsApp/M-Pesa funnels.' },
         ],
         nearMeKeywords: ['web design nairobi', 'website developers kenya'],
-        relatedServiceIds: ['mpesa-integration-kenya', 'custom-software-development-kenya', 'seo-optimization'],
+        relatedServiceIds: ['mpesa-integration-kenya', 'custom-software-development', 'seo-optimization'],
         cityContent: {
-            nairobi: { headline: 'Website Development in Nairobi', intro: 'Studio-crafted conversion websites built for Kenyan businesses and organizations.', localExample: 'Delivered sub-2.5s web platforms paired cleanly with M-Pesa & booking funnels across Kenya.' },
+            nairobi: { headline: 'Website Development in Nairobi', intro: 'Conversion-focused corporate and e-commerce websites built for Kenyan businesses.', localExample: 'Engineered mobile-first web platforms paired with M-Pesa, WhatsApp, and online booking funnels across Kenya.' },
         },
     },
 ];

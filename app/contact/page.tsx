@@ -3,11 +3,11 @@ import ContactClient from './ContactClient';
 import { BUSINESS_INFO } from '../../lib/business-info';
 
 export const metadata: Metadata = {
-  title: 'Contact Our Engineering Leadership | BitWorks Digital Agency',
+  title: 'Contact Our Engineering Leadership | BitWorks Tech',
   description:
     'Schedule a technical discovery call or submit your project specifications to BitWorks. Response within 2 hours under mutual NDA. Full-stack software, mobile & AI engineering.',
   openGraph: {
-    title: 'Contact Our Engineering Leadership | BitWorks Digital Agency',
+    title: 'Contact Our Engineering Leadership | BitWorks Tech',
     description:
       'Schedule a technical discovery call or submit your project specifications to BitWorks. Response within 2 hours under mutual NDA.',
     type: 'website',

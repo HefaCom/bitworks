@@ -145,17 +145,18 @@ export function buildNavClusters(region?: 'us' | 'uk'): MegaClusterConfig[] {
               ]
             : [
                 {
+                  title: 'Website Development Kenya',
+                  subtitle: 'Fast corporate, booking & M-Pesa ready sites',
+                  href: '/services/website-development-kenya',
+                  iconKey: 'globe',
+                  badge: 'Kenya SME',
+                },
+                {
                   title: 'M-Pesa Daraja Integration',
                   subtitle: 'STK Push, C2B/B2C & automated ledgers',
                   href: '/services/mpesa-integration-kenya',
                   iconKey: 'zap',
                   badge: '14-Day Sprint',
-                },
-                {
-                  title: 'Custom Software Kenya',
-                  subtitle: 'Next.js, Laravel & PostgreSQL business systems',
-                  href: '/services/custom-software-development-kenya',
-                  iconKey: 'code',
                 },
                 {
                   title: 'Mobile Apps (iOS & Android)',
@@ -165,9 +166,9 @@ export function buildNavClusters(region?: 'us' | 'uk'): MegaClusterConfig[] {
                 },
                 {
                   title: 'Trade & Business Websites',
-                  subtitle: 'Plumbing, clinics, HVAC & portfolios from KSh 15k',
+                  subtitle: 'Plumbing, clinics, HVAC & portfolios from KES 15k',
                   href: '/website-design',
-                  iconKey: 'globe',
+                  iconKey: 'layers',
                 },
               ],
         },
@@ -476,10 +477,17 @@ export function buildNavClusters(region?: 'us' | 'uk'): MegaClusterConfig[] {
           label: '02 // Regional Presence & Contact',
           items: [
             {
-              title: 'Kenya & East Africa Hubs',
-              subtitle: 'Nairobi, Mombasa, Kisumu, Kampala, Kigali, Dar',
-              href: '/locations',
+              title: 'Nairobi Software Studio',
+              subtitle: 'Westlands, Nairobi · Local consultations & delivery',
+              href: '/locations/nairobi',
               iconKey: 'mapPin',
+              badge: 'Primary Hub',
+            },
+            {
+              title: 'Kenya & East Africa Hubs',
+              subtitle: 'Mombasa, Kisumu, Nakuru, Eldoret, Kampala & EA',
+              href: '/locations',
+              iconKey: 'globe',
             },
             {
               title: 'US & UK Engineering Hubs',

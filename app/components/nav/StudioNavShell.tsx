@@ -204,34 +204,41 @@ export default function StudioNavShell({ region }: { region?: 'us' | 'uk' }) {
               return (
                 <div
                   key={cluster.id}
-                  className="relative"
+                  className="relative flex items-center"
                   onMouseEnter={() => openCluster(cluster.id)}
                   onMouseLeave={scheduleCloseCluster}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpenMenu}
-                    onClick={() => (isOpenMenu ? setActiveCluster(null) : openCluster(cluster.id))}
-                    className={`relative px-3.5 py-5 text-[13px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                  <Link
+                    href={cluster.href}
+                    onClick={() => setActiveCluster(null)}
+                    className={`relative pl-3.5 pr-1 py-5 text-[13px] font-semibold inline-flex items-center transition-colors ${
                       isOpenMenu || isRouteMatch ? 'text-[#0047AB]' : 'text-[#071124] hover:text-[#0047AB]'
                     }`}
                   >
                     <span>{cluster.label}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label={`Toggle ${cluster.label} menu`}
+                    aria-expanded={isOpenMenu}
+                    onClick={() => (isOpenMenu ? setActiveCluster(null) : openCluster(cluster.id))}
+                    className="pr-2.5 pl-0.5 py-5 inline-flex items-center cursor-pointer text-slate-400 hover:text-[#0047AB]"
+                  >
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isOpenMenu ? 'rotate-180 text-[#0047AB]' : 'text-slate-400'
                       }`}
                       aria-hidden="true"
                     />
-                    {(isOpenMenu || isRouteMatch) && (
-                      <motion.span
-                        layoutId="nav-active-rail"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-gradient-to-r from-[#0047AB] to-[#00C896]"
-                        aria-hidden="true"
-                      />
-                    )}
                   </button>
+                  {(isOpenMenu || isRouteMatch) && (
+                    <motion.span
+                      layoutId="nav-active-rail"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-gradient-to-r from-[#0047AB] to-[#00C896]"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
               );
             })}
@@ -257,34 +264,41 @@ export default function StudioNavShell({ region }: { region?: 'us' | 'uk' }) {
               return (
                 <div
                   key={cluster.id}
-                  className="relative"
+                  className="relative flex items-center"
                   onMouseEnter={() => openCluster(cluster.id)}
                   onMouseLeave={scheduleCloseCluster}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpenMenu}
-                    onClick={() => (isOpenMenu ? setActiveCluster(null) : openCluster(cluster.id))}
-                    className={`relative px-3.5 py-5 text-[13px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer ${
+                  <Link
+                    href={cluster.href}
+                    onClick={() => setActiveCluster(null)}
+                    className={`relative pl-3.5 pr-1 py-5 text-[13px] font-semibold inline-flex items-center transition-colors ${
                       isOpenMenu || isRouteMatch ? 'text-[#0047AB]' : 'text-[#071124] hover:text-[#0047AB]'
                     }`}
                   >
                     <span>{cluster.label}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label={`Toggle ${cluster.label} menu`}
+                    aria-expanded={isOpenMenu}
+                    onClick={() => (isOpenMenu ? setActiveCluster(null) : openCluster(cluster.id))}
+                    className="pr-2.5 pl-0.5 py-5 inline-flex items-center cursor-pointer text-slate-400 hover:text-[#0047AB]"
+                  >
                     <ChevronDown
                       className={`w-3.5 h-3.5 transition-transform duration-200 ${
                         isOpenMenu ? 'rotate-180 text-[#0047AB]' : 'text-slate-400'
                       }`}
                       aria-hidden="true"
                     />
-                    {(isOpenMenu || isRouteMatch) && (
-                      <motion.span
-                        layoutId="nav-active-rail"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                        className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-gradient-to-r from-[#0047AB] to-[#00C896]"
-                        aria-hidden="true"
-                      />
-                    )}
                   </button>
+                  {(isOpenMenu || isRouteMatch) && (
+                    <motion.span
+                      layoutId="nav-active-rail"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute bottom-0 left-3 right-3 h-[2.5px] rounded-full bg-gradient-to-r from-[#0047AB] to-[#00C896]"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
               );
             })}
@@ -337,45 +351,42 @@ export default function StudioNavShell({ region }: { region?: 'us' | 'uk' }) {
 
       {/* ═══════════════════════════════════════════════════
           Desktop Two-Pane Studio Mega Menu (>= 1024px)
+          Rendered in SSR DOM (CSS-toggled) so crawlers discover every primary route cleanly.
           ═══════════════════════════════════════════════════ */}
-      <AnimatePresence>
-        {currentMega && (
-          <>
-            <motion.div
-              key="mega-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
-              onClick={() => setActiveCluster(null)}
-              aria-hidden="true"
-              className="hidden lg:block fixed inset-0 top-16 sm:top-[68px] bg-[#040914]/30 backdrop-blur-[2px] z-30"
-            />
-            <motion.div
-              key={currentMega.id}
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.16, ease: 'easeOut' }}
-              onMouseEnter={() => openCluster(currentMega.id)}
-              onMouseLeave={scheduleCloseCluster}
-              className="hidden lg:block absolute top-full left-0 right-0 bg-white border-b border-slate-200 shadow-[0_32px_70px_-18px_rgba(4,9,20,0.22)] z-40"
-            >
+      {currentMega && (
+        <div
+          onClick={() => setActiveCluster(null)}
+          aria-hidden="true"
+          className="hidden lg:block fixed inset-0 top-16 sm:top-[68px] bg-[#040914]/30 backdrop-blur-[2px] z-30"
+        />
+      )}
+      {clusters.map((mega) => {
+        const isActiveMega = activeCluster === mega.id;
+        return (
+          <div
+            key={mega.id}
+            onMouseEnter={() => openCluster(mega.id)}
+            onMouseLeave={scheduleCloseCluster}
+            aria-hidden={!isActiveMega}
+            className={`${
+              isActiveMega ? 'hidden lg:block' : 'hidden'
+            } absolute top-full left-0 right-0 bg-white border-b border-slate-200 shadow-[0_32px_70px_-18px_rgba(4,9,20,0.22)] z-40`}
+          >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
               {/* Top Title Bar */}
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-200/80">
                 <div>
-                  <h3 className="text-base font-extrabold text-[#071124] tracking-tight">
-                    {currentMega.headerTitle}
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">{currentMega.headerSubtitle}</p>
+                  <div className="text-base font-extrabold text-[#071124] tracking-tight">
+                    {mega.headerTitle}
+                  </div>
+                  <p className="text-xs text-slate-500 mt-0.5">{mega.headerSubtitle}</p>
                 </div>
                 <Link
-                  href={currentMega.viewAllHref}
+                  href={mega.viewAllHref}
                   onClick={() => setActiveCluster(null)}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0047AB] hover:text-[#071124] transition-colors group"
                 >
-                  <span>{currentMega.viewAllLabel}</span>
+                  <span>{mega.viewAllLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </Link>
               </div>
@@ -384,7 +395,7 @@ export default function StudioNavShell({ region }: { region?: 'us' | 'uk' }) {
               <div className="grid grid-cols-12 gap-7 items-stretch">
                 {/* Left 8 Cols: 2 Clustered Link Columns */}
                 <div className="col-span-8 grid grid-cols-2 gap-6 divide-x divide-slate-200/80">
-                  {currentMega.groups.map((grp, grpIdx) => (
+                  {mega.groups.map((grp, grpIdx) => (
                     <div key={grp.label} className={grpIdx > 0 ? 'pl-6' : ''}>
                       <div className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#0047AB] mb-3.5">
                         {grp.label}
@@ -439,20 +450,20 @@ export default function StudioNavShell({ region }: { region?: 'us' | 'uk' }) {
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00C896]" />
                       </span>
                       <span className="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#00C896]">
-                        {currentMega.spotlight.eyebrow}
+                        {mega.spotlight.eyebrow}
                       </span>
                     </div>
 
-                    <h4 className="text-base font-extrabold text-white tracking-tight leading-snug">
-                      {currentMega.spotlight.title}
-                    </h4>
+                    <div className="text-base font-extrabold text-white tracking-tight leading-snug">
+                      {mega.spotlight.title}
+                    </div>
                     <p className="text-xs text-slate-300 leading-relaxed">
-                      {currentMega.spotlight.description}
+                      {mega.spotlight.description}
                     </p>
 
-                    {currentMega.spotlight.stats && (
+                    {mega.spotlight.stats && (
                       <div className="grid grid-cols-2 gap-2.5 pt-2">
-                        {currentMega.spotlight.stats.map((st) => (
+                        {mega.spotlight.stats.map((st) => (
                           <div
                             key={st.label}
                             className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08]"
@@ -471,30 +482,29 @@ export default function StudioNavShell({ region }: { region?: 'us' | 'uk' }) {
 
                   <div className="relative z-10 pt-4 space-y-2">
                     <Link
-                      href={currentMega.spotlight.primaryCta.href}
+                      href={mega.spotlight.primaryCta.href}
                       onClick={() => setActiveCluster(null)}
                       className="w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#E5A83B] to-[#F3C969] hover:brightness-105 text-[#040914] font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-all"
                     >
-                      <span>{currentMega.spotlight.primaryCta.label}</span>
+                      <span>{mega.spotlight.primaryCta.label}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </Link>
-                    {currentMega.spotlight.secondaryLink && (
+                    {mega.spotlight.secondaryLink && (
                       <Link
-                        href={currentMega.spotlight.secondaryLink.href}
+                        href={mega.spotlight.secondaryLink.href}
                         onClick={() => setActiveCluster(null)}
                         className="block text-center text-[11px] font-semibold text-slate-300 hover:text-[#00C896] transition-colors pt-0.5"
                       >
-                        {currentMega.spotlight.secondaryLink.label}
+                        {mega.spotlight.secondaryLink.label}
                       </Link>
                     )}
                   </div>
                 </div>
               </div>
             </div>
-          </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+          </div>
+        );
+      })}
 
       {/* ═══════════════════════════════════════════════════
           Mobile & Tablet Studio Drawer (< 1024px)

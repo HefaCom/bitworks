@@ -1,7 +1,14 @@
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
 import { runQuery } from '@/lib/cloudflare-db';
 import { sendMail, getAdminLeadEmailHtml, getCustomerConfirmEmailHtml } from '@/lib/mailer';
 import { resolveSiteUrlFromHeaders } from '@/lib/site-url';
+
+const contactSubmissionSchema = z.object({
+  name: z.string().trim().min(1, 'Please enter your name.'),
+  email: z.string().trim().email('Please enter a valid email address.'),
+  message: z.string().trim().min(1, 'Please share brief details about your project.'),
+});
 
 // In-memory rate limiting map: IP -> timestamp array
 const rateLimitMap = new Map<string, number[]>();
@@ -35,7 +42,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
     const {
       name,
       email,
@@ -52,7 +59,23 @@ export async function POST(request: Request) {
       utm_medium,
       utm_campaign,
       website_url,
-    } = body;
+    } = body as {
+      name?: string;
+      email?: string;
+      phone?: string;
+      company?: string;
+      service?: string;
+      budget?: string;
+      currency?: string;
+      segment?: string;
+      message?: string;
+      timeline?: string;
+      source_page?: string;
+      utm_source?: string;
+      utm_medium?: string;
+      utm_campaign?: string;
+      website_url?: string;
+    };
 
     // Honeypot check: if hidden honeypot field is filled, silently ignore (spam bot)
     if (website_url) {
@@ -60,10 +83,24 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, message: 'Message received.' }, { status: 200 });
     }
 
-    const safeName = typeof name === 'string' ? name.trim() : '';
-    const safeEmail = typeof email === 'string' ? email.trim() : '';
+    const validation = contactSubmissionSchema.safeParse({
+      name: typeof name === 'string' ? name : '',
+      email: typeof email === 'string' ? email : '',
+      message: typeof message === 'string' ? message : '',
+    });
+
+    if (!validation.success) {
+      const firstIssue = validation.error.issues[0]?.message || 'Please fill in all required fields: Name, valid Email, and Project Details.';
+      return NextResponse.json(
+        { success: false, error: firstIssue },
+        { status: 400 }
+      );
+    }
+
+    const safeName = validation.data.name;
+    const safeEmail = validation.data.email;
     const safePhone = typeof phone === 'string' ? phone.trim() : '';
-    const safeMessage = typeof message === 'string' ? message.trim() : '';
+    const safeMessage = validation.data.message;
     const attributionLine = [
       segment ? `Segment: ${segment}` : '',
       currency ? `Currency: ${currency}` : '',
@@ -75,14 +112,6 @@ export async function POST(request: Request) {
     const persistedMessage = attributionLine
       ? `${safeMessage}\n\n[Attribution: ${attributionLine}]`
       : safeMessage;
-
-    // Required fields: name, email, message (phone is optional on multiple landing forms)
-    if (!safeName || !safeEmail || !safeMessage) {
-      return NextResponse.json(
-        { success: false, error: 'Please fill in all required fields: Name, Email, and Project Details.' },
-        { status: 400 }
-      );
-    }
 
     const created_at = new Date().toISOString();
     console.log(`[CONTACT API] New lead received from ${safeName} <${safeEmail}> (${safePhone || 'no phone'}) at ${created_at}`);

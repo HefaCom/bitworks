@@ -22738,20 +22738,20 @@
     ],
     "heroStats": [
       {
-        "value": "< 2s",
-        "label": "Page Load Time"
+        "value": "M-Pesa",
+        "label": "STK Push & Vendor Payouts"
       },
       {
-        "value": "3x",
-        "label": "Conversion Increase"
+        "value": "Next.js",
+        "label": "Fast Mobile-First Catalog"
       },
       {
-        "value": "25%",
-        "label": "Cart Recovery Rate"
+        "value": "Multi-Role",
+        "label": "Buyer, Seller & Admin Portals"
       },
       {
-        "value": "4.8/5",
-        "label": "Client Satisfaction"
+        "value": "100% IP",
+        "label": "Full Source-Code Ownership"
       }
     ],
     "primaryCtaText": "Book Technical Consultation",
@@ -59704,20 +59704,20 @@
     ],
     "heroStats": [
       {
-        "value": "25%",
-        "label": "Cost Overrun Reduction"
+        "value": "RS-232",
+        "label": "Direct Weighbridge Capture"
       },
       {
-        "value": "100%",
-        "label": "Labour Accountability"
+        "value": "M-Pesa",
+        "label": "Cashless Till & Paybill Logs"
       },
       {
-        "value": "40%",
-        "label": "Admin Time Saved"
+        "value": "eTIMS",
+        "label": "KRA Fiscal Receipt Ready"
       },
       {
-        "value": "4.7/5",
-        "label": "Contractor Satisfaction"
+        "value": "Audit Log",
+        "label": "Tamper-Evident Truck Dispatch"
       }
     ],
     "primaryCtaText": "Book Technical Consultation",

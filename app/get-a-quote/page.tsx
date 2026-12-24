@@ -51,7 +51,7 @@ export default function GetAQuotePage() {
       'Interactive 4-step software estimator for Kenya/EA SMEs, NGO M&E systems, and US/UK remote engineering squads.',
     mainEntity: {
       '@type': 'Organization',
-      name: 'BitWorks Digital Agency',
+      name: 'BitWorks Tech',
       url: 'https://www.bitworkske.com',
       telephone: '+254707615535',
       email: 'hello@bitworkske.com',

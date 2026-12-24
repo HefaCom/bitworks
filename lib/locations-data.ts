@@ -22,22 +22,47 @@ export const EAST_AFRICA_LOCATIONS: RegionalLocationHub[] = [
     country: 'Kenya',
     title: 'Software Development Company in Nairobi | BitWorks Kenya',
     metaDescription:
-      'Custom software engineering, M-Pesa Daraja integrations, KRA eTIMS POS/ERPs, and NGO M&E systems engineered directly from Westlands, Nairobi.',
-    h1: 'Software & M-Pesa Engineering in',
+      'Software development company based in Westlands, Nairobi building business websites, custom software, mobile apps, M-Pesa Daraja & KRA eTIMS systems in Kenya.',
+    h1: 'Software Development Company in',
     accentWord: 'Nairobi, Kenya',
     subtitle:
-      'Our primary Westlands engineering hub serves SMEs, SACCOs, startups, and international NGO headquarters across Nairobi—combining on-site discovery workshops with rapid fixed-price delivery sprints.',
-    presenceNote: 'Headquarters Office: Westlands, Nairobi · In-person technical workshops & stakeholder demos available.',
-    keyIndustries: ['FinTech & SACCO Ledgers', 'International NGOs & M&E Hubs', 'Real Estate & PropTech', 'Clinics & Multi-Branch Retail'],
+      'Operating from Westlands, Nairobi, BitWorks partners with Kenyan SMEs, SACCOs, high-growth startups, healthcare providers, and international NGO headquarters across Nairobi to design and build dependable websites, custom software, mobile applications, and M-Pesa or KRA eTIMS integrations.',
+    presenceNote:
+      'Operating Base: Westlands, Nairobi, Kenya · Scheduled in-person technical discovery sessions and UAT reviews across Westlands, CBD, Upper Hill, Kilimani, Gigiri, and Industrial Area, alongside fast virtual consultations across Kenya and Uganda.',
+    keyIndustries: [
+      'FinTech, Microfinance & SACCO Core Ledgers',
+      'International NGOs, Consortiums & Offline M&E Hubs (Westlands & Gigiri)',
+      'Real Estate, PropTech & Property Rent Automation',
+      'Outpatient Clinics, Diagnostics & Multi-Branch Retail POS + eTIMS',
+      'Logistics, Distribution & Quarry Weighbridge Operations',
+    ],
     popularOffers: [
+      { label: 'Website Development in Kenya', href: '/services/website-development-kenya' },
+      { label: 'Custom Software Development Kenya', href: '/services/custom-software-development' },
       { label: 'M-Pesa STK Push in 14 Days', href: '/offers/mpesa-stk-push-14-days' },
-      { label: 'An M&E System in 30 Days (NGOs)', href: '/offers/me-system-in-30-days' },
       { label: 'KRA eTIMS Integration Sprint', href: '/offers/etims-integration-sprint' },
+      { label: 'An M&E System in 30 Days (NGOs)', href: '/offers/me-system-in-30-days' },
     ],
     faqs: [
       {
         q: 'Can Nairobi businesses book face-to-face technical discovery meetings?',
-        a: 'Yes. Teams across Westlands, CBD, Kilimani, Upper Hill, and Industrial Area meet directly with our engineers for architecture planning and hands-on UAT.',
+        a: 'Yes. Operating from Westlands, Nairobi, our engineers schedule in-person discovery workshops, architecture reviews, and hands-on UAT demos for organizations across Westlands, CBD, Kilimani, Upper Hill, Gigiri, and Industrial Area—as well as video consultations via Cal.com.',
+      },
+      {
+        q: 'What types of software projects does BitWorks build for Nairobi companies?',
+        a: 'We deliver corporate and e-commerce websites, custom web and mobile applications, SACCO core ledgers, POS and inventory ERPs, Safaricom M-Pesa Daraja integrations, KRA eTIMS OSCU/VSCU fiscalization, Power BI dashboards, and offline NGO M&E platforms.',
+      },
+      {
+        q: 'How are software projects priced and contracted in Kenya?',
+        a: 'Projects are scoped in writing before kickoff and billed in Kenya Shillings (KES) or USD across clear milestones (typically 40% kickoff, 40% staging UAT sign-off, and 20% production handover). Formal LPOs are supported for verified institutions and NGOs.',
+      },
+      {
+        q: 'Does our organization own the source code, domains, and cloud hosting accounts?',
+        a: 'Yes—100%. All Git repositories, database schemas, .co.ke/.com domain registrations, and AWS or Cloudflare accounts are configured directly under your organization’s name with zero agency lock-in.',
+      },
+      {
+        q: 'How quickly can we get started or speak with a Nairobi engineer?',
+        a: 'You can book a 15-minute or 30-minute technical call immediately via our online calendar, message our WhatsApp desk (+254 707 615 535), or submit your brief through our quote estimator for a written response within 1 business day.',
       },
     ],
   },

@@ -335,6 +335,14 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
 
     if (res.ok) {
       setSubmitted(true);
+      trackEvent('quote_estimator_complete', {
+        segment: segment as SegmentType,
+        scope_id: currentScope.id,
+        estimated_band: estimatedBand,
+        integrations_count: selectedIntegrations.length,
+        currency: safeCurrency,
+        source_page: '/get-a-quote',
+      });
       trackEvent('generate_lead', {
         lead_source: 'quote_estimator',
         segment: segment as SegmentType,
@@ -500,7 +508,10 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                     <div className="flex justify-end pt-2">
                       <button
                         type="button"
-                        onClick={() => setStep(2)}
+                        onClick={() => {
+                          setStep(2);
+                          trackEvent('quote_estimator_step', { step_number: 2, segment, scope_id: scopeId, currency: safeCurrency });
+                        }}
                         className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#071124] text-white text-xs font-bold hover:bg-[#0047AB] transition-colors cursor-pointer"
                       >
                         Next: Select Solution Scope <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -625,7 +636,10 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setStep(3)}
+                        onClick={() => {
+                          setStep(3);
+                          trackEvent('quote_estimator_step', { step_number: 3, segment, scope_id: scopeId, currency: safeCurrency });
+                        }}
                         className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#071124] text-white text-xs font-bold hover:bg-[#0047AB] cursor-pointer"
                       >
                         Next: Currency &amp; Timeline <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -710,7 +724,10 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setStep(4)}
+                        onClick={() => {
+                          setStep(4);
+                          trackEvent('quote_estimator_step', { step_number: 4, segment, scope_id: scopeId, currency: safeCurrency });
+                        }}
                         className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#071124] text-white text-xs font-bold hover:bg-[#0047AB] cursor-pointer"
                       >
                         Next: Send Formal Proposal <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -866,6 +883,13 @@ export default function QuoteEstimatorClient({ faqs }: { faqs: FaqItem[] }) {
                         <ArrowRight className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
                       </button>
                     </div>
+                    <p className="text-[11px] text-slate-500">
+                      Protected under our{' '}
+                      <Link href="/privacy" className="text-[#0047AB] font-semibold hover:underline">
+                        Privacy Policy
+                      </Link>
+                      . We never share client briefs or contact details.
+                    </p>
                   </form>
                 )}
               </div>

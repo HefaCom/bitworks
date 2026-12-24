@@ -28,7 +28,7 @@ export const data: SEOLandingPageData = {
 
     breadcrumbs: [
         { label: 'Services', href: '/services' },
-        { label: 'Business Automation', href: '/automation-integration' },
+        { label: 'Business Automation', href: '/services/automation-integration' },
         { label: 'Nairobi' },
     ],
 

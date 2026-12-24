@@ -31,7 +31,6 @@ export default function robots(): MetadataRoute.Robots {
     ],
     sitemap: [
       'https://www.bitworkske.com/sitemap-index.xml',
-      'https://www.bitworkske.com/sitemap.xml',
     ],
     host: 'https://www.bitworkske.com',
   };

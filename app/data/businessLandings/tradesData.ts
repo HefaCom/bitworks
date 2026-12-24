@@ -25,9 +25,9 @@ export const tradesData: BusinessLanding[] = [
 
     heroBadge: 'Climate Control Digital Specialist',
     heroStats: [
-      { value: '3.6x', label: 'More Maintenance Retainers' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Mobile Emergency Booking' },
-      { value: 'Top 3', label: 'Local HVAC Search Rankings' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '48hrs', label: 'Turnkey Prototype Turnaround' },
     ],
     ogImageAlt: 'Modern HVAC contractor website mockup engineered by BitWorks',
@@ -52,7 +52,7 @@ export const tradesData: BusinessLanding[] = [
         cities: ['Dallas', 'Phoenix', 'Houston', 'Atlanta', 'Denver', 'Las Vegas'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Schedule HVAC Strategy Call',
       },
       uk: {
@@ -304,9 +304,9 @@ export const tradesData: BusinessLanding[] = [
 
     heroBadge: 'Structural Roofing Digital Specialist',
     heroStats: [
-      { value: '3.9x', label: 'More Inspection Requests' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Interactive Project Galleries' },
-      { value: 'Top 3', label: 'Local Roofing SEO Rankings' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '$12k+', label: 'Average Inbound Job Size' },
     ],
     ogImageAlt: 'Modern roofing contractor website mockup designed by BitWorks',
@@ -331,7 +331,7 @@ export const tradesData: BusinessLanding[] = [
         cities: ['Denver', 'Dallas', 'Houston', 'Minneapolis', 'Atlanta', 'Kansas City'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Schedule Roofing Strategy Call',
       },
       uk: {
@@ -583,9 +583,9 @@ export const tradesData: BusinessLanding[] = [
 
     heroBadge: 'Water Infrastructure Digital Specialist',
     heroStats: [
-      { value: '4.1x', label: 'More Commercial Inquiries' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Geological Portfolio Showcase' },
-      { value: 'Top 3', label: 'Regional Drilling Search Ranks' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '$10k+', label: 'Average Inbound Project Value' },
     ],
     ogImageAlt: 'Modern borehole drilling contractor website mockup designed by BitWorks',
@@ -610,7 +610,7 @@ export const tradesData: BusinessLanding[] = [
         cities: ['Austin', 'San Antonio', 'Phoenix', 'Fresno', 'Boise', 'Dallas'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Book Well Drilling Consultation',
       },
       uk: {
@@ -862,9 +862,9 @@ export const tradesData: BusinessLanding[] = [
 
     heroBadge: 'Electronic Security Digital Specialist',
     heroStats: [
-      { value: '3.7x', label: 'More Installation Inquiries' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Interactive Package Builder' },
-      { value: 'Top 3', label: 'Local Security SEO Rankings' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '48hrs', label: 'Turnkey Prototype Turnaround' },
     ],
     ogImageAlt: 'Modern CCTV and security installation website mockup engineered by BitWorks',
@@ -889,7 +889,7 @@ export const tradesData: BusinessLanding[] = [
         cities: ['Atlanta', 'Dallas', 'Houston', 'Miami', 'Phoenix', 'Chicago'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Book Security Strategy Call',
       },
       uk: {
@@ -1141,9 +1141,9 @@ export const tradesData: BusinessLanding[] = [
 
     heroBadge: 'Logistics & Moving Digital Specialist',
     heroStats: [
-      { value: '4.4x', label: 'More Online Move Bookings' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Interactive Volume Estimator' },
-      { value: 'Top 3', label: 'Local Moving SEO Rankings' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '70%', label: 'Reduction in Phone Estimate Time' },
     ],
     ogImageAlt: 'Modern moving and relocation company website mockup engineered by BitWorks',
@@ -1168,7 +1168,7 @@ export const tradesData: BusinessLanding[] = [
         cities: ['Austin', 'Dallas', 'Charlotte', 'Phoenix', 'Tampa', 'Denver'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Schedule Moving Agency Call',
       },
       uk: {

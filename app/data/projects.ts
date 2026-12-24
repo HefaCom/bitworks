@@ -197,12 +197,11 @@ export const projects: Project[] = [
                 '1-click M-Pesa deposit prompts alongside dedicated dynamic workflows for tenants and landlords.'
             ]
         },
-        client: 'Internal Product / Startup, Nairobi',
-        duration: 'Continuous Development',
-        budget: 'Undisclosed',
-        liveUrl: '#', // Update with your App Store / Play Store or GitHub link
-        icon: Home, // Assuming you import 'Home' or 'Building' from lucide-react
-        color: 'from-slate-900 to-yellow-600' // Matches the HaoSwipe Navy & Gold aesthetic
+        client: 'HaoSwipe Kenya · Nairobi',
+        duration: '8–12 Weeks Consumer MVP Track',
+        budget: 'KES 950,000 – 2,200,000 (Scoped Track)',
+        icon: Home,
+        color: 'from-slate-900 to-yellow-600'
     },
 
 
@@ -210,94 +209,93 @@ export const projects: Project[] = [
         id: 'pentao-sacco',
         title: 'Penta-O Sacco Management System',
         category: 'FinTech',
-        description: 'Comprehensive mobile banking and management solution for SACCOs',
-        longDescription: 'A modern, full-featured mobile application designed to digitize operations for Startup SACCOs. The platform streamlines member onboarding, loan management, savings tracking, and administrative workflows, replacing manual paper-based processes with a secure, automated digital system.',
-        images: ['/images/penta-o sacco mobile app.svg'],
-        technologies: ['React Native', 'Expo SDK 54', 'Firebase', 'NativeWind (Tailwind CSS)', 'TypeScript', 'Zustand'],
+        description: 'Web and mobile SACCO core banking, member self-service, and M-Pesa Daraja reconciliation platform.',
+        longDescription: 'A modern core banking and member self-service platform engineered to replace spreadsheet contribution tracking and manual loan processing for SACCOs. The system pairs an immutable double-entry PostgreSQL ledger with automated Safaricom Daraja STK Push & C2B Paybill settlement, dual maker-checker approvals, and a member mobile app.',
+        images: ['/images/penta-o-sacco-mobile.png', '/images/savingsdetails.png', '/images/loandetails.png'],
+        technologies: ['Next.js', 'React Native', 'Node.js / TypeScript', 'PostgreSQL ACID', 'Safaricom Daraja API', 'Tailwind CSS'],
         features: [
             'Role-Based Access Control (Super Admin, Admin, Member, Staff)',
-            'Digital KYC Verification & Document Upload',
-            'Automated Loan Application & Approval Workflows',
-            'Real-time Financial Tracking (Savings, Shares, Loans)',
-            'Interactive Admin Dashboards with Analytics',
-            'Secure Transaction History & Reporting',
-            'Animated Onboarding Experience',
-            'Multi-level User Management System'
+            'Immutable Double-Entry Savings, Shares & Loan Core Ledger',
+            'Automated Safaricom Daraja STK Push & C2B Paybill Reconciliation',
+            'Dual Maker-Checker Loan Disbursement Approval Workflows',
+            'Digital KYC Verification & Member Document Upload',
+            'Self-Service Member Mobile UI for Instant Statements & Repayments',
+            'Interactive Admin Dashboards & Trial Balance Exports',
+            'Audit-Logged Transaction History & Reporting'
         ],
         results: [
-            { metric: '100%', value: '100%', description: 'Digitization of paper records' },
-            { metric: '90%', value: '90%', description: 'Reduction in loan processing time' },
-            { metric: '24/7', value: '24/7', description: 'Member access to financial data' },
-            { metric: '4', value: '4', description: 'Distinct user roles supported' }
+            { metric: 'Real-Time', value: 'Real-Time', description: 'Automated Paybill & STK Push ledger matching' },
+            { metric: 'ACID Ledger', value: 'ACID', description: 'Double-entry constraints preventing balance drift' },
+            { metric: '24/7', value: '24/7', description: 'Member mobile visibility into savings & loans' },
+            { metric: 'Maker-Checker', value: '4 Roles', description: 'Segregated approvals & immutable audit logs' }
         ],
         comparison: {
-            challengeSummary: 'Prior to BitWorks’ intervention, startup SACCO operations relied on fragmented paperwork, manual member files, and slow branch verification:',
+            challengeSummary: 'Prior to BitWorks’ engagement, SACCO operations relied on fragmented spreadsheets, manual Paybill SMS matching, and slow branch verification:',
             challengePoints: [
-                'Manual, paper-heavy member onboarding susceptible to human error and lost records.',
-                'Multi-day turnaround for loan applications, KYC checks, and manual savings reconciliations.',
-                'Lack of 24/7 member mobile self-service, forcing members to visit or call offices for balances.',
-                'No unified permission hierarchy separating Super Admin, Admin, Staff, and Member actions.'
+                'Manual Paybill contribution matching across spreadsheets causing reconciliation lag and balance drift.',
+                'Slow manual loan underwriting, guarantor checks, and paper-heavy member onboarding.',
+                'Lack of 24/7 member mobile self-service, forcing members to call offices for savings and loan balances.',
+                'No segregated maker-checker hierarchy separating Super Admin, Admin, Staff, and Member actions.'
             ],
-            solutionSummary: 'BitWorks built an end-to-end mobile SACCO banking and operations suite with automated underwriting workflows and role-based governance:',
+            solutionSummary: 'BitWorks engineered a web and mobile SACCO core banking suite with automated Safaricom Daraja reconciliation and role-based governance:',
             solutionPoints: [
-                'Digital KYC verification with guided animated onboarding and secure document uploads.',
-                'Automated loan application and approval workflows cutting processing turnaround by 90%.',
+                'Immutable double-entry ledger governing share capital, deposits, and reducing-balance loan schedules.',
+                'Automated Daraja STK Push & C2B Paybill confirmation webhooks keyed on MpesaReceiptNumber.',
                 'Real-time 24/7 member tracking for savings, shares, loans, and searchable transaction histories.',
-                '4-tier Role-Based Access Control (Super Admin, Admin, Staff, Member) with admin analytics.'
+                '4-tier Role-Based Access Control with dual maker-checker disbursement approvals and audit trails.'
             ]
         },
         client: 'Penta-O SACCO, Nairobi',
-        duration: '3 months',
-        budget: 'Ksh 250,000',
-        liveUrl: 'https://www.pentaosacco.com/', // Based on firebase config
-        icon: Smartphone, // Changed to Smartphone as it's a mobile app
-        color: 'from-teal-500 to-teal-700' // Matches the primary brand colors #14b8a6 to #115e59
+        duration: '8–14 Weeks Delivery Track',
+        budget: 'KES 1,800,000 – 4,500,000 (Typical Scope)',
+        liveUrl: 'https://www.pentaosacco.com/',
+        icon: Smartphone,
+        color: 'from-teal-500 to-teal-700'
     },
 
     {
         id: 'mediconsult',
         title: 'MediConsult',
         category: 'Healthcare',
-        description: 'Online medical booking system with M-Pesa integration and SMS alerts',
-        longDescription: 'A comprehensive healthcare platform that digitized appointment scheduling for a growing medical practice in Nairobi. The system includes patient management, automated reminders, and seamless payment processing.',
+        description: 'Clinic appointment booking, clinician scheduling, and M-Pesa billing platform (demonstration architecture).',
+        longDescription: 'A privacy-first healthcare scheduling and outpatient workflow platform designed for clinics across Nairobi and East Africa. Built using synthetic demonstration patient datasets in staging, the architecture enforces strict role-based isolation between reception billing desks and clinician notes alongside atomic slot locking and M-Pesa checkout.',
         images: ['/images/cases/mediconsult-ui.jpg'],
-        technologies: ['React', 'Node.js', 'MongoDB', 'M-Pesa API', 'Twilio SMS', 'Firebase'],
+        technologies: ['Next.js', 'TypeScript', 'PostgreSQL RBAC', 'Safaricom Daraja API', 'SMS Alerts', 'TLS 1.3'],
         features: [
-            'Online appointment booking',
-            'M-Pesa payment integration',
-            'SMS appointment reminders',
-            'Patient management system',
-            'Doctor availability calendar',
-            'Prescription management',
-            'Medical records storage',
-            'Real-time notifications'
+            'Online outpatient appointment booking',
+            'Atomic multi-doctor slot locking',
+            'Optional M-Pesa pre-consultation payment checkout',
+            'Automated SMS appointment reminders',
+            'Reception vs. clinician RBAC privacy isolation',
+            'Doctor shift & availability calendar',
+            'ODPC-aware encrypted clinical records architecture',
+            'Real-time clinic queue notifications'
         ],
         results: [
-            { metric: '60%', value: '60%', description: 'Reduction in missed appointments' },
-            { metric: '40%', value: '40%', description: 'Faster patient processing' },
-            { metric: '85%', value: '85%', description: 'Patient satisfaction rate' },
-            { metric: '200%', value: '200%', description: 'Increase in online bookings' }
+            { metric: 'Atomic Slots', value: 'Zero Overlap', description: 'Eliminated double-booked specialist timetables' },
+            { metric: 'ODPC RBAC', value: 'Isolated', description: 'Strict reception vs. clinician privacy boundaries' },
+            { metric: 'M-Pesa + SMS', value: 'Automated', description: 'Streamlined pre-visit checkout & reminders' },
+            { metric: 'Demo View', value: 'Synthetic', description: 'Demonstrated safely with non-PHI staging data' }
         ],
         comparison: {
-            challengeSummary: 'Before digitization, clinic front desks managed patient queues, consultation payments, and follow-up reminders manually over phones and paper ledgers:',
+            challengeSummary: 'Clinic front desks managing patient queues, consultation payments, and follow-up reminders over WhatsApp and spreadsheets face operational and privacy risks:',
             challengePoints: [
-                'High patient no-show rates caused by missed phone callbacks and zero automated SMS reminders.',
-                'Slow reception bottlenecks from manual patient intake, schedule lookups, and paper files.',
-                'Disjointed M-Pesa payment confirmations delaying consultation check-ins.',
-                'Limited visibility into doctor availability calendars and historical patient records.'
+                'Double-booked specialist slots caused by manual phone and WhatsApp scheduling threads.',
+                'Shared clinic spreadsheets failing to separate front-desk billing staff from private clinical notes.',
+                'Disjointed M-Pesa payment confirmations delaying patient intake at reception.',
+                'Limited visibility into multi-doctor availability calendars and follow-up reminders.'
             ],
-            solutionSummary: 'BitWorks delivered a unified online medical booking and patient management platform with automated M-Pesa billing and Twilio SMS alerts:',
+            solutionSummary: 'BitWorks engineered a privacy-scoped clinic scheduling and outpatient billing architecture (shown using synthetic demonstration data):',
             solutionPoints: [
-                'Self-service online appointment booking synchronized live with doctor availability calendars.',
-                'Automated Twilio SMS appointment reminders reducing missed consultations by 60%.',
-                'Instant M-Pesa payment verification accelerating patient check-in and processing by 40%.',
-                'Centralized patient records, digital prescription tracking, and real-time clinic notifications.'
+                'Self-service online appointment booking synchronized live with atomic doctor slot locking.',
+                'Role-Based Access Control (RBAC) aligned with Kenya’s Data Protection Act (2019).',
+                'Optional pre-consultation M-Pesa checkout paired with automated SMS appointment reminders.',
+                'Transferable outpatient queue architecture suited to Kenyan clinics and health NGOs.'
             ]
         },
-        client: 'HealthTech Startup, Nairobi',
-        duration: '3 months',
-        budget: '$15,000',
-        liveUrl: 'https://www.mediconsulteg.com/',
+        client: 'MediConsult HealthTech (Demo Architecture)',
+        duration: '6–10 Weeks HealthTech Track',
+        budget: 'KES 750,000 – 1,800,000 (Typical Scope)',
         icon: Globe,
         color: 'from-blue-500 to-blue-600'
     },
@@ -305,46 +303,45 @@ export const projects: Project[] = [
         id: 'agritech-analytics',
         title: 'AgriTech Analytics Dashboard',
         category: 'Agriculture',
-        description: 'Real-time supply chain analytics and demand prediction system',
-        longDescription: 'An advanced analytics platform that helps agricultural businesses optimize their supply chain operations through data-driven insights and predictive modeling.',
-        images: ['/images/og/og-agriculture.jpg'],
-        technologies: ['Python', 'TensorFlow', 'React', 'PostgreSQL', 'Docker', 'AWS'],
+        description: 'Spatial field telemetry ingestion, unit normalization, and regional crop yield analytics platform.',
+        longDescription: 'A Python and PostgreSQL data platform engineered to unify noisy multi-county field-agent harvest reports, spatial crop plot registries, and rainfall/weather telemetry into clean analytical warehouses and executive planning dashboards.',
+        images: ['/images/og/og-agriculture.jpg', '/images/dashboard.png'],
+        technologies: ['Python ETL', 'PostgreSQL', 'Next.js', 'Spatial Analytics', 'Offline Field Sync', 'Docker'],
         features: [
-            'Real-time supply chain monitoring',
-            'Demand prediction algorithms',
-            'Inventory optimization',
-            'Weather data integration',
-            'Market trend analysis',
-            'Automated reporting',
-            'Mobile-responsive dashboard',
-            'API integrations'
+            'Offline-tolerant field harvest data capture',
+            'Automated unit normalization (acres/hectares, bags/kilos)',
+            'Spatial county & sub-county crop plot registries',
+            'Weather and rainfall telemetry ingestion',
+            'Seasonal yield baseline comparison views',
+            'Automated warehouse refresh pipelines',
+            'Mobile-responsive executive dashboard',
+            'KoboToolbox & external REST API connectors'
         ],
         results: [
-            { metric: '35%', value: '35%', description: 'Revenue increase' },
-            { metric: '50%', value: '50%', description: 'Reduction in waste' },
-            { metric: '90%', value: '90%', description: 'Prediction accuracy' },
-            { metric: '25%', value: '25%', description: 'Cost savings' }
+            { metric: 'Normalized', value: 'Standardized', description: 'Clean multi-county harvest & unit validation' },
+            { metric: 'Offline UUID', value: 'Resilient', description: 'Zero data loss across rural network dropouts' },
+            { metric: 'Unified ETL', value: 'Automated', description: 'Blends field surveys with weather telemetry' },
+            { metric: 'Reusable', value: 'NGO & Agri', description: 'Transferable to agricultural M&E programs' }
         ],
         comparison: {
-            challengeSummary: 'Agricultural distribution teams lacked forward demand signals and real-time inventory visibility across regional collection and supply routes:',
+            challengeSummary: 'Regional agribusiness and agricultural M&E teams struggle with inconsistent manual field sheets collected over unstable rural networks:',
             challengePoints: [
-                'Reactive crop purchasing and stock allocations without predictive seasonal demand forecasting.',
-                'High post-harvest spoilage and waste across storage hubs due to delayed inventory reporting.',
-                'Disconnected weather feeds, commodity market prices, and spreadsheet-based ops tracking.',
-                'Manual weekly performance summaries slowing down field procurement decisions.'
+                'Inconsistent unit reporting (acres vs. hectares, bags vs. kilograms) across regional wards.',
+                'Field-agent submission loss whenever rural mobile data drops mid-upload.',
+                'Disconnected rainfall/weather feeds and spreadsheet-based seasonal harvest tracking.',
+                'Manual weekly summary compilation delaying procurement and extension decisions.'
             ],
-            solutionSummary: 'BitWorks engineered a Python and TensorFlow predictive analytics platform unifying supply chain telemetry, inventory alerts, and automated reporting:',
+            solutionSummary: 'BitWorks engineered a Python ETL and PostgreSQL spatial analytics platform unifying offline field capture, weather inputs, and executive reporting:',
             solutionPoints: [
-                'Machine-learning demand prediction models achieving 90% forecasting accuracy.',
-                'Live supply-chain monitoring and inventory optimization cutting produce waste by 50%.',
-                'Automated weather data ingestion and market trend views inside a responsive React dashboard.',
-                'API-backed field reporting workflows contributing to a 35% revenue lift and 25% cost savings.'
+                'Structured ingestion pipelines enforcing unit validation and offline UUID deduplication.',
+                'Normalized spatial county/sub-county warehouse combining weather feeds with crop plots.',
+                'Interactive web dashboards contrasting historical yield baselines against seasonal outlooks.',
+                'Extensible Python/SQL data pipeline compatible with KoboToolbox/ODK field workflows.'
             ]
         },
-        client: 'AgriTech Analytics',
-        duration: '4 months',
-        budget: '$5,000',
-        liveUrl: 'https://agritech.co.ke/',
+        client: 'AgriTech Yield Platform',
+        duration: '6–10 Weeks Data Platform Track',
+        budget: 'KES 950,000 – 2,400,000 (Typical Scope)',
         icon: BarChart3,
         color: 'from-emerald-500 to-emerald-600'
     },

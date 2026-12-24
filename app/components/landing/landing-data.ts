@@ -96,14 +96,143 @@ export interface ArchitectureProofNode {
   label: string;
 }
 
+export interface HomepageKenyaServiceCard {
+  id: string;
+  number: string;
+  title: string;
+  summary: string;
+  deliverables: string[];
+  href: string;
+  ctaLabel: string;
+  secondaryLink?: { label: string; href: string };
+}
+
+export const HOMEPAGE_KENYA_SERVICES: HomepageKenyaServiceCard[] = [
+  {
+    id: 'website-development-kenya',
+    number: '01',
+    title: 'Website Development in Kenya',
+    summary:
+      'Fast, mobile-first corporate websites, booking sites, and online stores built for Kenyan 4G speeds, Google search visibility, WhatsApp enquiries, and M-Pesa checkout.',
+    deliverables: ['Next.js, WordPress or Shopify', 'M-Pesa & WhatsApp funnels', 'Full domain & hosting ownership'],
+    href: '/services/website-development-kenya',
+    ctaLabel: 'Explore Website Development',
+    secondaryLink: { label: '2026 Website Pricing →', href: '/pricing/website' },
+  },
+  {
+    id: 'custom-software-development',
+    number: '02',
+    title: 'Custom Software & Business Systems',
+    summary:
+      'Bespoke ERPs, SACCO core ledgers, POS and inventory tools, client portals, and internal management systems built around your exact rules—with zero per-seat USD SaaS rent.',
+    deliverables: ['SACCO, POS & ERP platforms', '100% source-code ownership', 'Fixed-scope milestone delivery'],
+    href: '/services/custom-software-development',
+    ctaLabel: 'Explore Custom Software',
+    secondaryLink: { label: 'SACCO Software Kenya →', href: '/solutions/sacco-software-kenya' },
+  },
+  {
+    id: 'mobile-app-development',
+    number: '03',
+    title: 'Web & Mobile App Development',
+    summary:
+      'Android, iOS, and web applications engineered with React Native, Flutter, and Next.js for entry-level Kenyan handsets, offline field sync, and biometric or OTP authentication.',
+    deliverables: ['Single iOS & Android codebase', 'Offline SQLite field sync', 'Published on your store accounts'],
+    href: '/services/mobile-app-development-kenya',
+    ctaLabel: 'Explore Mobile & Web Apps',
+    secondaryLink: { label: 'E-Commerce Platforms →', href: '/services/ecommerce-platforms' },
+  },
+  {
+    id: 'mpesa-etims-integrations',
+    number: '04',
+    title: 'M-Pesa Daraja & KRA eTIMS Integrations',
+    summary:
+      'Production Safaricom STK Push checkouts, automated C2B Paybill reconciliation, maker-checker B2C disbursements, and KRA eTIMS OSCU/VSCU fiscal invoicing APIs.',
+    deliverables: ['14-day STK Push sprints', 'Automated Paybill reconciliation', 'eTIMS OSCU & VSCU compliance'],
+    href: '/services/mpesa-integration-kenya',
+    ctaLabel: 'Explore M-Pesa & eTIMS',
+    secondaryLink: { label: 'M-Pesa Integration Cost →', href: '/pricing/mpesa-integration' },
+  },
+  {
+    id: 'ai-automation-bi',
+    number: '05',
+    title: 'AI Agents, Automation & BI Dashboards',
+    summary:
+      'Practical workflow automation, ERP/CRM API connectors, Power BI and executive analytics dashboards, and access-controlled AI/RAG tools grounded in your business data.',
+    deliverables: ['n8n & custom API workflows', 'Power BI & SQL data warehouses', 'Private RAG & AI agents'],
+    href: '/services/data-analytics-ai',
+    ctaLabel: 'Explore AI & Data Analytics',
+    secondaryLink: { label: 'Workflow Automation →', href: '/services/automation-integration' },
+  },
+  {
+    id: 'ngo-me-systems',
+    number: '06',
+    title: 'NGO Monitoring & Evaluation (M&E)',
+    summary:
+      'Offline-first field data collection, KoboToolbox and ODK pipelines, beneficiary deduplication, M-Pesa cash transfer reconciliation, and donor reporting on NGO-owned cloud servers.',
+    deliverables: ['KoboToolbox, ODK & DHIS2', 'ODPC privacy & PII controls', 'Zero per-seat SaaS rent'],
+    href: '/ngo',
+    ctaLabel: 'Explore NGO & M&E Hub',
+    secondaryLink: { label: '30-Day M&E Core Sprint →', href: '/offers/me-system-in-30-days' },
+  },
+];
+
+export const HOMEPAGE_FAQS = [
+  {
+    q: 'What software and web development services does BitWorks deliver in Kenya?',
+    a: 'From our Westlands, Nairobi studio, BitWorks builds business and e-commerce websites, custom business software (ERPs, SACCO systems, POS, client portals), Android and iOS mobile apps, Safaricom M-Pesa Daraja and KRA eTIMS integrations, BI dashboards and AI workflow automation, and NGO Monitoring & Evaluation (M&E) systems.',
+  },
+  {
+    q: 'How much does a website or custom software project cost in Kenya?',
+    a: 'Starter SME and portfolio websites begin from KES 15,000 – 45,000, corporate lead-generation websites range from KES 85,000 – 150,000, and e-commerce or booking portals start from KES 180,000 – 350,000+. Custom business software begins with an Architecture Blueprint (KES 150,000 – 300,000) or Phase-1 Core System (KES 850,000 – 2,200,000), scoped transparently before development starts.',
+  },
+  {
+    q: 'Who owns the source code, domain name, and cloud accounts after launch?',
+    a: 'Your organization retains 100% ownership of the source code, Git repositories, database schemas, domain registration, and cloud hosting accounts upon milestone completion—with zero agency lock-in or proprietary licensing fees.',
+  },
+  {
+    q: 'Can you integrate M-Pesa Daraja (STK Push, C2B, B2C) and KRA eTIMS into existing systems?',
+    a: 'Yes. We engineer direct Safaricom Daraja integrations (Express STK Push, automated Paybill C2B reconciliation, and maker-checker B2C payouts) as well as KRA eTIMS OSCU and VSCU fiscal invoicing bridges for existing websites, ERPs, and POS platforms.',
+  },
+  {
+    q: 'Can Nairobi businesses meet your engineers for technical discovery?',
+    a: 'Yes. Operating from Westlands, Nairobi, we schedule in-person technical discovery sessions and UAT reviews across Nairobi alongside virtual scoping calls for clients across Kenya, Uganda, and East Africa.',
+  },
+  {
+    q: 'How do we get started on a project with BitWorks?',
+    a: 'Use our 2-minute Quote Estimator (/get-a-quote) for an instant investment band, book a 15- or 30-minute discovery call (/book-a-call), or message our Nairobi engineering desk on WhatsApp (+254 707 615 535). We respond within 1 business day (24 hours) and offer mutual NDAs before scoping.',
+  },
+];
+
 export const HERO_BLUEPRINTS: HeroBlueprint[] = [
   {
+    id: 'fintech-mobile',
+    tabLabel: '01 M-Pesa & Business Systems',
+    eyebrow: 'KENYA PAYMENT & LEDGER RAILS',
+    headline: 'M-Pesa Daraja, KRA eTIMS & Core Ledgers',
+    summary: 'Idempotent STK Push checkouts, automated C2B Paybill reconciliation, eTIMS fiscal receipts, and ACID PostgreSQL ledgers.',
+    latencyTag: 'Zero Balance Drift',
+    nodes: {
+      left: { code: 'APP', label: 'Web & Mobile Client', sub: 'Next.js • Flutter • RN' },
+      center: {
+        code: 'LEDGER CORE',
+        title: 'daraja_webhook.ts',
+        lines: [
+          'verifyIdempotency(tx.id);',
+          'await db.tx(() => settle());',
+          'await issueEtimsReceipt(tx);',
+        ],
+      },
+      right: { code: 'PAY', label: 'M-Pesa & eTIMS', sub: 'ACID Reconciled' },
+    },
+    stackTags: ['Next.js', 'M-Pesa Daraja', 'KRA eTIMS', 'PostgreSQL'],
+  },
+  {
     id: 'ai-agents',
-    tabLabel: '01 AI & RAG',
+    tabLabel: '02 AI & RAG',
     eyebrow: 'MULTI-AGENT ORCHESTRATION',
     headline: 'Deterministic LLM & Vector Pipelines',
     summary: 'Private RAG workflows, policy-guarded tool calling, and semantic retrieval synced to your ERP & CRM.',
-    latencyTag: 'Sub-250ms Streaming',
+    latencyTag: 'RBAC Isolated',
     nodes: {
       left: { code: 'SRC', label: 'Enterprise Data', sub: 'SQL • Docs • Events' },
       center: {
@@ -117,51 +246,29 @@ export const HERO_BLUEPRINTS: HeroBlueprint[] = [
       },
       right: { code: 'OPS', label: 'Live Guardrails', sub: 'RBAC • Telemetry' },
     },
-    stackTags: ['TypeScript', 'LangChain', 'PostgreSQL', 'OpenAI / Claude'],
-  },
-  {
-    id: 'fintech-mobile',
-    tabLabel: '02 FinTech & Apps',
-    eyebrow: 'HIGH-CONCURRENCY TRANSACTION RAILS',
-    headline: 'M-Pesa, Cards & Offline Mobile Sync',
-    summary: 'Cross-platform Flutter & React Native experiences with biometric auth, STK webhooks, and ACID ledgers.',
-    latencyTag: 'Zero Balance Drift',
-    nodes: {
-      left: { code: 'APP', label: 'Biometric Client', sub: 'iOS • Android 120Hz' },
-      center: {
-        code: 'LEDGER CORE',
-        title: 'daraja_webhook.ts',
-        lines: [
-          'verifyIdempotency(tx.id);',
-          'await db.tx(() => settle());',
-          'emitPush(member.token);',
-        ],
-      },
-      right: { code: 'PAY', label: 'M-Pesa & Stripe', sub: 'ACID Verified' },
-    },
-    stackTags: ['React Native', 'Next.js', 'M-Pesa Daraja', 'Redis'],
+    stackTags: ['TypeScript', 'LangChain', 'PostgreSQL', 'Python'],
   },
   {
     id: 'cloud-scale',
-    tabLabel: '03 Cloud & SRE',
-    eyebrow: 'EDGE INFRASTRUCTURE & DEVOPS',
-    headline: 'Zero-Downtime Multi-Region Cloud',
-    summary: 'Automated Terraform provisioning, Kubernetes orchestration, edge caching, and 24/7 APM observability.',
+    tabLabel: '03 Cloud & M&E',
+    eyebrow: 'OFFLINE SYNC & EDGE INFRASTRUCTURE',
+    headline: 'Offline Field Apps & Monitored Cloud',
+    summary: 'Offline-first SQLite and Kobo/ODK pipelines paired with automated CI/CD, TLS 1.3 security, and daily backups.',
     latencyTag: 'Automated CI & Monitoring',
     nodes: {
-      left: { code: 'EDGE', label: 'Global CDN & WAF', sub: 'Cloudflare Edge' },
+      left: { code: 'FIELD', label: 'Offline Capture', sub: 'Kobo • ODK • SQLite' },
       center: {
-        code: 'INFRA CODE',
-        title: 'cluster_mesh.tf',
+        code: 'SYNC ENGINE',
+        title: 'warehouse_sync.py',
         lines: [
-          'vpc { encrypted = true }',
-          'scale { min = 2, max = 16 }',
-          'deploy = "rolling_zero_downtime"',
+          'dedupe_beneficiaries(batch)',
+          'mask_odpc_pii(records)',
+          'publish_dashboard("live")',
         ],
       },
-      right: { code: 'SRE', label: 'Automated Failover', sub: 'TLS 1.3 + Backups' },
+      right: { code: 'CLOUD', label: 'Client-Owned VPC', sub: 'TLS 1.3 + Backups' },
     },
-    stackTags: ['Docker', 'PostgreSQL', 'Terraform', 'AWS / Cloud'],
+    stackTags: ['Cloudflare', 'PostgreSQL', 'Docker', 'AWS'],
   },
 ];
 
@@ -205,67 +312,67 @@ export const SPOTLIGHT_CASES: SpotlightCase[] = [
     id: 'pentao-sacco',
     label: 'Penta-O SACCO',
     sector: 'FinTech • Core Banking',
-    urlBar: 'app.pentaosacco.com/dashboard/analytics',
+    urlBar: 'case-studies / penta-o-sacco-core-banking',
     title: 'Penta-O SACCO Core Banking & Mobile Self-Service',
     summary:
-      'Replaced manual paper ledgers and multi-day credit approvals with an automated digital SACCO suite: 4-tier RBAC governance, instant savings visibility, and automated loan underwriting.',
-    badgeText: '100% Paperless',
-    href: '/portfolio/pentao-sacco',
+      'Replaced manual spreadsheet contribution matching and delayed loan approvals with a digital SACCO member portal, 4-tier RBAC governance, and automated Safaricom M-Pesa reconciliation.',
+    badgeText: 'Digital SACCO Suite',
+    href: '/case-studies/penta-o-sacco-core-banking',
     layout: 'dual-phone',
     primaryImage: '/images/dashboard.png',
-    primaryAlt: 'Penta-O SACCO live account contributions and quick action mobile dashboard',
+    primaryAlt: 'Penta-O SACCO mobile member savings and loan dashboard interface',
     secondaryImage: '/images/penta-o-sacco-mobile.png',
-    secondaryAlt: 'Penta-O SACCO real-time contribution history screen',
-    techStack: ['React Native', 'Expo SDK 54', 'Firebase', 'TypeScript'],
+    secondaryAlt: 'Penta-O SACCO member contribution history mobile screen',
+    techStack: ['React Native', 'TypeScript', 'Double-Entry Ledger', 'M-Pesa Daraja'],
     metrics: [
-      { label: 'Record Digitization', value: '100%', sub: 'Paper records eliminated', accentClass: 'text-[#081836]' },
-      { label: 'Loan Turnaround', value: '-90%', sub: 'Automated underwriting', accentClass: 'text-[#0047AB]' },
-      { label: 'Member Self-Service', value: '24/7', sub: 'Real-time balance sync', accentClass: 'text-[#E5A83B]' },
-      { label: 'Governance Tiers', value: '4 Roles', sub: 'RBAC access control', accentClass: 'text-emerald-600' },
+      { label: 'Ledger Model', value: 'ACID', sub: 'Double-entry member accounting', accentClass: 'text-[#081836]' },
+      { label: 'Reconciliation', value: 'STK + C2B', sub: 'Automated Paybill matching', accentClass: 'text-[#0047AB]' },
+      { label: 'Member Access', value: '24/7', sub: 'Mobile statements & balances', accentClass: 'text-[#E5A83B]' },
+      { label: 'Governance Tiers', value: '4 Roles', sub: 'Maker-checker RBAC control', accentClass: 'text-emerald-600' },
     ],
   },
   {
     id: 'haoswipe-real-estate',
     label: 'HaoSwipe PropTech',
-    sector: 'Real Estate • Mobile Social',
-    urlBar: 'haoswipe.co.ke/tours/kilimani-penthouse',
-    title: 'HaoSwipe Elite Property Discovery & M-Pesa Deposits',
+    sector: 'Real Estate • Mobile & Web',
+    urlBar: 'case-studies / haoswipe-real-estate-app',
+    title: 'HaoSwipe Property Discovery & M-Pesa Reservations',
     summary:
-      'Engineered a crash-free 60 FPS cinematic property feed in React Native uniting verified agent chats, nested social discovery, and 1-click M-Pesa reservation deposits across Nairobi.',
-    badgeText: '60 FPS Native',
-    href: '/portfolio/haoswipe-real-estate',
+      'Engineered a mobile-first property discovery app for Nairobi uniting lightweight WebP/media feeds over 4G, verified agent chat, and 1-click M-Pesa reservation prompts.',
+    badgeText: 'Mobile PropTech',
+    href: '/case-studies/haoswipe-real-estate-app',
     layout: 'dual-phone',
     primaryImage: '/images/haoswipe1.png',
-    primaryAlt: 'HaoSwipe mobile apartment discovery feed with instant M-Pesa Pay Deposit button',
+    primaryAlt: 'HaoSwipe mobile apartment discovery feed with M-Pesa deposit flow',
     secondaryImage: '/images/marketing-ui-spotlight.png',
-    secondaryAlt: 'HaoSwipe mobile property listing detail view',
+    secondaryAlt: 'HaoSwipe property listing specifications mobile screen',
     techStack: ['React Native', 'Expo Router', 'M-Pesa API', 'TypeScript'],
     metrics: [
-      { label: 'Feed Frame Rate', value: '60 FPS', sub: 'Native Animated API tours', accentClass: 'text-[#081836]' },
-      { label: 'Runtime Stability', value: '100%', sub: 'Native crashes eliminated', accentClass: 'text-emerald-600' },
-      { label: 'Deposit Checkout', value: '1-Click', sub: 'Direct M-Pesa STK prompt', accentClass: 'text-[#0047AB]' },
-      { label: 'User Workflows', value: 'Dual', sub: 'Tenant & landlord modes', accentClass: 'text-[#E5A83B]' },
+      { label: 'Cross-Platform', value: 'iOS + Android', sub: 'Single shared codebase', accentClass: 'text-[#081836]' },
+      { label: 'Media Pipeline', value: 'WebP CDN', sub: 'Tuned for Kenyan 3G/4G', accentClass: 'text-emerald-600' },
+      { label: 'Deposit Flow', value: 'STK Push', sub: 'In-app M-Pesa prompt', accentClass: 'text-[#0047AB]' },
+      { label: 'User Workflows', value: 'Dual Role', sub: 'Tenant & landlord views', accentClass: 'text-[#E5A83B]' },
     ],
   },
   {
     id: 'mediconsult',
     label: 'MediConsult Clinic',
-    sector: 'HealthTech • Telehealth',
-    urlBar: 'mediconsulteg.com/portal/appointments',
-    title: 'MediConsult Online Medical Booking & M-Pesa Billing',
+    sector: 'HealthTech • Scheduling',
+    urlBar: 'case-studies / mediconsult-clinic-booking',
+    title: 'MediConsult Clinic Booking & M-Pesa Billing Architecture',
     summary:
-      'Digitized outpatient appointment scheduling with live doctor calendar sync, automated Twilio SMS appointment reminders, and instant M-Pesa consultation check-ins.',
-    badgeText: '+200% Bookings',
-    href: '/portfolio/mediconsult',
+      'Outpatient appointment scheduling platform uniting real-time doctor slot locking, automated SMS appointment reminders, M-Pesa consultation billing, and strict reception-vs-clinician RBAC privacy.',
+    badgeText: 'Clinic Scheduling',
+    href: '/case-studies/mediconsult-clinic-booking',
     layout: 'hero-frame',
     primaryImage: '/images/cases/mediconsult-ui.jpg',
-    primaryAlt: 'MediConsult healthcare digital scheduling and patient management portal',
-    techStack: ['React', 'Node.js', 'M-Pesa API', 'Twilio SMS'],
+    primaryAlt: 'MediConsult healthcare digital scheduling and outpatient booking portal (demonstration view)',
+    techStack: ['Next.js', 'PostgreSQL RBAC', 'M-Pesa API', 'SMS Alerts'],
     metrics: [
-      { label: 'Missed Visits', value: '-60%', sub: 'Automated SMS reminders', accentClass: 'text-emerald-600' },
-      { label: 'Patient Check-In', value: '+40%', sub: 'Faster intake processing', accentClass: 'text-[#0047AB]' },
-      { label: 'Patient Satisfaction', value: '85%', sub: 'Verified clinic feedback', accentClass: 'text-[#E5A83B]' },
-      { label: 'Online Bookings', value: '+200%', sub: 'Direct portal growth', accentClass: 'text-[#081836]' },
+      { label: 'Booking Engine', value: 'Slot Lock', sub: 'Eliminates double bookings', accentClass: 'text-emerald-600' },
+      { label: 'Privacy Model', value: 'ODPC RBAC', sub: 'Separated clinical notes', accentClass: 'text-[#0047AB]' },
+      { label: 'Notifications', value: 'Auto SMS', sub: 'Patient appointment alerts', accentClass: 'text-[#E5A83B]' },
+      { label: 'Billing Rail', value: 'M-Pesa', sub: 'Pre-consultation checkout', accentClass: 'text-[#081836]' },
     ],
   },
 ];
@@ -326,22 +433,22 @@ export const WHY_CHOOSE_ITEMS = [
 
 export const VERIFIED_PROOF_HIGHLIGHTS = [
   {
-    title: 'Safaricom Daraja & Payment Diagnostics',
-    summary: 'Built public self-serve calculators and a live M-Pesa Fee & Daraja Error Decoder used by Kenyan developers and finance teams.',
+    title: 'M-Pesa Fee Calculator (2026)',
+    summary: 'Calculate Safaricom P2P, Buy Goods Till (0.5%), Paybill, and monthly B2C disbursement fees instantly before selecting your checkout rail.',
+    ctaLabel: 'Open M-Pesa Calculator',
+    href: '/tools/mpesa-fee-calculator',
+  },
+  {
+    title: 'Safaricom Daraja Error Decoder',
+    summary: 'Look up live M-Pesa Daraja and KRA eTIMS error codes with root-cause diagnostics and production TypeScript/Node recovery fixes.',
     ctaLabel: 'Try Daraja Error Decoder',
     href: '/tools/daraja-error-decoder',
   },
   {
-    title: 'Kenya Payroll & Statutory Automation',
-    summary: 'Transparent calculation tooling covering KRA PAYE bands, NSSF Tier I/II, SHIF, and Affordable Housing Levy formulas.',
+    title: 'Kenya Payroll & Statutory Calculator',
+    summary: 'Compute 2026 KRA PAYE bands, NSSF Tier I/II, SHIF 2.75%, and Affordable Housing Levy deductions transparently with zero signup wall.',
     ctaLabel: 'Open Payroll Calculator',
     href: '/tools/payroll-calculator',
-  },
-  {
-    title: 'Verifiable Portfolio & Client References',
-    summary: 'Inspect real platforms shipped for Penta-O SACCO, HaoSwipe, MediConsult, and AgriTech Analytics—or request direct reference calls.',
-    ctaLabel: 'Inspect Case Studies',
-    href: '/portfolio',
   },
 ];
 
@@ -387,7 +494,7 @@ export function getServicesList(getServiceLink: (slug: string) => string, region
         'From high-throughput real-time Kafka streams to Snowflake and BigQuery data lakes, we engineer unified data architectures that scale gracefully with your business.',
       specs: [
         { label: 'Platforms', value: 'AWS • GCP • Azure' },
-        { label: 'Reliability', value: `${COMPANY_STATS.uptimeSLA} Uptime SLA` },
+        { label: 'Reliability', value: 'Automated CI & Monitoring' },
         { label: 'Deployment', value: 'Terraform IaC' },
       ],
       subServices: [
@@ -463,7 +570,7 @@ export function getServicesList(getServiceLink: (slug: string) => string, region
       specs: [
         { label: 'Architecture', value: 'Modular & Typed' },
         { label: 'Testing', value: 'Automated E2E' },
-        { label: 'Velocity', value: `${COMPANY_STATS.deliveryVelocity} Faster` },
+        { label: 'Delivery', value: 'Fixed-Scope Sprints' },
       ],
       subServices: [
         { name: 'SaaS Platforms & Multi-Tenant Portals', href: getServiceLink('custom-software-development') },

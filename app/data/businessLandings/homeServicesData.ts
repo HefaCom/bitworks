@@ -26,9 +26,9 @@ export const homeServicesData: BusinessLanding[] = [
 
     heroBadge: 'Local Trades Digital Specialist',
     heroStats: [
-      { value: '3.4x', label: 'Average Emergency Call Volume' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Mobile Click-to-Call Optimized' },
-      { value: 'Top 3', label: 'Local Map Pack Targeting' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '48hrs', label: 'Rapid Prototype Delivery' },
     ],
     ogImageAlt: 'Modern plumbing contractor website mockup designed by BitWorks',
@@ -53,7 +53,7 @@ export const homeServicesData: BusinessLanding[] = [
         cities: ['Houston', 'Phoenix', 'Dallas', 'Atlanta', 'Denver', 'Chicago'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Schedule Contractor Consultation',
       },
       uk: {
@@ -305,9 +305,9 @@ export const homeServicesData: BusinessLanding[] = [
 
     heroBadge: 'Licensed Contractor Web Solutions',
     heroStats: [
-      { value: '3.1x', label: 'More High-Ticket Quotations' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Compliance & Safety Showcased' },
-      { value: 'Top 3', label: 'Local Map Pack Visibility' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '1.1s', label: 'Mobile Load Velocity' },
     ],
     ogImageAlt: 'High-tech electrical contractor website mockup engineered by BitWorks',
@@ -332,7 +332,7 @@ export const homeServicesData: BusinessLanding[] = [
         cities: ['Austin', 'Chicago', 'Charlotte', 'Miami', 'San Diego', 'Seattle'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Book Strategy Call',
       },
       uk: {
@@ -584,9 +584,9 @@ export const homeServicesData: BusinessLanding[] = [
 
     heroBadge: 'Service Business Automation Specialist',
     heroStats: [
-      { value: '4.2x', label: 'More Online Bookings' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '65%', label: 'Reduction in Phone Booking Time' },
-      { value: 'Top 3', label: 'Local Search Rankings' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '100%', label: 'Automated Pricing Calculator' },
     ],
     ogImageAlt: 'Immaculate cleaning company website mockup designed by BitWorks',
@@ -611,7 +611,7 @@ export const homeServicesData: BusinessLanding[] = [
         cities: ['Miami', 'Atlanta', 'Dallas', 'Tampa', 'Phoenix', 'Las Vegas'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Schedule Agency Consultation',
       },
       uk: {
@@ -863,9 +863,9 @@ export const homeServicesData: BusinessLanding[] = [
 
     heroBadge: 'Property Protection Digital Specialist',
     heroStats: [
-      { value: '3.8x', label: 'More Emergency Pest Calls' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Safety & Eco Certification Badges' },
-      { value: 'Top 3', label: 'Local Exterminator SEO' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '48hrs', label: 'Turnkey Prototype Turnaround' },
     ],
     ogImageAlt: 'Professional pest control website mockup designed by BitWorks',
@@ -890,7 +890,7 @@ export const homeServicesData: BusinessLanding[] = [
         cities: ['Orlando', 'Houston', 'Phoenix', 'Tampa', 'San Antonio', 'Charlotte'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Book Pest Marketing Consultation',
       },
       uk: {
@@ -1142,9 +1142,9 @@ export const homeServicesData: BusinessLanding[] = [
 
     heroBadge: 'Clean Energy Digital Specialist',
     heroStats: [
-      { value: '4.5x', label: 'More High-Ticket Solar Leads' },
+      { value: 'Mobile-1st', label: 'Fast 4G WhatsApp Lead Funnels' },
       { value: '100%', label: 'Interactive Solar ROI Estimator' },
-      { value: 'Top 3', label: 'Clean Energy SEO Rankings' },
+      { value: 'Local SEO', label: 'Google Maps & Kenya Search Setup' },
       { value: '$15k+', label: 'Average Inbound Project Value' },
     ],
     ogImageAlt: 'Modern solar energy contractor website mockup engineered by BitWorks',
@@ -1169,7 +1169,7 @@ export const homeServicesData: BusinessLanding[] = [
         cities: ['Phoenix', 'San Diego', 'Austin', 'Las Vegas', 'Denver', 'Tampa'],
         currency: 'USD',
         ctaType: 'phone',
-        ctaValue: '+1-800-BITWORKS',
+        ctaValue: '+254 707 615 535',
         ctaLabel: 'Book Solar Agency Consultation',
       },
       uk: {

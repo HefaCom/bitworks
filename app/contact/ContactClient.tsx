@@ -231,7 +231,7 @@ export default function ContactClient() {
       question: 'How quickly will a technical director respond to our inquiry?',
       answer: (
         <>
-          We review all submissions under strict operational SLAs. You will receive an initial response from a software architect within <strong>under 2 hours</strong> during standard business hours. For urgent project kickoffs, you can also reach us immediately via{' '}
+          We review all submissions with a dedicated engineering lead and respond within <strong>1 business day (24 hours)</strong>. For urgent Kenyan business scoping during EAT working hours, reach us directly via{' '}
           <a
             href={`https://wa.me/254707615535?text=${encodeURIComponent('Hello BitWorks, I would like to discuss a new software project.')}`}
             target="_blank"
@@ -363,10 +363,10 @@ export default function ContactClient() {
             {/* Right: 2x2 Dark Navy Cards with Concentric Wave Texture & Gold Stats (5 cols) */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { value: '< 2 Hrs', label: 'Average Response Time SLA' },
-                { value: '100%', label: 'Mutual NDA Protection Guaranteed' },
-                { value: '48 Hrs', label: 'Architecture Roadmap & Scope' },
-                { value: '$0 / Free', label: 'Initial Technical Scoping Session' },
+                { value: 'Within 24h', label: 'Initial Architect Response SLA' },
+                { value: '100%', label: 'Mutual NDA Protection Available' },
+                { value: '24–48 Hrs', label: 'Scoped Written Proposal Turnaround' },
+                { value: 'KES 0 / Free', label: 'Initial Technical Scoping Session' },
               ].map((stat, index) => (
                 <div
                   key={index}
@@ -441,12 +441,13 @@ export default function ContactClient() {
                     <div className="text-base font-bold text-[#081836] group-hover:text-[#0047AB] transition-colors">
                       {BUSINESS_INFO.telephoneFormatted}
                     </div>
-                    <div className="text-xs text-slate-500 mt-0.5">Mon – Fri: 8:30 AM – 5:30 PM (EAT)</div>
+                    <div className="text-xs text-slate-500 mt-0.5">{BUSINESS_INFO.openingHoursDisplay}</div>
                   </div>
                 </a>
 
                 <a
                   href={`mailto:${BUSINESS_INFO.email}`}
+                  onClick={() => trackEvent('email_click', { location: 'contact_card', source_page: '/contact' })}
                   className="p-5 bg-white rounded-xl border border-slate-200 hover:border-[#0047AB] shadow-2xs hover:shadow-md transition-all flex items-start space-x-4 group block"
                 >
                   <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#0047AB] flex items-center justify-center flex-shrink-0 group-hover:bg-[#0047AB] group-hover:text-white transition-colors">
@@ -457,7 +458,7 @@ export default function ContactClient() {
                     <div className="text-base font-bold text-[#081836] group-hover:text-[#0047AB] transition-colors">
                       {BUSINESS_INFO.email}
                     </div>
-                    <div className="text-xs text-slate-500 mt-0.5">Under 2-hour response SLA</div>
+                    <div className="text-xs text-slate-500 mt-0.5">Response within 1 business day (24h)</div>
                   </div>
                 </a>
 
@@ -535,7 +536,7 @@ export default function ContactClient() {
                   </div>
                   <h3 className="text-2xl font-black uppercase text-white">Project Inquiry Received</h3>
                   <p className="text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
-                    Thank you, {formData.name}. Our software architecture team has received your specifications and will respond within 2 hours under mutual NDA.
+                    Thank you, {formData.name}. Our engineering lead has received your specifications and will respond within 1 business day (24 hours).
                   </p>
                   <div className="pt-4">
                     <button
@@ -725,9 +726,16 @@ export default function ContactClient() {
                     disabled={isSubmitting}
                     className="w-full py-4 bg-[#E5A83B] hover:bg-[#d6982f] text-[#081836] font-bold text-xs uppercase tracking-wider rounded-lg shadow-md transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center space-x-2"
                   >
-                    <span>{isSubmitting ? 'TRANSMITTING SPECIFICATIONS...' : 'SUBMIT INQUIRY & BOOK TECHNICAL REVIEW'}</span>
+                    <span>{isSubmitting ? 'TRANSMITTING SPECIFICATIONS...' : 'SUBMIT INQUIRY & REQUEST TECHNICAL REVIEW'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
+                  <p className="text-[11px] text-slate-400 text-center pt-1">
+                    Protected under our{' '}
+                    <Link href="/privacy" className="text-[#E5A83B] hover:underline">
+                      Privacy Policy
+                    </Link>
+                    {' '}· Mutual NDA available before sharing specifications.
+                  </p>
                 </form>
               )}
             </div>

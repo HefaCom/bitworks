@@ -26,12 +26,15 @@ import { getTechHireHref } from '../../utils/techHireLinks';
 import { CompanyMarquee } from '../ui/CompanyMarquee';
 import HeroArchitectureShowcase from './HeroArchitectureShowcase';
 import CaseShowcaseSection from './CaseShowcaseSection';
+import FaqAccordion from '../studio/FaqAccordion';
 import {
   DELIVERY_STAGES,
   ABOUT_METRICS,
   WHY_CHOOSE_ITEMS,
   VERIFIED_PROOF_HIGHLIGHTS,
   TECH_CATEGORIES,
+  HOMEPAGE_KENYA_SERVICES,
+  HOMEPAGE_FAQS,
   getServicesList,
 } from './landing-data';
 
@@ -97,18 +100,18 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
         ? 'UK / GMT Overlap Squads'
         : region === 'us'
           ? 'US / EST Overlap Squads'
-          : 'Nairobi Software & Integration Studio',
-    headlineLead: region ? 'Dedicated engineering squads ' : 'Production software, M-Pesa ',
-    headlineAccent: region ? 'shipped from Nairobi' : '& M&E systems',
-    headlineTail: region ? ' into your stack.' : ' engineered to scale.',
+          : 'Westlands, Nairobi · Software Engineering & Systems Integration',
+    headlineLead: region ? 'Dedicated engineering squads ' : 'Custom Software, Web & Mobile Applications ',
+    headlineAccent: region ? 'shipped from Nairobi' : 'Built for Kenyan',
+    headlineTail: region ? ' into your stack.' : ' Businesses.',
     subtitle:
       region === 'uk'
         ? 'Senior React, Next.js, Laravel, Python, and AI engineers in Nairobi working 6+ hours of daily London GMT/BST overlap with transparent GBP retainers and full source ownership.'
         : region === 'us'
           ? 'Senior Next.js, Python, Go, Mobile, and AI engineers embedded directly into your Slack, Linear, and GitHub workflows with EST morning overlap and clean US IP terms.'
-          : 'Productized M-Pesa Daraja sprints, KRA eTIMS compliance APIs, custom SME & SACCO platforms, and offline NGO M&E pipelines—built in Westlands, Nairobi.',
+          : 'BitWorks is a Nairobi software development company helping Kenyan businesses, SACCOs, and NGOs replace slow manual processes and launch dependable websites, custom operational software, mobile apps, M-Pesa Daraja & KRA eTIMS integrations, and AI workflows—with 100% source-code ownership.',
     phone: '+254 707 615 535',
-    ctaBtn: region ? 'Book a 30-Min Discovery Call' : 'Get a Scoped Quote in 24h',
+    ctaBtn: region ? 'Book a 30-Min Discovery Call' : 'Request a Project Quote',
     ctaHref: region ? '/book-a-call' : '/get-a-quote',
   };
 
@@ -180,53 +183,57 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                   </Link>
 
                   <Link
-                    href={region ? '/book-a-call' : '/pricing'}
+                    href={region ? '/book-a-call' : '/book-a-call'}
+                    onClick={() => trackEvent('book_call_click', { location: 'homepage_hero', source_page: region ? `/${region}` : '/' })}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] text-white border border-white/[0.14] font-semibold text-sm transition-all whitespace-nowrap"
                   >
-                    <span>{region ? 'View Calendar Slots' : '2026 KES / USD Pricing'}</span>
+                    <span>{region ? 'View Calendar Slots' : 'Book a Technical Discovery Call'}</span>
                     <ArrowRight className="w-4 h-4 text-[#00C896]" aria-hidden="true" />
                   </Link>
                 </div>
 
                 {!region && (
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400 mb-8">
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300 mb-8">
+                    <Link href="/pricing" className="hover:text-[#E5A83B] transition-colors inline-flex items-center gap-1 font-semibold">
+                      2026 KES / USD Pricing <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </Link>
+                    <Link href="/locations/nairobi" className="hover:text-[#00C896] transition-colors inline-flex items-center gap-1">
+                      Nairobi Studio <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </Link>
                     <Link href="/us" className="hover:text-[#00C896] transition-colors inline-flex items-center gap-1">
-                      US-Overlap Teams <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      US Squads <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                     </Link>
                     <Link href="/uk" className="hover:text-[#00C896] transition-colors inline-flex items-center gap-1">
-                      UK GMT Teams <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                    </Link>
-                    <Link href="/tools/daraja-error-decoder" className="hover:text-[#E5A83B] transition-colors inline-flex items-center gap-1">
-                      Daraja Error Decoder <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      UK Squads <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                     </Link>
                   </div>
                 )}
 
-                {/* Minimal Hairline Metrics Strip */}
+                {/* Minimal Hairline Metrics Strip (4 Distinct Verified Facts) */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/[0.1]">
                   <div>
                     <div className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                      {COMPANY_STATS.projectsDelivered}
+                      100% IP
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{COMPANY_STATS.projectsDeliveredLabel}</div>
+                    <div className="text-[11px] text-slate-300 mt-0.5">Full Source &amp; Repo Ownership</div>
                   </div>
                   <div>
                     <div className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                      {COMPANY_STATS.businessesServed}
+                      Fixed Sprints
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{COMPANY_STATS.businessesServedLabel}</div>
+                    <div className="text-[11px] text-slate-300 mt-0.5">Weekly Staging Demos</div>
                   </div>
                   <div>
                     <div className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                      {COMPANY_STATS.yearsOfExperience}
+                      {COMPANY_STATS.responseTime}
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">{COMPANY_STATS.yearsOfExperienceLabel}</div>
+                    <div className="text-[11px] text-slate-300 mt-0.5">Engineer Scoping Reply</div>
                   </div>
-                  <Link href="/reviews" className="group block">
+                  <Link href="/locations/nairobi" className="group block">
                     <div className="text-xl sm:text-2xl font-extrabold text-[#00C896] tracking-tight group-hover:underline">
-                      100%
+                      Nairobi HQ
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-0.5">Code &amp; IP Ownership</div>
+                    <div className="text-[11px] text-slate-300 mt-0.5">Westlands · KE &amp; EA</div>
                   </Link>
                 </div>
               </div>
@@ -252,8 +259,222 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
           </div>
         </section>
 
-        {/* 3. Delivery Pipeline: Horizontal Connected Studio Rail */}
-        <section className="py-14 sm:py-20 lg:py-24 bg-white border-b border-slate-200/70">
+        {/* 3. Core Services Section (Moved ABOVE Process; Always SSR-Visible 6-Card Grid for Kenya Root) */}
+        {!region ? (
+          <section id="services" className="py-16 sm:py-24 bg-[#FAFBFD] border-b border-slate-200/70">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div className="max-w-2xl">
+                  <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2">
+                    Core Services · Kenya &amp; East Africa
+                  </span>
+                  <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
+                    Core Software &amp; Digital Engineering Services in Kenya
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+                    Whether you need a conversion-focused company website or a custom ledger tied to Safaricom M-Pesa and KRA eTIMS, every system is scoped clearly and built to last.
+                  </p>
+                </div>
+                <Link
+                  href="/get-a-quote"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white font-semibold text-xs tracking-wide transition-colors self-start lg:self-auto"
+                >
+                  <span>Open Interactive Quote Estimator</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {HOMEPAGE_KENYA_SERVICES.map((srv) => (
+                  <div
+                    key={srv.id}
+                    className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-7 flex flex-col justify-between hover:border-[#0047AB]/50 hover:shadow-[0_18px_40px_-20px_rgba(7,17,36,0.18)] transition-all"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="text-xs font-mono font-bold text-[#0047AB]">
+                          {srv.number} // SERVICE
+                        </span>
+                        <ArrowUpRight className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                      </div>
+                      <h3 className="text-xl font-extrabold text-[#071124] tracking-tight mb-2.5">
+                        <Link href={srv.href} className="hover:text-[#0047AB] transition-colors">
+                          {srv.title}
+                        </Link>
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                        {srv.summary}
+                      </p>
+                      <ul className="space-y-2 mb-6 pt-4 border-t border-slate-100">
+                        {srv.deliverables.map((d) => (
+                          <li key={d} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#00C896] shrink-0" aria-hidden="true" />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                      <Link
+                        href={srv.href}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0047AB] hover:text-[#071124] transition-colors"
+                      >
+                        <span>{srv.ctaLabel}</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </Link>
+                      {srv.secondaryLink && (
+                        <Link
+                          href={srv.secondaryLink.href}
+                          className="text-[11px] font-semibold text-slate-500 hover:text-[#0047AB] transition-colors"
+                        >
+                          {srv.secondaryLink.label}
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : (
+          <section id="services" className="py-14 sm:py-20 lg:py-24 bg-[#FAFBFD] border-b border-slate-200/70">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-12">
+                <div className="max-w-2xl">
+                  <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2">
+                    Full-Lifecycle Capabilities
+                  </span>
+                  <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
+                    Engineering practices built for reliability
+                  </h2>
+                </div>
+                <Link
+                  href="/get-a-quote"
+                  className="text-xs font-bold text-[#0047AB] hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Open Interactive Estimator</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="flex lg:hidden gap-2 overflow-x-auto pb-4 mb-4 hide-scrollbar" role="tablist" aria-label="Select engineering practice">
+                {servicesList.map((srv, idx) => {
+                  const isActive = activeServiceTab === idx;
+                  return (
+                    <button
+                      key={srv.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveServiceTab(idx)}
+                      className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors shrink-0 ${
+                        isActive
+                          ? 'bg-[#071124] text-white border-[#071124]'
+                          : 'bg-white text-slate-700 border-slate-200'
+                      }`}
+                    >
+                      {srv.number} {srv.title}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <div className="hidden lg:block lg:col-span-5 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
+                  {servicesList.map((srv, idx) => {
+                    const isActive = activeServiceTab === idx;
+                    const SrvIcon = srv.icon;
+                    return (
+                      <button
+                        key={srv.id}
+                        type="button"
+                        onClick={() => setActiveServiceTab(idx)}
+                        className="relative w-full text-left py-4 px-3 flex items-center justify-between group cursor-pointer transition-colors hover:bg-white/70"
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="service-active-bar"
+                            transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                            className="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b from-[#0047AB] to-[#00C896]"
+                          />
+                        )}
+                        <div className="flex items-center gap-3.5 pl-2">
+                          <span className={`text-xs font-mono font-bold ${isActive ? 'text-[#0047AB]' : 'text-slate-400'}`}>
+                            {srv.number}
+                          </span>
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${isActive ? 'bg-[#071124] text-[#00C896]' : 'bg-slate-100 text-slate-600'}`}>
+                            <SrvIcon className="w-4 h-4" aria-hidden="true" />
+                          </div>
+                          <span className={`text-sm sm:text-base transition-colors ${isActive ? 'font-extrabold text-[#071124]' : 'font-semibold text-slate-700 group-hover:text-[#071124]'}`}>
+                            {srv.title}
+                          </span>
+                        </div>
+                        <ArrowRight className={`w-4 h-4 shrink-0 transition-all ${isActive ? 'text-[#0047AB] translate-x-0.5' : 'text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5'}`} aria-hidden="true" />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="lg:col-span-7 rounded-3xl bg-[#050C1B] text-white p-7 sm:p-10 shadow-[0_30px_75px_-20px_rgba(5,12,27,0.5)] relative overflow-hidden">
+                  <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0047AB]/30 blur-[90px]" />
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeService.id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2 }}
+                      className="relative z-10"
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-4">
+                        <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#00C896]">
+                          Practice {activeService.number}
+                        </span>
+                        <span className="text-[11px] font-mono text-slate-400">Production SLA</span>
+                      </div>
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">{activeService.heading}</h3>
+                      <p className="text-sm font-semibold text-[#E5A83B] mb-4">{activeService.tagline}</p>
+                      <p className="text-sm text-slate-300 leading-relaxed mb-3">{activeService.description1}</p>
+                      <p className="text-sm text-slate-400 leading-relaxed mb-7">{activeService.description2}</p>
+                      <div className="grid grid-cols-3 divide-x divide-white/[0.1] border-y border-white/[0.1] py-4 mb-7">
+                        {activeService.specs.map((sp) => (
+                          <div key={sp.label} className="px-3 first:pl-0">
+                            <div className="text-[10px] font-mono uppercase text-slate-400">{sp.label}</div>
+                            <div className="text-sm font-bold text-white mt-0.5">{sp.value}</div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap gap-2 mb-8">
+                        {activeService.subServices.map((sub, sIdx) => (
+                          <Link key={sIdx} href={sub.href} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-medium text-slate-200 hover:text-white transition-colors">
+                            <span>{sub.name}</span>
+                            <ArrowUpRight className="w-3 h-3 text-[#00C896]" aria-hidden="true" />
+                          </Link>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-4">
+                        <Link href={activeService.link} className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E5A83B] hover:bg-[#F3C969] text-[#040914] font-bold text-xs tracking-wide transition-colors">
+                          <span>Explore Practice</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
+                        <a href="#contact-form" className="text-xs font-semibold text-slate-300 hover:text-[#00C896] transition-colors">
+                          Schedule Discovery →
+                        </a>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* 4. Case Studies Gallery */}
+        <CaseShowcaseSection />
+
+        {/* 5. Delivery Pipeline: SSR-Visible 4-Stage Engineering Process */}
+        <section className="py-16 sm:py-24 bg-[#FAFBFD] border-b border-slate-200/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div className="max-w-2xl">
@@ -261,297 +482,54 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                   Delivery Cadence
                 </span>
                 <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
-                  From scoped blueprint to clean ownership
+                  How We Deliver: Scoped Milestones to Clean Code Ownership
                 </h2>
               </div>
               <Link
-                href="/book-a-call"
+                href="/about/how-we-work"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#071124] hover:bg-[#0047AB] text-white font-semibold text-xs tracking-wide transition-colors self-start lg:self-auto"
               >
-                <span>Book Architecture Call</span>
+                <span>See Our 40/40/20 Delivery Process</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
               </Link>
             </div>
 
-            {/* Responsive Horizontal Connected Progress Rail */}
-            <div
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y sm:border-t-0 sm:border-b border-slate-200 mb-6 sm:mb-8 divide-y sm:divide-y-0 divide-slate-200"
-              role="tablist"
-              aria-label="Engineering delivery stages"
-            >
-              {DELIVERY_STAGES.map((stage, idx) => {
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {DELIVERY_STAGES.map((stage) => {
                 const StageIcon = stage.icon;
-                const active = idx === activeDeliveryStep;
                 return (
-                  <button
+                  <div
                     key={stage.step}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveDeliveryStep(idx)}
-                    className={`relative text-left px-4 py-4 sm:py-5 transition-colors cursor-pointer group ${
-                      active ? 'bg-slate-50/80 lg:bg-transparent text-[#071124]' : 'text-slate-500 hover:text-[#071124]'
-                    }`}
+                    className="rounded-2xl bg-white border border-slate-200/80 p-6 flex flex-col justify-between"
                   >
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span
-                        className={`text-xs font-mono font-bold ${
-                          active ? 'text-[#0047AB]' : 'text-slate-400 group-hover:text-slate-600'
-                        }`}
-                      >
-                        {stage.step}
-                      </span>
-                      <StageIcon
-                        className={`w-4 h-4 transition-colors ${
-                          active ? 'text-[#00C896]' : 'text-slate-300 group-hover:text-slate-500'
-                        }`}
-                        aria-hidden="true"
-                      />
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-xs font-mono font-bold text-[#0047AB]">
+                          {stage.step} // {stage.cadence}
+                        </span>
+                        <StageIcon className="w-4 h-4 text-[#00C896]" aria-hidden="true" />
+                      </div>
+                      <h3 className="text-base font-extrabold text-[#071124] tracking-tight mb-2">
+                        {stage.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                        {stage.summary}
+                      </p>
                     </div>
-                    <div className="text-sm sm:text-base font-bold leading-snug">{stage.title}</div>
-                    <div className="text-[11px] font-mono text-slate-400 mt-1">{stage.cadence}</div>
-
-                    {active && (
-                      <motion.span
-                        layoutId="delivery-rail-bar"
-                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0047AB] to-[#00C896] hidden lg:block"
-                      />
-                    )}
-                    {active && (
-                      <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#0047AB] lg:hidden" />
-                    )}
-                  </button>
+                    <ul className="space-y-2 pt-3 border-t border-slate-100">
+                      {stage.deliverables.map((item) => (
+                        <li key={item} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#00C896] shrink-0" aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 );
               })}
             </div>
-
-            {/* Active Stage Architectural Split Canvas */}
-            <div className="rounded-3xl bg-[#FAFBFD] border border-slate-200/80 p-6 sm:p-10">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeStage.step}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22 }}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-                >
-                  <div className="lg:col-span-6 space-y-3">
-                    <div className="flex items-center gap-3">
-                      <span className="text-5xl sm:text-6xl font-black tracking-tighter text-slate-200 select-none">
-                        {activeStage.step}
-                      </span>
-                      <div>
-                        <span className="text-xs font-mono font-semibold text-[#0047AB] uppercase tracking-wider block">
-                          {activeStage.cadence}
-                        </span>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-[#071124] tracking-tight">
-                          {activeStage.title}
-                        </h3>
-                      </div>
-                    </div>
-                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed pt-1">
-                      {activeStage.summary}
-                    </p>
-                  </div>
-
-                  <div className="lg:col-span-6 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
-                    {activeStage.deliverables.map((item) => (
-                      <div key={item} className="py-3.5 flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          <CheckCircle2 className="w-4 h-4 text-[#00C896] shrink-0" aria-hidden="true" />
-                          <span className="text-sm font-semibold text-[#071124]">{item}</span>
-                        </div>
-                        <span className="text-[11px] font-mono text-slate-400 uppercase hidden sm:inline">
-                          Verified artifact
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
           </div>
         </section>
-
-        {/* 4. Engineering Practices: Editorial Index + Obsidian Spec Sheet */}
-        <section id="services" className="py-14 sm:py-20 lg:py-24 bg-[#FAFBFD] border-b border-slate-200/70">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-12">
-              <div className="max-w-2xl">
-                <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0047AB] mb-2">
-                  Full-Lifecycle Capabilities
-                </span>
-                <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#071124] tracking-[-0.03em] leading-[1.08]">
-                  Engineering practices built for reliability
-                </h2>
-              </div>
-              <Link
-                href="/get-a-quote"
-                className="text-xs font-bold text-[#0047AB] hover:underline inline-flex items-center gap-1"
-              >
-                <span>Open Interactive Estimator</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-
-            {/* Mobile/Tablet Horizontal Practice Selector Pill Strip (keeps dark Spec Sheet right below tap) */}
-            <div className="flex lg:hidden gap-2 overflow-x-auto pb-4 mb-4 hide-scrollbar" role="tablist" aria-label="Select engineering practice">
-              {servicesList.map((srv, idx) => {
-                const isActive = activeServiceTab === idx;
-                return (
-                  <button
-                    key={srv.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveServiceTab(idx)}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors shrink-0 ${
-                      isActive
-                        ? 'bg-[#071124] text-white border-[#071124]'
-                        : 'bg-white text-slate-700 border-slate-200'
-                    }`}
-                  >
-                    {srv.number} {srv.title}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              {/* Desktop Left Borderless Editorial Index */}
-              <div className="hidden lg:block lg:col-span-5 divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
-                {servicesList.map((srv, idx) => {
-                  const isActive = activeServiceTab === idx;
-                  const SrvIcon = srv.icon;
-                  return (
-                    <button
-                      key={srv.id}
-                      type="button"
-                      onClick={() => setActiveServiceTab(idx)}
-                      className="relative w-full text-left py-4 px-3 flex items-center justify-between group cursor-pointer transition-colors hover:bg-white/70"
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="service-active-bar"
-                          transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                          className="absolute left-0 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b from-[#0047AB] to-[#00C896]"
-                        />
-                      )}
-                      <div className="flex items-center gap-3.5 pl-2">
-                        <span
-                          className={`text-xs font-mono font-bold ${
-                            isActive ? 'text-[#0047AB]' : 'text-slate-400'
-                          }`}
-                        >
-                          {srv.number}
-                        </span>
-                        <div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
-                            isActive ? 'bg-[#071124] text-[#00C896]' : 'bg-slate-100 text-slate-600'
-                          }`}
-                        >
-                          <SrvIcon className="w-4 h-4" aria-hidden="true" />
-                        </div>
-                        <span
-                          className={`text-sm sm:text-base transition-colors ${
-                            isActive ? 'font-extrabold text-[#071124]' : 'font-semibold text-slate-700 group-hover:text-[#071124]'
-                          }`}
-                        >
-                          {srv.title}
-                        </span>
-                      </div>
-                      <ArrowRight
-                        className={`w-4 h-4 shrink-0 transition-all ${
-                          isActive
-                            ? 'text-[#0047AB] translate-x-0.5'
-                            : 'text-slate-300 group-hover:text-slate-600 group-hover:translate-x-0.5'
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Right Dark Studio Spec Panel */}
-              <div className="lg:col-span-7 rounded-3xl bg-[#050C1B] text-white p-7 sm:p-10 shadow-[0_30px_75px_-20px_rgba(5,12,27,0.5)] relative overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0047AB]/30 blur-[90px]"
-                />
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeService.id}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2 }}
-                    className="relative z-10"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#00C896]">
-                        Practice {activeService.number}
-                      </span>
-                      <span className="text-[11px] font-mono text-slate-400">Production SLA</span>
-                    </div>
-
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
-                      {activeService.heading}
-                    </h3>
-                    <p className="text-sm font-semibold text-[#E5A83B] mb-4">{activeService.tagline}</p>
-                    <p className="text-sm text-slate-300 leading-relaxed mb-3">{activeService.description1}</p>
-                    <p className="text-sm text-slate-400 leading-relaxed mb-7">{activeService.description2}</p>
-
-                    {/* Clean Hairline Spec Row */}
-                    <div className="grid grid-cols-3 divide-x divide-white/[0.1] border-y border-white/[0.1] py-4 mb-7">
-                      {activeService.specs.map((sp) => (
-                        <div key={sp.label} className="px-3 first:pl-0">
-                          <div className="text-[10px] font-mono uppercase text-slate-400">{sp.label}</div>
-                          <div className="text-sm font-bold text-white mt-0.5">{sp.value}</div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Sub-services Pills */}
-                    <div className="flex flex-wrap gap-2 mb-8">
-                      {activeService.subServices.map((sub, sIdx) => (
-                        <Link
-                          key={sIdx}
-                          href={sub.href}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-xs font-medium text-slate-200 hover:text-white transition-colors"
-                        >
-                          <span>{sub.name}</span>
-                          <ArrowUpRight className="w-3 h-3 text-[#00C896]" aria-hidden="true" />
-                        </Link>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-4">
-                      <Link
-                        href={activeService.link}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E5A83B] hover:bg-[#F3C969] text-[#040914] font-bold text-xs tracking-wide transition-colors"
-                      >
-                        <span>Explore Practice</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </Link>
-                      <a
-                        href="#contact-form"
-                        className="text-xs font-semibold text-slate-300 hover:text-[#00C896] transition-colors"
-                      >
-                        Schedule Discovery →
-                      </a>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Case Studies Gallery */}
-        <CaseShowcaseSection />
 
         {/* 6. Studio Manifesto & Architectural Standards (Zero 16-Box Clutter) */}
         <section className="py-20 sm:py-28 bg-[#040914] text-white relative overflow-hidden">
@@ -621,13 +599,22 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                   </p>
                 </div>
               </div>
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.14] text-white text-xs font-semibold transition-colors whitespace-nowrap self-start lg:self-auto"
-              >
-                <span>About Our Studio</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#E5A83B]" aria-hidden="true" />
-              </Link>
+              <div className="flex flex-wrap gap-3 self-start lg:self-auto">
+                <Link
+                  href="/locations/nairobi"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E5A83B] hover:bg-[#F3C969] text-[#040914] text-xs font-bold transition-colors whitespace-nowrap"
+                >
+                  <span>Meet Our Nairobi Hub</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/about/security-and-compliance"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.14] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                >
+                  <span>Security Practices</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#00C896]" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -790,6 +777,14 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
             </div>
           </div>
         </section>
+
+        {/* 8b. Visible SSR-Crawlable FAQ Section (Matches app/page.tsx FAQPage JSON-LD) */}
+        {!region && (
+          <FaqAccordion
+            heading="Frequently asked questions"
+            faqs={HOMEPAGE_FAQS}
+          />
+        )}
 
         {/* 9. Full-Bleed Obsidian Consultation Band */}
         <section
@@ -1000,6 +995,13 @@ export default function DigisLandingPage({ region }: DigisLandingPageProps) {
                   Or use 4-step Quote Estimator →
                 </Link>
               </div>
+              <p className="text-[11px] text-slate-400">
+                Protected under our{' '}
+                <Link href="/privacy" className="text-[#E5A83B] hover:underline">
+                  Privacy Policy
+                </Link>
+                {' '}· Direct engineering reply within 1 business day (24h).
+              </p>
             </form>
           </div>
         </section>

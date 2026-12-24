@@ -30,7 +30,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Service } from '../../data/services';
 import { COMPANY_STATS } from '../../../lib/company-stats';
-import { projects } from '../../data/projects';
+import { trackEvent } from '../../../lib/analytics';
 import { titleToIndustrySlugMap } from '@/app/data/industryDetails';
 import { getTechHireHref } from '../../utils/techHireLinks';
 
@@ -62,13 +62,23 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
   // Dynamic 4-stat cards derived from predefined service.heroStats or COMPANY_STATS
   const heroStatCards = [
     service.heroStats?.[0] || { value: COMPANY_STATS.projectsDelivered, label: COMPANY_STATS.projectsDeliveredLabel },
-    service.heroStats?.[1] || { value: COMPANY_STATS.clientRating, label: 'average client satisfaction rating' },
-    service.heroStats?.[2] || { value: `${COMPANY_STATS.yearsOfExperience} Years`, label: 'of custom software engineering expertise' },
-    { value: COMPANY_STATS.uptimeSLA, label: 'platform reliability & guaranteed SLA' },
+    service.heroStats?.[1] || { value: COMPANY_STATS.clientRating, label: COMPANY_STATS.clientRatingLabel },
+    service.heroStats?.[2] || { value: `${COMPANY_STATS.yearsOfExperience} Years`, label: COMPANY_STATS.yearsOfExperienceLabel },
+    { value: COMPANY_STATS.uptimeSLA, label: COMPANY_STATS.uptimeSLALabel },
+  ];
+
+  const subNavItems = [
+    'Why Choose Us',
+    'Our Expertise',
+    'Our Process',
+    'Industries',
+    ...(service.testimonials.length > 0 ? ['Testimonials'] : []),
+    'Cases',
+    'FAQ',
   ];
 
   return (
-    <main>
+    <div>
       {/* ═══════════════════════════════════════
          1. Breadcrumb
          ═══════════════════════════════════════ */}
@@ -108,53 +118,30 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
       <section className="bg-white pb-14 lg:pb-18 pt-2">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left: Headline + Paragraph with Bold Highlights + Amber CTA (7 cols) */}
+            {/* Left: Headline + Paragraph + Accessible Amber CTA (7 cols) */}
             <div className="lg:col-span-7 space-y-6">
-              <motion.h1
-                initial={{ opacity: 0, y: 25 }}
-                animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#0B1B3D] tracking-tight leading-[1.08] uppercase"
-              >
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#0B1B3D] tracking-tight leading-[1.08] uppercase">
                 {service.title}
-              </motion.h1>
+              </h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-                className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal"
-              >
-                We specialize in{' '}
-                <strong className="font-bold text-[#0B1B3D]">
-                  {service.title.toLowerCase()} services
-                </strong>{' '}
-                that are designed to create{' '}
-                <strong className="font-bold text-[#0B1B3D]">
-                  bespoke business solutions
-                </strong>
-                , transforming your unique challenges into innovative, efficient, and scalable software applications.
-              </motion.p>
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
+                {service.description}
+              </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="flex flex-wrap gap-4 pt-1"
-              >
+              <div className="flex flex-wrap gap-4 pt-1">
                 <Link
-                  href="/contact"
-                  className="inline-flex items-center space-x-2 bg-[#E5A83B] hover:bg-[#D4972A] text-white font-bold px-8 py-3.5 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 text-sm uppercase tracking-wider"
+                  href="/get-a-quote"
+                  className="inline-flex items-center space-x-2 bg-[#E5A83B] hover:bg-[#D4972A] text-[#040914] font-bold px-8 py-3.5 rounded-lg shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 text-sm uppercase tracking-wider"
                 >
-                  <span>✉ CONTACT US</span>
+                  <span>Request a Quote</span>
                 </Link>
                 <a
                   href="#cases"
                   className="inline-flex items-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-6 py-3.5 rounded-lg transition-colors text-sm uppercase tracking-wider"
                 >
-                  <span>EXPLORE CASE STUDIES</span>
+                  <span>Explore Case Studies</span>
                 </a>
-              </motion.div>
+              </div>
             </div>
 
             {/* Right: 2x2 Dark Navy Cards with Wave Texture & Gold Stats (5 cols) */}
@@ -242,158 +229,14 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
       </section>
 
       {/* ═══════════════════════════════════════
-         OUR AWARDS & WHOM WE SERVE (Digiscorp Reference: Continuous Dark Navy Flow)
+         WHOM WE SERVE
          ═══════════════════════════════════════ */}
       <section className="bg-[#081836] py-14 lg:py-20 text-white relative overflow-hidden">
         {/* Background ambient lighting */}
         <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#0047AB]/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16 lg:space-y-20">
-          {/* 1. OUR AWARDS Container Box */}
-          <div className="bg-[#0B1E43]/70 border border-white/10 rounded-2xl p-8 sm:p-12 shadow-2xl text-center backdrop-blur-sm">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-wider uppercase mb-4">
-              OUR AWARDS
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed font-normal">
-              Recognized for our dedication to delivering{' '}
-              <strong className="text-white font-bold">
-                {service.title.toLowerCase()} services
-              </strong>
-              , BitWorks is a trusted leader in providing{' '}
-              <strong className="text-white font-bold">bespoke software solutions</strong> to businesses worldwide.
-            </p>
-
-            {/* 8 Authentic Badge Seals Displayed in a Row (Matching Digiscorp Reference) */}
-            <div className="flex items-center justify-center flex-wrap gap-5 sm:gap-8 lg:gap-10 pt-2">
-              {[
-                // 1. Red ribbon round medal
-                {
-                  name: 'Top B2B Leader',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M22 46L16 76L32 68L28 46" fill="#C53030" />
-                      <path d="M42 46L48 76L32 68L36 46" fill="#9B2C2C" />
-                      <circle cx="32" cy="32" r="26" fill="#1A202C" stroke="#D69E2E" strokeWidth="3" />
-                      <circle cx="32" cy="32" r="21" stroke="#D69E2E" strokeWidth="1" strokeDasharray="3 2" />
-                      <path d="M32 18L35 25H42L36 29L38 36L32 32L26 36L28 29L22 25H29L32 18Z" fill="#D69E2E" />
-                      <text x="32" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="6.5" fontWeight="bold">TOP B2B</text>
-                    </svg>
-                  ),
-                },
-                // 2. Blue & Gold Rosette (Clutch KE 5.0)
-                {
-                  name: 'Clutch KE 5.0',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M20 46L14 76L32 68L26 46" fill="#2B6CB0" />
-                      <path d="M44 46L50 76L32 68L38 46" fill="#1A365D" />
-                      <circle cx="32" cy="32" r="26" fill="#0F294D" stroke="#ECC94B" strokeWidth="2.5" />
-                      <circle cx="32" cy="32" r="20" fill="#1A365D" stroke="#ECC94B" strokeWidth="1" />
-                      <text x="32" y="27" textAnchor="middle" fill="#ECC94B" fontSize="9">★★★★★</text>
-                      <text x="32" y="37" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontWeight="black">CLUTCH</text>
-                      <text x="32" y="45" textAnchor="middle" fill="#ECC94B" fontSize="6" fontWeight="bold">5.0 RATED</text>
-                    </svg>
-                  ),
-                },
-                // 3. GoodFirms Certified Round Seal
-                {
-                  name: 'GoodFirms Certified',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <circle cx="32" cy="32" r="26" fill="#FFFFFF" stroke="#D69E2E" strokeWidth="3" />
-                      <circle cx="32" cy="32" r="22" stroke="#2B6CB0" strokeWidth="1.5" strokeDasharray="2 2" />
-                      <circle cx="32" cy="32" r="17" fill="#F7FAFC" />
-                      <text x="32" y="26" textAnchor="middle" fill="#2B6CB0" fontSize="6" fontWeight="bold">GOODFIRMS</text>
-                      <path d="M26 33L30 37L38 29" stroke="#38A169" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                      <text x="32" y="44" textAnchor="middle" fill="#2D3748" fontSize="5.5" fontWeight="bold">TOP FIRM</text>
-                    </svg>
-                  ),
-                },
-                // 4. Emerald Green Shield (Clutch 100)
-                {
-                  name: 'Clutch Top 100',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M32 8L54 18V40C54 54 44 67 32 72C20 67 10 54 10 40V18L32 8Z" fill="#1C4532" stroke="#48BB78" strokeWidth="2.5" />
-                      <path d="M32 14L48 22V39C48 50 40 61 32 65C24 61 16 50 16 39V22L32 14Z" stroke="#ECC94B" strokeWidth="1" strokeDasharray="2 2" />
-                      <text x="32" y="32" textAnchor="middle" fill="#ECC94B" fontSize="6.5" fontWeight="bold">CLUTCH</text>
-                      <text x="32" y="44" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="black">100</text>
-                      <text x="32" y="54" textAnchor="middle" fill="#68D391" fontSize="5.5" fontWeight="bold">GLOBAL</text>
-                    </svg>
-                  ),
-                },
-                // 5. Silver Octagon Crest (Top Software Dev)
-                {
-                  name: 'Top Developer',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <polygon points="20,8 44,8 56,20 56,44 44,56 20,56 8,44 8,20" fill="#1A202C" stroke="#A0AEC0" strokeWidth="2.5" />
-                      <polygon points="22,12 42,12 52,22 52,42 42,52 22,52 12,42 12,22" stroke="#E2E8F0" strokeWidth="1" strokeDasharray="3 2" />
-                      <text x="32" y="27" textAnchor="middle" fill="#E2E8F0" fontSize="6" fontWeight="bold">DEVELOPER</text>
-                      <text x="32" y="36" textAnchor="middle" fill="#ECC94B" fontSize="8">★★★★★</text>
-                      <text x="32" y="46" textAnchor="middle" fill="#63B3ED" fontSize="6" fontWeight="bold">VERIFIED</text>
-                    </svg>
-                  ),
-                },
-                // 6. Gold & Royal Blue Rosette Medal (Daraja Gold Partner)
-                {
-                  name: 'Daraja Gold Partner',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M22 46L16 76L32 68L28 46" fill="#ECC94B" />
-                      <path d="M42 46L48 76L32 68L36 46" fill="#D69E2E" />
-                      <circle cx="32" cy="32" r="26" fill="#2B6CB0" stroke="#ECC94B" strokeWidth="3" />
-                      <circle cx="32" cy="32" r="20" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="3 2" />
-                      <path d="M25 22H39V28C39 31.9 35.9 35 32 35C28.1 35 25 31.9 25 28V22Z" fill="#ECC94B" />
-                      <path d="M30 35H34V39H30V35Z" fill="#ECC94B" />
-                      <path d="M27 39H37V41H27V39Z" fill="#ECC94B" />
-                      <text x="32" y="47" textAnchor="middle" fill="#FFFFFF" fontSize="5" fontWeight="bold">M-PESA API</text>
-                    </svg>
-                  ),
-                },
-                // 7. Blue Chevron Banner (Cloud Architecture)
-                {
-                  name: 'Cloud Architecture',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <path d="M10 10H54V54L32 72L10 54V10Z" fill="#1A365D" stroke="#3182CE" strokeWidth="2.5" />
-                      <path d="M16 16H48V50L32 63L16 50V16Z" stroke="#63B3ED" strokeWidth="1" strokeDasharray="2 2" />
-                      <text x="32" y="28" textAnchor="middle" fill="#63B3ED" fontSize="6.5" fontWeight="bold">AWS & GCP</text>
-                      <text x="32" y="38" textAnchor="middle" fill="#ECC94B" fontSize="7" fontWeight="black">DEVOPS</text>
-                      <text x="32" y="48" textAnchor="middle" fill="#FFFFFF" fontSize="6">CERTIFIED</text>
-                    </svg>
-                  ),
-                },
-                // 8. Dark Octagon Crest (100% IP & Code Ownership)
-                {
-                  name: '100% Ownership',
-                  badge: (
-                    <svg className="w-16 h-20" viewBox="0 0 64 80" fill="none">
-                      <polygon points="20,8 44,8 56,20 56,44 44,56 20,56 8,44 8,20" fill="#1A202C" stroke="#ECC94B" strokeWidth="2.5" />
-                      <circle cx="32" cy="32" r="16" stroke="#ECC94B" strokeWidth="1" />
-                      <text x="32" y="27" textAnchor="middle" fill="#ECC94B" fontSize="6" fontWeight="bold">CLIENT</text>
-                      <text x="32" y="36" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="black">100%</text>
-                      <text x="32" y="45" textAnchor="middle" fill="#ECC94B" fontSize="5.5" fontWeight="bold">OWNERSHIP</text>
-                    </svg>
-                  ),
-                },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex flex-col items-center group cursor-pointer transition-transform duration-300 hover:scale-110"
-                >
-                  <div className="drop-shadow-[0_8px_16px_rgba(0,0,0,0.4)]">
-                    {item.badge}
-                  </div>
-                  <span className="text-[10px] text-slate-300 font-semibold mt-1 opacity-80 group-hover:opacity-100 group-hover:text-[#E5A83B] transition-colors text-center max-w-[80px] leading-tight">
-                    {item.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* 2. WHOM WE SERVE (Exact Digiscorp Reference Layout & Typography) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* WHOM WE SERVE */}
           <div className="pt-2">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-wider uppercase mb-10 text-left">
               WHOM WE SERVE
@@ -534,7 +377,7 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center space-x-8 overflow-x-auto scrollbar-hide py-3 text-sm">
-            {['Why Choose Us', 'Our Expertise', 'Our Process', 'Industries', 'Testimonials', 'Cases', 'FAQ'].map((item) => (
+            {subNavItems.map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase().replace(/\s+/g, '-')}`}
@@ -543,13 +386,13 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                 {item}
               </a>
             ))}
-            <a
-              href="/contact"
+            <Link
+              href="/get-a-quote"
               className="ml-auto text-[#0047AB] font-bold whitespace-nowrap flex items-center space-x-1.5 hover:text-[#003A8A] transition-colors"
             >
               <span>Get Free Quote</span>
               <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -572,40 +415,40 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
-                icon: <Star className="w-6 h-6 text-[#FFD700]" />,
+                icon: <Lock className="w-6 h-6 text-[#0047AB]" />,
+                stat: COMPANY_STATS.projectsDelivered,
+                title: 'Full Source-Code & Cloud Ownership',
+                description: `Every repository, schema, and cloud account built under our ${service.title.toLowerCase()} engagements stays permanently in your organization’s name.`,
+              },
+              {
+                icon: <Code2 className="w-6 h-6 text-[#00C896]" />,
+                stat: COMPANY_STATS.deliveryVelocity,
+                title: 'Fixed-Scope Milestone Delivery',
+                description: 'Clear written scope, weekly reviewable staging links, and transparent 40/40/20 milestone sign-offs with no runaway agency billing.',
+              },
+              {
+                icon: <ShieldCheck className="w-6 h-6 text-[#0047AB]" />,
+                stat: COMPANY_STATS.uptimeSLA,
+                title: 'Security & Production Discipline',
+                description: 'TLS 1.3 encryption, least-privilege RBAC, automated testing, and Kenya ODPC privacy awareness embedded into every release.',
+              },
+              {
+                icon: <Zap className="w-6 h-6 text-[#00C896]" />,
+                stat: 'Daraja & eTIMS',
+                title: 'Kenya Payment & Tax Fluency',
+                description: 'First-class experience shipping Safaricom M-Pesa STK/C2B/B2C, KRA eTIMS OSCU/VSCU, and local bank/SMS rails in production.',
+              },
+              {
+                icon: <Clock className="w-6 h-6 text-[#0047AB]" />,
+                stat: COMPANY_STATS.responseTime,
+                title: 'Direct Access to Senior Engineers',
+                description: 'Communicate directly with the Westlands, Nairobi engineers architecting and coding your system—never through layers of account managers.',
+              },
+              {
+                icon: <Building2 className="w-6 h-6 text-[#00C896]" />,
                 stat: COMPANY_STATS.businessesServed,
-                title: `Clients Trust Our ${service.title} Services`,
-                description: `Our reputation for excellence has made us a trusted partner for ${service.title.toLowerCase()} across East Africa, as confirmed by client testimonials.`,
-              },
-              {
-                icon: <Award className="w-6 h-6 text-[#0047AB]" />,
-                stat: 'Top 5%',
-                title: 'Specialist Team',
-                description: `Our rigorous selection process means you work with top-tier professionals who bring deep expertise in ${service.title.toLowerCase()}.`,
-              },
-              {
-                icon: <CheckCircle className="w-6 h-6 text-[#00C896]" />,
-                stat: '6+',
-                title: 'Industries Served',
-                description: `We bring cross-industry experience to every project — from healthcare to fintech — giving you battle-tested solutions.`,
-              },
-              {
-                icon: <Star className="w-6 h-6 text-[#FFD700]" />,
-                stat: '98%',
-                title: 'Client Satisfaction Rate',
-                description: `Our clients consistently rate our work highly, with most returning for additional projects and referring us to their network.`,
-              },
-              {
-                icon: <Award className="w-6 h-6 text-[#0047AB]" />,
-                stat: 'East Africa & Beyond',
-                title: 'Regional Coverage',
-                description: `We serve clients across Kenya, Uganda, and the broader East African region, with the ability to work remotely with clients globally.`,
-              },
-              {
-                icon: <CheckCircle className="w-6 h-6 text-[#00C896]" />,
-                stat: 'In-House R&D',
-                title: 'Continuous Innovation',
-                description: `Our team stays on the cutting edge, regularly researching and adopting new technologies to deliver modern solutions.`,
+                title: 'East Africa & Global Delivery',
+                description: 'Serving SMEs, SACCOs, NGOs, and startups across Kenya and Uganda alongside dedicated remote squads for UK and US clients.',
               },
             ].map((item, idx) => (
               <motion.div
@@ -623,49 +466,6 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                 <h3 className="text-base font-bold text-[#1C1C1C] mb-2">{item.title}</h3>
                 <p className="text-sm text-gray-600 leading-relaxed">{item.description}</p>
               </motion.div>
-            ))}
-          </div>
-
-          {/* Mini Review Cards (Clutch 5.0 Verified) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-            {[
-              {
-                source: 'Clutch 5.0 ★★★★★',
-                quote: 'BitWorks engineered our platform with outstanding speed and exceptional code quality.',
-                author: 'David Mwangi 🇰🇪',
-                role: 'CTO, AgriFlow Kenya',
-              },
-              {
-                source: 'Clutch 5.0 ★★★★★',
-                quote: 'The direct M-Pesa integration and automated reconciliations saved us hundreds of manual hours.',
-                author: 'Sarah Nalubega 🇺🇬',
-                role: 'Operations Director, Kampala FinTech',
-              },
-              {
-                source: 'Clutch 5.0 ★★★★★',
-                quote: 'They are true specialists. Responsive, proactive, and committed to project milestones.',
-                author: 'Colin B. 🇬🇧',
-                role: 'Founder, Apex Logistics UK',
-              },
-              {
-                source: 'Clutch 5.0 ★★★★★',
-                quote: 'BitWorks has been our trusted engineering partner through 3 consecutive product releases.',
-                author: 'Elena R. 🇺🇸',
-                role: 'Product Lead, Global Health Tech',
-              },
-            ].map((review, idx) => (
-              <div key={idx} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm flex flex-col justify-between hover:border-[#0047AB]/30 transition-colors">
-                <div>
-                  <div className="text-xs font-bold text-[#FF9900] mb-2">{review.source}</div>
-                  <p className="text-xs text-gray-600 italic leading-relaxed mb-4">
-                    &ldquo;{review.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="border-t border-gray-100 pt-2">
-                  <div className="text-xs font-bold text-[#1C1C1C]">{review.author}</div>
-                  <div className="text-[11px] text-gray-500">{review.role}</div>
-                </div>
-              </div>
             ))}
           </div>
         </div>
@@ -800,22 +600,22 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
               READY TO START YOUR {service.title.toUpperCase()} PROJECT?
             </h2>
 
-            <div className="flex items-center space-x-8 lg:space-x-12">
+            <div className="flex flex-wrap items-center gap-6 lg:gap-10">
               <div className="text-center">
                 <div className="text-2xl font-bold text-[#0047AB]">{COMPANY_STATS.businessesServed}</div>
-                <div className="text-xs text-gray-500 mt-1">businesses<br />transformed</div>
+                <div className="text-xs text-gray-500 mt-1">{COMPANY_STATS.businessesServedLabel}</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-[#0047AB]">{COMPANY_STATS.projectsDelivered}</div>
-                <div className="text-xs text-gray-500 mt-1">projects<br />delivered</div>
+                <div className="text-xs text-gray-500 mt-1">{COMPANY_STATS.projectsDeliveredLabel}</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-[#0047AB]">{COMPANY_STATS.yearsOfExperience}</div>
-                <div className="text-xs text-gray-500 mt-1">years<br />experience</div>
+                <div className="text-xs text-gray-500 mt-1">{COMPANY_STATS.yearsOfExperienceLabel}</div>
               </div>
 
               <Link
-                href="/contact"
+                href="/book-a-call"
                 className="bg-[#FFD700] hover:bg-[#E6C200] text-[#1C1C1C] px-6 py-3 rounded-lg font-bold text-sm transition-colors flex items-center space-x-2 whitespace-nowrap shadow-lg"
               >
                 <span>Book a Call</span>
@@ -884,63 +684,60 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
       </section>
 
       {/* ═══════════════════════════════════════
-         12. Testimonials
+         12. Testimonials (Only render when verified testimonials exist)
          ═══════════════════════════════════════ */}
-      <section id="testimonials" className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="text-2xl md:text-3xl font-bold text-[#1C1C1C] mb-4"
-          >
-            TESTIMONIALS
-          </motion.h2>
-          <p className="text-gray-600 mb-10 max-w-2xl">
-            Hear from businesses that have worked with us on {service.title.toLowerCase()} projects.
-          </p>
+      {service.testimonials.length > 0 && (
+        <section id="testimonials" className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.h2
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+              className="text-2xl md:text-3xl font-bold text-[#1C1C1C] mb-4"
+            >
+              TESTIMONIALS
+            </motion.h2>
+            <p className="text-gray-600 mb-10 max-w-2xl">
+              Hear from businesses that have worked with us on {service.title.toLowerCase()} projects.
+            </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {service.testimonials.map((testimonial, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.08 * idx }}
-                viewport={{ once: true }}
-                className="bg-gray-50 rounded-xl p-6 border border-gray-100"
-              >
-                {/* Stars */}
-                <div className="flex items-center space-x-1 mb-4">
-                  {Array.from({ length: testimonial.rating }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-[#FFD700] fill-current" />
-                  ))}
-                </div>
-
-                {/* Quote */}
-                <div className="relative mb-6">
-                  <Quote className="w-8 h-8 text-gray-200 absolute -top-1 -left-1" />
-                  <p className="text-gray-700 leading-relaxed text-sm pl-6 italic">
-                    &ldquo;{testimonial.quote}&rdquo;
-                  </p>
-                </div>
-
-                {/* Author */}
-                <div className="flex items-center space-x-3 pt-4 border-t border-gray-200">
-                  <div className="w-10 h-10 bg-[#0047AB] rounded-full flex items-center justify-center text-white text-sm font-bold">
-                    {testimonial.name.split(' ').map(n => n[0]).join('')}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {service.testimonials.map((testimonial, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.08 * idx }}
+                  viewport={{ once: true }}
+                  className="bg-gray-50 rounded-xl p-6 border border-gray-100"
+                >
+                  <div className="flex items-center space-x-1 mb-4">
+                    {Array.from({ length: testimonial.rating }).map((_, i) => (
+                      <Star key={i} className="w-4 h-4 text-[#FFD700] fill-current" />
+                    ))}
                   </div>
-                  <div>
-                    <div className="font-semibold text-[#1C1C1C] text-sm">{testimonial.name}</div>
-                    <div className="text-xs text-gray-500">{testimonial.role}, {testimonial.company}</div>
+                  <div className="relative mb-6">
+                    <Quote className="w-8 h-8 text-gray-200 absolute -top-1 -left-1" />
+                    <p className="text-gray-700 leading-relaxed text-sm pl-6 italic">
+                      &ldquo;{testimonial.quote}&rdquo;
+                    </p>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                  <div className="flex items-center space-x-3 pt-4 border-t border-gray-200">
+                    <div className="w-10 h-10 bg-[#0047AB] rounded-full flex items-center justify-center text-white text-sm font-bold">
+                      {testimonial.name.split(' ').map(n => n[0]).join('')}
+                    </div>
+                    <div>
+                      <div className="font-semibold text-[#1C1C1C] text-sm">{testimonial.name}</div>
+                      <div className="text-xs text-gray-500">{testimonial.role}, {testimonial.company}</div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ═══════════════════════════════════════
          13. Technologies We Use
@@ -997,18 +794,12 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
           </motion.div>
 
           {/* Hero Featured Case Study */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="bg-gray-50 rounded-2xl overflow-hidden border border-gray-200 mb-8 hover:shadow-lg transition-shadow"
-          >
+          <div className="bg-gray-50 rounded-2xl overflow-hidden border border-gray-200 mb-8 hover:shadow-lg transition-shadow">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-96 w-full bg-gray-100">
                 <Image
-                  src="/images/marketing-ui-spotlight.png"
-                  alt="HaoSwipe Elite Real Estate"
+                  src="/images/haoswipe1.png"
+                  alt="HaoSwipe Nairobi property discovery mobile interface"
                   fill
                   loading="lazy"
                   decoding="async"
@@ -1022,18 +813,19 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                     PropTech • Kenya
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-wider bg-[#00C896]/10 text-[#00C896] px-2.5 py-1 rounded">
-                    M-Pesa STK Push
+                    Cross-Platform Mobile
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-[#1C1C1C] mb-3">
-                  HaoSwipe: Elite Real Estate Discovery & Instant Payments
+                  HaoSwipe: Kenyan Property Discovery &amp; Landlord Portal
                 </h3>
                 <p className="text-sm text-gray-600 leading-relaxed mb-6">
-                  A high-performance mobile application engineered to solve luxury property hunting in Kenya. Replaces static listings with 60FPS bespoke motion tours, direct verified agent chat, and instant M-Pesa deposit verification.
+                  A mobile property discovery platform built for Kenyan 4G networks with progressive WebP media loading, geospatial neighborhood filtering, and verified landlord enquiry routing.
                 </p>
                 <div className="flex items-center space-x-4">
                   <Link
-                    href="/portfolio/haoswipe-real-estate"
+                    href="/case-studies/haoswipe-real-estate-app"
+                    onClick={() => trackEvent('portfolio_engagement', { project: 'HaoSwipe', location: service.id })}
                     className="inline-flex items-center space-x-2 text-[#0047AB] font-bold text-sm hover:text-[#003A8A] group"
                   >
                     <span>View Case Study</span>
@@ -1042,61 +834,52 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* 4 Case Studies Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+          {/* 3 Verified Canonical Case Studies Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {[
               {
-                id: 'pentao-sacco',
-                title: 'Penta-O SACCO Financial Core',
+                slug: 'penta-o-sacco-core-banking',
+                title: 'Penta-O SACCO Core Ledger',
                 category: 'FinTech & Banking',
                 country: 'Kenya',
                 image: '/images/dashboard.png',
-                desc: 'Automated contributions, loan underwriting, and instant Safaricom M-Pesa disbursement.',
+                alt: 'Penta-O SACCO digital savings, loan underwriting, and M-Pesa reconciliation portal',
+                desc: 'Atomic double-entry savings & loan core ledger with automated Safaricom Daraja STK Push and C2B Paybill reconciliation.',
               },
               {
-                id: 'quickcart-ecommerce',
-                title: 'QuickCart Multi-Vendor Store',
-                category: 'E-Commerce & Retail',
-                country: 'East Africa',
-                image: '/images/marketing-showcase.png',
-                desc: 'High-speed headless commerce with localized currency and multi-gateway checkout.',
-              },
-              {
-                id: 'agritech-analytics',
-                title: 'AgriTech Yield & Weather Analytics',
-                category: 'Data & AI Dashboard',
+                slug: 'mediconsult-clinic-booking',
+                title: 'MediConsult Clinic Scheduling',
+                category: 'Healthcare (Demo View)',
                 country: 'Kenya',
-                image: '/images/savingsdetails.png',
-                desc: 'Predictive farm data modeling, field telemetry aggregation, and farmer advisory.',
+                image: '/images/cases/mediconsult-ui.jpg',
+                alt: 'MediConsult clinic appointment calendar and outpatient scheduling demonstration view',
+                desc: 'Outpatient triage, multi-doctor slot locking, ODPC-aware role permissions, and M-Pesa pre-consultation billing.',
               },
               {
-                id: 'influencer-campaign-manager',
-                title: 'Influencer Campaign Automation',
-                category: 'Marketing Systems',
-                country: 'Regional',
-                image: '/images/haoswipe2.png',
-                desc: 'Creator discovery, milestone contract tracking, and automated payout disbursement.',
+                slug: 'agritech-yield-forecasting',
+                title: 'AgriTech Yield & Telemetry Platform',
+                category: 'Data & Analytics',
+                country: 'Kenya',
+                image: '/images/og/og-agriculture.jpg',
+                alt: 'AgriTech regional crop telemetry and yield forecasting analytics platform',
+                desc: 'Offline-tolerant field harvest ingestion, unit normalization pipelines, weather telemetry feeds, and forecasting dashboards.',
               },
-            ].map((caseItem, idx) => (
-              <motion.div
-                key={caseItem.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.08 * idx }}
-                viewport={{ once: true }}
+            ].map((caseItem) => (
+              <div
+                key={caseItem.slug}
                 className="group bg-gray-50 rounded-xl overflow-hidden border border-gray-200 hover:border-[#0047AB]/30 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="relative h-44 w-full bg-gray-200 overflow-hidden">
                     <Image
                       src={caseItem.image}
-                      alt={caseItem.title}
+                      alt={caseItem.alt}
                       fill
                       loading="lazy"
                       decoding="async"
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 768px) 33vw, 100vw"
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
@@ -1104,9 +887,9 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                     <div className="text-[11px] font-bold text-[#0047AB] uppercase tracking-wide mb-1.5">
                       {caseItem.category} • {caseItem.country}
                     </div>
-                    <h4 className="font-bold text-base text-[#1C1C1C] mb-2 group-hover:text-[#0047AB] transition-colors leading-snug">
+                    <h3 className="font-bold text-base text-[#1C1C1C] mb-2 group-hover:text-[#0047AB] transition-colors leading-snug">
                       {caseItem.title}
-                    </h4>
+                    </h3>
                     <p className="text-xs text-gray-600 leading-relaxed mb-4">
                       {caseItem.desc}
                     </p>
@@ -1114,24 +897,25 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                 </div>
                 <div className="px-5 pb-5 pt-0">
                   <Link
-                    href={`/portfolio/${caseItem.id}`}
+                    href={`/case-studies/${caseItem.slug}`}
+                    onClick={() => trackEvent('portfolio_engagement', { project: caseItem.title, location: service.id })}
                     className="inline-flex items-center text-xs font-bold text-[#0047AB] group-hover:translate-x-0.5 transition-transform"
                   >
-                    <span>View More</span>
+                    <span>View Case Study</span>
                     <ChevronRight className="w-3.5 h-3.5 ml-1" />
                   </Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* All Cases CTA Button */}
           <div className="text-center">
             <Link
-              href="/portfolio"
+              href="/case-studies"
               className="inline-flex items-center space-x-2 bg-[#FFD700] hover:bg-[#E6C200] text-[#1C1C1C] px-8 py-3 rounded-lg font-bold text-sm shadow-md transition-colors"
             >
-              <span>ALL CASES</span>
+              <span>VIEW ALL CASE STUDIES</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -1230,37 +1014,41 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
           </motion.div>
 
           <div className="max-w-3xl space-y-3">
-            {service.faqs.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={isHydrated ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.04 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-xl shadow-sm border border-gray-100"
-              >
-                <button
-                  id={`service-faq-btn-${index}`}
-                  className="flex justify-between items-center w-full p-5 text-left font-semibold text-[#1C1C1C] text-sm"
-                  onClick={() => toggleFaq(index)}
-                  aria-expanded={openFaq === index}
-                  aria-controls={`service-faq-answer-${index}`}
+            {service.faqs.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div
+                  key={index}
+                  className="bg-white rounded-xl shadow-sm border border-gray-100"
                 >
-                  <span>{faq.question}</span>
-                  <HelpCircle className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ml-4 ${openFaq === index ? 'rotate-180 text-[#0047AB]' : ''}`} />
-                </button>
-                {openFaq === index && (
+                  <button
+                    id={`service-faq-btn-${index}`}
+                    type="button"
+                    className="flex justify-between items-center w-full p-5 text-left font-semibold text-[#1C1C1C] text-sm cursor-pointer"
+                    onClick={() => toggleFaq(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`service-faq-answer-${index}`}
+                  >
+                    <span>{faq.question}</span>
+                    <HelpCircle className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ml-4 ${isOpen ? 'rotate-180 text-[#0047AB]' : ''}`} />
+                  </button>
                   <div
                     id={`service-faq-answer-${index}`}
                     role="region"
                     aria-labelledby={`service-faq-btn-${index}`}
-                    className="px-5 pb-5 text-gray-600 leading-relaxed text-sm border-t border-gray-50 pt-3"
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
                   >
-                    {faq.answer}
+                    <div className="overflow-hidden">
+                      <div className="px-5 pb-5 text-gray-600 leading-relaxed text-sm border-t border-gray-50 pt-3">
+                        {faq.answer}
+                      </div>
+                    </div>
                   </div>
-                )}
-              </motion.div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1292,15 +1080,15 @@ export default function ServicePageClient({ service }: ServicePageClientProps) {
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="/portfolio"
+                href="/case-studies"
                 className="border border-white/20 text-white px-8 py-3.5 rounded-lg font-bold text-sm hover:bg-white/10 transition-colors"
               >
-                View Our Portfolio
+                View Case Studies
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

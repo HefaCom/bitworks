@@ -63,7 +63,7 @@ export default async function CostLeafPage({ params }: Props) {
       />
       <Navigation />
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Breadcrumbs */}
         <div className="text-xs text-gray-500 mb-6 flex items-center space-x-2">
           <Link href="/" className="hover:text-[#0047AB]">Home</Link>
@@ -112,7 +112,7 @@ export default async function CostLeafPage({ params }: Props) {
             <div className="p-4 bg-white rounded-xl border border-emerald-200 shadow-sm text-xs text-gray-600 max-w-xs">
               <div className="font-bold text-gray-900 mb-1 flex items-center space-x-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Survey Methodology</span>
+                <span>Estimate Basis</span>
               </div>
               <p className="line-clamp-3">{cost.methodology}</p>
             </div>
@@ -211,7 +211,7 @@ export default async function CostLeafPage({ params }: Props) {
 
         {/* Mandatory 6-Slot Internal Link Module */}
         <InternalLinkSlots links={links} />
-      </main>
+      </div>
 
       <StickyHireCta context={hireContext} />
       <Footer />

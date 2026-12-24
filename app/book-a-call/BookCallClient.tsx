@@ -21,6 +21,7 @@ import Navigation from '@/app/components/Navigation';
 import Footer from '@/app/components/Footer';
 import { submitContactInquiry } from '@/lib/contact-client';
 import { trackEvent, captureAttributionParams, type SegmentType } from '@/lib/analytics';
+import { BUSINESS_INFO } from '@/lib/business-info';
 
 interface FaqItem {
   q: string;
@@ -67,8 +68,10 @@ const TIMEZONE_SLOTS: Record<TimezoneKey, { label: string; hours: string; slots:
   },
 };
 
-const CAL_EMBED_BASE =
-  typeof process !== 'undefined' ? (process.env.NEXT_PUBLIC_CAL_LINK || '').trim() : '';
+const CAL_LINKS: Record<CallLength, string> = {
+  '15min': BUSINESS_INFO.socialProfiles.bookingUrl15Min,
+  '30min': BUSINESS_INFO.socialProfiles.bookingUrl30Min,
+};
 
 function getUpcomingBusinessDates(): { value: string; label: string }[] {
   const dates: { value: string; label: string }[] = [];
@@ -111,7 +114,9 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
   const [confirmed, setConfirmed] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const hasExternalCal = CAL_EMBED_BASE.startsWith('http://') || CAL_EMBED_BASE.startsWith('https://');
+  const [bookingMode, setBookingMode] = useState<'cal' | 'form'>('cal');
+  const activeCalUrl = CAL_LINKS[callLength];
+  const activeCalEmbedUrl = `${activeCalUrl}?embed=true`;
   const selectedDateLabel = businessDates.find((b) => b.value === selectedDate)?.label || selectedDate;
 
   const handleSegmentChange = (next: BookingSegment) => {
@@ -257,38 +262,150 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
       {/* Overlapping Executive Scheduling Console */}
       <section className="-mt-14 pb-16 relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left 7 cols: Scheduler Workbench */}
+          {/* Left 7 cols: Scheduler Workbench (Live Cal.com Embed + Async NDA Fallback) */}
           <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 shadow-[0_24px_60px_-22px_rgba(4,9,20,0.2)] p-6 sm:p-9">
-            {hasExternalCal ? (
+            {/* Call Duration & Mode Switcher */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+              <div className="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200/70">
+                {(['15min', '30min'] as CallLength[]).map((len) => (
+                  <button
+                    key={len}
+                    type="button"
+                    onClick={() => {
+                      setCallLength(len);
+                      trackEvent('book_call_click', {
+                        segment: segment as SegmentType,
+                        call_length: len,
+                        location: 'duration_toggle',
+                        source_page: '/book-a-call',
+                      });
+                    }}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                      callLength === len
+                        ? 'bg-[#071124] text-white shadow-xs'
+                        : 'text-slate-600 hover:text-[#071124]'
+                    }`}
+                  >
+                    {len === '15min' ? '15-min Fit Check' : '30-min Deep Scope'}
+                  </button>
+                ))}
+              </div>
+
+              <div className="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200/70">
+                <button
+                  type="button"
+                  onClick={() => setBookingMode('cal')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    bookingMode === 'cal'
+                      ? 'bg-[#0047AB] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-[#071124]'
+                  }`}
+                >
+                  Instant Cal.com Calendar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBookingMode('form')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    bookingMode === 'form'
+                      ? 'bg-[#0047AB] text-white shadow-xs'
+                      : 'text-slate-600 hover:text-[#071124]'
+                  }`}
+                >
+                  Request Slot / NDA First
+                </button>
+              </div>
+            </div>
+
+            {bookingMode === 'cal' ? (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-xl font-extrabold text-[#071124]">Live Engineering Calendar</h2>
-                    <p className="text-xs sm:text-sm text-slate-600">Select your slot below (timezone auto-detected).</p>
+                    <h2 className="text-xl font-extrabold text-[#071124]">
+                      Live Engineering Calendar ({callLength === '15min' ? '15 min' : '30 min'})
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-600">
+                      Pick an available slot directly on our Cal.com schedule (timezone auto-detected).
+                    </p>
                   </div>
                   <a
-                    href={CAL_EMBED_BASE}
+                    href={activeCalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() =>
                       trackEvent('book_call_click', {
                         segment: segment as SegmentType,
+                        call_length: callLength,
                         location: 'external_cal_link',
+                        source_page: '/book-a-call',
                       })
                     }
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0047AB] hover:underline"
                   >
-                    Open in new tab <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    Open Cal.com in new tab <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                   </a>
                 </div>
                 <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
                   <iframe
-                    src={CAL_EMBED_BASE}
-                    title="BitWorks Technical Discovery Calendar"
+                    key={activeCalEmbedUrl}
+                    src={activeCalEmbedUrl}
+                    title={`BitWorks ${callLength === '15min' ? '15-Minute' : '30-Minute'} Discovery Call Calendar`}
                     className="w-full h-[640px] border-0"
                     loading="lazy"
                   />
                 </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-1">
+                  <span>Direct calendar links:</span>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <a
+                      href={CAL_LINKS['15min']}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent('book_call_click', {
+                          segment: segment as SegmentType,
+                          call_length: '15min',
+                          location: 'direct_15min_link',
+                          source_page: '/book-a-call',
+                        })
+                      }
+                      className="font-semibold text-[#0047AB] hover:underline"
+                    >
+                      15-Min Quick Scope (cal.com/bitworkske/15min)
+                    </a>
+                    <a
+                      href={CAL_LINKS['30min']}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent('book_call_click', {
+                          segment: segment as SegmentType,
+                          call_length: '30min',
+                          location: 'direct_30min_link',
+                          source_page: '/book-a-call',
+                        })
+                      }
+                      className="font-semibold text-[#0047AB] hover:underline"
+                    >
+                      30-Min Architecture Review (cal.com/bitworkske/30min)
+                    </a>
+                  </div>
+                </div>
+                <p className="text-xs text-slate-500">
+                  Need a mutual NDA executed before choosing a slot? Switch to{' '}
+                  <button
+                    type="button"
+                    onClick={() => setBookingMode('form')}
+                    className="text-[#0047AB] font-semibold hover:underline cursor-pointer"
+                  >
+                    Request Slot / NDA First
+                  </button>
+                  . Your details are protected under our{' '}
+                  <Link href="/privacy" className="text-[#0047AB] hover:underline">
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
               </div>
             ) : confirmed ? (
               <div className="py-10 text-center space-y-5">
@@ -299,8 +416,8 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                   Calendar Slot Request Confirmed
                 </h2>
                 <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                  Reserved preference: <strong className="text-[#071124]">{selectedDateLabel} at {selectedSlot} ({timezone})</strong>. Our Solutions Architect will email a Google Meet invite to{' '}
-                  <strong className="text-[#071124]">{email}</strong> within 2 business hours.
+                  Reserved preference: <strong className="text-[#071124]">{selectedDateLabel} at {selectedSlot} ({timezone})</strong>. Our Solutions Architect will email a calendar invite to{' '}
+                  <strong className="text-[#071124]">{email}</strong> within 1 business day (24 hours).
                 </p>
                 {requestNda && (
                   <p className="text-xs text-[#0047AB] bg-blue-50 border border-blue-100 rounded-full px-4 py-2 inline-block font-semibold">
@@ -525,6 +642,13 @@ export default function BookCallClient({ faqs }: { faqs: FaqItem[] }) {
                   <span>{submitting ? 'Reserving Calendar Slot...' : 'Confirm Calendar Slot'}</span>
                   <ArrowRight className="w-4 h-4 text-[#00C896]" aria-hidden="true" />
                 </button>
+                <p className="text-[11px] text-slate-500 text-center">
+                  Protected under our{' '}
+                  <Link href="/privacy" className="text-[#0047AB] font-semibold hover:underline">
+                    Privacy Policy
+                  </Link>
+                  {' '}· Zero obligation.
+                </p>
               </form>
             )}
           </div>

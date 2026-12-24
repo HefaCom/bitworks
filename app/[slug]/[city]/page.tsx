@@ -109,9 +109,9 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
         title,
         description,
         keywords,
-        authors: [{ name: 'BitWorks Digital Agency', url: 'https://www.bitworkske.com' }],
+        authors: [{ name: 'BitWorks Tech', url: 'https://www.bitworkske.com' }],
         creator: 'BitWorks',
-        publisher: 'BitWorks Digital Agency',
+        publisher: 'BitWorks Tech',
         category: service.title,
         robots: {
             index: true,

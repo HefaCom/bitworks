@@ -1,39 +1,58 @@
-# BitWorks
+# BitWorks (BitWorks Tech)
 
-> Software engineering, mobile app development, M-Pesa/eTIMS integrations, NGO M&E pipelines, and dedicated remote product teams based in Westlands, Nairobi, Kenya.
+> Software development company based in Westlands, Nairobi, Kenya delivering business websites, custom software, mobile applications, M-Pesa Daraja and KRA eTIMS integrations, AI/BI workflows, and NGO M&E platforms.
 
-BitWorks builds reliable software systems for East African SMEs and NGOs while providing dedicated US/UK time-zone engineering squads with direct Git ownership.
+BitWorks (registered as **BitWorks Tech**) builds production web, mobile, and operational software for Kenyan businesses, SACCOs, and East African NGOs while providing dedicated US/UK time-zone engineering squads with 100% client source-code ownership.
 
-## Core Capabilities & Services
+## Core Capabilities & Primary Kenya Pages
 
-- [Custom Software & ERP Systems](https://www.bitworkske.com/services/custom-software-development): End-to-end web, API, and cloud application engineering tailored to business workflows.
-- [Mobile App Development](https://www.bitworkske.com/services/mobile-app-development): Production iOS and Android applications built with React Native, Expo, and Flutter.
-- [M-Pesa & Kenyan Integrations](https://www.bitworkske.com/services): Safaricom Daraja (STK Push, C2B Paybill reconciliation, B2C payouts), KRA eTIMS, and payment gateway workflows.
-- [AI & Data Pipelines](https://www.bitworkske.com/services/data-analytics-ai): Applied LLM/RAG workflows, analytics warehouses, and KoboToolbox/ODK data pipelines.
-- [Penta-O SACCO Core Portal Case Study](https://www.bitworkske.com/portfolio/pentao-sacco): Role-based digital SACCO portal and member mobile self-service workflows.
+- [Homepage — Software Development Company in Kenya](https://www.bitworkske.com/): Brand overview, core engineering services, case studies, delivery governance, and direct quote/booking channels.
+- [Website Development in Kenya](https://www.bitworkske.com/services/website-development-kenya): Fast, mobile-first corporate websites, booking sites, and M-Pesa-ready online stores (Next.js, WordPress, Shopify guidance).
+- [Custom Software Development Kenya](https://www.bitworkske.com/services/custom-software-development): Bespoke ERPs, SACCO core ledgers, POS/inventory systems, custom CRMs, API integrations, and legacy modernization.
+- [Nairobi Software Engineering Hub](https://www.bitworkske.com/locations/nairobi): Local Westlands, Nairobi consultations, Kenya payment/tax fluency, and direct regional contact.
+- [Mobile App Development Kenya](https://www.bitworkske.com/services/mobile-app-development-kenya): Cross-platform iOS and Android apps engineered with Flutter and React Native for Kenyan 4G/Android handsets.
+- [M-Pesa Daraja Integration Kenya](https://www.bitworkske.com/services/mpesa-integration-kenya): Safaricom Daraja Express STK Push, C2B Paybill reconciliation, and maker-checker B2C disbursements.
+- [SACCO Core Banking Software Kenya](https://www.bitworkske.com/solutions/sacco-software-kenya): Double-entry savings & loan core ledgers, member mobile apps, and automated M-Pesa settlement.
+- [AI, Data Analytics & BI Dashboards](https://www.bitworkske.com/services/data-analytics-ai): Power BI warehouses, Python ETL pipelines, workflow automation, and access-controlled AI/RAG tools.
+- [NGO & M&E Program Systems](https://www.bitworkske.com/ngo): Offline field data capture, KoboToolbox/ODK pipelines, beneficiary deduplication, and donor analytics.
+- [2026 Kenya Pricing & Scope Guides](https://www.bitworkske.com/pricing): Transparent KES and USD investment ranges across websites, e-commerce, mobile apps, M-Pesa, and custom software.
+
+## Published Case Studies
+
+- [Penta-O SACCO Core Banking & M-Pesa Reconciliation](https://www.bitworkske.com/case-studies/penta-o-sacco-core-banking)
+- [HaoSwipe Real Estate Mobile & Web Platform](https://www.bitworkske.com/case-studies/haoswipe-real-estate-app)
+- [MediConsult Clinic Scheduling & Billing (Demo Architecture)](https://www.bitworkske.com/case-studies/mediconsult-clinic-booking)
+- [AgriTech Yield Forecasting & Spatial Analytics](https://www.bitworkske.com/case-studies/agritech-yield-forecasting)
 
 ## Regional Delivery Options
 
-- East Africa & Global Root (EAT UTC+3): https://www.bitworkske.com
-- United States Squads (EST/PST Overlap): https://www.bitworkske.com/us
-- United Kingdom Squads (GMT/BST Overlap): https://www.bitworkske.com/uk
+- Kenya & East Africa Root (EAT UTC+3): https://www.bitworkske.com
+- United States Dedicated Squads (EST/PST Overlap): https://www.bitworkske.com/us
+- United Kingdom Dedicated Squads (GMT/BST Overlap): https://www.bitworkske.com/uk
 
 ## Commercial & Engineering Practices
 
-- **IP Ownership**: 100% client source code and database ownership upon milestone completion.
-- **Security Controls**: TLS 1.3 in transit, encryption at rest, role-based access control (RBAC), mutual NDA options, and Kenya ODPC privacy awareness.
-- **Engagement Models**: Dedicated monthly engineering retainers (USD/GBP), fixed-scope integration sprints, and milestone project builds.
+- **Registered Entity**: BitWorks Tech (Westlands, Nairobi, Kenya).
+- **IP Ownership**: 100% client source-code, domain, database, and cloud account ownership.
+- **Security Controls**: TLS 1.3 in transit, encryption at rest, role-based access control (RBAC), mutual NDA options, and Kenya Data Protection Act (ODPC) awareness.
+- **Engagement Models**: Fixed-scope milestone builds (KES/USD), integration sprints, and dedicated monthly engineering retainers.
 
-## Free Engineering Tools
+## Free Engineering & Kenyan Finance Tools
 
 - [M-Pesa Fee Calculator](https://www.bitworkske.com/tools/mpesa-fee-calculator)
 - [Kenya Payroll Calculator](https://www.bitworkske.com/tools/payroll-calculator)
 - [Daraja Error Decoder](https://www.bitworkske.com/tools/daraja-error-decoder)
+- [KRA eTIMS VAT Calculator](https://www.bitworkske.com/tools/etims-vat-calculator)
+- [App & Software Cost Estimator](https://www.bitworkske.com/tools/app-cost-estimator)
+- [NGO Data Readiness Assessment](https://www.bitworkske.com/tools/ngo-data-readiness-assessment)
+- [M&E Sample Size Calculator](https://www.bitworkske.com/tools/sample-size-calculator)
 
-## Contact & Discovery
+## Contact & Online Booking
 
 - **Email**: hello@bitworkske.com
 - **Phone / WhatsApp**: +254 707 615 535 (`https://wa.me/254707615535`)
-- **Book Consultation**: https://www.bitworkske.com/book-a-call
+- **Book a 15-Minute Technical Call**: https://cal.com/bitworkske/15min
+- **Book a 30-Minute Architecture Call**: https://cal.com/bitworkske/30min
+- **Booking Page**: https://www.bitworkske.com/book-a-call
 - **Request Estimate**: https://www.bitworkske.com/get-a-quote
 - **Extended Context**: https://www.bitworkske.com/llms-full.txt

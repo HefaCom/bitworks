@@ -101,13 +101,30 @@ const ALL_KNOWN_SERVICE_SLUGS = new Set([
 ]);
 
 /**
- * Legacy internal 404 aliases redirected cleanly to canonical routes (BW-005).
+ * Legacy internal 404 aliases and duplicate root/cannibalized service routes
+ * redirected cleanly (301) to canonical URLs.
  */
 const LEGACY_301_MAP: Record<string, string> = {
   '/web-mobile-development': '/services/web-applications',
   '/mobile-development': '/services/mobile-app-development',
   '/seo-digital-marketing': '/services/seo-optimization',
   '/influencer-campaigns': '/services/influencer-campaign-systems',
+  // Duplicate root service slugs -> canonical /services/* (P0-6)
+  '/website-development-kenya': '/services/website-development-kenya',
+  '/custom-software-development': '/services/custom-software-development',
+  '/custom-software-development-kenya': '/services/custom-software-development',
+  '/services/custom-software-development-kenya': '/services/custom-software-development',
+  '/mpesa-integration-kenya': '/services/mpesa-integration-kenya',
+  '/mobile-app-development-kenya': '/services/mobile-app-development-kenya',
+  '/web-applications': '/services/web-applications',
+  '/api-backend-systems': '/services/api-backend-systems',
+  '/ecommerce-platforms': '/services/ecommerce-platforms',
+  '/seo-optimization': '/services/seo-optimization',
+  '/cloud-infrastructure-devops': '/services/cloud-infrastructure-devops',
+  '/staff-augmentation': '/services/staff-augmentation',
+  '/transformation-strategy': '/services/transformation-strategy',
+  '/managed-it-services': '/services/managed-it-services',
+  '/core-enterprise-systems': '/services/core-enterprise-systems',
   '/us/contact': '/contact',
   '/uk/contact': '/contact',
   '/us/portfolio': '/portfolio',
@@ -146,8 +163,8 @@ function resolveBusinessSlug(path: string): string | null {
 
 function buildRedirectUrl(request: NextRequest, targetPath: string): URL {
   const host = (request.headers.get('host') || request.nextUrl.hostname).toLowerCase();
-  const isApexProd = host === 'bitworkske.com';
-  const base = isApexProd ? CANONICAL_ORIGIN : request.url;
+  const isProdHost = host === 'bitworkske.com' || host === 'www.bitworkske.com';
+  const base = isProdHost ? CANONICAL_ORIGIN : request.url;
   return new URL(targetPath, base);
 }
 
@@ -155,6 +172,11 @@ export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const host = (request.headers.get('host') || request.nextUrl.hostname).toLowerCase();
   const isApexProd = host === 'bitworkske.com';
+  const isWwwProd = host === 'www.bitworkske.com';
+  const forwardedProto = (request.headers.get('x-forwarded-proto') || '').toLowerCase();
+  const isPlainHttpProd =
+    (isApexProd || isWwwProd) &&
+    (forwardedProto === 'http' || request.nextUrl.protocol === 'http:');
   const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   const segments = normalizedPath.split('/').filter(Boolean);
 
@@ -175,6 +197,20 @@ export function middleware(request: NextRequest) {
           status: 410,
           headers: { 'Content-Type': 'text/plain; charset=utf-8' },
         });
+      }
+
+      // 1a-ii. Prevent cannibalizing -kenya/{city} combinations (e.g. /website-development-kenya/nairobi)
+      if (maybeService === 'website-development-kenya') {
+        return NextResponse.redirect(
+          buildRedirectUrl(request, '/services/website-development-kenya'),
+          301
+        );
+      }
+      if (maybeService === 'custom-software-development-kenya') {
+        return NextResponse.redirect(
+          buildRedirectUrl(request, '/services/custom-software-development'),
+          301
+        );
       }
 
       // 1b. Regional Kenyan / EA hubs with live /locations/{city} pages -> 301
@@ -206,7 +242,7 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // ── 2. Canonical 301 repairs for legacy broken slugs (BW-005) ──────────
+  // ── 2. Canonical 301 repairs for legacy broken slugs & duplicate root services ─
   if (LEGACY_301_MAP[normalizedPath]) {
     return NextResponse.redirect(
       buildRedirectUrl(request, LEGACY_301_MAP[normalizedPath]),
@@ -234,8 +270,8 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // ── 4. Apex bitworkske.com -> www.bitworkske.com canonicalization (301) ─
-  if (isApexProd) {
+  // ── 4. Apex bitworkske.com & Plaintext HTTP -> HTTPS www.bitworkske.com (301) ─
+  if (isApexProd || isPlainHttpProd) {
     return NextResponse.redirect(
       new URL(`${pathname}${search}`, CANONICAL_ORIGIN),
       301
